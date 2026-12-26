@@ -149,7 +149,7 @@ const run = {
 		return Object.entries(RUN)
 			.map(([name, label]) => ({ $button: frm.custom_buttons?.[window.__(name)], label: label(), name }))
 			.filter(({ $button }) => $button?.length)
-			.map(({ $button, label, name }) => ({ label, main: name !== "Get Employees" || !has_people, run: () => $button.trigger("click") }));
+			.map(({ label, name }) => ({ label, main: name !== "Get Employees" || !has_people, run: () => frm.custom_buttons[window.__(name)]?.trigger("click") }));
 	},
 	// Slips are made in the background, so nothing on the document itself says that they are there.
 	source: ({ doc }) => (doc.__islocal ? null : ["Payroll Entry", doc.name]),

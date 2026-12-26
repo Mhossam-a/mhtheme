@@ -203,6 +203,12 @@ class TestPeople(TestCase):
 		entry.submit()
 		self.assertIsNone(current()["current"])
 
+		entry.cancel()
+		run.reload()
+		run.cancel()
+		again = pay.payroll()
+		self.assertEqual((again["runs"], again["month"]["started"]), ([], False))
+
 	def test_an_empty_company_is_not_an_error(self):
 		empty = self._company("Mh Nobody", "MHN")
 		frappe.defaults.set_user_default("company", empty)

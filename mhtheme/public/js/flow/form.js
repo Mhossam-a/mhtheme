@@ -259,9 +259,12 @@ function card(frm) {
 	foot += frm.mh_side.map((s, i) => `<button type="button" class="btn ${s.main ? "btn-primary" : "btn-default"}" data-side="${i}">${s.label}</button>`).join("");
 	// Submitting without an answer is refused, so while there is one to give, the answer is the only way on.
 	$(frm.wrapper).toggleClass("mh-answers", !!own(frm).answered && doc.docstatus === 0 && frm.mh_side.length > 0);
-	frm.mh_card.html(`<span>${head[0]}</span><strong>${head[1]}</strong><dl>${lines
+	const html = `<span>${head[0]}</span><strong>${head[1]}</strong><dl>${lines
 		.map(([k, v, late]) => `<div><dt>${k}</dt><dd class="${late ? "is-late" : ""}">${v}</dd></div>`)
-		.join("")}</dl>${foot}<button type="button" class="mh-back" data-board>${__("Back to open work")}</button>`);
+		.join("")}</dl>${foot}<button type="button" class="mh-back" data-board>${__("Back to open work")}</button>`;
+	// Drawing the same card again under a finger that is pressing its button would lose the press.
+	if (html !== frm.mh_card_html || !frm.mh_card.children().length) frm.mh_card.html(html);
+	frm.mh_card_html = html;
 }
 
 // ---- the steps at the top

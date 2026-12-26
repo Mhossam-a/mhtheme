@@ -13,6 +13,22 @@ export function patch_shell() {
 	patch_sidebar();
 	patch_dock();
 	patch_status();
+	patch_alerts();
+}
+
+// A payroll says the same thing once for every employee, and the pile of notes covers the button that comes
+// next. The same words within a few seconds are shown once.
+function patch_alerts() {
+	const { show_alert } = frappe;
+	const seen = {};
+	frappe.show_alert = frappe.toast = function (message, ...rest) {
+		const text = typeof message === "string" ? message : message?.message;
+		const last = typeof text === "string" && seen[text];
+		if (last && Date.now() - last.at < 4000) return last.out;
+		const out = show_alert.call(this, message, ...rest);
+		if (typeof text === "string") seen[text] = { at: Date.now(), out };
+		return out;
+	};
 }
 
 // ERPNext paints a draft red, the same as what is overdue. A draft is only not finished.

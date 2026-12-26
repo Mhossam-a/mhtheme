@@ -94,7 +94,8 @@ def claim_lines(doctype: str, name: str):
 	check_user(claims_available)
 	if doctype not in ("Expense Claim", "Employee Advance"):
 		return []
-	return _claim_lines({"name": name}) if doctype == "Expense Claim" else _claim_lines(None, {"name": name})
+	found = {"name": name, "docstatus": ["<", 2]}
+	return _claim_lines(found) if doctype == "Expense Claim" else _claim_lines(None, found)
 
 
 @frappe.whitelist()
@@ -164,7 +165,7 @@ def payroll():
 	"""This month's payroll, what is missing before it, and the months before."""
 	check_user(payroll_available)
 	scope = _scope()
-	runs = _run_lines(scope)
+	runs = _run_lines({**scope, "docstatus": ["<", 2]})
 	month = _month(runs)
 	people = read_list("Employee", {**scope, "status": "Active", "date_of_joining": ["<=", month["to"]]}, ["employee_name"], order_by="employee_name asc", limit=0)
 	names = [p.name for p in people]
@@ -192,7 +193,7 @@ def _payable(company):
 @frappe.whitelist()
 def run_lines(doctype: str, name: str):
 	check_user(payroll_available)
-	return _run_lines({"name": name}) if doctype == "Payroll Entry" else []
+	return _run_lines({"name": name, "docstatus": ["<", 2]}) if doctype == "Payroll Entry" else []
 
 
 @frappe.whitelist()
