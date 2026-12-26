@@ -2,6 +2,7 @@
 // rule, field and script of the site still applies, and nothing is recorded until the person saves it.
 import { esc } from "../core";
 import { __ } from "../text";
+import { open_request } from "../people/request";
 
 let busy = false;
 
@@ -19,6 +20,9 @@ async function run(action) {
 	const { kind } = action;
 	if (kind === "review" || kind === "finish") return frappe.set_route("Form", action.doctype, action.name);
 	if (kind === "compare") return frappe.set_route("mh-home", "buy", "compare", action.source, action.name);
+	if (["slips", "confirm", "payout"].includes(kind)) return frappe.set_route("Form", action.doctype, action.name);
+	if (kind === "look") return open_request(action, () => $(document).trigger("mh-changed"));
+	if (kind === "repay") return open_draft(action.method, action.args);
 	if (kind === "price") return enter_price(action);
 	if (kind === "pay" || kind === "collect") return pay(action);
 	return frappe.model.open_mapped_doc({ method: action.method, source_name: action.source });

@@ -4,6 +4,7 @@ import "./buying";
 import "./selling";
 import "./stock";
 import "./accounts";
+import "./people";
 import { setup_forms } from "./flow/form";
 import { setup_customer_link } from "./customer_link";
 import { setup_quick_look } from "./quick_look";

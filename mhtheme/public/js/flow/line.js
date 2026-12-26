@@ -25,6 +25,11 @@ const VERBS = {
 	move: () => [__("Move"), __("Record the move")],
 	arrive: () => [__("Arrived"), __("Record the arrival")],
 	finish: () => [__("Finish"), __("Finish the draft")],
+	look: () => [__("Look"), __("Look at the request")],
+	repay: () => [__("Pay"), __("Pay the employee")],
+	slips: () => [__("Make the slips"), __("Make the salary slips")],
+	confirm: () => [__("Confirm"), __("Confirm the salary slips")],
+	payout: () => [__("Pay"), __("Pay the salaries")],
 };
 export function verb(step) {
 	const kind = step.action?.kind;
@@ -44,6 +49,8 @@ const TEXTS = {
 	answer: () => __("No answer yet"),
 	delivered: () => __("Delivered"),
 	way: () => __("On the way"),
+	failed: () => __("Stopped by an error"),
+	working: () => __("Being made now"),
 };
 const SHELF = { all: () => __("In stock"), some: () => __("Partly in stock"), none: () => __("Not in stock"), asked: () => __("Goods requested") };
 
@@ -51,6 +58,7 @@ export function note(line, key) {
 	const step = line.steps[key];
 	const { state, text, late } = step;
 	if (state === "skip") return __("Direct");
+	if (state === "done" && step.refused) return __("Refused");
 	if (state === "done") return text ? esc(text) : step.date ? short_date(step.date) : "";
 	if (state === "later") return "";
 	const shelf = step.stock ? SHELF[step.stock]() : "";

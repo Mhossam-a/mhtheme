@@ -60,13 +60,13 @@ export class Board {
 		const { lines, capped, most } = this.data;
 		const late = lines.filter((l) => l.late).length;
 		const { words } = this.flow.board;
-		const title = !lines.length ? words.none() : late ? words.late(late) : words.on_time();
+		const title = !lines.length ? words.none() : late ? words.late(late) : words.on_time(lines);
 		const hint = lines.length ? words.hint() : words.empty_hint();
 		this.$el.html(`<header class="mh-head"><div><h1>${title}</h1><p>${hint}</p></div>${this.new_buttons()}</header>
 			${capped ? `<p class="mh-warn">${__("There is more than this page reads. It shows the {0} oldest of each kind of document. Close the ones that ended long ago to see all.", [most])}</p>` : ""}
 			${lines.length > 8 ? `<label class="mh-filter">${picture("find")}<input type="search" value="${esc(this.text)}" placeholder="${words.find()}"></label>` : ""}
 			<div class="mh-lines" style="--mh-steps: ${this.flow.steps.length}"></div>
-			${lines.length ? `<div class="mh-two">${this.days()}${this.flow.board.side(this.data)}</div>` : ""}`);
+			${lines.length && this.flow.goods ? `<div class="mh-two">${this.days()}${this.flow.board.side(this.data)}</div>` : ""}`);
 		if (lines.length) this.draw_rows();
 		else this.$el.find(".mh-lines").html(this.empty());
 	}

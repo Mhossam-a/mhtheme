@@ -8,6 +8,8 @@ export class Home {
 		this.$root = $('<div class="mh-home"></div>').appendTo(page.main);
 		this.views = {};
 		page.add_menu_item(__("ERPNext's own page"), () => frappe.set_route("Workspaces", this.flow.workspace || this.flow.module));
+		// Something was answered in a dialog, and the page behind it still shows it as waiting.
+		$(document).on("mh-changed", () => frappe.get_route()[0] === "mh-home" && this.view?.open(this.rest));
 		frappe.router.on("change", () => frappe.get_route()[0] === "mh-home" && this.show());
 	}
 
@@ -28,6 +30,7 @@ export class Home {
 		this.$root.children().prop("hidden", true);
 		view.$el.prop("hidden", false);
 		this.page.set_title(view.title);
+		Object.assign(this, { view, rest });
 		view.open(rest);
 	}
 }

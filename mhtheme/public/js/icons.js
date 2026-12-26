@@ -36,6 +36,8 @@ const PICTURES = {
 	move: '<path class="a" d="M2 5h9v14H2zm11 0h9v14h-9z"/><path d="M5 10.8h9.5V7l6 5-6 5v-3.8H5z"/>',
 	count: '<path class="a" d="M4 3h16v18H4z"/><path d="M7 7.2 8.2 6l1.3 1.3L12 4.8 13.2 6 9.5 9.7zM14 7h4v2h-4zM7 12h11v2H7zm0 4h11v2H7z"/>',
 	days: '<path class="a" d="M3 5h18v16H3z"/><path d="M3 5h18v5H3zM7 2h2.4v5H7zm7.6 0H17v5h-2.4zM7 13h4v4H7z"/>',
+	back: '<path d="M15.4 4.6 17 6.2 11.2 12l5.8 5.8-1.6 1.6L8 12z"/>',
+	forward: '<path d="M8.6 4.6 7 6.2 12.8 12 7 17.8l1.6 1.6L16 12z"/>',
 	settings: '<path class="a" d="M3 5h18v3H3zm0 6h18v3H3zm0 6h18v3H3z"/><path d="M7 3h3v7H7zm7 6h3v7h-3zm-6 6h3v7H8z"/>',
 };
 
@@ -62,6 +64,18 @@ const OF_DOCTYPE = {
 	"Stock Entry": "move",
 	"Stock Reconciliation": "count",
 	"Price List": "price",
+	Employee: "hr",
+	"Leave Application": "days",
+	"Attendance Request": "days",
+	Attendance: "count",
+	"Shift Request": "days",
+	"Expense Claim": "pi",
+	"Employee Advance": "pay",
+	"Payroll Entry": "pay",
+	"Salary Slip": "pi",
+	"Salary Structure": "tree",
+	"Salary Structure Assignment": "tree",
+	"Additional Salary": "plus",
 };
 export const doctype_picture = (doctype) => OF_DOCTYPE[doctype];
 

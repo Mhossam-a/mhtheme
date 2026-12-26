@@ -58,7 +58,7 @@ export function setup_forms() {
 // come after a customer's payment, and it is shown as ERPNext made it.
 function plain(frm) {
 	if (!frm.mh_opened) return;
-	$(frm.wrapper).removeClass("mh-form").find(".mh-folded").removeClass("mh-folded");
+	$(frm.wrapper).removeClass("mh-form mh-answers").find(".mh-folded").removeClass("mh-folded");
 	frm.mh_card.detach();
 	frm.mh_more.detach();
 	frm.mh_path.empty();
@@ -106,6 +106,14 @@ function prepare(frm) {
 	$wrapper.on("grid-row-render", (e, row) => hint(frm, row));
 	const refresh_grids = frappe.utils.debounce(() => flow_of_form(frm) && facts(frm), 400);
 	$wrapper.on("change", ".form-grid", refresh_grids);
+	if (own(frm).follows_buttons) {
+		const { add_custom_button } = frm;
+		const recard = frappe.utils.debounce(() => flow_of_form(frm) && card(frm), 50);
+		frm.add_custom_button = function (...args) {
+			recard();
+			return add_custom_button.apply(this, args);
+		};
+	}
 	open_sections(frm);
 	place_card(frm);
 	window.matchMedia("(min-width: 992px)").addEventListener("change", () => place_card(frm));
@@ -138,6 +146,7 @@ const missing = (frm, df) => {
 	// A new grid starts with one empty row, which is not an item yet.
 	if (df.fieldname === "items") return !frm.doc.items?.some((r) => r.item_code || r.item_name);
 	if (df.fieldname === "accounts" && df.fieldtype === "Table") return !frm.doc.accounts?.some((r) => r.account);
+	if (df.fieldname === "expenses") return !frm.doc.expenses?.some((r) => r.expense_type && flt(r.amount));
 	if (df.fieldname === "suppliers") return !frm.doc.suppliers?.some((r) => r.supplier);
 	return !value_of(frm, df);
 };
@@ -193,7 +202,10 @@ function main_button(frm) {
 	// With an approval workflow, or without permission, ERPNext shows no such button and neither do we.
 	if (!$button?.length || $button.hasClass("hide") || $button.hasClass("hidden")) return "";
 	const { current_status } = frm.toolbar;
-	const label = current_status === "Submit" ? own(frm).submit(frm) : current_status === "Save" ? __("Save draft") : null;
+	// A request is answered with yes or no, and its answer confirms it.
+	if (own(frm).answered && !frm.is_new() && !frm.is_dirty()) return "";
+	const save = own(frm).answered && frm.is_new() ? __("Send the request") : __("Save draft");
+	const label = current_status === "Submit" ? own(frm).submit(frm) : current_status === "Save" ? save : null;
 	return label ? `<button type="button" class="btn btn-primary" data-main>${label}</button>` : "";
 }
 
@@ -232,6 +244,8 @@ function card(frm) {
 			: "";
 		const button = main_button(frm);
 		if (!button && frm.mh_approve) foot += `<p>${__("This needs an approval. Choose it from Actions at the top.")}</p>`;
+		const status = !button && own(frm).status?.(frm);
+		if (status) foot += `<p>${status}</p>`;
 		foot += button + (!gaps.length && !frm.is_dirty() && button ? `<p>${own(frm).after(frm)}</p>` : "");
 	} else if (doc.docstatus === 1 && frm.mh_line) {
 		const step = next_step(frm);
@@ -239,9 +253,12 @@ function card(frm) {
 		foot = words
 			? `<button type="button" class="btn btn-primary" data-next>${esc(words[1])}</button>`
 			: step ? "" : `<p>${flow_of_form(frm).finished()}</p>`;
+		if (own(frm).status) foot += `<p>${own(frm).status(frm)}</p>`;
 	}
 	frm.mh_side = (!frm.is_new() && own(frm).side?.(frm)) || [];
-	foot += frm.mh_side.map((s, i) => `<button type="button" class="btn btn-default" data-side="${i}">${s.label}</button>`).join("");
+	foot += frm.mh_side.map((s, i) => `<button type="button" class="btn ${s.main ? "btn-primary" : "btn-default"}" data-side="${i}">${s.label}</button>`).join("");
+	// Submitting without an answer is refused, so while there is one to give, the answer is the only way on.
+	$(frm.wrapper).toggleClass("mh-answers", !!own(frm).answered && doc.docstatus === 0 && frm.mh_side.length > 0);
 	frm.mh_card.html(`<span>${head[0]}</span><strong>${head[1]}</strong><dl>${lines
 		.map(([k, v, late]) => `<div><dt>${k}</dt><dd class="${late ? "is-late" : ""}">${v}</dd></div>`)
 		.join("")}</dl>${foot}<button type="button" class="mh-back" data-board>${__("Back to open work")}</button>`);
@@ -278,7 +295,8 @@ async function path(frm) {
 	if (line) {
 		// The step this document is for has no button: the person is already there.
 		const here = line.steps[own(frm).step];
-		if (frm.is_new() || (here.action?.name === name && ["review", "finish"].includes(here.action.kind))) here.action = null;
+		if (frm.is_new()) here.action = null;
+		for (const step of Object.values(line.steps)) if (step.action?.name === name && !step.action.method) step.action = null;
 	}
 	frm.mh_path.attr("aria-label", flow_of_form(frm).path_label()).html(line ? `${steps_box(line)}${more(lines)}` : "");
 	card(frm);

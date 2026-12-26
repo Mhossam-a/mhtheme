@@ -17,7 +17,7 @@ export class Reports {
 		this.$el.html(skeleton(4));
 		let allowed;
 		try {
-			allowed = await frappe.xcall(`${this.flow.api}.reports`);
+			allowed = await frappe.xcall(this.flow.reports_from || `${this.flow.api}.reports`);
 		} catch {
 			return this.$el.empty().append(failed(() => this.open()));
 		}

@@ -107,6 +107,33 @@ export const hidden_fields = (n) =>
 		() => __("{0} more fields", [n], "many")
 	);
 
+export const waiting_requests = (n) =>
+	pick(
+		n,
+		() => __("One request waits for your answer"),
+		() => __("Two requests wait for your answer"),
+		() => __("{0} requests wait for your answer", [n]),
+		() => __("{0} requests wait for your answer", [n], "many")
+	);
+
+export const away_today = (n) =>
+	pick(
+		n,
+		() => __("One person is away today"),
+		() => __("Two people are away today"),
+		() => __("{0} people are away today", [n]),
+		() => __("{0} people are away today", [n], "many")
+	);
+
+export const unmarked_people = (n) =>
+	pick(
+		n,
+		() => __("One person is not marked today"),
+		() => __("Two people are not marked today"),
+		() => __("{0} people are not marked today", [n]),
+		() => __("{0} people are not marked today", [n], "many")
+	);
+
 // Days from today to a date, in the calendar of the person reading.
 export const days_to = (date) => frappe.datetime.get_day_diff(date, frappe.datetime.get_today());
 

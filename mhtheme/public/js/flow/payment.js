@@ -54,6 +54,13 @@ export const money_moved = {
 	submit: ({ doc }) => (doc.payment_type === "Internal Transfer" ? __("Confirm the transfer") : __("Confirm the payment")),
 	after: ({ doc }) => (doc.payment_type === "Internal Transfer" ? __("The money then shows in the other account.") : __("The balance of the account changes right away.")),
 };
+// Money an employee spent for the company, or needs before spending it.
+export const money_back = {
+	...base,
+	task: ["party", "posting_date", "mode_of_payment", "paid_amount", "paid_from", "reference_no", "reference_date", "references"],
+	submit: () => __("Confirm the payment"),
+	after: () => __("The amount then comes off what the company owes the employee."),
+};
 export const money_out = {
 	...base,
 	task: ["party", "posting_date", "mode_of_payment", "paid_amount", "paid_from", "reference_no", "reference_date", "references"],

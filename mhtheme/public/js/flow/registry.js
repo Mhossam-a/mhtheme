@@ -1,4 +1,4 @@
-// The modules that have pages of their own. Each one describes itself in its folder (buying/, selling/, stock/, accounts/),
+// The modules that have pages of their own. Each one describes itself in its folder (buying/, selling/, stock/, accounts/, people/),
 // and everything in this folder works from that description.
 //
 //   key       the part of the address: mh-home/<key>, and what a line says it belongs to
@@ -8,6 +8,7 @@
 //   on        whether this user has any part in it
 //   steps     the way a piece of work goes, first to last
 //   lines     what reads the steps of one document. Without it, forms have no steps at the top.
+//   reports_from  what lists the permitted reports, when that is not <api>.reports
 //   starts    documents that start from a page here instead of an empty form
 //   doctypes  the documents of those steps, with what a person fills in on each
 const flows = [];

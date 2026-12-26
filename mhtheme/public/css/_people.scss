@@ -1,0 +1,142 @@
+// ---- people down the side, days across
+.mh-cal-scroll { overflow-x: auto; overscroll-behavior-x: contain; }
+.mh-cal-in { min-width: calc(140px + var(--days) * 28px); }
+.mh-cal-row {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(140px, 210px) repeat(var(--days), minmax(28px, 1fr));
+	min-height: 48px;
+	border-bottom: 1px solid var(--mh-line);
+	> * { grid-row: 1; min-width: 0; }
+	// The name stays while the days move under it.
+	> button:first-child, &.mh-cal-head > span:first-child { position: sticky; inset-inline-start: 0; z-index: 3; background: var(--mh-canvas); }
+	> button:first-child {
+		padding: 6px 2px;
+		padding-inline-end: 12px;
+		border: 0;
+		color: inherit;
+		text-align: start;
+		line-height: 1.35;
+		b, small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+		b { font-weight: 500; font-size: 15px; }
+		small { font-size: 12.8px; color: var(--mh-ink-dim); }
+		&:hover b { color: var(--mh-brand-ink); text-decoration: underline; text-underline-offset: 4px; }
+	}
+	> i { position: relative; border-inline-start: 1px solid color-mix(in srgb, var(--mh-line) 60%, transparent); }
+	> i.is-holiday { background: var(--mh-wash); }
+	> i.is-today { background: color-mix(in srgb, var(--mh-brand) 9%, transparent); }
+	> i.is-outside { opacity: 0.4; background: repeating-linear-gradient(135deg, transparent 0 4px, var(--mh-line) 4px 5px); }
+}
+.mh-cal-head {
+	min-height: 0;
+	align-items: end;
+	border-bottom: 2px solid var(--mh-ink);
+	> span:not(:first-child) { position: relative; padding: 20px 0 5px; text-align: center; line-height: 1.25; }
+	small, b { display: block; }
+	small { font-size: 12px; color: var(--mh-ink-dim); }
+	b { font-weight: 500; font-size: 14px; }
+	em { position: absolute; top: 0; inset-inline-start: 6px; white-space: nowrap; font-style: normal; font-size: 12.8px; color: var(--mh-ink-dim); }
+	.is-today b { width: 25px; margin-inline: auto; border-radius: 7px; background: var(--mh-brand); color: var(--mh-on-brand); }
+}
+.mh-cal.is-open-days .mh-cal-row > i:not(.is-outside) { cursor: pointer; &:hover { box-shadow: inset 0 0 0 2px var(--mh-brand); } }
+
+// A leave is one bar. A dashed one is still a question.
+.mh-bar {
+	align-self: center;
+	z-index: 1;
+	height: 28px;
+	margin-inline: 3px;
+	padding: 0 7px;
+	border: 0;
+	border-radius: 7px;
+	background: var(--mh-brand);
+	color: var(--mh-on-brand);
+	font-size: 12.8px;
+	line-height: 28px;
+	text-align: center;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	&.is-asked { background: var(--mh-canvas); color: var(--mh-brand-ink); line-height: 25px; border: 1.5px dashed var(--mh-brand); }
+	&:is(button):hover { box-shadow: 0 0 0 3px var(--mh-brand-line); }
+}
+
+// How a day was marked: a full dot came, a ring worked from home, half a dot half the day, and a cross was missing.
+.mh-cal-row > i, .mh-legend i {
+	&.is-in::after, &.is-home::after, &.is-half::after { content: ""; position: absolute; inset: 0; margin: auto; width: 9px; height: 9px; border-radius: 50%; background: color-mix(in srgb, var(--mh-ink) 62%, var(--mh-sheet)); }
+	&.is-home::after { background: none; border: 2px solid color-mix(in srgb, var(--mh-ink) 62%, var(--mh-sheet)); width: 11px; height: 11px; }
+	&.is-half::after { border-radius: 9px 9px 0 0; height: 5px; }
+	&.is-absent::after { content: "×"; position: absolute; inset: 0; display: grid; place-items: center; font: 600 21px/1 var(--mh-title); color: var(--mh-late); }
+}
+.mh-cal-row > i.is-late-in::before, .mh-legend i.is-late-in::before { content: ""; position: absolute; bottom: 5px; inset-inline: 32%; height: 3px; border-radius: 2px; background: var(--mh-late); }
+.mh-legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 20px;
+	margin-top: 14px !important;
+	font-size: 13.2px;
+	color: var(--mh-ink-dim);
+	span { display: flex; align-items: center; gap: 7px; }
+	i { position: relative; width: 20px; height: 16px; border-radius: 4px; }
+	.is-leave { background: var(--mh-brand); }
+	.is-asked { border: 1.5px dashed var(--mh-brand); }
+	.is-holiday { background: var(--mh-wash); box-shadow: inset 0 0 0 1px var(--mh-line); }
+}
+.mh-cal-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 20px; margin-bottom: 14px; .mh-filter { flex: 0 1 300px; margin: 0; } }
+.mh-turn { display: flex; align-items: center; gap: 6px; strong { min-width: 150px; margin-inline-start: 10px; font-weight: 500; } .mh-pic { width: 17px; height: 17px; } }
+[dir="rtl"] .mh-turn .mh-pic { transform: scaleX(-1); }
+
+.mh-asks { .mh-drafts { margin-top: 0; } &:not(:empty) { margin: 6px 0 36px; } &.mh-two { align-items: start; } }
+.mh-asks li button { min-height: 62px; .mh-do { margin: 0; } > span:first-child { flex: 1; min-width: 0; } }
+
+// ---- what a person has left, and what they asked for
+.mh-mine { margin-bottom: 40px; }
+.mh-home .mh-mine + .mh-two { margin-top: 0; }
+.mh-two .mh-drafts { margin-top: 0; }
+.mh-two > div > .mh-drafts + .mh-drafts { margin-top: 36px; }
+.mh-two > * { min-width: 0; }
+.mh-left {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+	gap: 26px 34px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	li > * { display: block; }
+	strong { font: 600 34px/1.25 var(--mh-title); }
+	i { height: 7px; margin: 4px 0 6px; border-radius: 4px; background: linear-gradient(to var(--mh-end, right), color-mix(in srgb, var(--mh-ink) 16%, var(--mh-sheet)) var(--used), var(--mh-brand) var(--used)); }
+	small { font-size: 13.2px; color: var(--mh-ink-dim); }
+}
+[dir="rtl"] .mh-left { --mh-end: left; }
+.mh-plain { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--mh-line); }
+
+// ---- one request in a dialog
+.mh-ask {
+	font-size: 14.5px;
+	dl { margin: 0; > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 14px; padding: 9px 0; border-bottom: 1px solid var(--mh-line); } }
+	dt { font-weight: 400; color: var(--mh-ink-dim); }
+	dd { margin: 0; font-weight: 500; .mh-dim { font-weight: 400; } }
+	ul:not(.mh-left) { margin: 14px 0 0; padding: 0; list-style: none; li { display: flex; justify-content: space-between; gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--mh-line); } small { display: block; color: var(--mh-ink-dim); font-size: 13.2px; } b { font-weight: 500; } }
+}
+.mh-ask-foot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; .btn.btn { min-height: 38px; padding: 6px 18px; font-size: 14.5px; border-radius: 9px; } .mh-quiet { margin-inline-end: auto; padding-inline: 0; background: none; border: 0; color: var(--mh-ink-dim); box-shadow: none; } }
+
+// ---- payroll
+.mh-run { max-width: 760px; margin-bottom: 8px; .mh-step { font-size: 13.5px; } }
+.mh-drafts .mh-rest { justify-content: center; color: var(--mh-brand-ink); }
+.mh-past li { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--mh-line); > button:first-child { border: 0; } > .mh-do { flex: none; border-width: 1px; } > button > span:last-child { text-align: end; } }
+
+html.mh .mh-form .mh-card .btn + .btn { margin-top: 8px; }
+
+@media (max-width: 767px) {
+	.mh-cal-row { grid-template-columns: 112px repeat(var(--days), minmax(34px, 1fr)); > button:first-child b { white-space: normal; font-size: 13.8px; } }
+	.mh-cal-in { min-width: calc(112px + var(--days) * 34px); }
+	.mh-cal-bar .mh-filter { flex: 1 1 100%; max-width: none; }
+	.mh-turn { width: 100%; strong { min-width: 0; } }
+	.mh-ask dl > div { grid-template-columns: 112px minmax(0, 1fr); }
+	.mh-ask-foot .btn { flex: 1; &.mh-quiet { flex: 1 0 100%; order: 3; text-align: start; } }
+}
+
+// The answer in the card confirms the request. The header would confirm it without one, which Frappe HR refuses.
+html.mh .mh-form.mh-answers { .primary-action, .form-message-container { display: none !important; } }
+// What was asked comes first, and the tables Frappe HR puts on top of it come after.
+html.mh .mh-form:is([data-page-route="Leave Application"], [data-page-route="Employee Advance"], [data-page-route="Attendance Request"], [data-page-route="Shift Request"], [data-page-route="Attendance"]) .form-layout .form-page { display: flex; flex-direction: column; > .form-dashboard { order: 2; } > .mh-unfold { align-self: flex-start; } }

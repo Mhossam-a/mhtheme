@@ -6,7 +6,8 @@ import { __ } from "./text";
 import { first_flow, flow_of_doctype, flow_of_key, flow_of_module, start_page } from "./flow/registry";
 
 // Documents people start themselves. The others are made from the one before them.
-const START = ["Material Request", "Purchase Order", "Purchase Receipt", "Supplier", "Item", "Quotation", "Sales Order", "Delivery Note", "Sales Invoice", "Customer", "Stock Entry", "Stock Reconciliation", "Payment Entry", "Journal Entry"];
+const START = ["Material Request", "Purchase Order", "Purchase Receipt", "Supplier", "Item", "Quotation", "Sales Order", "Delivery Note", "Sales Invoice", "Customer", "Stock Entry", "Stock Reconciliation", "Payment Entry", "Journal Entry",
+	"Employee", "Leave Application", "Attendance Request", "Expense Claim", "Employee Advance", "Payroll Entry", "Additional Salary", "Salary Structure Assignment"];
 
 export function patch_shell() {
 	patch_sidebar();
