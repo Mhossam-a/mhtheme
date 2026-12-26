@@ -240,7 +240,7 @@ up {0}%,ارتفع {0}%,Mhtheme
 was {0},كان {0},Mhtheme
 {0} days,{0} أيام,Mhtheme
 {0} days,{0} يومًا,Mhtheme many
-{0} draft orders are ready to review.,{0} أوامر شراء جاهزة للمراجعة كمسودات.,Mhtheme
+{0} draft orders are ready to review.,أوامر شراء جاهزة للمراجعة: {0},Mhtheme
 {0} items are not chosen and stay on the request.,أصناف لم تُختر وستبقى على الطلب: {0},Mhtheme
 {0} more fields,{0} حقول إضافية,Mhtheme
 {0} more fields,{0} حقلًا إضافيًا,Mhtheme many
