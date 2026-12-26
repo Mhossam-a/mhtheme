@@ -2,12 +2,12 @@
 import { esc, money, number } from "../core";
 import { days, orders as orders_label, short_date, waiting as waiting_label } from "../words";
 import { __ } from "../text";
-import { act } from "./actions";
-import { crumb, failed, skeleton } from "./index";
+import { act } from "../flow/actions";
+import { crumb, failed, skeleton } from "../flow/parts";
 
 export class Compare {
-	constructor($el) {
-		Object.assign(this, { $el, title: __("Compare quotations") });
+	constructor($el, flow) {
+		Object.assign(this, { $el, flow, title: __("Compare quotations") });
 		$el.on("click", "[data-home]", () => frappe.set_route("mh-home", "buy"))
 			.on("click", "[data-source]", () => frappe.set_route("Form", this.data.doctype, this.name))
 			.on("click", "[data-quote]", (e) => frappe.set_route("Form", "Supplier Quotation", e.currentTarget.dataset.quote))
@@ -44,7 +44,7 @@ export class Compare {
 	draw(focus) {
 		const { rows, quotes, currency, may_order, waiting } = this.data;
 		const cash = (v) => money(v, currency);
-		const top = `${crumb(`<button type="button" data-source>${esc(this.name)}</button>`)}`;
+		const top = `${crumb(this.flow, `<button type="button" data-source>${esc(this.name)}</button>`)}`;
 		if (!quotes.length || !rows.length) {
 			this.$el.html(`${top}<div class="mh-empty"><h2>${__("There is nothing to compare now")}</h2>
 				<p>${__("The quotations expired, or everything is already on an order.")}</p><button type="button" class="btn btn-default" data-source>${__("Open the document")}</button></div>`);

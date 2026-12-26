@@ -2,7 +2,7 @@
 
 إعادة تصميم ERPNext 16، موديول موديول. عربي وإنجليزي.
 
-**الموديولات الجاهزة:** المشتريات. باقي الأقسام بتفتح صفحات ERPNext الأصلية بشكل الثيم، لحد ما دورها ييجي.
+**الموديولات الجاهزة:** المشتريات والمبيعات. باقي الأقسام بتفتح صفحات ERPNext الأصلية بشكل الثيم، لحد ما دورها ييجي.
 
 ## المشتريات
 
@@ -14,6 +14,18 @@
 | **الفورم** | المطلوب بس قدامك، والباقي ورا زرار واحد. وعلى الجنب الإجمالي واللي ناقص والخطوة الجاية. |
 | **الاستلام** | بيبدأ من أمر الشراء، وجنب كل كمية المطلوب واللي وصل قبل كده. |
 | **مقارنة العروض** | الموردين جنب بعض، والأرخص متحدد، وممكن تقسم الأصناف على أكتر من مورد. |
+| **التقارير** | كل تقرير باسم السؤال اللي بيجاوب عليه. |
+
+## المبيعات
+
+كل عملية بيع سطر واحد من خمس خطوات: عرض السعر، أمر البيع، التسليم، الفاتورة، التحصيل.
+
+| الشاشة | بتعمل إيه |
+|---|---|
+| **الصفحة الرئيسية** | كل المبيعات المفتوحة، والمتأخر فوق، ومواعيد خروج البضاعة، والعملاء المتأخرين في الدفع. |
+| **الفورم** | جنب كل صنف الموجود منه في المخزن وآخر سعر للعميل ده، وعلى الجنب اللي على العميل والمتبقي من حد الائتمان. |
+| **التسليم** | بيبدأ من أمر البيع. ولو البضاعة مش موجودة، الخطوة الجاية بتبقى طلبها. |
+| **التحصيل** | شاشة الدفع بالمطلوب بس: مين، كام، وفين. |
 | **التقارير** | كل تقرير باسم السؤال اللي بيجاوب عليه. |
 
 الثيم مش بيعدّل ملفات ERPNext. الأزرار بتفتح مسودات ERPNext نفسها، فكل القواعد ودورات الاعتماد شغالة زي ما هي. وكل مستخدم بيشوف اللي صلاحياته تسمح بيه بس.
@@ -44,7 +56,8 @@ bench restart
 
 ## For developers
 
-- `mhtheme/buying.py` reads purchases as lines of six steps. `mhtheme/public/js/buying/` has its pages and forms.
+- `mhtheme/buying.py` and `mhtheme/selling.py` read each module as lines of steps, with the pieces in `mhtheme/lines.py`.
+- `mhtheme/public/js/flow/` draws the pages and forms of every module. `buying/` and `selling/` describe each one.
 - `mhtheme/public/js/modules.js` decides which module a page belongs to and how each module opens.
 - `mhtheme/order_page.py` and `mhtheme/www/order-status.html` are the customer's page and its link.
 - `mhtheme/palette.py` and `mhtheme/theme.py` build the colours of buttons and backgrounds from Mhtheme Settings.

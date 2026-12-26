@@ -4,12 +4,14 @@ import { __ } from "./text";
 // A link the customer can open without an account, to see how far their order went.
 export function setup_customer_link() {
 	$(document).on("form-refresh", (e, frm) => {
-		if (frm.doctype !== "Sales Order" || frm.doc.docstatus !== 1 || !frappe.model.can_email("Sales Order")) return;
-		frm.page.add_menu_item(__("Follow-up link for the customer"), () => make(frm.docname));
+		if (!may_link(frm)) return;
+		frm.page.add_menu_item(__("Follow-up link for the customer"), () => make_link(frm.docname));
 	});
 }
 
-function make(name) {
+export const may_link = (frm) => frm.doctype === "Sales Order" && frm.doc.docstatus === 1 && frappe.model.can_email("Sales Order");
+
+export function make_link(name) {
 	frappe.confirm(
 		__("Anyone who has this link can see the items, quantities and dates of order {0}, without signing in. Create it?", [esc(name)]),
 		async () => {

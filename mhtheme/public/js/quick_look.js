@@ -1,7 +1,7 @@
 import { boot, esc, money, status_pill } from "./core";
 import { picture as icon } from "./icons";
-import { in_buying } from "./buying/doctypes";
-import { fetch_lines, on_step, steps_html } from "./buying/line";
+import { flow_of_doctype } from "./flow/registry";
+import { fetch_lines, on_step, steps_box } from "./flow/line";
 import { __ } from "./text";
 
 // Always filled in, and rarely what someone opens a quick look for.
@@ -99,7 +99,7 @@ async function show(doctype, name) {
 	try {
 		[doc, lines] = await Promise.all([
 			frappe.db.get_doc(doctype, name),
-			in_buying(doctype) ? fetch_lines(doctype, name).catch(() => []) : [],
+			flow_of_doctype(doctype) ? fetch_lines(doctype, name).catch(() => []) : [],
 		]);
 	} catch {
 		if (mine === request) close();
@@ -129,7 +129,7 @@ function draw(doctype, doc, line) {
 	$body.append(`<header><h2>${esc(title)}</h2>
 		<p><bdi>${esc(doc.name)}</bdi>${status_pill(doc, doctype)}</p>
 		${doc.grand_total ? `<strong class="mh-panel-total">${esc(money(doc.grand_total, doc.currency))}</strong>` : ""}</header>`);
-	if (line) $(`<div class="mh-six is-small">${steps_html(line, true)}</div>`).on("click", "[data-step]", (e) => on_step(line, e.currentTarget.dataset.step)).appendTo($body);
+	if (line) $(steps_box(line, true)).on("click", "[data-step]", (e) => on_step(line, e.currentTarget.dataset.step)).appendTo($body);
 	$body.append(
 		`<dl>${fields
 			.slice(0, 12)

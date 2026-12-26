@@ -5,7 +5,7 @@ from frappe import _
 from frappe.utils import cint
 from werkzeug.wrappers import Response
 
-from mhtheme import buying, palette
+from mhtheme import buying, palette, selling
 
 DEFAULT_PREFS = {"density": "", "all_fields": [], "off": 0}
 CACHE_KEY = "mhtheme_stylesheet"
@@ -81,6 +81,7 @@ def extend_bootinfo(bootinfo):
 		"show_peek": cint(settings.show_quick_look),
 		"prefs": get_prefs(),
 		"buying": bool(cint(settings.enabled) and buying.available()),
+		"selling": bool(cint(settings.enabled) and selling.available()),
 	}
 
 

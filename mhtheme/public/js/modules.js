@@ -1,16 +1,12 @@
 // The shell around every page: which module the person is in, and how each module opens.
-// Buying is the first one with pages of its own. The others open as ERPNext ships them.
+// Those in flow/registry.js have pages of their own. The others open as ERPNext ships them.
 import { boot, esc } from "./core";
 import { doctype_picture, module_picture, picture } from "./icons";
 import { __ } from "./text";
-import { in_buying } from "./buying/doctypes";
-
-const HOME = { Buying: "buy" };
-const ROUTE = Object.fromEntries(Object.entries(HOME).map(([module, key]) => [key, module]));
-const has_home = (module) => module in HOME && (module !== "Buying" || boot.buying);
+import { first_flow, flow_of_doctype, flow_of_key, flow_of_module, starts_with } from "./flow/registry";
 
 // Documents people start themselves. The others are made from the one before them.
-const START = ["Material Request", "Purchase Order", "Purchase Receipt", "Supplier", "Item"];
+const START = ["Material Request", "Purchase Order", "Purchase Receipt", "Supplier", "Item", "Quotation", "Sales Order", "Delivery Note", "Sales Invoice", "Customer"];
 
 export function patch_shell() {
 	patch_sidebar();
@@ -22,7 +18,8 @@ export function setup_modules() {
 	follow();
 }
 
-export const module_of_page = (route = frappe.get_route()) => (route?.[0] === "mh-home" ? ROUTE[route[1] || "buy"] : null);
+export const module_of_page = (route = frappe.get_route()) => 
+	route?.[0] === "mh-home" ? (route[1] ? flow_of_key(route[1]) : first_flow())?.module : null;
 
 function patch_sidebar() {
 	const Sidebar = frappe.ui.Sidebar;
@@ -34,14 +31,15 @@ function patch_sidebar() {
 		const shell = shell_for_route.call(this, route);
 		// ERPNext keeps the sidebar on screen for any document of the same app, so an order opened
 		// from Setup would stay beside the setup pages. A buying document belongs in Buying.
-		const lost = shell && has_home("Buying") && ["Form", "List"].includes(route?.[0]) && in_buying(route[1])
-			&& !this.shell_can_show(shell, route, { listed_only: true });
-		return lost && this.shell_can_show("Buying", route) ? "Buying" : shell;
+		const home = ["Form", "List"].includes(route?.[0]) && flow_of_doctype(route[1])?.module;
+		const lost = shell && home && !this.shell_can_show(shell, route, { listed_only: true });
+		return lost && this.shell_can_show(home, route) ? home : shell;
 	};
 	const open_landing = Sidebar.prototype.open_landing;
 	Sidebar.prototype.open_landing = function (module, options) {
-		if (!has_home(module)) return open_landing.call(this, module, options);
-		frappe.set_route("mh-home", HOME[module]);
+		const flow = flow_of_module(module);
+		if (!flow) return open_landing.call(this, module, options);
+		frappe.set_route("mh-home", flow.key);
 		return true;
 	};
 	const make_sidebar = Sidebar.prototype.make_sidebar;
@@ -53,16 +51,16 @@ function patch_sidebar() {
 	const get_route = frappe.ui.sidebar_item.get_route;
 	frappe.ui.sidebar_item.get_route = function (item, edit_mode, shell) {
 		const module = shell || frappe.app?.sidebar?.current_module;
-		const is_home = item.link_type === "Workspace" && item.link_to === module && has_home(module);
+		const is_home = item.link_type === "Workspace" && item.link_to === module && flow_of_module(module);
 		if (!is_home || edit_mode) return get_route.call(this, item, edit_mode, shell);
-		return `/desk/${frappe.router.shell_slug(module)}/mh-home/${HOME[module]}`;
+		return `/desk/${frappe.router.shell_slug(module)}/mh-home/${is_home.key}`;
 	};
 }
 
-// In Buying, each document has its picture and, where people start one, a button for a new one.
+// In a module with pages of its own, each document has its picture and, where people start one, a button for a new one.
 function dress(sidebar) {
 	document.documentElement.setAttribute("data-mh-module", frappe.scrub(sidebar.current_module || ""));
-	if (!has_home(sidebar.current_module)) return;
+	if (!flow_of_module(sidebar.current_module)) return;
 	const items = (list) => list.flatMap((i) => [i, ...items(i.nested_items || [])]);
 	const by_path = {};
 	for (const item of items(sidebar.sidebar_items || frappe.boot.module_sidebars[sidebar.current_module]?.items || [])) {
@@ -85,10 +83,11 @@ function dress(sidebar) {
 	});
 }
 
-// Goods arrive for an order, so a receipt starts from the list of orders that wait for them.
+// Goods come and go for an order, so their documents start from the list of orders that wait.
 export function start(doctype) {
 	if (frappe.is_mobile()) frappe.app.sidebar.close();
-	if (doctype === "Purchase Receipt") return frappe.set_route("mh-home", "buy", "receive");
+	const flow = starts_with(doctype);
+	if (flow) return frappe.set_route("mh-home", flow.key, flow.goods.path);
 	frappe.new_doc(doctype);
 }
 

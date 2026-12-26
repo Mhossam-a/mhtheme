@@ -1,20 +1,12 @@
-// One purchase drawn as six steps. The page, the forms and the quick look all use it.
+// One piece of work drawn as its steps. The pages, the forms and the quick look all use it.
 import { esc, money, number } from "../core";
 import { picture } from "../icons";
-import { late_by, short_date, when } from "../words";
+import { days_to, late_by, short_date, when } from "../words";
 import { __ } from "../text";
 import { act } from "./actions";
+import { flow_of_doctype, flow_of_key } from "./registry";
 
-export const STEPS = ["request", "quote", "order", "receipt", "bill", "pay"];
-export const step_name = (step) =>
-	({
-		request: __("Request"),
-		quote: __("Quotation"),
-		order: __("Order"),
-		receipt: __("Receipt"),
-		bill: __("Bill"),
-		pay: __("Payment"),
-	}[step]);
+export const flow_of_line = (line) => flow_of_key(line.module);
 
 // The short word fits under the name of its step. The long one stands alone, so it says the whole thing.
 const VERBS = {
@@ -25,6 +17,11 @@ const VERBS = {
 	price: () => [__("Add price"), __("Enter the supplier's price")],
 	order: () => [__("Order"), __("Create the purchase order")],
 	review: () => [__("Review"), __("Review the draft")],
+	agree: () => [__("Create order"), __("The customer agreed: create the order")],
+	deliver: () => [__("Deliver"), __("Record the delivery")],
+	stock: () => [__("Request goods"), __("Request the missing goods")],
+	invoice: () => [__("Invoice"), __("Create the invoice")],
+	collect: () => [__("Collect"), __("Record the customer's payment")],
 	finish: () => [__("Finish"), __("Finish the draft")],
 };
 export function verb(step) {
@@ -37,36 +34,49 @@ export function verb(step) {
 	return kind ? VERBS[kind]() : null;
 }
 
-export function note(key, step) {
+const TEXTS = {
+	draft: () => __("Draft"),
+	hold: () => __("On hold"),
+	arrived: () => __("Goods arrived"),
+	asked: () => __("No answer yet"),
+	answer: () => __("No answer yet"),
+	delivered: () => __("Delivered"),
+};
+const SHELF = { all: () => __("In stock"), some: () => __("Partly in stock"), none: () => __("Not in stock"), asked: () => __("Goods requested") };
+
+export function note(line, key) {
+	const step = line.steps[key];
 	const { state, text, late } = step;
 	if (state === "skip") return __("Direct");
 	if (state === "done") return text ? esc(text) : step.date ? short_date(step.date) : "";
 	if (state === "later") return "";
-	if (late) return `<b class="is-late">${late_by(late)}</b>`;
-	if (step.part) return progress(step.part);
-	if (text === "draft") return __("Draft");
-	if (text === "hold") return __("On hold");
-	if (text === "arrived") return __("Goods arrived");
-	if (text === "asked") return __("No answer yet");
-	if (step.due) return key === "quote" ? __("Needed {0}", [short_date(step.due)]) : when(step.due);
-	return "";
+	const shelf = step.stock ? SHELF[step.stock]() : "";
+	const first = late ? `<b class="is-late">${late_by(late)}</b>` : step.part ? progress(line, step.part) : "";
+	if (first) return shelf ? `${first}<span>${shelf}</span>` : first;
+	if (step.due && text === "answer") return days_to(step.due) === 0 ? __("Ends today") : __("Valid until {0}", [short_date(step.due)]);
+	if (text in TEXTS) return TEXTS[text]();
+	if (!step.due) return shelf;
+	const date = key === "quote" ? __("Needed {0}", [short_date(step.due)]) : when(step.due);
+	return shelf ? `${date}<span>${shelf}</span>` : date;
 }
 
-export const progress = (part) =>
-	part.of ? __("{0} of {1} in", [number(part.done), number(part.of)]) : __("{0}% in", [part.percent]);
+export const progress = (line, part) =>
+	part.of ? flow_of_line(line).part(number(part.done), number(part.of)) : flow_of_line(line).percent(part.percent);
 
 export const amount = (line) => (line.amount ? money(line.amount, line.currency) : "");
 
 function step_html(line, key, named) {
 	const step = line.steps[key];
 	const words = verb(step);
-	const name = step_name(key);
+	// It can still be delivered from another place, but it is not what we suggest.
+	const no_goods = step.action?.kind === "deliver" && ["asked", "none"].includes(step.stock);
+	const name = flow_of_line(line).step_name(key);
 	const head = named ? `<em>${name}</em>` : "";
-	const foot = `<span class="mh-note">${note(key, step)}</span>`;
+	const foot = `<span class="mh-note">${note(line, key)}</span>`;
 	const classes = `mh-step is-${step.state}${line.current === key ? " is-current" : ""}`;
 	// A step that is not reached yet can still be possible, like ordering without a quotation.
 	if (words && (step.state === "now" || step.state === "later")) {
-		const quiet = step.state === "later" ? " is-other" : step.late ? " is-late" : "";
+		const quiet = step.state === "later" || no_goods ? " is-other" : step.late ? " is-late" : "";
 		return `<button type="button" class="${classes}" data-step="${key}" title="${esc(words[1])}">${head}
 			<span class="mh-do${quiet}">${esc(words[0])}</span>${foot}</button>`;
 	}
@@ -78,7 +88,7 @@ function step_html(line, key, named) {
 		aria-label="${esc(`${name}: ${docs[0].name}`)}">${inside}</button>`;
 }
 
-export const steps_html = (line, named) => STEPS.map((key) => step_html(line, key, named)).join("");
+export const steps_html = (line, named) => flow_of_line(line).steps.map((key) => step_html(line, key, named)).join("");
 
 export function on_step(line, key) {
 	const step = line.steps[key];
@@ -88,4 +98,7 @@ export function on_step(line, key) {
 	if (docs.length) frappe.set_route("List", docs[0].doctype, "List", { name: ["in", docs.map((d) => d.name)] });
 }
 
-export const fetch_lines = (doctype, name) => frappe.xcall("mhtheme.buying.purchase", { doctype, name });
+export const fetch_lines = (doctype, name) => frappe.xcall(flow_of_doctype(doctype).lines, { doctype, name });
+
+export const steps_box = (line, small) =>
+	`<div class="mh-steps ${small ? "is-small" : ""}" style="--mh-steps: ${flow_of_line(line).steps.length}">${steps_html(line, true)}</div>`;

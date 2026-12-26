@@ -44,6 +44,15 @@ export const late_purchases = (n) =>
 		() => __("{0} purchases are late", [n], "many")
 	);
 
+export const late_sales = (n) =>
+	pick(
+		n,
+		() => __("One sale is late"),
+		() => __("Two sales are late"),
+		() => __("{0} sales are late", [n]),
+		() => __("{0} sales are late", [n], "many")
+	);
+
 export const orders = (n) =>
 	pick(
 		n,

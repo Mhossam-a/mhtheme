@@ -1,0 +1,46 @@
+// The last step of buying and of selling is the same form of ERPNext. The two differ in who pays whom.
+import { esc, money, number } from "../core";
+import { __ } from "../text";
+
+const base = {
+	step: "pay",
+	money: true,
+	total: ({ doc }) => {
+		const received = doc.payment_type === "Receive";
+		return [__("Amount"), money(received ? doc.received_amount : doc.paid_amount, received ? doc.paid_to_account_currency : doc.paid_from_account_currency)];
+	},
+	rows({ doc }) {
+		const documents = (doc.references || []).filter((r) => r.reference_name);
+		const rows = documents.slice(0, 4).map((r) => [esc(r.reference_name), money(r.allocated_amount, doc.party_account_currency)]);
+		if (documents.length > 4) rows.push([__("Other invoices"), number(documents.length - 4)]);
+		const party_currency = doc.payment_type === "Receive" ? doc.paid_from_account_currency : doc.paid_to_account_currency;
+		if (flt(doc.unallocated_amount)) rows.push([__("Not matched to an invoice"), money(doc.unallocated_amount, party_currency), true]);
+		return rows;
+	},
+	// What the usual payment does not need, and an unusual one does.
+	shows({ doc }) {
+		const out = [];
+		if (doc.paid_from_account_currency !== doc.paid_to_account_currency) out.push("paid_amount", "received_amount", "source_exchange_rate", "target_exchange_rate");
+		if (flt(doc.difference_amount)) out.push("difference_amount", "write_off_difference_amount", "deductions");
+		if (flt(doc.unallocated_amount)) out.push("unallocated_amount");
+		if (!doc.references?.length) out.push("get_outstanding_invoices");
+		return out;
+	},
+	source: ({ doc }, doctypes) => {
+		const from = doc.references?.find((r) => r.reference_doctype in doctypes);
+		return from && [from.reference_doctype, from.reference_name];
+	},
+};
+
+export const money_in = {
+	...base,
+	task: ["party", "posting_date", "mode_of_payment", "paid_amount", "paid_to", "reference_no", "reference_date", "references"],
+	submit: () => __("Confirm the collection"),
+	after: () => __("The amount then comes off what the customer owes."),
+};
+export const money_out = {
+	...base,
+	task: ["party", "posting_date", "mode_of_payment", "paid_amount", "paid_from", "reference_no", "reference_date", "references"],
+	submit: () => __("Confirm the payment"),
+	after: () => __("The amount then comes off what you owe the supplier."),
+};

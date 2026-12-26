@@ -53,6 +53,9 @@ html.mh .form-grid {
 		.static-area a { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; white-space: normal; unicode-bidi: plaintext; }
 		.indicator::before { display: none; }
 	}
+	// A unit is one short word. The warehouse beside it was cut to its first letter.
+	.grid-static-col[data-fieldname="uom"] { flex: 0 1 74px; }
+	.grid-static-col[data-fieldname="warehouse"] { min-width: 96px; }
 	.grid-footer .btn { background: var(--mh-brand-soft); color: var(--mh-brand-ink); }
 }
 html.mh .form-sidebar, html.mh .form-footer { background: transparent; }

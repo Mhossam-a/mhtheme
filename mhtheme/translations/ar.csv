@@ -104,7 +104,7 @@ Also part of:,مرتبط أيضًا بـ:,Mhtheme
 Amount,المبلغ,Mhtheme
 Ask price,اطلب سعر,Mhtheme
 Ask suppliers for a price,اطلب السعر من الموردين,Mhtheme
-Back to open work,ارجع للمشتريات المفتوحة,Mhtheme
+Back to open work,ارجع للشغل المفتوح,Mhtheme
 Before tax,قبل الضريبة,Mhtheme
 Bill,الفاتورة,Mhtheme
 Bills and payments,الفواتير والمدفوعات,Mhtheme
@@ -123,7 +123,6 @@ Create {0} purchase orders,أنشئ {0} أوامر شراء,Mhtheme
 Create {0} purchase orders,أنشئ {0} أمر شراء,Mhtheme many
 Direct,مباشر,Mhtheme
 Discount,الخصم,Mhtheme
-ERPNext's own Buying page,صفحة المشتريات الأصلية في ERPNext,Mhtheme
 "Each line is one purchase, from the request to the payment. The button on it is the next step.",كل سطر عملية شراء واحدة، من الطلب حتى الدفع. والزر عليه هو الخطوة التالية.,Mhtheme
 Enter the supplier's price,أدخل سعر المورد,Mhtheme
 "Find a supplier, item or number",ابحث بالمورد أو الصنف أو الرقم,Mhtheme
@@ -203,7 +202,7 @@ The amount is then owed to the supplier.,بعدها يصبح المبلغ مست
 The cheapest are chosen. Press a price to change it. You can split the items between suppliers.,اخترنا لك الأرخص. اضغط على أي سعر لتغييره، ويمكنك توزيع الأصناف على أكثر من مورد.,Mhtheme
 The order then waits for the goods.,بعدها ينتظر الأمر وصول البضاعة.,Mhtheme
 The quantities go into stock.,تدخل الكميات إلى المخزن.,Mhtheme
-"The quotations expired, or everything is already on an order.","انتهت صلاحية العروض، أو أصبحت كل الأصناف في أوامر شراء.",Mhtheme
+"The quotations expired, or everything is already on an order.",انتهت صلاحية العروض، أو أصبحت كل الأصناف في أوامر شراء.,Mhtheme
 Then it can be compared with the other quotations.,بعدها يمكن مقارنته بالعروض الأخرى.,Mhtheme
 Then you can ask suppliers for a price.,بعدها يمكنك طلب السعر من الموردين.,Mhtheme
 Then you can email it to the suppliers and enter their prices.,بعدها يمكنك إرساله للموردين وإدخال أسعارهم.,Mhtheme
@@ -233,7 +232,6 @@ Which order do these goods belong to?,لأي أمر شراء هذه البضاع
 Which price is best for each item?,أي سعر أفضل لكل صنف؟,Mhtheme
 Which supplier answered?,أي مورد أرسل رده؟,Mhtheme
 You can see prices but not create orders.,يمكنك رؤية الأسعار دون إنشاء أوامر شراء.,Mhtheme
-You do not have permission for any buying report.,ليس لديك صلاحية لأي من تقارير المشتريات.,Mhtheme
 "Your choice, before tax",اختيارك قبل الضريبة,Mhtheme
 down {0}%,انخفض {0}%,Mhtheme
 up {0}%,ارتفع {0}%,Mhtheme
@@ -267,3 +265,90 @@ Two suppliers have not answered. Add a price,موردان لم يردا. أدخ�
 {0} suppliers have not answered. Add a price,{0} موردين لم يردوا. أدخل سعرًا,Mhtheme
 {0} suppliers have not answered. Add a price,{0} موردًا لم يردوا. أدخل سعرًا,Mhtheme many
 This needs an approval. Choose it from Actions at the top.,يحتاج إلى اعتماد. اختره من قائمة الإجراءات بالأعلى.,Mhtheme
+{0} in stock,المتاح {0},Mhtheme
+{0} of {1} left before,خرج منها {0} من {1},Mhtheme
+{0} of {1} sent,خرج {0} من {1},Mhtheme
+{0}% sent,خرج {0}%,Mhtheme
+{0} sales are late,{0} عمليات بيع متأخرة,Mhtheme
+One sale is late,عملية بيع واحدة متأخرة,Mhtheme
+Two sales are late,عمليتا بيع متأخرتان,Mhtheme
+Sales are on time,المبيعات ماشية في مواعيدها,Mhtheme
+No open sales,لا توجد مبيعات مفتوحة,Mhtheme
+No sale matches.,لا توجد عملية بيع مطابقة.,Mhtheme
+Selling,المبيعات,Mhtheme
+Selling reports,تقارير المبيعات,Mhtheme
+Steps of this sale,خطوات عملية البيع,Mhtheme
+This sale is finished. Nothing is left to do.,عملية البيع انتهت، ولم يبق شيء.,Mhtheme
+Collect,حصّل,Mhtheme
+Collection,التحصيل,Mhtheme
+Record the customer's payment,سجّل دفعة العميل,Mhtheme
+Create order,اعمل أمر بيع,Mhtheme
+The customer agreed: create the order,العميل وافق: اعمل أمر البيع,Mhtheme
+Create the invoice,اعمل الفاتورة,Mhtheme
+Invoice,الفاتورة,Mhtheme
+Deliver,سلّم,Mhtheme
+Delivery,التسليم,Mhtheme
+Deliver goods,تسليم بضاعة,Mhtheme
+Record the delivery,سجّل التسليم,Mhtheme
+Request goods,اطلب البضاعة,Mhtheme
+Request the missing goods,اطلب البضاعة الناقصة,Mhtheme
+Goods requested,البضاعة مطلوبة,Mhtheme
+In stock,متوفر,Mhtheme
+Partly in stock,متوفر جزء منها,Mhtheme
+Not in stock,غير متوفر,Mhtheme
+Ends today,ينتهي اليوم,Mhtheme
+Credit left,المتبقي من حد الائتمان,Mhtheme
+Customer owes,على العميل,Mhtheme
+Oldest one,أقدم مبلغ,Mhtheme
+Customer and items,العميل والأصناف,Mhtheme
+No customer yet,لم يُحدد العميل,Mhtheme
+"Find a customer, item or number",ابحث بالعميل أو الصنف أو الرقم,Mhtheme
+"Customer, item or order number",العميل أو الصنف أو رقم الأمر,Mhtheme
+Customers who are late to pay,عملاء متأخرون في الدفع,Mhtheme
+No customer is late.,لا يوجد عميل متأخر.,Mhtheme
+Email it to the customer,ابعته للعميل بالإيميل,Mhtheme
+ERPNext's own page,صفحة ERPNext الأصلية,Mhtheme
+"Each line is one sale, from the quotation to the money. The button on it is the next step.",كل سطر عملية بيع واحدة، من عرض السعر حتى التحصيل. والزر عليه هو الخطوة التالية.,Mhtheme
+A sale shows here from its first document until the customer pays.,عملية البيع تظهر هنا من أول مستند حتى يدفع العميل.,Mhtheme
+"If the customer agreed, start with an order. If they are still asking about the price, start with a quotation.",لو العميل وافق، ابدأ بأمر بيع. ولو لسه بيسأل عن السعر، ابدأ بعرض سعر.,Mhtheme
+New quotation,عرض سعر جديد,Mhtheme
+No order is waiting to be delivered,لا يوجد أمر ينتظر التسليم,Mhtheme
+"Create the order first, or record goods that leave without one.",اعمل الأمر أولًا، أو سجّل بضاعة خرجت بدون أمر.,Mhtheme
+Which order is leaving?,أي أمر سيخرج الآن؟,Mhtheme
+When goods leave,مواعيد خروج البضاعة,Mhtheme
+Submit the invoice,اعتمد الفاتورة,Mhtheme
+Confirm the delivery,أكّد التسليم,Mhtheme
+Then you can send it to the customer.,بعدها تقدر تبعته للعميل.,Mhtheme
+The order then waits to be delivered.,بعدها ينتظر الأمر التسليم.,Mhtheme
+The quantities leave the stock.,الكميات تُخصم من المخزن.,Mhtheme
+The customer then owes this amount.,بعدها يصبح المبلغ على العميل.,Mhtheme
+What is not delivered or invoiced yet?,ما الذي لم يُسلَّم أو لم تصدر فاتورته بعد؟,Mhtheme
+What did we sell and still need to buy?,ما الذي بعناه ونحتاج أن نشتريه؟,Mhtheme
+"Which quotations did we lose, and why?",أي عروض أسعار خسرناها، ولماذا؟,Mhtheme
+Customers and money,العملاء والفلوس,Mhtheme
+"Who owes us, and since when?",مين عليه فلوس لنا، ومن إمتى؟,Mhtheme
+How much does each customer owe in total?,كم إجمالي ما على كل عميل؟,Mhtheme
+What is the balance of each customer?,ما رصيد كل عميل؟,Mhtheme
+Which payments of an order are due?,أي دفعات من أوامر البيع مستحقة؟,Mhtheme
+What sells,ما الذي يُباع,Mhtheme
+How much do we sell to each customer?,كم نبيع لكل عميل؟,Mhtheme
+What do we earn on each sale?,كم نكسب من كل عملية بيع؟,Mhtheme
+What did we sell of an item before?,ماذا بعنا من صنف معيّن من قبل؟,Mhtheme
+Who stopped buying from us?,مين توقف عن التعامل معنا؟,Mhtheme
+What did each sales person sell?,ماذا باع كل مندوب؟,Mhtheme
+How do quotations change over time?,كيف تتغير عروض الأسعار مع الوقت؟,Mhtheme
+How do invoices change over time?,كيف تتغير الفواتير مع الوقت؟,Mhtheme
+Which invoices went out in this period?,أي فواتير صدرت في هذه الفترة؟,Mhtheme
+You do not have permission for any of these reports.,ليس لديك صلاحية لأي من هذه التقارير.,Mhtheme
+{0} sales are late,{0} عملية بيع متأخرة,Mhtheme many
+Order,أمر البيع,Mhtheme sell
+New order,أمر بيع جديد,Mhtheme sell
+Submit the order,اعتمد أمر البيع,Mhtheme sell
+Other invoices,فواتير أخرى,Mhtheme
+Not matched to an invoice,غير مربوط بفاتورة,Mhtheme
+Confirm the collection,أكّد التحصيل,Mhtheme
+The amount then comes off what the customer owes.,بعدها يُخصم المبلغ مما على العميل.,Mhtheme
+Confirm the payment,أكّد الدفع,Mhtheme
+The amount then comes off what you owe the supplier.,بعدها يُخصم المبلغ مما عليك للمورد.,Mhtheme
+Goods without an order,بضاعة بدون أمر بيع,Mhtheme sell
+How do orders change over time?,كيف تتغير أوامر البيع مع الوقت؟,Mhtheme sell

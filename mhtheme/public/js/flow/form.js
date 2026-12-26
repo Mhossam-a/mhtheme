@@ -1,29 +1,25 @@
-// The forms of buying, arranged around the task: what is bought first, the rest one press away, and a
+// The forms of a module, arranged around the task: the items first, the rest one press away, and a
 // card at the side that says how much, what is missing and what comes next. The form stays ERPNext's
 // own. Fields are only shown or folded, never moved, renamed or changed.
 import { esc, money, number, prefs, save_prefs } from "../core";
-import { hidden_fields, short_date } from "../words";
+import { hidden_fields } from "../words";
 import { __ } from "../text";
-import { in_buying } from "./doctypes";
-import { fetch_lines, on_step, STEPS, steps_html, verb } from "./line";
+import { flow_of_form } from "./registry";
+import { fetch_lines, on_step, steps_box, verb } from "./line";
 import { act } from "./actions";
 
-// What the person fills in. Everything else has a default, is calculated, or is rarely needed.
-const TASK = {
-	"Material Request": ["material_request_type", "customer", "schedule_date", "set_warehouse", "set_from_warehouse", "items"],
-	"Request for Quotation": ["subject", "schedule_date", "suppliers", "items", "message_for_supplier", "send_attached_files"],
-	"Supplier Quotation": ["supplier", "quotation_number", "valid_till", "items", "taxes_and_charges", "taxes"],
-	"Purchase Order": ["supplier", "schedule_date", "set_warehouse", "items", "taxes_and_charges", "taxes"],
-	"Purchase Receipt": ["supplier", "supplier_delivery_note", "set_warehouse", "scan_barcode", "items"],
-	"Purchase Invoice": ["supplier", "bill_no", "bill_date", "due_date", "items", "taxes_and_charges", "taxes"],
+const own = (frm) => {
+	const flow = flow_of_form(frm);
+	return frm.doctype === "Payment Entry" ? flow.payment : flow.doctypes[frm.doctype];
 };
 const LAYOUT = ["Section Break", "Column Break", "Tab Break", "Fold", "Heading"];
 const NUMBERS = ["Check", "Int", "Float", "Currency", "Percent"];
 
-export function setup_buying_forms() {
+export function setup_forms() {
 	$(document).on("form-refresh", (e, frm) => {
-		if (!in_buying(frm.doctype)) return;
+		if (!flow_of_form(frm)) return plain(frm);
 		prepare(frm);
+		$(frm.wrapper).addClass("mh-form");
 		frm.mh_approve = false;
 		fold(frm);
 		card(frm);
@@ -35,7 +31,7 @@ export function setup_buying_forms() {
 	const setup_btn = States.prototype.setup_btn;
 	States.prototype.setup_btn = function (added) {
 		setup_btn.call(this, added);
-		if (!this.frm.mh_card) return;
+		if (!this.frm.mh_card || !flow_of_form(this.frm)) return;
 		this.frm.mh_approve = added;
 		card(this.frm);
 	};
@@ -43,7 +39,7 @@ export function setup_buying_forms() {
 	const Form = frappe.ui.form.Form;
 	const scroll_to_field = Form.prototype.scroll_to_field;
 	Form.prototype.scroll_to_field = function (fieldname, ...rest) {
-		if (this.mh_opened) {
+		if (this.mh_opened && flow_of_form(this)) {
 			this.mh_opened.add(fieldname);
 			fold(this);
 		}
@@ -51,10 +47,21 @@ export function setup_buying_forms() {
 	};
 }
 
+// ERPNext uses one form for every document of a kind. A payment between two of our own accounts can
+// come after a customer's payment, and it is shown as ERPNext made it.
+function plain(frm) {
+	if (!frm.mh_opened) return;
+	$(frm.wrapper).removeClass("mh-form").find(".mh-folded").removeClass("mh-folded");
+	frm.mh_card.detach();
+	frm.mh_more.detach();
+	frm.mh_path.empty();
+	frm.mh_line = null;
+}
+
 function prepare(frm) {
 	if (frm.mh_opened) return;
 	frm.mh_opened = new Set();
-	const $wrapper = $(frm.wrapper).addClass("mh-form");
+	const $wrapper = $(frm.wrapper);
 	frm.mh_card = $('<aside class="mh-card"></aside>');
 	// ERPNext empties the side column after a save, which also drops the handlers of what was in it.
 	// So the wrapper listens, and card() puts the card back.
@@ -62,7 +69,8 @@ function prepare(frm) {
 		.on("click", ".mh-card [data-field]", (e) => frm.scroll_to_field(e.currentTarget.dataset.field))
 		.on("click", ".mh-card [data-main]", () => frm.page.btn_primary.trigger("click"))
 		.on("click", ".mh-card [data-next]", () => act(next_step(frm).action))
-		.on("click", ".mh-card [data-board]", () => frappe.set_route("mh-home", "buy"));
+		.on("click", ".mh-card [data-board]", () => frappe.set_route("mh-home", flow_of_form(frm).key))
+		.on("click", ".mh-card [data-side]", (e) => frm.mh_side[e.currentTarget.dataset.side].run());
 	frm.mh_path = $('<nav class="mh-path"></nav>').on("click", "[data-step]", (e) => on_step(frm.mh_line, e.currentTarget.dataset.step));
 	$(frm.layout.wrapper).prepend(frm.mh_path);
 	frm.mh_more = $('<button type="button" class="mh-unfold"></button>').on("click", () => {
@@ -77,18 +85,19 @@ function prepare(frm) {
 	const set_page_actions = toolbar.set_page_actions;
 	toolbar.set_page_actions = function (...args) {
 		const out = set_page_actions.apply(this, args);
-		card(frm);
+		if (flow_of_form(frm)) card(frm);
 		return out;
 	};
 	// ERPNext shows and hides fields while the person types. The folds and the card follow.
 	const follow = frappe.utils.debounce(() => {
-		if (!frm.doc || frm.docname !== frm.doc.name) return;
+		if (!frm.doc || frm.docname !== frm.doc.name || !flow_of_form(frm)) return;
 		fold(frm);
 		card(frm);
+		facts(frm);
 	}, 250);
 	$wrapper.on("dirty change", follow);
 	$wrapper.on("grid-row-render", (e, row) => hint(frm, row));
-	const refresh_grids = frappe.utils.debounce(() => facts(frm), 400);
+	const refresh_grids = frappe.utils.debounce(() => flow_of_form(frm) && facts(frm), 400);
 	$wrapper.on("change", ".form-grid", refresh_grids);
 	place_card(frm);
 	window.matchMedia("(min-width: 992px)").addEventListener("change", () => place_card(frm));
@@ -106,7 +115,7 @@ const value_of = (frm, df) => {
 	return NUMBERS.includes(df.fieldtype) ? !!flt(value) : value !== undefined && value !== null && value !== "";
 };
 const missing = (frm, df) => {
-	if (df.reqd !== 1 && df.reqd !== true) return false;
+	if (df.reqd !== 1 && df.reqd !== true && !own(frm).needs?.(frm).includes(df.fieldname)) return false;
 	// A new grid starts with one empty row, which is not an item yet.
 	if (df.fieldname === "items") return !frm.doc.items?.some((r) => r.item_code || r.item_name);
 	if (df.fieldname === "suppliers") return !frm.doc.suppliers?.some((r) => r.supplier);
@@ -118,11 +127,11 @@ function needed(frm, field) {
 	const df = field.df;
 	// The tax template fills this table. Without one, an empty table is only in the way.
 	if (df.fieldname === "taxes") return value_of(frm, df) || frm.mh_opened.has("taxes");
-	if (TASK[frm.doctype].includes(df.fieldname) || frm.mh_opened.has(df.fieldname)) return true;
+	if (own(frm).task.includes(df.fieldname) || own(frm).shows?.(frm).includes(df.fieldname) || frm.mh_opened.has(df.fieldname)) return true;
 	if (missing(frm, df) || field.$wrapper.hasClass("has-error")) return true;
 	if (df.fieldname === "company") return many_companies();
-	// A bill that did not come from a receipt can also bring the goods into stock, and that is a choice.
-	if (df.fieldname === "update_stock") return !frm.doc.items?.some((r) => r.purchase_receipt);
+	// A bill or an invoice without a receipt or a delivery can also move the goods, and that is a choice.
+	if (df.fieldname === "update_stock") return !frm.doc.items?.some((r) => r[own(frm).moved_by]);
 	// Fields that the site or another app added are there for a reason, so a filled one stays in view.
 	return !!df.is_custom_field && value_of(frm, df);
 }
@@ -159,38 +168,21 @@ function fold(frm) {
 
 // ---- the card
 
-const SUBMIT = {
-	"Material Request": () => __("Submit the request"),
-	"Request for Quotation": () => __("Submit the question"),
-	"Supplier Quotation": () => __("Submit the quotation"),
-	"Purchase Order": () => __("Submit the order"),
-	"Purchase Receipt": () => __("Confirm the receipt"),
-	"Purchase Invoice": () => __("Submit the bill"),
-};
-const AFTER = {
-	"Material Request": () => __("Then you can ask suppliers for a price."),
-	"Request for Quotation": () => __("Then you can email it to the suppliers and enter their prices."),
-	"Supplier Quotation": () => __("Then it can be compared with the other quotations."),
-	"Purchase Order": () => __("The order then waits for the goods."),
-	"Purchase Receipt": () => __("The quantities go into stock."),
-	"Purchase Invoice": () => __("The amount is then owed to the supplier."),
-};
-
 function main_button(frm) {
 	const $button = frm.page.btn_primary;
 	// With an approval workflow, or without permission, ERPNext shows no such button and neither do we.
 	if (!$button?.length || $button.hasClass("hide") || $button.hasClass("hidden")) return "";
 	const { current_status } = frm.toolbar;
-	const label = current_status === "Submit" ? SUBMIT[frm.doctype]() : current_status === "Save" ? __("Save draft") : null;
+	const label = current_status === "Submit" ? own(frm).submit() : current_status === "Save" ? __("Save draft") : null;
 	return label ? `<button type="button" class="btn btn-primary" data-main>${label}</button>` : "";
 }
 
-function card(frm) {
+// The figure on top of the card, and the rows under it.
+function of_items(frm) {
 	const { doc } = frm;
-	if (!frm.mh_card[0].isConnected) place_card(frm);
 	const items = (doc.items || []).filter((r) => r.item_code || r.item_name);
 	const total = flt(doc.rounded_total) || flt(doc.grand_total);
-	const has_money = "grand_total" in doc || ["Purchase Order", "Purchase Receipt", "Purchase Invoice", "Supplier Quotation"].includes(frm.doctype);
+	const has_money = "grand_total" in doc || own(frm).money;
 	const rows = [];
 	const units = new Set(items.map((r) => r.uom));
 	rows.push([__("Items"), number(items.length)]);
@@ -198,7 +190,16 @@ function card(frm) {
 	if (flt(doc.total_taxes_and_charges)) rows.push([__("Before tax"), money(doc.net_total, doc.currency)], [__("Tax"), money(doc.total_taxes_and_charges, doc.currency)]);
 	if (flt(doc.discount_amount)) rows.push([__("Discount"), money(doc.discount_amount, doc.currency)]);
 	if (doc.docstatus === 1 && flt(doc.outstanding_amount)) rows.push([__("Still to pay"), money(doc.outstanding_amount, doc.party_account_currency || doc.currency)]);
-	const head = has_money ? `<span>${__("Total")}</span><strong>${money(total, doc.currency)}</strong>` : `<span>${__("Items")}</span><strong>${number(items.length)}</strong>`;
+	rows.push(...(own(frm).more?.(frm) || []));
+	if (!has_money) return [rows[0], rows.slice(1)];
+	return [[__("Total"), money(total, doc.currency)], rows];
+}
+
+function card(frm) {
+	const { doc } = frm;
+	if (!frm.mh_card[0].isConnected) place_card(frm);
+	const { total, rows } = own(frm);
+	const [head, lines] = total ? [total(frm), rows(frm)] : of_items(frm);
 
 	let foot = "";
 	if (doc.docstatus === 0) {
@@ -211,65 +212,54 @@ function card(frm) {
 			: "";
 		const button = main_button(frm);
 		if (!button && frm.mh_approve) foot += `<p>${__("This needs an approval. Choose it from Actions at the top.")}</p>`;
-		foot += button + (!gaps.length && !frm.is_dirty() && button ? `<p>${AFTER[frm.doctype]()}</p>` : "");
+		foot += button + (!gaps.length && !frm.is_dirty() && button ? `<p>${own(frm).after()}</p>` : "");
 	} else if (doc.docstatus === 1 && frm.mh_line) {
 		const step = next_step(frm);
 		const words = step && verb(step);
 		foot = words
 			? `<button type="button" class="btn btn-primary" data-next>${esc(words[1])}</button>`
-			: step ? "" : `<p>${__("This purchase is finished. Nothing is left to do.")}</p>`;
+			: step ? "" : `<p>${flow_of_form(frm).finished()}</p>`;
 	}
-	frm.mh_card.html(`${head}<dl>${rows
-		.slice(has_money ? 0 : 1)
-		.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`)
+	frm.mh_side = (!frm.is_new() && own(frm).side?.(frm)) || [];
+	foot += frm.mh_side.map((s, i) => `<button type="button" class="btn btn-default" data-side="${i}">${s.label}</button>`).join("");
+	frm.mh_card.html(`<span>${head[0]}</span><strong>${head[1]}</strong><dl>${lines
+		.map(([k, v, late]) => `<div><dt>${k}</dt><dd class="${late ? "is-late" : ""}">${v}</dd></div>`)
 		.join("")}</dl>${foot}<button type="button" class="mh-back" data-board>${__("Back to open work")}</button>`);
 }
 
-// ---- the six steps at the top
-
-const SOURCE = [
-	["purchase_order", "Purchase Order"],
-	["purchase_receipt", "Purchase Receipt"],
-	["material_request", "Material Request"],
-	["request_for_quotation", "Request for Quotation"],
-];
-
-const STEP_OF = {
-	"Material Request": "request",
-	"Request for Quotation": "quote",
-	"Supplier Quotation": "quote",
-	"Purchase Order": "order",
-	"Purchase Receipt": "receipt",
-	"Purchase Invoice": "bill",
-};
+// ---- the steps at the top
 
 // After a receipt people think of its bill, even while the rest of the order is still on the way.
-function next_step({ doctype, mh_line }) {
-	const after = STEPS.slice(STEPS.indexOf(STEP_OF[doctype]) + 1).find((s) => mh_line.steps[s].state === "now" && mh_line.steps[s].action);
+function next_step(frm) {
+	const { steps } = flow_of_form(frm);
+	const { mh_line } = frm;
+	const after = steps.slice(steps.indexOf(own(frm).step) + 1).find((s) => mh_line.steps[s].state === "now" && mh_line.steps[s].action);
 	return mh_line.steps[after || mh_line.current];
 }
 
+// A new document is part of the work it was made from.
+const source = (frm) =>
+	flow_of_form(frm)
+		.sources.map(([field, doctype]) => [doctype, frm.doc.items?.find((r) => r[field])?.[field]])
+		.find(([doctype, name]) => name && doctype !== frm.doctype);
+
 async function path(frm) {
 	const name = frm.docname;
-	let from = [frm.doctype, name];
-	if (frm.is_new()) {
-		const found = SOURCE.map(([field, doctype]) => [doctype, frm.doc.items?.find((r) => r[field])?.[field]]).find(([doctype, n]) => n && doctype !== frm.doctype);
-		if (!found) {
-			frm.mh_line = null;
-			return frm.mh_path.empty();
-		}
-		from = found;
+	const from = own(frm).source ? own(frm).source(frm, flow_of_form(frm).doctypes) : frm.is_new() ? source(frm) : [frm.doctype, name];
+	if (!from) {
+		frm.mh_line = null;
+		return frm.mh_path.empty();
 	}
 	const lines = await fetch_lines(...from).catch(() => []);
-	if (frm.docname !== name) return;
+	if (frm.docname !== name || !flow_of_form(frm)) return;
 	const line = lines[0];
 	frm.mh_line = line || null;
 	if (line) {
 		// The step this document is for has no button: the person is already there.
-		const own = line.steps[STEP_OF[frm.doctype]];
-		if (frm.is_new() || (own.action?.name === name && ["review", "finish"].includes(own.action.kind))) own.action = null;
+		const here = line.steps[own(frm).step];
+		if (frm.is_new() || (here.action?.name === name && ["review", "finish"].includes(here.action.kind))) here.action = null;
 	}
-	frm.mh_path.attr("aria-label", __("Steps of this purchase")).html(line ? `<div class="mh-six">${steps_html(line, true)}</div>${more(lines)}` : "");
+	frm.mh_path.attr("aria-label", flow_of_form(frm).path_label()).html(line ? `${steps_box(line)}${more(lines)}` : "");
 	card(frm);
 }
 
@@ -281,39 +271,31 @@ function more(lines) {
 
 // ---- what the person would otherwise look up, beside each item
 
+// The module says what to ask (`facts.key`, `facts.ask`) and what to write under a cell (`facts.hints`).
 async function facts(frm) {
-	if (!["Purchase Receipt", "Purchase Order", "Supplier Quotation"].includes(frm.doctype) || frm.doc.docstatus !== 0) return;
-	const receipt = frm.doctype === "Purchase Receipt";
-	const rows = (frm.doc.items || []).filter((r) => (receipt ? r.purchase_order_item : r.item_code));
-	const key = rows.map((r) => (receipt ? r.purchase_order_item : r.item_code)).join("|");
+	const { facts } = own(frm);
+	if (!facts) return;
+	if (frm.doc.docstatus !== 0) return hint_all(frm);
+	const key = facts.key(frm);
 	if (!key || key === frm.mh_facts_key) return hint_all(frm);
 	frm.mh_facts_key = key;
-	const asked = rows.map((r) => (receipt ? { purchase_order_item: r.purchase_order_item } : { item_code: r.item_code }));
-	frm.mh_facts = await frappe.xcall("mhtheme.buying.facts", { doctype: frm.doctype, rows: JSON.stringify(asked) }).catch(() => ({}));
+	const found = await facts.ask(frm).catch(() => null);
+	if (frm.mh_facts_key !== key) return;
+	frm.mh_facts = found;
 	hint_all(frm);
+	card(frm);
 }
 
 const hint_all = (frm) => (frm.fields_dict.items?.grid?.grid_rows || []).forEach((row) => hint(frm, row));
 
 function hint(frm, row) {
 	const doc = row.doc;
-	if (!doc || doc.parentfield !== "items" || !frm.mh_facts || frm.doc.docstatus !== 0) return;
-	const receipt = frm.doctype === "Purchase Receipt";
-	const fact = frm.mh_facts[receipt ? doc.purchase_order_item : doc.item_code];
-	const $cell = row.row?.find(`.grid-static-col[data-fieldname="${receipt ? "qty" : "rate"}"]`);
-	$cell?.find(".mh-hint").remove();
-	if (!fact || !$cell?.length) return;
-	let text, title = "", late = false;
-	if (receipt) {
-		text = fact.received
-			? __("{0} ordered, {1} came before", [number(fact.ordered), number(fact.received)])
-			: __("{0} ordered", [number(fact.ordered)]);
-	} else {
-		const last = (fact.price * (flt(doc.conversion_factor) || 1)) / (flt(frm.doc.conversion_rate) || 1);
-		const same = Math.abs(flt(doc.rate) - last) < 0.005 * Math.max(last, 1);
-		late = flt(doc.rate) > last && !same;
-		text = same ? __("Same as last price") : __("Last price {0}", [money(last, frm.doc.currency)]);
-		title = `${fact.supplier}, ${short_date(fact.date)}`;
+	if (doc?.parentfield !== "items") return;
+	row.row?.find(".mh-hint").remove();
+	if (!frm.mh_facts || !flow_of_form(frm) || !own(frm).facts || frm.doc.docstatus !== 0) return;
+	for (const { field, text, title = "", late } of own(frm).facts.hints(frm, doc)) {
+		row.row
+			?.find(`.grid-static-col[data-fieldname="${field}"]`)
+			.append(`<small class="mh-hint ${late ? "is-late" : ""}" title="${esc(title)}">${text}</small>`);
 	}
-	$cell.append(`<small class="mh-hint ${late ? "is-late" : ""}" title="${esc(title)}">${text}</small>`);
 }

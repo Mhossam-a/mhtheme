@@ -135,7 +135,7 @@ html.mh {
 	a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--mh-brand); outline-offset: 2px; }
 }
 
-// Each module will have one colour. Buying is the first to have its own. The others stay in ink.
+// Each module with pages of its own has one colour: mulberry for buying, cobalt for selling. The others stay in ink.
 html.mh {
 	--mh-rail: #2b2b33;
 	--mh-rail-press: #1f1f26;
@@ -167,6 +167,30 @@ html.mh[data-mh-module="buying"][data-theme="dark"], html.mh[data-mh-module="buy
 	--mh-brand-ink: #f5a3c6;
 	--mh-brand-soft: #43202f;
 	--mh-brand-line: #7a3f58;
+}
+
+
+html.mh[data-mh-module="selling"], html.mh[data-mh-module="selling"] [data-theme="light"] {
+	--mh-rail: #1746a2;
+	--mh-rail-press: #0f3682;
+	--mh-brand: #1746a2;
+	--mh-brand-hover: #0f3682;
+	--mh-brand-press: #0b2a68;
+	--mh-on-brand: #fff;
+	--mh-brand-ink: #1746a2;
+	--mh-brand-soft: #edf2fd;
+	--mh-brand-line: #aec3ee;
+}
+html.mh[data-mh-module="selling"][data-theme="dark"], html.mh[data-mh-module="selling"] [data-theme="dark"] {
+	--mh-rail: #12316f;
+	--mh-rail-press: #0d2555;
+	--mh-brand: #8fb3ff;
+	--mh-brand-hover: #adc7ff;
+	--mh-brand-press: #7299ec;
+	--mh-on-brand: #06163a;
+	--mh-brand-ink: #a5c1ff;
+	--mh-brand-soft: #1f2d4d;
+	--mh-brand-line: #3f5a94;
 }
 
 .mh-pic {

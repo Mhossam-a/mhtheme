@@ -1,10 +1,13 @@
 import { boot, prefs, setup_prefs } from "./core";
 import { patch_shell, setup_modules } from "./modules";
-import { setup_buying_forms } from "./buying/form";
+import "./buying";
+import "./selling";
+import { setup_forms } from "./flow/form";
 import { setup_customer_link } from "./customer_link";
 import { setup_quick_look } from "./quick_look";
 import { setup_appearance } from "./appearance";
-import { Home } from "./buying";
+import { Home } from "./flow/home";
+import { first_flow } from "./flow/registry";
 
 Object.assign(mhtheme, { Home });
 
@@ -19,6 +22,6 @@ if (boot.enabled && !prefs.off) {
 		setup_modules();
 		setup_quick_look();
 		setup_customer_link();
-		if (boot.buying) setup_buying_forms();
+		if (first_flow()) setup_forms();
 	});
 }

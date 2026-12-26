@@ -11,9 +11,12 @@ import frappe
 from frappe import _
 from frappe.utils import add_days, cint, date_diff, flt, getdate, nowdate, strip_html
 
+from mhtheme.lines import (
+	MOST, act_make, act_open, by_key, can, check_user, company_of_user, docs_of, drafted_quantities, make_line, not_billed,
+	part_of, permitted_reports, read_list, read_rows, step_done, step_later, step_now, step_skip, unique,
+)
+
 STEPS = ["request", "quote", "order", "receipt", "bill", "pay"]
-# Reading stops here. The page says so, and the oldest ones come first.
-MOST = 300
 # A question to suppliers that nobody answered in this time is not open work any more.
 QUOTE_DAYS = 90
 PRICE_DAYS = 180
@@ -58,53 +61,9 @@ REPORTS = [
 # ---- what the user may do
 
 
-def _can(doctype, ptype="read"):
-	return bool(frappe.db.exists("DocType", doctype)) and bool(frappe.has_permission(doctype, ptype))
-
-
 def available():
 	"""Whether this user has any part in buying."""
-	return any(_can(d) for d in ("Purchase Order", "Purchase Receipt", "Material Request"))
-
-
-def _check_user():
-	if frappe.get_cached_value("User", frappe.session.user, "user_type") != "System User" or not available():
-		raise frappe.PermissionError
-
-
-def _company():
-	return frappe.defaults.get_user_default("Company")
-
-
-def _list(doctype, filters=None, fields=None, **kwargs):
-	"""The user's own permissions decide what comes back. Nothing, when they may not read the doctype."""
-	if not _can(doctype):
-		return []
-	kwargs.setdefault("limit", MOST)
-	return frappe.get_list(doctype, filters=filters or {}, fields=["name", *(fields or [])], **kwargs)
-
-
-def _rows(child, parent_type, parents=None, fields=None, **filters):
-	"""Rows of documents. `parents` are documents the user was already allowed to read."""
-	if parents is not None:
-		if not parents:
-			return []
-		filters["parent"] = ["in", list(parents)]
-	return frappe.get_all(
-		child,
-		filters={"parenttype": parent_type, **filters},
-		fields=["name", "parent", *(fields or [])],
-		order_by="parent, idx",
-		limit=0,
-	)
-
-
-def _by(rows, key):
-	out = defaultdict(list)
-	for row in rows:
-		if row.get(key):
-			out[row.get(key)].append(row)
-	return out
+	return any(can(d) for d in ("Purchase Order", "Purchase Receipt", "Material Request"))
 
 
 # ---- reading
@@ -115,13 +74,13 @@ class Reader:
 
 	def __init__(self):
 		self.today = getdate(nowdate())
-		self.may = {d: _can(d, "create") for d in (*DOCTYPES, "Payment Entry")}
-		self.may_edit = _can("Purchase Order", "write")
+		self.may = {d: can(d, "create") for d in (*DOCTYPES, "Payment Entry")}
+		self.may_edit = can("Purchase Order", "write")
 
 	# orders
 
 	def orders(self, names):
-		orders = _list(
+		orders = read_list(
 			"Purchase Order",
 			{"name": ["in", list(names)], "docstatus": ["<", 2]},
 			["supplier", "supplier_name", "transaction_date", "schedule_date", "status", "docstatus", "currency",
@@ -131,14 +90,14 @@ class Reader:
 		if not orders:
 			return []
 		keys = [o.name for o in orders]
-		items = _by(
-			_rows("Purchase Order Item", "Purchase Order", keys,
+		items = by_key(
+			read_rows("Purchase Order Item", "Purchase Order", keys,
 			      ["item_code", "item_name", "qty", "received_qty", "uom", "material_request", "supplier_quotation"]),
 			"parent",
 		)
-		receipts = _by(_rows("Purchase Receipt Item", "Purchase Receipt", None, ["purchase_order", "docstatus"],
+		receipts = by_key(read_rows("Purchase Receipt Item", "Purchase Receipt", None, ["purchase_order", "docstatus"],
 		                     purchase_order=["in", keys], docstatus=["<", 2]), "purchase_order")
-		bills = _by(_rows("Purchase Invoice Item", "Purchase Invoice", None, ["purchase_order", "docstatus"],
+		bills = by_key(read_rows("Purchase Invoice Item", "Purchase Invoice", None, ["purchase_order", "docstatus"],
 		                  purchase_order=["in", keys], docstatus=["<", 2]), "purchase_order")
 		receipt_docs = self._receipts({r.parent for rows in receipts.values() for r in rows})
 		bill_docs, payments = self._bills({r.parent for rows in bills.values() for r in rows})
@@ -146,72 +105,72 @@ class Reader:
 			self._order(
 				o,
 				items.get(o.name, []),
-				_docs(receipts.get(o.name, []), receipt_docs),
-				_docs(bills.get(o.name, []), bill_docs),
+				docs_of(receipts.get(o.name, []), receipt_docs),
+				docs_of(bills.get(o.name, []), bill_docs),
 				payments,
 			)
 			for o in orders
 		]
 
 	def _order(self, o, items, receipts, bills, payments):
-		requests = _unique(i.material_request for i in items)
-		quotes = _unique(i.supplier_quotation for i in items)
+		requests = unique(i.material_request for i in items)
+		quotes = unique(i.supplier_quotation for i in items)
 		draft = o.docstatus == 0
 		steps = {
-			"request": _done(docs=("Material Request", requests)) if requests else _skip(),
-			"quote": _done(docs=("Supplier Quotation", quotes)) if quotes else _skip(),
+			"request": step_done(docs=("Material Request", requests)) if requests else step_skip(),
+			"quote": step_done(docs=("Supplier Quotation", quotes)) if quotes else step_skip(),
 		}
 		if draft or o.status == "On Hold":
-			steps["order"] = _now("draft" if draft else "hold", action=_open("Purchase Order", o.name) if self.may_edit else None)
+			steps["order"] = step_now("draft" if draft else "hold", action=act_open("Purchase Order", o.name) if self.may_edit else None)
 		else:
-			steps["order"] = _done(date=o.transaction_date, docs=("Purchase Order", [o.name]))
+			steps["order"] = step_done(date=o.transaction_date, docs=("Purchase Order", [o.name]))
 
 		steps["receipt"] = self._receipt_step(o, items, receipts, draft)
 		steps["bill"] = self._bill_step(o, receipts, bills, draft)
 		steps["pay"] = self._pay_step([b for b in bills if b.docstatus == 1], payments, billed=flt(o.per_billed) >= 99.99)
-		return _line("Purchase Order", o.name, o.supplier_name or o.supplier, items, steps,
+		return make_line("buy", STEPS, "Purchase Order", o.name, o.supplier_name or o.supplier, items, steps,
 		             flt(o.rounded_total) or flt(o.grand_total), o.currency, o.transaction_date, o.supplier)
 
 	def _receipt_step(self, o, items, receipts, draft):
 		docs = ("Purchase Receipt", [r.name for r in receipts if r.docstatus == 1])
 		if draft:
-			return _later()
+			return step_later()
 		if flt(o.per_received) >= 99.99 or o.status in ("Completed", "Delivered", "To Bill", "To Pay"):
-			return _done(docs=docs)
+			return step_done(docs=docs)
 		if o.status == "On Hold":
-			return _later()
-		step = _now("due", due=o.schedule_date, today=self.today, docs=docs)
+			return step_later()
+		step = step_now("due", due=o.schedule_date, today=self.today, docs=docs)
 		if flt(o.per_received):
-			step["part"] = _progress(items, "received_qty", "qty", o.per_received)
+			step["part"] = part_of(items, "received_qty", "qty", o.per_received)
 		started = next((r for r in receipts if r.docstatus == 0), None)
 		if started:
-			step["action"] = _open("Purchase Receipt", started.name, "finish")
+			step["action"] = act_open("Purchase Receipt", started.name, "finish")
 		elif self.may["Purchase Receipt"]:
-			step["action"] = _make("receive", MAKE_RECEIPT, o.name)
+			step["action"] = act_make("receive", MAKE_RECEIPT, o.name)
 		return step
 
 	def _bill_step(self, o, receipts, bills, draft):
 		done = [b for b in bills if b.docstatus == 1]
 		docs = ("Purchase Invoice", [b.name for b in done])
 		if draft:
-			return _later()
+			return step_later()
 		if flt(o.per_billed) >= 99.99:
-			return _done(docs=docs, text=done[0].bill_no if len(done) == 1 else None)
+			return step_done(docs=docs, text=done[0].bill_no if len(done) == 1 else None)
 		started = next((b for b in bills if b.docstatus == 0), None)
-		arrived = flt(o.per_received) > flt(o.per_billed) + 0.01 or o.status in ("To Bill",)
+		arrived = not_billed(receipts, o.per_received, o.per_billed)
 		if not (started or arrived):
 			# Everything that arrived is billed. The step opens again with the next goods.
-			return _done(docs=docs, text=done[0].bill_no if len(done) == 1 else None) if done else _later()
-		step = _now("arrived", docs=docs)
+			return step_done(docs=docs, text=done[0].bill_no if len(done) == 1 else None) if done else step_later()
+		step = step_now("arrived", docs=docs)
 		if started:
-			step["action"] = _open("Purchase Invoice", started.name, "finish")
+			step["action"] = act_open("Purchase Invoice", started.name, "finish")
 		elif self.may["Purchase Invoice"]:
 			# From the receipt when there is one, so ERPNext matches the bill with what arrived.
 			waiting = [r for r in receipts if r.docstatus == 1 and flt(r.per_billed) < 99.99]
 			step["action"] = (
-				_make("bill", BILL_FROM_RECEIPT, waiting[0].name)
+				act_make("bill", BILL_FROM_RECEIPT, waiting[0].name)
 				if len(waiting) == 1
-				else _make("bill", BILL_FROM_ORDER, o.name)
+				else act_make("bill", BILL_FROM_ORDER, o.name)
 			)
 		return step
 
@@ -219,13 +178,13 @@ class Reader:
 		owed = sorted((b for b in bills if flt(b.outstanding_amount) > 0), key=lambda b: str(b.due_date or "9999"))
 		docs = ("Purchase Invoice", [b.name for b in bills])
 		if not owed:
-			return _done() if billed and bills else _later()
+			return step_done() if billed and bills else step_later()
 		first = owed[0]
-		step = _now("due", due=first.due_date, today=self.today, docs=docs)
+		step = step_now("due", due=first.due_date, today=self.today, docs=docs)
 		step["owed"] = {"amount": sum(flt(b.outstanding_amount) for b in owed), "currency": first.party_account_currency}
 		started = next((payments[b.name] for b in owed if b.name in payments), None)
 		if started:
-			step["action"] = _open("Payment Entry", started, "finish")
+			step["action"] = act_open("Payment Entry", started, "finish")
 		elif self.may["Payment Entry"]:
 			step["action"] = {"kind": "pay", "doctype": "Purchase Invoice", "name": first.name}
 		return step
@@ -235,7 +194,7 @@ class Reader:
 			return {}
 		return {
 			r.name: r
-			for r in _list(
+			for r in read_list(
 				"Purchase Receipt",
 				{"name": ["in", list(names)], "is_return": 0},
 				["supplier", "supplier_name", "posting_date", "status", "docstatus", "per_billed", "currency",
@@ -249,7 +208,7 @@ class Reader:
 			return {}, {}
 		bills = {
 			b.name: b
-			for b in _list(
+			for b in read_list(
 				"Purchase Invoice",
 				{"name": ["in", list(names)], "is_return": 0},
 				["supplier", "supplier_name", "posting_date", "due_date", "bill_no", "docstatus", "currency",
@@ -258,7 +217,7 @@ class Reader:
 			)
 		}
 		drafts = {}
-		if bills and _can("Payment Entry"):
+		if bills and can("Payment Entry"):
 			for ref in frappe.get_all(
 				"Payment Entry Reference",
 				filters={"reference_doctype": "Purchase Invoice", "reference_name": ["in", list(bills)], "docstatus": 0},
@@ -271,7 +230,7 @@ class Reader:
 	# requests that were not ordered yet
 
 	def requests(self, names):
-		requests = _list(
+		requests = read_list(
 			"Material Request",
 			{"name": ["in", list(names)], "docstatus": ["<", 2]},
 			["transaction_date", "schedule_date", "status", "docstatus", "per_ordered"],
@@ -280,26 +239,26 @@ class Reader:
 		if not requests:
 			return []
 		keys = [r.name for r in requests]
-		items = _by(_rows("Material Request Item", "Material Request", keys,
+		items = by_key(read_rows("Material Request Item", "Material Request", keys,
 		                  ["item_code", "item_name", "qty", "stock_qty", "ordered_qty", "uom"]), "parent")
 		asked = self._asked("material_request", keys)
-		drafted = _drafted("material_request_item", [i.name for rows in items.values() for i in rows])
+		drafted = drafted_quantities("Purchase Order Item", "Purchase Order", "material_request_item", [i.name for rows in items.values() for i in rows])
 		return [self._request(r, items.get(r.name, []), *asked[r.name], drafted) for r in requests]
 
 	def _request(self, r, items, asks, quotes, drafted):
 		if r.docstatus == 0:
-			steps = {"request": _now("draft", action=_open("Material Request", r.name)), "quote": _later(), "order": _later()}
+			steps = {"request": step_now("draft", action=act_open("Material Request", r.name)), "quote": step_later(), "order": step_later()}
 		else:
 			steps = {
-				"request": _done(date=r.transaction_date, docs=("Material Request", [r.name])),
+				"request": step_done(date=r.transaction_date, docs=("Material Request", [r.name])),
 				**self._quote_steps(asks, quotes, "material_request", r.name, r.schedule_date),
 			}
 			if flt(r.per_ordered):
 				for item in items:
 					item.asked = item.stock_qty or item.qty
-				steps["order"]["part"] = _progress(items, "ordered_qty", "asked", r.per_ordered)
-		steps.update(receipt=_later(), bill=_later(), pay=_later())
-		line = _line("Material Request", r.name, None, items, steps, 0, None, r.transaction_date)
+				steps["order"]["part"] = part_of(items, "ordered_qty", "asked", r.per_ordered)
+		steps.update(receipt=step_later(), bill=step_later(), pay=step_later())
+		line = make_line("buy", STEPS, "Material Request", r.name, None, items, steps, 0, None, r.transaction_date)
 		# Draft orders hold everything that is left. They are the purchase now, and ordering again would double it.
 		line["in_drafts"] = bool(drafted) and all(
 			flt(i.ordered_qty) + drafted.get(i.name, 0) >= flt(i.stock_qty or i.qty) - 0.001 for i in items
@@ -312,27 +271,27 @@ class Reader:
 		started = next((q for q in quotes if q.docstatus == 0), None)
 		sent = [a for a in asks if a.docstatus == 1]
 		draft = next((a for a in asks if a.docstatus == 0), None)
-		order = _later()
+		order = step_later()
 		if ready:
-			quote = _now("quotes", docs=("Supplier Quotation", [q.name for q in ready]))
+			quote = step_now("quotes", docs=("Supplier Quotation", [q.name for q in ready]))
 			quote["count"] = len(ready)
 			quote["action"] = {"kind": "compare", "source": source, "name": name}
 		elif started:
-			quote = _now("draft", action=_open("Supplier Quotation", started.name, "finish"))
+			quote = step_now("draft", action=act_open("Supplier Quotation", started.name, "finish"))
 		elif sent:
-			quote = _now("asked", docs=("Request for Quotation", [a.name for a in sent]))
+			quote = step_now("asked", docs=("Request for Quotation", [a.name for a in sent]))
 			quote["count"] = sum(len(a.suppliers) for a in sent)
 			if self.may["Supplier Quotation"]:
 				quote["action"] = _price_action(sent)
 		elif draft:
-			quote = _now("draft", action=_open("Request for Quotation", draft.name, "finish"))
+			quote = step_now("draft", action=act_open("Request for Quotation", draft.name, "finish"))
 		else:
-			quote = _now("needed", due=needed)
+			quote = step_now("needed", due=needed)
 			if self.may["Request for Quotation"] and source == "material_request":
-				quote["action"] = _make("ask", "mhtheme.buying.ask_prices", name)
+				quote["action"] = act_make("ask", "mhtheme.buying.ask_prices", name)
 		if not ready and source == "material_request" and self.may["Purchase Order"]:
 			# Someone who already knows the supplier and the price does not need a quotation.
-			order["action"] = _make("order", ORDER_FROM_REQUEST, name)
+			order["action"] = act_make("order", ORDER_FROM_REQUEST, name)
 		if needed and quote["text"] != "needed":
 			quote["due"] = needed
 		return {"quote": quote, "order": order}
@@ -345,25 +304,25 @@ class Reader:
 	def _asked(self, field, keys):
 		"""For each request: the questions sent to suppliers and their answers."""
 		out = {k: ([], []) for k in keys}
-		if field == "material_request" and _can("Request for Quotation"):
-			found = _by(_rows("Request for Quotation Item", "Request for Quotation", None, [field],
+		if field == "material_request" and can("Request for Quotation"):
+			found = by_key(read_rows("Request for Quotation Item", "Request for Quotation", None, [field],
 			                  **{field: ["in", keys], "docstatus": ["<", 2]}), "parent")
 			for ask in self._asks(found):
-				for key in _unique(r.get(field) for r in found[ask.name]):
+				for key in unique(r.get(field) for r in found[ask.name]):
 					out[key][0].append(ask)
-		if _can("Supplier Quotation"):
-			found = _by(_rows("Supplier Quotation Item", "Supplier Quotation", None, [field],
+		if can("Supplier Quotation"):
+			found = by_key(read_rows("Supplier Quotation Item", "Supplier Quotation", None, [field],
 			                  **{field: ["in", keys], "docstatus": ["<", 2]}), "parent")
-			for quote in _list("Supplier Quotation", {"name": ["in", list(found)]},
+			for quote in read_list("Supplier Quotation", {"name": ["in", list(found)]},
 			                   ["status", "docstatus", "valid_till", "supplier", "supplier_name"], limit=0) if found else []:
-				for key in _unique(r.get(field) for r in found[quote.name]):
+				for key in unique(r.get(field) for r in found[quote.name]):
 					out[key][1].append(quote)
 		return out
 
 	def _asks(self, names):
-		asks = _list("Request for Quotation", {"name": ["in", list(names)], "docstatus": ["<", 2]},
+		asks = read_list("Request for Quotation", {"name": ["in", list(names)], "docstatus": ["<", 2]},
 		             ["transaction_date", "schedule_date", "docstatus"], limit=0) if names else []
-		suppliers = _by(_rows("Request for Quotation Supplier", "Request for Quotation", [a.name for a in asks],
+		suppliers = by_key(read_rows("Request for Quotation Supplier", "Request for Quotation", [a.name for a in asks],
 		                      ["supplier", "supplier_name"]), "parent")
 		for ask in asks:
 			ask.suppliers = suppliers.get(ask.name, [])
@@ -376,126 +335,86 @@ class Reader:
 		if not asks:
 			return []
 		keys = [a.name for a in asks]
-		items = _by(_rows("Request for Quotation Item", "Request for Quotation", keys, ["item_code", "item_name", "qty", "uom"]), "parent")
+		items = by_key(read_rows("Request for Quotation Item", "Request for Quotation", keys, ["item_code", "item_name", "qty", "uom"]), "parent")
 		quotes = self._asked("request_for_quotation", keys)
 		out = []
 		for a in asks:
-			steps = {"request": _skip()}
+			steps = {"request": step_skip()}
 			if a.docstatus == 0:
-				steps.update(quote=_now("draft", action=_open("Request for Quotation", a.name)), order=_later())
+				steps.update(quote=step_now("draft", action=act_open("Request for Quotation", a.name)), order=step_later())
 			else:
 				steps.update(self._quote_steps([a], quotes[a.name][1], "request_for_quotation", a.name, a.schedule_date))
-			steps.update(receipt=_later(), bill=_later(), pay=_later())
-			out.append(_line("Request for Quotation", a.name, None, items.get(a.name, []), steps, 0, None, a.transaction_date))
+			steps.update(receipt=step_later(), bill=step_later(), pay=step_later())
+			out.append(make_line("buy", STEPS, "Request for Quotation", a.name, None, items.get(a.name, []), steps, 0, None, a.transaction_date))
 		return out
 
 	def quotes(self, names):
-		quotes = _list("Supplier Quotation", {"name": ["in", list(names)], "docstatus": ["<", 2]},
+		quotes = read_list("Supplier Quotation", {"name": ["in", list(names)], "docstatus": ["<", 2]},
 		               ["supplier", "supplier_name", "transaction_date", "docstatus", "currency", "grand_total", "rounded_total"],
 		               limit=0) if names else []
-		items = _by(_rows("Supplier Quotation Item", "Supplier Quotation", [q.name for q in quotes], ["item_code", "item_name", "qty", "uom"]), "parent")
+		items = by_key(read_rows("Supplier Quotation Item", "Supplier Quotation", [q.name for q in quotes], ["item_code", "item_name", "qty", "uom"]), "parent")
 		out = []
 		for q in quotes:
 			if q.docstatus == 0:
-				steps = {"quote": _now("draft", action=_open("Supplier Quotation", q.name)), "order": _later()}
+				steps = {"quote": step_now("draft", action=act_open("Supplier Quotation", q.name)), "order": step_later()}
 			else:
-				steps = {"quote": _done(date=q.transaction_date, docs=("Supplier Quotation", [q.name])), "order": _now("quotes")}
+				steps = {"quote": step_done(date=q.transaction_date, docs=("Supplier Quotation", [q.name])), "order": step_now("quotes")}
 				steps["order"]["count"] = 1
 				if self.may["Purchase Order"]:
-					steps["order"]["action"] = _make("order", ORDER_FROM_QUOTE, q.name)
-			steps.update(request=_skip(), receipt=_later(), bill=_later(), pay=_later())
-			out.append(_line("Supplier Quotation", q.name, q.supplier_name or q.supplier, items.get(q.name, []), steps,
+					steps["order"]["action"] = act_make("order", ORDER_FROM_QUOTE, q.name)
+			steps.update(request=step_skip(), receipt=step_later(), bill=step_later(), pay=step_later())
+			out.append(make_line("buy", STEPS, "Supplier Quotation", q.name, q.supplier_name or q.supplier, items.get(q.name, []), steps,
 			                 flt(q.rounded_total) or flt(q.grand_total), q.currency, q.transaction_date, q.supplier))
 		return out
 
 	def receipts(self, names):
 		receipts = [r for r in self._receipts(names).values() if r.docstatus < 2]
 		keys = [r.name for r in receipts]
-		items = _by(_rows("Purchase Receipt Item", "Purchase Receipt", keys, ["item_code", "item_name", "qty", "uom"]), "parent")
-		linked = _by(_rows("Purchase Invoice Item", "Purchase Invoice", None, ["purchase_receipt"],
+		items = by_key(read_rows("Purchase Receipt Item", "Purchase Receipt", keys, ["item_code", "item_name", "qty", "uom"]), "parent")
+		linked = by_key(read_rows("Purchase Invoice Item", "Purchase Invoice", None, ["purchase_receipt"],
 		                   purchase_receipt=["in", keys], docstatus=["<", 2]), "purchase_receipt") if keys else {}
 		bill_docs, payments = self._bills({r.parent for rows in linked.values() for r in rows})
 		out = []
 		for r in receipts:
-			bills = _docs(linked.get(r.name, []), bill_docs)
+			bills = docs_of(linked.get(r.name, []), bill_docs)
 			done = [b for b in bills if b.docstatus == 1]
-			steps = {"request": _skip(), "quote": _skip(), "order": _skip()}
+			steps = {"request": step_skip(), "quote": step_skip(), "order": step_skip()}
 			if r.docstatus == 0:
-				steps.update(receipt=_now("draft", action=_open("Purchase Receipt", r.name)), bill=_later())
+				steps.update(receipt=step_now("draft", action=act_open("Purchase Receipt", r.name)), bill=step_later())
 			else:
-				steps["receipt"] = _done(date=r.posting_date, docs=("Purchase Receipt", [r.name]))
+				steps["receipt"] = step_done(date=r.posting_date, docs=("Purchase Receipt", [r.name]))
 				if flt(r.per_billed) >= 99.99 or r.status == "Completed":
-					steps["bill"] = _done(docs=("Purchase Invoice", [b.name for b in done]), text=done[0].bill_no if len(done) == 1 else None)
+					steps["bill"] = step_done(docs=("Purchase Invoice", [b.name for b in done]), text=done[0].bill_no if len(done) == 1 else None)
 				else:
 					started = next((b for b in bills if b.docstatus == 0), None)
-					steps["bill"] = _now("arrived")
+					steps["bill"] = step_now("arrived")
 					if started:
-						steps["bill"]["action"] = _open("Purchase Invoice", started.name, "finish")
+						steps["bill"]["action"] = act_open("Purchase Invoice", started.name, "finish")
 					elif self.may["Purchase Invoice"]:
-						steps["bill"]["action"] = _make("bill", BILL_FROM_RECEIPT, r.name)
+						steps["bill"]["action"] = act_make("bill", BILL_FROM_RECEIPT, r.name)
 			steps["pay"] = self._pay_step(done, payments, billed=steps["bill"]["state"] == "done")
-			out.append(_line("Purchase Receipt", r.name, r.supplier_name or r.supplier, items.get(r.name, []), steps,
+			out.append(make_line("buy", STEPS, "Purchase Receipt", r.name, r.supplier_name or r.supplier, items.get(r.name, []), steps,
 			                 flt(r.rounded_total) or flt(r.grand_total), r.currency, r.posting_date, r.supplier))
 		return out
 
 	def bills(self, names):
 		bills, payments = self._bills(names)
 		bills = [b for b in bills.values() if b.docstatus < 2]
-		items = _by(_rows("Purchase Invoice Item", "Purchase Invoice", [b.name for b in bills], ["item_code", "item_name", "qty", "uom"]), "parent")
+		items = by_key(read_rows("Purchase Invoice Item", "Purchase Invoice", [b.name for b in bills], ["item_code", "item_name", "qty", "uom"]), "parent")
 		out = []
 		for b in bills:
-			steps = {"request": _skip(), "quote": _skip(), "order": _skip(), "receipt": _skip()}
+			steps = {"request": step_skip(), "quote": step_skip(), "order": step_skip(), "receipt": step_skip()}
 			if b.docstatus == 0:
-				steps.update(bill=_now("draft", action=_open("Purchase Invoice", b.name)), pay=_later())
+				steps.update(bill=step_now("draft", action=act_open("Purchase Invoice", b.name)), pay=step_later())
 			else:
-				steps["bill"] = _done(date=b.posting_date, docs=("Purchase Invoice", [b.name]), text=b.bill_no)
+				steps["bill"] = step_done(date=b.posting_date, docs=("Purchase Invoice", [b.name]), text=b.bill_no)
 				steps["pay"] = self._pay_step([b], payments, billed=True)
-			out.append(_line("Purchase Invoice", b.name, b.supplier_name or b.supplier, items.get(b.name, []), steps,
+			out.append(make_line("buy", STEPS, "Purchase Invoice", b.name, b.supplier_name or b.supplier, items.get(b.name, []), steps,
 			                 flt(b.rounded_total) or flt(b.grand_total), b.currency, b.posting_date, b.supplier))
 		return out
 
 
-# ---- the small pieces a line is made of
-
-
-def _unique(values):
-	return list(dict.fromkeys(v for v in values if v))
-
-
-def _docs(rows, docs):
-	return [docs[n] for n in _unique(r.parent for r in rows) if n in docs]
-
-
-def _step(state, text=None, docs=None, **more):
-	step = {"state": state, "text": text, **more}
-	if docs and docs[1]:
-		step["docs"] = [{"doctype": docs[0], "name": n} for n in docs[1]]
-	return step
-
-
-def _done(text=None, date=None, docs=None):
-	return _step("done", text, docs, date=date)
-
-
-def _skip():
-	return _step("skip")
-
-
-def _later():
-	return _step("later")
-
-
-def _now(text, action=None, due=None, today=None, docs=None):
-	late = max(date_diff(today, due), 0) if due and today else 0
-	return _step("now", text, docs, action=action, due=due, late=late)
-
-
-def _open(doctype, name, kind="review"):
-	return {"kind": kind, "doctype": doctype, "name": name}
-
-
-def _make(kind, method, source):
-	return {"kind": kind, "method": method, "source": source}
+# ---- pieces of a purchase
 
 
 def _price_action(asks, answered=()):
@@ -505,73 +424,35 @@ def _price_action(asks, answered=()):
 	return {"kind": "price", "method": QUOTE_FROM_ASK, "choices": choices} if choices else None
 
 
-def _drafted(field, keys):
-	"""How much of each row is already on an order that was not submitted yet, in stock units."""
-	out = defaultdict(float)
-	for row in _rows("Purchase Order Item", "Purchase Order", None, [field, "stock_qty"], **{field: ["in", keys]}, docstatus=0) if keys else []:
-		out[row.get(field)] += flt(row.stock_qty)
-	return out
-
-
-def _progress(items, moved, whole, percent):
-	"""In units when every item is counted the same way. Adding boxes to metres would say nothing."""
-	if len({i.uom for i in items}) == 1:
-		of = sum(flt(i.get(whole)) for i in items)
-		return {"done": min(sum(flt(i.get(moved)) for i in items), of), "of": of}
-	return {"percent": cint(percent)}
-
-
-def _line(doctype, name, who, items, steps, amount, currency, date, supplier=None):
-	# The step to show first: what is late, then what comes first on the way.
-	waiting = [s for s in STEPS if steps[s]["state"] == "now"]
-	current = max(waiting, key=lambda s: (steps[s].get("late") or 0, -STEPS.index(s))) if waiting else None
-	step = steps[current] if current else {}
-	return {
-		"doctype": doctype,
-		"name": name,
-		"who": strip_html(who or "") or None,
-		"supplier": supplier,
-		"items": _unique(strip_html(i.item_name or i.item_code or "") for i in items)[:4],
-		"count": len(items),
-		"amount": flt(amount),
-		"currency": currency,
-		"date": date,
-		"steps": steps,
-		"current": current,
-		"late": cint(step.get("late")),
-		"due": step.get("due"),
-	}
-
-
 # ---- the page
 
 
 @frappe.whitelist()
 def board():
 	"""Every purchase that still needs someone."""
-	_check_user()
-	reader, company = Reader(), _company()
+	check_user(available)
+	reader, company = Reader(), company_of_user()
 	own = {"company": company} if company else {}
 	since = add_days(nowdate(), -QUOTE_DAYS)
 
-	open_orders = _list("Purchase Order", {**own, "docstatus": ["<", 2], "status": ["in", ORDER_OPEN]}, order_by="schedule_date asc")
-	requests = _list(
+	open_orders = read_list("Purchase Order", {**own, "docstatus": ["<", 2], "status": ["in", ORDER_OPEN]}, order_by="schedule_date asc")
+	requests = read_list(
 		"Material Request",
 		{**own, "docstatus": ["<", 2], "material_request_type": "Purchase", "status": ["in", REQUEST_OPEN], "per_ordered": ["<", 99.99]},
 		order_by="schedule_date asc",
 	)
-	receipts = _list("Purchase Receipt", {**own, "docstatus": ["<", 2], "is_return": 0, "status": ["in", ["Draft", "To Bill", "Partly Billed"]]},
+	receipts = read_list("Purchase Receipt", {**own, "docstatus": ["<", 2], "is_return": 0, "status": ["in", ["Draft", "To Bill", "Partly Billed"]]},
 	                 order_by="posting_date asc")
-	bills = _list("Purchase Invoice", {**own, "docstatus": 1, "is_return": 0, "outstanding_amount": [">", 0]}, order_by="due_date asc")
-	bills += _list("Purchase Invoice", {**own, "docstatus": 0, "is_return": 0}, order_by="posting_date asc")
+	bills = read_list("Purchase Invoice", {**own, "docstatus": 1, "is_return": 0, "outstanding_amount": [">", 0]}, order_by="due_date asc")
+	bills += read_list("Purchase Invoice", {**own, "docstatus": 0, "is_return": 0}, order_by="posting_date asc")
 	capped = any(len(rows) >= MOST for rows in (open_orders, requests, receipts, bills))
 
 	orders = [o.name for o in open_orders]
 	# A finished order comes back while its bill is not paid. What has no order gets a line of its own.
 	of_receipt, of_bill = defaultdict(set), defaultdict(set)
-	for row in _rows("Purchase Receipt Item", "Purchase Receipt", [r.name for r in receipts], ["purchase_order"]):
+	for row in read_rows("Purchase Receipt Item", "Purchase Receipt", [r.name for r in receipts], ["purchase_order"]):
 		of_receipt[row.parent].add(row.purchase_order or None)
-	for row in _rows("Purchase Invoice Item", "Purchase Invoice", [b.name for b in bills], ["purchase_order", "purchase_receipt"]):
+	for row in read_rows("Purchase Invoice Item", "Purchase Invoice", [b.name for b in bills], ["purchase_order", "purchase_receipt"]):
 		of_bill[row.parent].add(("order", row.purchase_order) if row.purchase_order else ("receipt", row.purchase_receipt) if row.purchase_receipt else None)
 	alone = [r.name for r in receipts if None in of_receipt[r.name] or not of_receipt[r.name]]
 	for links in of_bill.values():
@@ -579,8 +460,8 @@ def board():
 			(orders if link[0] == "order" else alone).append(link[1])
 	single = [b.name for b in bills if None in of_bill[b.name] or not of_bill[b.name]]
 
-	lines = reader.orders(_unique(orders)) + reader.requests([r.name for r in requests])
-	lines += reader.receipts(_unique(_without_order(alone, of_receipt))) + reader.bills(single)
+	lines = reader.orders(unique(orders)) + reader.requests([r.name for r in requests])
+	lines += reader.receipts(unique(_without_order(alone, of_receipt))) + reader.bills(single)
 	lines += _loose_quotes(reader, own, since)
 	lines = [line for line in lines if line["current"] and not line.get("in_drafts")]
 	lines.sort(key=lambda r: (-r["late"], str(r["due"] or "9999"), str(r["date"])))
@@ -596,20 +477,20 @@ def board():
 
 def _without_order(names, known):
 	"""A receipt that a bill led to may belong to an order, and then the order already shows it."""
-	names = _unique(names)
+	names = unique(names)
 	unknown = [n for n in names if n not in known]
-	for row in _rows("Purchase Receipt Item", "Purchase Receipt", unknown, ["purchase_order"]):
+	for row in read_rows("Purchase Receipt Item", "Purchase Receipt", unknown, ["purchase_order"]):
 		known[row.parent].add(row.purchase_order or None)
 	return [n for n in names if None in known[n]]
 
 
 def _loose_quotes(reader, own, since):
 	"""Questions and answers about prices that did not start from a material request."""
-	asks = _list("Request for Quotation", {**own, "docstatus": ["<", 2], "transaction_date": [">=", since]})
-	from_request = {r.parent for r in _rows("Request for Quotation Item", "Request for Quotation", [a.name for a in asks], ["material_request"]) if r.material_request}
+	asks = read_list("Request for Quotation", {**own, "docstatus": ["<", 2], "transaction_date": [">=", since]})
+	from_request = {r.parent for r in read_rows("Request for Quotation Item", "Request for Quotation", [a.name for a in asks], ["material_request"]) if r.material_request}
 	loose = [a.name for a in asks if a.name not in from_request]
-	quotes = _list("Supplier Quotation", {**own, "docstatus": ["<", 2], "transaction_date": [">=", since]}, ["status", "docstatus", "valid_till"])
-	rows = _by(_rows("Supplier Quotation Item", "Supplier Quotation", [q.name for q in quotes], ["material_request", "request_for_quotation"]), "parent")
+	quotes = read_list("Supplier Quotation", {**own, "docstatus": ["<", 2], "transaction_date": [">=", since]}, ["status", "docstatus", "valid_till"])
+	rows = by_key(read_rows("Supplier Quotation Item", "Supplier Quotation", [q.name for q in quotes], ["material_request", "request_for_quotation"]), "parent")
 	answered = {r.request_for_quotation for q in quotes if q.status in ("Ordered", "Partially Ordered") for r in rows[q.name] if r.request_for_quotation}
 	free = [q.name for q in quotes if (q.docstatus == 0 or (reader._valid(q) and q.status != "Partially Ordered"))
 	        and not any(r.material_request or r.request_for_quotation for r in rows[q.name])]
@@ -618,10 +499,10 @@ def _loose_quotes(reader, own, since):
 
 def _price_changes(own, limit=5):
 	"""Items whose last two orders had different prices, each for one stock unit in the company's currency."""
-	orders = _list("Purchase Order", {**own, "docstatus": 1, "transaction_date": [">=", add_days(nowdate(), -PRICE_DAYS)]},
+	orders = read_list("Purchase Order", {**own, "docstatus": 1, "transaction_date": [">=", add_days(nowdate(), -PRICE_DAYS)]},
 	               ["transaction_date"], order_by="transaction_date desc, creation desc", limit=500)
 	place = {o.name: i for i, o in enumerate(orders)}
-	rows = _rows("Purchase Order Item", "Purchase Order", list(place), ["item_code", "item_name", "base_rate", "conversion_factor"])
+	rows = read_rows("Purchase Order Item", "Purchase Order", list(place), ["item_code", "item_name", "base_rate", "conversion_factor"])
 	rows.sort(key=lambda r: place[r.parent])
 	seen, out = {}, []
 	for r in rows:
@@ -652,7 +533,7 @@ def purchase(doctype: str, name: str):
 	"""The lines this document is part of, for the top of its form."""
 	if doctype not in DOCTYPES:
 		raise frappe.PermissionError
-	_check_user()
+	check_user(available)
 	doc = frappe.get_doc(doctype, name)
 	doc.check_permission("read")
 	if doc.docstatus == 2 or doc.get("is_return"):
@@ -663,14 +544,14 @@ def purchase(doctype: str, name: str):
 	if doctype == "Material Request":
 		if doc.material_request_type != "Purchase":
 			return []
-		orders = _unique(r.parent for r in _rows("Purchase Order Item", "Purchase Order", None, material_request=name, docstatus=["<", 2]))
+		orders = unique(r.parent for r in read_rows("Purchase Order Item", "Purchase Order", None, material_request=name, docstatus=["<", 2]))
 		left = [] if flt(doc.per_ordered) >= 99.99 and orders else [name]
 		return [line for line in reader.requests(left) if not line["in_drafts"]] + reader.orders(orders)
-	linked = lambda field: _unique(i.get(field) for i in doc.items)
+	linked = lambda field: unique(i.get(field) for i in doc.items)
 	if doctype == "Request for Quotation":
 		return reader.requests(linked("material_request")) or reader.asks([name])
 	if doctype == "Supplier Quotation":
-		orders = _unique(r.parent for r in _rows("Purchase Order Item", "Purchase Order", None, supplier_quotation=name, docstatus=["<", 2]))
+		orders = unique(r.parent for r in read_rows("Purchase Order Item", "Purchase Order", None, supplier_quotation=name, docstatus=["<", 2]))
 		return (reader.orders(orders) or reader.requests(linked("material_request"))
 		        or reader.asks(linked("request_for_quotation")) or reader.quotes([name]))
 	if doctype == "Purchase Receipt":
@@ -681,27 +562,27 @@ def purchase(doctype: str, name: str):
 @frappe.whitelist()
 def facts(doctype: str, rows: str | list):
 	"""What the person needs beside each item while they fill a form, so they do not have to look it up."""
-	_check_user()
+	check_user(available)
 	rows = frappe.parse_json(rows)[:200]
 	if doctype == "Purchase Receipt":
-		wanted = _unique(r.get("purchase_order_item") for r in rows)
+		wanted = unique(r.get("purchase_order_item") for r in rows)
 		if not wanted:
 			return {}
 		found = frappe.get_all("Purchase Order Item", filters={"name": ["in", wanted]}, fields=["name", "parent", "qty", "received_qty", "uom"], limit=0)
-		readable = {o.name for o in _list("Purchase Order", {"name": ["in", _unique(r.parent for r in found)]}, limit=0)}
+		readable = {o.name for o in read_list("Purchase Order", {"name": ["in", unique(r.parent for r in found)]}, limit=0)}
 		return {r.name: {"ordered": flt(r.qty), "received": flt(r.received_qty), "uom": r.uom} for r in found if r.parent in readable}
-	return _last_prices(_unique(r.get("item_code") for r in rows))
+	return _last_prices(unique(r.get("item_code") for r in rows))
 
 
 def _last_prices(items):
 	if not items:
 		return {}
-	company = _company()
-	orders = _list("Purchase Order", {"docstatus": 1, **({"company": company} if company else {}), "name": ["in", _unique(
+	company = company_of_user()
+	orders = read_list("Purchase Order", {"docstatus": 1, **({"company": company} if company else {}), "name": ["in", unique(
 		frappe.get_all("Purchase Order Item", filters={"item_code": ["in", items], "docstatus": 1}, pluck="parent", order_by="creation desc", limit=500)
 	)]}, ["supplier_name", "supplier", "transaction_date"], order_by="transaction_date desc, creation desc", limit=500)
 	place = {o.name: i for i, o in enumerate(orders)}
-	rows = _rows("Purchase Order Item", "Purchase Order", list(place), ["item_code", "base_rate", "conversion_factor"], item_code=["in", items])
+	rows = read_rows("Purchase Order Item", "Purchase Order", list(place), ["item_code", "base_rate", "conversion_factor"], item_code=["in", items])
 	out = {}
 	for r in sorted(rows, key=lambda r: place[r.parent]):
 		if r.item_code not in out and flt(r.base_rate):
@@ -732,14 +613,14 @@ def ask_prices(source_name: str, target_doc: str | None = None):
 
 
 def _usual_suppliers(items, most=4):
-	items = _unique(items)
-	if not items or not _can("Supplier"):
+	items = unique(items)
+	if not items or not can("Supplier"):
 		return []
 	parents = frappe.get_all("Purchase Order Item", filters={"item_code": ["in", items], "docstatus": 1}, pluck="parent", order_by="creation desc", limit=200)
-	found = [o.supplier for o in _list("Purchase Order", {"name": ["in", _unique(parents)]}, ["supplier"], order_by="transaction_date desc")] if parents else []
+	found = [o.supplier for o in read_list("Purchase Order", {"name": ["in", unique(parents)]}, ["supplier"], order_by="transaction_date desc")] if parents else []
 	found += frappe.get_all("Item Supplier", filters={"parent": ["in", items], "parenttype": "Item"}, pluck="supplier")
-	found = _unique(found)[: most * 3]
-	open_ones = {s.name for s in _list("Supplier", {"name": ["in", found], "disabled": 0})} if found else set()
+	found = unique(found)[: most * 3]
+	open_ones = {s.name for s in read_list("Supplier", {"name": ["in", found], "disabled": 0})} if found else set()
 	return [s for s in found if s in open_ones][:most]
 
 
@@ -747,7 +628,7 @@ def _usual_suppliers(items, most=4):
 def compare(source: str, name: str):
 	"""The answers of the suppliers side by side: one row for each item that is still needed."""
 	doctype, child, link = _question(source)
-	_check_user()
+	check_user(available)
 	doc = frappe.get_doc(doctype, name)
 	doc.check_permission("read")
 	reader = Reader()
@@ -756,12 +637,12 @@ def compare(source: str, name: str):
 		asks = reader._asks([name])
 	quotes = [q for q in answered if q.docstatus == 1 and reader._valid(q)]
 	quotes = {q.name: q for q in quotes}
-	details = {q.name: q for q in _list("Supplier Quotation", {"name": ["in", list(quotes)]}, ["currency", "conversion_rate", "valid_till", "transaction_date"], limit=0)} if quotes else {}
-	answers = _by(_rows("Supplier Quotation Item", "Supplier Quotation", list(quotes),
+	details = {q.name: q for q in read_list("Supplier Quotation", {"name": ["in", list(quotes)]}, ["currency", "conversion_rate", "valid_till", "transaction_date"], limit=0)} if quotes else {}
+	answers = by_key(read_rows("Supplier Quotation Item", "Supplier Quotation", list(quotes),
 	                    ["item_code", "qty", "uom", "conversion_factor", "base_rate", "base_net_rate", "lead_time_days", "expected_delivery_date", link]), link)
 	rows = []
-	drafted = _drafted("material_request_item", [i.name for i in doc.items]) if source == "material_request" else {}
-	of_answer = _drafted("supplier_quotation_item", [a.name for rows_ in answers.values() for a in rows_]) if not drafted else {}
+	drafted = drafted_quantities("Purchase Order Item", "Purchase Order", "material_request_item", [i.name for i in doc.items]) if source == "material_request" else {}
+	of_answer = drafted_quantities("Purchase Order Item", "Purchase Order", "supplier_quotation_item", [a.name for rows_ in answers.values() for a in rows_]) if not drafted else {}
 	for item in doc.items:
 		on_draft = drafted.get(item.name) or sum(of_answer.get(a.name, 0) for a in answers.get(item.name, []))
 		left = flt(item.stock_qty or item.qty) - flt(item.get("ordered_qty")) - on_draft
@@ -825,9 +706,5 @@ def order_choice(picks: str | dict):
 @frappe.whitelist()
 def reports():
 	"""The buying reports this user may open."""
-	_check_user()
-	out = []
-	for name in REPORTS:
-		if frappe.db.exists("Report", {"name": name, "disabled": 0}) and frappe.get_cached_doc("Report", name).is_permitted():
-			out.append(name)
-	return out
+	check_user(available)
+	return permitted_reports(REPORTS)
