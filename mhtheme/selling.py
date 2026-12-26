@@ -117,7 +117,7 @@ class Reader:
 			steps["order"] = step_done(date=o.transaction_date, docs=("Sales Order", [o.name]))
 		steps["delivery"] = self._delivery_step(o, items, notes, stock, asked)
 		steps["invoice"] = self._invoice_step(o, notes, invoices, steps["delivery"]["state"])
-		steps["pay"] = self._pay_step([i for i in invoices if i.docstatus == 1], payments, billed=flt(o.per_billed) >= 99.99)
+		steps["pay"] = self._pay_step([i for i in invoices if i.docstatus == 1], payments)
 		return make_line("sell", STEPS, "Sales Order", o.name, o.customer_name or o.customer, items, steps,
 		                 flt(o.rounded_total) or flt(o.grand_total), o.currency, o.transaction_date, o.customer)
 
@@ -174,10 +174,10 @@ class Reader:
 			step["action"] = act_make("invoice", INVOICE_FROM_DELIVERY, waiting[0].name) if one else act_make("invoice", INVOICE_FROM_ORDER, o.name)
 		return step
 
-	def _pay_step(self, invoices, payments, billed):
+	def _pay_step(self, invoices, payments):
 		owed = sorted((i for i in invoices if flt(i.outstanding_amount) > 0), key=lambda i: str(i.due_date or "9999"))
 		if not owed:
-			return step_done() if billed and invoices else step_later()
+			return step_done() if invoices else step_later()
 		first = owed[0]
 		step = step_now("due", due=first.due_date, today=self.today, docs=("Sales Invoice", [i.name for i in invoices]))
 		step["owed"] = {"amount": sum(flt(i.outstanding_amount) for i in owed), "currency": first.party_account_currency}
@@ -281,7 +281,7 @@ class Reader:
 					steps["invoice"] = step_now("draft", action=self._draft("Sales Invoice", started.name, "finish"))
 				else:
 					steps["invoice"] = step_now("delivered", action=act_make("invoice", INVOICE_FROM_DELIVERY, n.name) if self.may["Sales Invoice"] else None)
-			steps["pay"] = self._pay_step(done, payments, billed=steps["invoice"]["state"] == "done")
+			steps["pay"] = self._pay_step(done, payments)
 			out.append(make_line("sell", STEPS, "Delivery Note", n.name, n.customer_name or n.customer, items.get(n.name, []), steps,
 			                     flt(n.rounded_total) or flt(n.grand_total), n.currency, n.posting_date, n.customer))
 		return out
@@ -299,7 +299,7 @@ class Reader:
 				if i.update_stock:
 					steps["delivery"] = step_done(date=i.posting_date, docs=("Sales Invoice", [i.name]))
 				steps["invoice"] = step_done(date=i.posting_date, docs=("Sales Invoice", [i.name]))
-				steps["pay"] = self._pay_step([i], payments, billed=True)
+				steps["pay"] = self._pay_step([i], payments)
 			out.append(make_line("sell", STEPS, "Sales Invoice", i.name, i.customer_name or i.customer, items.get(i.name, []), steps,
 			                     flt(i.rounded_total) or flt(i.grand_total), i.currency, i.posting_date, i.customer))
 		return out

@@ -35,6 +35,13 @@ export function setup_forms() {
 		this.frm.mh_approve = added;
 		card(this.frm);
 	};
+	// A new form starts in its first field, and the steps above it are not one.
+	const { focus_on_first_input } = frappe.ui.form.Form.prototype;
+	frappe.ui.form.Form.prototype.focus_on_first_input = function (...args) {
+		this.mh_path?.hide();
+		focus_on_first_input.apply(this, args);
+		this.mh_path?.show();
+	};
 	// A field that ERPNext points at must be visible, whatever was folded.
 	const Form = frappe.ui.form.Form;
 	const scroll_to_field = Form.prototype.scroll_to_field;

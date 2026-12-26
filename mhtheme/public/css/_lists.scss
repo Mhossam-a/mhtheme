@@ -23,16 +23,17 @@ html.mh .frappe-list {
 	.list-row-container.mh-looking { box-shadow: inset 3px 0 0 var(--mh-hue); }
 
 	// The name is what people look for, and Frappe 16 gives it as little room as a percentage.
-	@media (min-width: 768px) { .list-row-col.list-subject { min-width: 200px !important; } }
+	@media (min-width: 768px) { .list-row-col.list-subject { min-width: 180px !important; } }
 	// A status, a date or a number that is cut in the middle says nothing. A bar can be short.
 	@media (min-width: 992px) {
 		--list-right-width: 132px;
 		.list-row-col { margin-inline-end: 12px; }
-		.list-row-col[data-fieldname="status_field"] { flex-grow: 1.6; }
+		.list-row-col[data-fieldname="status_field"] { flex-grow: 1.6; min-width: 126px !important; }
 		.list-row-col[data-fieldname="name"] { flex-grow: 1.65; }
-		.list-row-col[data-fieldname="name"] { min-width: 148px; }
-		.list-row-col[data-fieldname$="_date"], .list-row-col[data-fieldname="valid_till"] { min-width: 86px; }
-		.list-row-col[data-fieldname^="per_"] { flex-grow: 0.4; min-width: 48px; }
+		.list-row-col[data-fieldname="name"] { min-width: 150px !important; }
+		.list-row-col[data-fieldname$="_date"], .list-row-col[data-fieldname="valid_till"] { min-width: 88px !important; }
+		.list-row-col[data-fieldname^="per_"] { flex: 0 1 52px !important; }
+		.list-row-col[data-fieldname$="_total"] { flex: 0 1 118px !important; }
 	}
 	// On a phone ERPNext lets a row grow wider than the screen, which cuts the amount and the status.
 	@media (max-width: 767px) {

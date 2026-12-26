@@ -54,8 +54,19 @@ html.mh .form-grid {
 		.indicator::before { display: none; }
 	}
 	// A unit is one short word. The warehouse beside it was cut to its first letter.
-	.grid-static-col[data-fieldname="uom"] { flex: 0 1 74px; }
+	.grid-static-col[data-fieldname="uom"] { flex: 0 0 84px !important; }
+	.grid-static-col[data-fieldname="rate"] { flex: 1 0 112px !important; }
 	.grid-static-col[data-fieldname="warehouse"] { min-width: 96px; }
+	.grid-static-col[data-fieldname="qty"] { min-width: 80px; }
+	// An order has a date on every row as well, so each column gives a little.
+	&:has(.grid-heading-row [data-fieldname="schedule_date"]):has(.grid-heading-row [data-fieldname="warehouse"]) {
+		.grid-static-col[data-fieldname="item_code"] { min-width: 150px; flex-basis: 150px !important; }
+		.grid-static-col[data-fieldname="schedule_date"] { flex: 0 0 90px !important; }
+		.grid-static-col[data-fieldname="qty"] { min-width: 72px; flex: 0 0 72px !important; }
+		.grid-static-col[data-fieldname="uom"] { flex-basis: 58px !important; }
+		.grid-static-col[data-fieldname="rate"] { flex-basis: 94px !important; }
+		.grid-static-col[data-fieldname="amount"] { flex-basis: 106px !important; }
+	}
 	.grid-footer .btn { background: var(--mh-brand-soft); color: var(--mh-brand-ink); }
 }
 html.mh .form-sidebar, html.mh .form-footer { background: transparent; }

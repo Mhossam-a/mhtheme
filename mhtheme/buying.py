@@ -127,7 +127,7 @@ class Reader:
 
 		steps["receipt"] = self._receipt_step(o, items, receipts, draft)
 		steps["bill"] = self._bill_step(o, receipts, bills, draft)
-		steps["pay"] = self._pay_step([b for b in bills if b.docstatus == 1], payments, billed=flt(o.per_billed) >= 99.99)
+		steps["pay"] = self._pay_step([b for b in bills if b.docstatus == 1], payments)
 		return make_line("buy", STEPS, "Purchase Order", o.name, o.supplier_name or o.supplier, items, steps,
 		             flt(o.rounded_total) or flt(o.grand_total), o.currency, o.transaction_date, o.supplier)
 
@@ -174,11 +174,11 @@ class Reader:
 			)
 		return step
 
-	def _pay_step(self, bills, payments, billed):
+	def _pay_step(self, bills, payments):
 		owed = sorted((b for b in bills if flt(b.outstanding_amount) > 0), key=lambda b: str(b.due_date or "9999"))
 		docs = ("Purchase Invoice", [b.name for b in bills])
 		if not owed:
-			return step_done() if billed and bills else step_later()
+			return step_done() if bills else step_later()
 		first = owed[0]
 		step = step_now("due", due=first.due_date, today=self.today, docs=docs)
 		step["owed"] = {"amount": sum(flt(b.outstanding_amount) for b in owed), "currency": first.party_account_currency}
@@ -392,7 +392,7 @@ class Reader:
 						steps["bill"]["action"] = act_open("Purchase Invoice", started.name, "finish")
 					elif self.may["Purchase Invoice"]:
 						steps["bill"]["action"] = act_make("bill", BILL_FROM_RECEIPT, r.name)
-			steps["pay"] = self._pay_step(done, payments, billed=steps["bill"]["state"] == "done")
+			steps["pay"] = self._pay_step(done, payments)
 			out.append(make_line("buy", STEPS, "Purchase Receipt", r.name, r.supplier_name or r.supplier, items.get(r.name, []), steps,
 			                 flt(r.rounded_total) or flt(r.grand_total), r.currency, r.posting_date, r.supplier))
 		return out
@@ -408,7 +408,7 @@ class Reader:
 				steps.update(bill=step_now("draft", action=act_open("Purchase Invoice", b.name)), pay=step_later())
 			else:
 				steps["bill"] = step_done(date=b.posting_date, docs=("Purchase Invoice", [b.name]), text=b.bill_no)
-				steps["pay"] = self._pay_step([b], payments, billed=True)
+				steps["pay"] = self._pay_step([b], payments)
 			out.append(make_line("buy", STEPS, "Purchase Invoice", b.name, b.supplier_name or b.supplier, items.get(b.name, []), steps,
 			                 flt(b.rounded_total) or flt(b.grand_total), b.currency, b.posting_date, b.supplier))
 		return out
