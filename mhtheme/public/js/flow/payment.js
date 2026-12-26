@@ -23,7 +23,7 @@ const base = {
 		if (doc.paid_from_account_currency !== doc.paid_to_account_currency) out.push("paid_amount", "received_amount", "source_exchange_rate", "target_exchange_rate");
 		if (flt(doc.difference_amount)) out.push("difference_amount", "write_off_difference_amount", "deductions");
 		if (flt(doc.unallocated_amount)) out.push("unallocated_amount");
-		if (!doc.references?.length) out.push("get_outstanding_invoices");
+		if (!doc.references?.length) out.push("get_outstanding_invoices", "payment_type", "party_type");
 		return out;
 	},
 	source: ({ doc }, doctypes) => {
@@ -37,6 +37,22 @@ export const money_in = {
 	task: ["party", "posting_date", "mode_of_payment", "paid_amount", "paid_to", "reference_no", "reference_date", "references"],
 	submit: () => __("Confirm the collection"),
 	after: () => __("The amount then comes off what the customer owes."),
+};
+// Money that is not from a customer or to a supplier: between our own accounts, or with an employee.
+export const money_moved = {
+	...base,
+	task: ["payment_type", "party_type", "party", "posting_date", "mode_of_payment", "paid_from", "paid_to", "paid_amount", "received_amount", "reference_no", "reference_date", "references"],
+	rows(frm) {
+		const { doc } = frm;
+		if (doc.payment_type !== "Internal Transfer") return base.rows(frm);
+		return [
+			...(doc.paid_from ? [[__("From", null, "stock"), esc(doc.paid_from)]] : []),
+			...(doc.paid_to ? [[__("To", null, "stock"), esc(doc.paid_to)]] : []),
+		];
+	},
+	shows: (frm) => (frm.doc.payment_type === "Internal Transfer" ? base.shows(frm).filter((f) => !["party_type", "get_outstanding_invoices"].includes(f)) : base.shows(frm)),
+	submit: ({ doc }) => (doc.payment_type === "Internal Transfer" ? __("Confirm the transfer") : __("Confirm the payment")),
+	after: ({ doc }) => (doc.payment_type === "Internal Transfer" ? __("The money then shows in the other account.") : __("The balance of the account changes right away.")),
 };
 export const money_out = {
 	...base,

@@ -6,7 +6,7 @@ import { __ } from "./text";
 import { first_flow, flow_of_doctype, flow_of_key, flow_of_module, start_page } from "./flow/registry";
 
 // Documents people start themselves. The others are made from the one before them.
-const START = ["Material Request", "Purchase Order", "Purchase Receipt", "Supplier", "Item", "Quotation", "Sales Order", "Delivery Note", "Sales Invoice", "Customer", "Stock Entry", "Stock Reconciliation"];
+const START = ["Material Request", "Purchase Order", "Purchase Receipt", "Supplier", "Item", "Quotation", "Sales Order", "Delivery Note", "Sales Invoice", "Customer", "Stock Entry", "Stock Reconciliation", "Payment Entry", "Journal Entry"];
 
 export function patch_shell() {
 	patch_sidebar();
@@ -61,8 +61,8 @@ function patch_sidebar() {
 	const get_route = frappe.ui.sidebar_item.get_route;
 	frappe.ui.sidebar_item.get_route = function (item, edit_mode, shell) {
 		const module = shell || frappe.app?.sidebar?.current_module;
-		const is_home = item.link_type === "Workspace" && item.link_to === module && flow_of_module(module);
-		if (!is_home || edit_mode) return get_route.call(this, item, edit_mode, shell);
+		const is_home = item.link_type === "Workspace" && flow_of_module(module);
+		if (!is_home || item.link_to !== (is_home.workspace || module) || edit_mode) return get_route.call(this, item, edit_mode, shell);
 		return `/desk/${frappe.router.shell_slug(module)}/mh-home/${is_home.key}`;
 	};
 }

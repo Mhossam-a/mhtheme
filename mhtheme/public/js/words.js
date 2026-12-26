@@ -71,6 +71,15 @@ export const items = (n) =>
 		() => __("{0} items", [n], "many")
 	);
 
+export const open_invoices = (n) =>
+	pick(
+		n,
+		() => __("One invoice"),
+		() => __("Two invoices"),
+		() => __("{0} invoices", [n]),
+		() => __("{0} invoices", [n], "many")
+	);
+
 export const orders = (n) =>
 	pick(
 		n,
@@ -108,11 +117,12 @@ export function when(date) {
 }
 
 // Written out in the language of the user, with the digits ERPNext uses everywhere else. The year is
-// there only when it is not this one.
+// there only when the date is not this year and not close.
 export function short_date(date, format = { day: "numeric", month: "short" }) {
 	const [y, m, d] = String(date).slice(0, 10).split("-").map(Number);
 	const lang = (frappe.boot.lang || "en").split("-")[0];
-	const other_year = y !== Number(frappe.datetime.get_today().slice(0, 4));
+	const today = frappe.datetime.get_today();
+	const other_year = y !== Number(today.slice(0, 4)) && Math.abs(frappe.datetime.get_day_diff(String(date).slice(0, 10), today)) > 90;
 	return new Intl.DateTimeFormat(`${lang}-u-nu-latn-ca-gregory`, {
 		...format,
 		...(other_year ? { year: "numeric" } : {}),

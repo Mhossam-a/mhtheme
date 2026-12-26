@@ -4,7 +4,8 @@ export const boot = frappe.boot.mhtheme || { enabled: 0, prefs: {} };
 export const prefs = boot.prefs;
 export const esc = (value) => frappe.utils.escape_html(String(value ?? ""));
 
-export const money = (value, currency) => strip_html(format_currency(value, currency, value % 1 ? null : 0));
+// The minus stays in front of its number in Arabic too.
+export const money = (value, currency) => strip_html(format_currency(value, currency, value % 1 ? null : 0)).replace(/-[\d.,]+/, "\u2066$&\u2069");
 export const number = (value) => format_number(flt(value), null, Math.abs(value % 1) > 0.001 ? 2 : 0);
 
 export function setup_prefs() {

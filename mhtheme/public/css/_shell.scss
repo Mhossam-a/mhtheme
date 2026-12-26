@@ -94,6 +94,9 @@ html.mh .page-head .title-text { font-weight: 600; }
 html.mh #page-mh-home .page-head-content { padding-inline: 28px; }
 
 // ---- workspaces
+// ERPNext measures its charts outside the page, and in Arabic that lets the page slide away to an empty side.
+html.mh[dir="rtl"], html.mh[dir="rtl"] > body { overflow-x: clip; }
+
 html.mh {
 	.widget.dashboard-widget-box, .widget.number-widget-box, .widget.quick-list-widget-box {
 		background: var(--mh-sheet);

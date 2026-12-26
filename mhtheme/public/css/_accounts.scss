@@ -1,0 +1,108 @@
+// ---- is there enough: what there is now, and the weeks ahead
+.mh-money { display: grid; grid-template-columns: minmax(220px, 280px) minmax(0, 1fr); gap: 40px; align-items: start; }
+.mh-have {
+	padding: 18px 20px 14px;
+	border-radius: 14px;
+	background: var(--mh-brand-soft);
+	> span { color: var(--mh-ink-dim); font-size: 13.5px; }
+	strong { display: block; font: 600 29px/1.35 var(--mh-title); overflow-wrap: anywhere; }
+	ul { margin-top: 8px; }
+	li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid var(--mh-brand-line); b { font-weight: 500; white-space: nowrap; } }
+	li button { min-width: 0; padding: 0; border: 0; background: none; color: inherit; text-align: start; overflow-wrap: anywhere; &:hover { text-decoration: underline; text-underline-offset: 4px; } }
+}
+.mh-ahead {
+	table { width: 100%; border-collapse: collapse; table-layout: fixed; min-width: 640px; }
+	h2 { margin-bottom: 2px; }
+	th, td { padding: 9px 6px; vertical-align: bottom; text-align: start; font-weight: 400; }
+	thead th { padding-block: 4px 8px; color: var(--mh-ink-dim); font-size: 13.5px; border-bottom: 1px solid var(--mh-line); }
+	thead td { border-bottom: 1px solid var(--mh-line); }
+	tbody th { color: var(--mh-ink-dim); vertical-align: middle; }
+	tbody td { font-weight: 500; font-size: 15px; }
+	i { display: block; width: var(--size); height: 8px; margin-bottom: 6px; border-radius: 0 4px 4px 0; background: var(--mh-brand); }
+	.is-out i { background: color-mix(in srgb, var(--mh-ink) 46%, var(--mh-sheet)); }
+	.is-uncounted { color: var(--mh-ink-dim); i { background: none; box-shadow: inset 0 0 0 1.5px var(--mh-brand); } }
+	.is-left { th, td { border-top: 1px solid var(--mh-line); font-weight: 600; color: var(--mh-ink); } }
+	.mh-dim { font-weight: 400; }
+}
+
+// ---- who owes whom
+.mh-owed, .mh-drafts {
+	h2 { display: flex; justify-content: space-between; gap: 12px; margin: 0; padding-bottom: 8px; border-bottom: 2px solid var(--mh-ink); b { font-weight: 600; } }
+	> .mh-dim { padding: 14px 0; }
+}
+.mh-owed li {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto auto;
+	align-items: center;
+	gap: 14px;
+	min-height: 60px;
+	padding: 8px 0;
+	border-bottom: 1px solid var(--mh-line);
+	> div > * { display: block; }
+	> b { font-weight: 500; }
+	.mh-dim { font-size: 13.2px; .is-late { display: inline; } }
+	.mh-link { font-size: 13px; text-align: start; }
+	.mh-do { min-width: 62px; margin: 0; }
+}
+.mh-name { max-width: 100%; padding: 0; border: 0; background: none; color: inherit; font-weight: 500; font-size: 15.5px; text-align: start; &:hover { color: var(--mh-brand-ink); text-decoration: underline; text-underline-offset: 4px; } }
+.mh-drafts {
+	margin-top: 44px;
+	max-width: 860px;
+	li button { display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%; padding: 10px 0; border: 0; border-bottom: 1px solid var(--mh-line); background: none; color: inherit; text-align: start; &:hover b:first-child { color: var(--mh-brand-ink); text-decoration: underline; text-underline-offset: 4px; } }
+	b { font-weight: 500; }
+	button > span > * { display: block; }
+	.mh-dim { font-size: 13.2px; }
+}
+
+// ---- what happened, and which invoices
+.mh-kinds {
+	max-width: 760px;
+	button { display: flex; align-items: center; gap: 18px; width: 100%; padding: 16px 8px; border: 0; border-bottom: 1px solid var(--mh-line); background: none; color: inherit; text-align: start; &:hover { background: var(--mh-brand-soft); } }
+	.mh-pic { flex: none; width: 30px; height: 30px; color: var(--mh-brand-ink); }
+	b { display: block; font-weight: 500; font-size: 17px; }
+	span span { color: var(--mh-ink-dim); }
+}
+.mh-settle {
+	label { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; margin: 0; padding: 10px 2px; border-bottom: 1px solid var(--mh-line); font-weight: 400; cursor: pointer; }
+	b { font-weight: 500; }
+	small { display: block; font-size: 13px; color: var(--mh-ink-dim); }
+	.mh-warn { margin: 0 0 8px; }
+	.mh-sum { display: flex; justify-content: space-between; margin: 12px 2px 0; b { font-size: 19px; font-weight: 600; } }
+}
+
+html.mh .mh-form[data-page-route="Journal Entry"] .form-grid {
+	.grid-static-col[data-fieldname="account"] { min-width: 180px; flex: 1 1 180px !important; }
+	.grid-static-col[data-fieldname="party_type"] { flex: 0 0 92px !important; }
+	.grid-static-col[data-fieldname="party"] { flex: 0 1 130px !important; }
+	.grid-static-col[data-fieldname^="debit"], .grid-static-col[data-fieldname^="credit"] { flex: 0 0 118px !important; }
+	.mh-hint { white-space: nowrap; }
+	.grid-static-col[data-fieldname="account"] .mh-hint { text-align: start; }
+}
+
+// An entry without its amounts says nothing, so a phone shows the account and, under it, both sides in full.
+@media (max-width: 767px) {
+	html.mh .mh-form[data-page-route="Journal Entry"] .form-grid {
+		.data-row { display: grid !important; width: 100% !important; min-width: 0 !important; grid-template-columns: 36px minmax(0, 1fr) minmax(0, 1fr) 36px; height: auto; > * { width: auto !important; max-width: none !important; min-width: 0 !important; height: auto; min-height: 0; border: 0; } }
+		.row-index, .grid-static-col[data-fieldname="party_type"], .grid-static-col[data-fieldname="party"] { display: none !important; }
+		.row-check { grid-area: 1 / 1 / 3 / 2; }
+		.grid-static-col[data-fieldname="account"] { grid-area: 1 / 2 / 2 / 4; padding-bottom: 2px !important; }
+		.grid-static-col[data-fieldname^="debit"] { display: block !important; grid-area: 2 / 2 / 3 / 3; }
+		.grid-static-col[data-fieldname^="credit"] { display: block !important; grid-area: 2 / 3 / 3 / 4; }
+		.data-row > .col:last-child { grid-area: 1 / 4 / 3 / 5; }
+		.grid-heading-row, .grid-heading-row .grid-row { height: auto; }
+		.grid-static-col[data-fieldname^="debit"], .grid-static-col[data-fieldname^="credit"] { padding-inline: 4px !important; font-size: 13px; }
+		.static-area { white-space: normal; }
+		.data-row { overflow: hidden; .field-area, .field-area * { min-width: 0 !important; max-width: 100% !important; } .field-area, .field-area .frappe-control, .field-area .form-group, .field-area .control-input { width: 100% !important; margin-inline: 0 !important; } }
+	}
+}
+
+@media (max-width: 1180px) { .mh-money { grid-template-columns: 230px minmax(0, 1fr); gap: 26px; } }
+@media (max-width: 991px) { .mh-money { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) {
+	// Weeks go down the page instead of across it, so nothing has to be dragged sideways.
+	.mh-ahead table { display: grid; grid-template-columns: auto 1fr 1fr 1fr; min-width: 0; thead, tbody, tr { display: grid; grid-template-rows: subgrid; grid-row: 1 / span 7; } }
+	.mh-ahead table thead { grid-column: 1; tr { grid-row: 1 / -1; } }
+	.mh-ahead table tbody { grid-column: 2 / -1; grid-template-columns: subgrid; tr { grid-row: 1 / -1; } }
+	.mh-ahead { th, td { padding: 9px 4px; border: 0 !important; border-bottom: 1px solid var(--mh-line) !important; font-size: 13px !important; min-width: 0; } }
+	.mh-owed li { gap: 10px; .mh-do { min-height: 40px; } }
+}

@@ -7,7 +7,7 @@ export class Home {
 		this.page = page;
 		this.$root = $('<div class="mh-home"></div>').appendTo(page.main);
 		this.views = {};
-		page.add_menu_item(__("ERPNext's own page"), () => frappe.set_route("Workspaces", this.flow.module));
+		page.add_menu_item(__("ERPNext's own page"), () => frappe.set_route("Workspaces", this.flow.workspace || this.flow.module));
 		frappe.router.on("change", () => frappe.get_route()[0] === "mh-home" && this.show());
 	}
 

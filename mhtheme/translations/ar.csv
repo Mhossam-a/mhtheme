@@ -474,3 +474,109 @@ Total,المجموع,Mhtheme stock
 Confirm the receipt,أكّد الإضافة,Mhtheme stock
 Check the quantities and try again.,راجع الكميات ثم حاول مرة أخرى.,Mhtheme
 The goods then wait to be moved in Stock.,تنتظر البضاعة بعدها النقل من شاشة المخازن.,Mhtheme
+A customer paid us,عميل دفع لنا,Mhtheme
+Accounting reports,تقارير الحسابات,Mhtheme
+Accounts,الحسابات,Mhtheme
+"Add your company in Setup, then come back here.",أضف شركتك من الإعدادات، ثم ارجع إلى هنا.,Mhtheme
+"An empty journal entry, for people who know both sides.",قيد يومية فارغ، لمن يعرف طرفي القيد.,Mhtheme
+Balance after it: {0},الرصيد بعدها: {0},Mhtheme
+Balance {0},الرصيد {0},Mhtheme
+"Choose the customer, then the invoices.",اختر العميل، ثم الفواتير.,Mhtheme
+"Choose the supplier, then the invoices.",اختر المورد، ثم الفواتير.,Mhtheme
+Comes in,يدخل,Mhtheme
+Confirm the entry,أكّد القيد,Mhtheme
+Confirm the transfer,أكّد التحويل,Mhtheme
+Continue,متابعة,Mhtheme
+"Counted from the invoices that are recorded, on the days they are due.",محسوبة من الفواتير المسجلة، في مواعيد استحقاقها.,Mhtheme
+"Counted without what customers are late with, because nobody knows when it comes.",بدون حساب ما تأخر عند العملاء، لأن موعد وصوله غير معروف.,Mhtheme
+Credit is short of debit by,الدائن أقل من المدين بـ,Mhtheme
+Customers and suppliers,العملاء والموردون,Mhtheme
+Date,التاريخ,Mhtheme
+Debit is short of credit by,المدين أقل من الدائن بـ,Mhtheme
+Did we make a profit or a loss?,هل ربحنا أم خسرنا؟,Mhtheme
+Did we spend more than planned?,هل صرفنا أكثر من المخطط؟,Mhtheme
+Do our books match the bank?,هل دفاترنا مطابقة للبنك؟,Mhtheme
+Nobody owes us now.,لا أحد عليه شيء لنا الآن.,Mhtheme
+"From the cash box to the bank, or from one bank to another.",من الخزنة إلى البنك، أو من بنك إلى بنك.,Mhtheme
+Goes down,ينقص,Mhtheme
+Goes out,يخرج,Mhtheme
+Goes up,يزيد,Mhtheme
+How the company is doing,وضع الشركة,Mhtheme
+In cash and in the bank,في الخزنة والبنك,Mhtheme
+Invoices and tax,الفواتير والضرائب,Mhtheme
+Journal entry,قيد يومية,Mhtheme
+Later,بعد ذلك,Mhtheme
+Money runs short in the week of {0},الفلوس لا تكفي في أسبوع {0},Mhtheme
+More went out of cash and bank than came in. A receipt or a transfer is probably not recorded.,خرج من الخزنة والبنك أكثر مما دخل. غالبًا هناك مبلغ مقبوض أو تحويل لم يُسجَّل.,Mhtheme
+No company yet,لا توجد شركة بعد,Mhtheme
+Not counted until it is collected,لا يُحسب حتى يتم تحصيله,Mhtheme
+Not finished,لم يكتمل,Mhtheme
+Note,ملاحظة,Mhtheme
+Nothing is left to pay.,لا يوجد شيء مستحق للدفع.,Mhtheme
+Nothing is recorded yet,لا يوجد شيء مسجل بعد,Mhtheme
+One invoice,فاتورة واحدة,Mhtheme
+Paid from,دُفع من,Mhtheme
+Paid on its own,تُدفع وحدها,Mhtheme
+Record money,سجّل حركة مالية,Mhtheme
+"Record what you have in cash and in the bank, and this page starts to answer.",سجّل ما لديك في الخزنة والبنك، وتبدأ هذه الصفحة في الإجابة.,Mhtheme
+"Rent, fuel, fees or anything without a purchase invoice.",إيجار أو وقود أو رسوم، أو أي شيء بدون فاتورة شراء.,Mhtheme
+Something else,شيء آخر,Mhtheme
+The balance of the account changes right away.,يتغير رصيد الحساب فورًا.,Mhtheme
+The balances of these accounts change right away.,تتغير أرصدة هذه الحسابات فورًا.,Mhtheme
+The books,الدفاتر,Mhtheme
+The books show less than no money,رصيد الخزنة والبنك بالسالب,Mhtheme
+The money covers the next four weeks,الفلوس تكفي الأسابيع الأربعة القادمة,Mhtheme
+The money then shows in the other account.,يظهر المبلغ بعدها في الحساب الآخر.,Mhtheme
+The weeks ahead,الأسابيع القادمة,Mhtheme
+They owe us,لنا عند العملاء,Mhtheme
+This week,هذا الأسبوع,Mhtheme
+Two invoices,فاتورتان,Mhtheme
+Undo it with an opposite entry,ألغِ أثره بقيد عكسي,Mhtheme
+We moved money between our accounts,نقلنا مبلغًا بين حساباتنا,Mhtheme
+We owe them,علينا,Mhtheme
+We paid an expense,دفعنا مصروفًا,Mhtheme
+We pay a supplier,ندفع لمورد,Mhtheme
+What did we deliver and not invoice?,ما الذي سلمناه ولم نصدر فاتورته؟,Mhtheme
+What did we receive without an invoice?,ما الذي استلمناه بدون فاتورة؟,Mhtheme
+"What do we own, and what do we owe?",ماذا نملك، وماذا علينا؟,Mhtheme
+"What happened on an account, entry by entry?",ما الذي حدث على حساب، قيدًا بقيد؟,Mhtheme
+What happened?,ما الذي حدث؟,Mhtheme
+What is late to suppliers is more than the money there is,المتأخر للموردين أكثر من الفلوس الموجودة,Mhtheme
+What is left,المتبقي,Mhtheme
+What is left after costs?,ما المتبقي بعد التكاليف؟,Mhtheme
+What is the balance of every account?,ما رصيد كل حساب؟,Mhtheme
+What is the balance of everyone we deal with?,ما رصيد كل من نتعامل معه؟,Mhtheme
+What was it for?,على أي بند؟,Mhtheme
+"Where did the money come from, and where did it go?",من أين جاءت الفلوس، وأين ذهبت؟,Mhtheme
+Which accounts?,من أي حساب إلى أي حساب؟,Mhtheme
+Which expense?,أي مصروف؟,Mhtheme
+Which invoices did {0} pay?,أي فواتير سددها {0}؟,Mhtheme
+Which invoices of {0} do we pay?,أي فواتير ندفعها إلى {0}؟,Mhtheme
+Which project or cost center earns more?,أي مشروع أو مركز تكلفة يربح أكثر؟,Mhtheme
+"Which purchase invoices came in, and with what tax?",ما فواتير الشراء التي وصلت، وبأي ضريبة؟,Mhtheme
+"Which sales invoices went out, and with what tax?",ما فواتير البيع التي صدرت، وبأي ضريبة؟,Mhtheme
+Who paid?,من الذي دفع؟,Mhtheme
+"Whom do we owe, and when is it due?",لمن علينا فلوس، ومتى تستحق؟,Mhtheme
+Whom do we pay?,لمن ندفع؟,Mhtheme
+You do not have permission to record money.,ليست لديك صلاحية تسجيل حركات مالية.,Mhtheme
+You get a draft to review. Nothing is recorded until you confirm it.,ستظهر لك مسودة لتراجعها. لا يُسجَّل شيء قبل أن تؤكدها.,Mhtheme
+{0} bank lines are not matched yet,حركات بنك لم تتم مطابقتها: {0},Mhtheme
+{0} has no open invoices.,لا توجد فواتير مفتوحة لـ {0}.,Mhtheme
+{0} invoices,{0} فواتير,Mhtheme
+{0} more in the reports,في التقارير أيضًا: {0},Mhtheme
+{0} paid and not matched,مدفوع ولم يُربط بفاتورة: {0},Mhtheme
+{0} was paid before and is not matched to an invoice.,دُفع من قبل {0} ولم يُربط بفاتورة.,Mhtheme
+Choose at least one invoice.,اختر فاتورة واحدة على الأقل.,Mhtheme
+Invoices in another currency are paid one at a time.,الفواتير بعملة أخرى تُدفع كل واحدة وحدها.,Mhtheme
+These invoices cannot be paid together. Pay {0} on its own.,لا يمكن دفع هذه الفواتير معًا. ادفع {0} وحدها.,Mhtheme
+Choose a cash or bank account.,اختر حساب خزنة أو بنك.,Mhtheme
+Choose an account of {0}.,اختر حسابًا من حسابات {0}.,Mhtheme
+Record this one as a journal entry.,سجّل هذه الحركة بقيد يومية.,Mhtheme
+Choose two different accounts and an amount.,اختر حسابين مختلفين ومبلغًا.,Mhtheme
+{0} invoices,{0} فاتورة,Mhtheme many
+The money does not cover this week,الفلوس لا تكفي هذا الأسبوع,Mhtheme
+{0} more is needed for the four weeks.,مطلوب {0} إضافية لتغطية الأسابيع الأربعة.,Mhtheme
+There is only one cash or bank account.,يوجد حساب خزنة أو بنك واحد فقط.,Mhtheme
+No cash or bank account yet,لا يوجد حساب خزنة أو بنك بعد,Mhtheme
+"Add one in the chart of accounts, with the type Cash or Bank.",أضف حسابًا في الشجرة المحاسبية، نوعه نقد أو بنك.,Mhtheme
+"Nothing is due, in or out. Invoices show here in the week they are due.",لا يوجد شيء مستحق، لنا أو علينا. تظهر الفواتير هنا في أسبوع استحقاقها.,Mhtheme

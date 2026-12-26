@@ -137,6 +137,7 @@ const missing = (frm, df) => {
 	if (df.reqd !== 1 && df.reqd !== true && !own(frm).needs?.(frm).includes(df.fieldname)) return false;
 	// A new grid starts with one empty row, which is not an item yet.
 	if (df.fieldname === "items") return !frm.doc.items?.some((r) => r.item_code || r.item_name);
+	if (df.fieldname === "accounts" && df.fieldtype === "Table") return !frm.doc.accounts?.some((r) => r.account);
 	if (df.fieldname === "suppliers") return !frm.doc.suppliers?.some((r) => r.supplier);
 	return !value_of(frm, df);
 };
@@ -306,13 +307,15 @@ async function facts(frm) {
 	card(frm);
 }
 
-const hint_all = (frm) => (frm.fields_dict.items?.grid?.grid_rows || []).forEach((row) => hint(frm, row));
+// The rows that get hints. Most documents have items, an entry of the books has accounts.
+const table_of = (frm) => own(frm).table || "items";
+const hint_all = (frm) => (frm.fields_dict[table_of(frm)]?.grid?.grid_rows || []).forEach((row) => hint(frm, row));
 
 function hint(frm, row) {
 	const doc = row.doc;
-	if (doc?.parentfield !== "items") return;
+	if (!doc || !flow_of_form(frm) || doc.parentfield !== table_of(frm)) return;
 	row.row?.find(".mh-hint").remove();
-	if (!frm.mh_facts || !flow_of_form(frm) || !own(frm).facts || frm.doc.docstatus !== 0) return;
+	if (!frm.mh_facts || !own(frm).facts || frm.doc.docstatus !== 0) return;
 	for (const { field, text, title = "", late } of own(frm).facts.hints(frm, doc)) {
 		row.row
 			?.find(`.grid-static-col[data-fieldname="${field}"]`)
