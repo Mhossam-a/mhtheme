@@ -166,7 +166,9 @@ function needed(frm, field) {
 }
 
 function fold(frm) {
-	const $pane = $(frm.layout.wrapper).find(".tab-pane").first();
+	// The task is on the first tab, except on forms that put an overview before it.
+	const { tab } = own(frm);
+	const $pane = tab ? frm.fields_dict[tab].$wrapper.closest(".tab-pane") : $(frm.layout.wrapper).find(".tab-pane").first();
 	const $scope = $pane.length ? $pane : $(frm.layout.wrapper).find(".form-page");
 	$scope.find(".mh-folded").removeClass("mh-folded");
 	const all = prefs.all_fields.includes(frm.doctype);
@@ -204,7 +206,9 @@ function main_button(frm) {
 	const { current_status } = frm.toolbar;
 	// A request is answered with yes or no, and its answer confirms it.
 	if (own(frm).answered && !frm.is_new() && !frm.is_dirty()) return "";
-	const save = own(frm).answered && frm.is_new() ? __("Send the request") : __("Save draft");
+	// What is never confirmed needs no button while there is nothing to save.
+	if (!frm.meta.is_submittable && !frm.is_new() && !frm.is_dirty()) return "";
+	const save = own(frm).answered && frm.is_new() ? __("Send the request") : frm.meta.is_submittable ? __("Save draft") : __("Save");
 	const label = current_status === "Submit" ? own(frm).submit(frm) : current_status === "Save" ? save : null;
 	return label ? `<button type="button" class="btn btn-primary" data-main>${label}</button>` : "";
 }
@@ -246,7 +250,7 @@ function card(frm) {
 		if (!button && frm.mh_approve) foot += `<p>${__("This needs an approval. Choose it from Actions at the top.")}</p>`;
 		const status = !button && own(frm).status?.(frm);
 		if (status) foot += `<p>${status}</p>`;
-		foot += button + (!gaps.length && !frm.is_dirty() && button ? `<p>${own(frm).after(frm)}</p>` : "");
+		foot += button + (!gaps.length && !frm.is_dirty() && button && own(frm).after ? `<p>${own(frm).after(frm)}</p>` : "");
 	} else if (doc.docstatus === 1 && frm.mh_line) {
 		const step = next_step(frm);
 		const words = step && verb(step);

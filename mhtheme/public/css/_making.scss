@@ -1,0 +1,44 @@
+// ---- what is missing, and what customers wait for
+.mh-under {
+	margin-top: 48px;
+	&:empty { display: none; }
+	h2 { align-items: center; > .mh-do { margin: 0; margin-inline-start: auto; font-family: inherit; } }
+	li > .mh-do { align-self: center; grid-row: 1 / span 2; grid-column: 2; }
+}
+.mh-under .mh-note > span:first-child::before { content: none; }
+.mh-lack { display: flex; align-items: center; gap: 12px; grid-row: 1 / span 2; grid-column: 2; align-self: center; font-weight: 500; white-space: nowrap; &.is-coming { font-weight: 400; color: var(--mh-ink-dim); } .mh-do { margin: 0; } }
+
+// ---- the workshop
+.mh-places {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+	gap: 34px 36px;
+	align-items: start;
+	h2 { margin: 0; padding-bottom: 8px; border-bottom: 2px solid var(--mh-ink); }
+	h3 { margin: 18px 0 0; font: 500 14px/1.5 inherit; font-size: 14px; color: var(--mh-ink-dim); }
+}
+.mh-job {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 0 14px;
+	padding: 13px 0 15px;
+	border-bottom: 1px solid var(--mh-line);
+	.mh-who { padding: 0; b { font-size: 17px; } span { white-space: normal; font-size: 14px; } }
+	time { font: 600 22px/1.4 var(--mh-title); font-variant-numeric: tabular-nums; direction: ltr; color: var(--mh-ink-dim); }
+	> p { grid-column: 1 / -1; margin-top: 2px; font-size: 13.5px; color: var(--mh-ink-dim); }
+	> div { grid-column: 1 / -1; display: flex; gap: 8px; margin-top: 11px; .btn.btn { flex: 1; min-height: 46px; font-size: 15.5px; } }
+	&.is-running {
+		margin-top: 12px;
+		padding: 14px 16px 16px;
+		border: 0;
+		border-radius: 14px;
+		background: var(--mh-brand);
+		color: var(--mh-on-brand);
+		.mh-who span, > p, time { color: inherit; }
+		.mh-who:hover b { color: inherit; }
+		.btn.btn { border: 0; }
+		.btn-primary { background: var(--mh-sheet); color: var(--mh-brand-ink); }
+		.btn-default { background: color-mix(in srgb, var(--mh-on-brand) 16%, transparent); color: inherit; }
+	}
+	&.is-waits .mh-who b { font-weight: 400; }
+}

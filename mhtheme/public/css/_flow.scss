@@ -127,6 +127,9 @@
 	&:nth-last-child(1 of .mh-step)::after { display: none; }
 	&.is-done::before, &.is-done::after, &.is-skip::before, &.is-skip::after, &.is-now::before { background: var(--mh-ink); }
 
+	// A step that is left out, but not reached yet, is not behind us.
+	&.is-now ~ .mh-step.is-skip { &::before, &::after { background: var(--mh-line); } i { background: var(--mh-line-strong); } }
+
 	i {
 		position: relative;
 		z-index: 1;

@@ -1,0 +1,107 @@
+// ---- bars on a line of time
+.mh-time { max-width: 1320px; }
+.mh-time-row {
+	display: grid;
+	grid-template-columns: minmax(200px, 300px) minmax(0, 1fr) 128px;
+	align-items: center;
+	gap: 0 20px;
+	min-height: 64px;
+	overflow: clip;
+	border-bottom: 1px solid var(--mh-line);
+	> div { min-width: 0; }
+	&:not(.mh-time-head):hover { background: color-mix(in srgb, var(--mh-ink) 2.5%, transparent); }
+	> div:last-child { font-size: 13.2px; color: var(--mh-ink-dim); line-height: 1.5; b { display: block; font-weight: 500; color: var(--mh-ink); } i { font-style: normal; } }
+	&.is-group { min-height: 46px; .mh-who b { font-weight: 600; } }
+	.mh-who { min-width: 0; max-width: 100%; padding: 6px 0; span { white-space: normal; } i { font-style: normal; } }
+	&.is-under .mh-task { padding-inline-start: 20px; }
+}
+.mh-time-head { min-height: 34px; border-bottom: 2px solid var(--mh-ink); }
+.mh-track {
+	position: relative;
+	height: 26px;
+	> * { position: absolute; }
+	.mh-time-head & { height: 100%; min-height: 34px; > * { bottom: 5px; font-size: 12.8px; font-weight: 400; color: var(--mh-ink-dim); white-space: nowrap; } > strong { padding: 1px 8px; border-radius: 7px; background: var(--mh-brand); color: var(--mh-on-brand); transform: translateX(-50%); } }
+	> b { top: 5px; height: 16px; border-radius: 5px; background: color-mix(in srgb, var(--mh-brand) 20%, var(--mh-sheet)); overflow: hidden; > i { display: block; height: 100%; background: var(--mh-brand); } }
+	> b.is-group { top: 10px; height: 5px; border-radius: 2px; background: color-mix(in srgb, var(--mh-ink) 22%, var(--mh-sheet)); > i { background: var(--mh-ink); } }
+	> b.is-done { background: color-mix(in srgb, var(--mh-ink) 45%, var(--mh-sheet)); > i { background: none; } }
+	> s { top: 12px; height: 3px; border-radius: 2px; background: var(--mh-late); }
+	> u { top: 6px; width: 14px; height: 14px; border-radius: 3px; background: var(--mh-brand); rotate: 45deg; }
+	> em { top: -60px; bottom: -60px; width: 0; border-inline-start: 1.5px solid var(--mh-brand); opacity: 0.55; }
+	> .mh-no-date { inset-inline-start: 0; top: 3px; font-size: 13.2px; color: var(--mh-ink-dim); }
+}
+
+// ---- a task and its circle
+.mh-tick {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	border: 2px solid var(--mh-line-strong);
+	border-radius: 50%;
+	background: var(--mh-sheet);
+	color: transparent;
+	.mh-pic { width: 12px; height: 12px; }
+	&:not(:disabled):not(.is-done):hover { border-color: var(--mh-brand); color: var(--mh-brand); }
+	&.is-done { border-color: var(--mh-brand); background: var(--mh-brand); color: var(--mh-on-brand); }
+	&:disabled:not(.is-done) { opacity: 0.5; }
+}
+.mh-task { display: flex; align-items: center; gap: 12px; .mh-who { min-width: 0; } }
+.mh-lanes.mh-tasks li { display: flex; align-items: flex-start; gap: 12px; .mh-tick { margin-top: 1px; } .mh-who { flex: 1; min-width: 0; span { white-space: normal; } } }
+.mh-add {
+	display: flex;
+	gap: 8px;
+	max-width: 560px;
+	margin-top: 16px;
+	input { flex: 1; min-width: 0; height: 40px; padding: 0 12px; border: 1px solid var(--mh-line-strong); border-radius: 9px; background: var(--mh-sheet); color: var(--mh-ink); &::placeholder { color: var(--mh-ink-dim); } &:focus { outline: 0; border-color: var(--mh-brand); box-shadow: 0 0 0 1px var(--mh-brand); } }
+}
+.mh-over { display: flex; align-items: center; gap: 18px; margin: 0 0 26px; padding: 14px 18px; border-radius: 12px; background: color-mix(in srgb, var(--mh-brand) 9%, var(--mh-sheet)); p { margin: 0; font-weight: 500; } }
+.mh-facts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px 56px;
+	margin: 0 0 28px;
+	dt { font-weight: 400; color: var(--mh-ink-dim); font-size: 13.5px; }
+	dd { margin: 0; font: 600 22px/1.4 var(--mh-title); b { font-weight: 600; } }
+	small { font-size: 13.2px; color: var(--mh-ink-dim); }
+}
+
+// ---- a week of hours
+.mh-week {
+	width: 100%;
+	max-width: 1180px;
+	border-collapse: collapse;
+	th, td { padding: 7px 5px; border-bottom: 1px solid var(--mh-line); text-align: center; font-weight: 400; vertical-align: middle; }
+	th:first-child { min-width: 190px; padding-inline-start: 0; text-align: start; b { display: block; font-weight: 500; font-size: 15px; } span { font-size: 13.2px; color: var(--mh-ink-dim); } }
+	thead th { border-bottom: 2px solid var(--mh-ink); color: var(--mh-ink-dim); vertical-align: bottom; small, b { display: block; } small { font-size: 12.8px; } b { font-weight: 500; font-size: 15px; color: var(--mh-ink); } }
+	.is-today { background: color-mix(in srgb, var(--mh-brand) 7%, transparent); }
+	td > span { display: block; font-size: 13.2px; color: var(--mh-ink-dim); }
+	input { width: 62px; height: 40px; border: 1px solid var(--mh-line-strong); border-radius: 9px; background: var(--mh-sheet); color: var(--mh-ink); font-size: 16px; font-weight: 500; text-align: center; &:focus { outline: 0; border-color: var(--mh-brand); box-shadow: 0 0 0 1px var(--mh-brand); } &.is-wrong { border-color: var(--mh-late); box-shadow: 0 0 0 1px var(--mh-late); } }
+	.mh-total, tfoot td, tfoot th { font-weight: 600; }
+	tfoot td, tfoot th { border-bottom: 0; height: 44px; }
+}
+.mh-week-add { margin-top: 14px !important; }
+.mh-choices button { b { font-weight: 500; } .mh-dim { margin-inline-start: 10px; font-size: 13.2px; } }
+.mh-choices > p { margin: 14px 0 4px; &:first-child { margin-top: 0; } }
+
+@media (max-width: 860px) {
+	.mh-time-row { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; padding: 10px 0 12px; > .mh-track { grid-column: 1 / -1; grid-row: 2; } > div:last-child { text-align: end; } &.is-group { padding-bottom: 6px; } }
+	.mh-track > .mh-no-date { padding-inline-end: 6px; background: var(--mh-sheet); z-index: 1; }
+	.mh-turn { flex-wrap: wrap; .btn { white-space: nowrap; } }
+	.mh-time-head { padding: 0; > div:not(.mh-track) { display: none; } > .mh-track { grid-row: 1; } }
+	.mh-track > em { top: 0; bottom: 0; }
+	.mh-tick { width: 30px; height: 30px; }
+	.mh-facts { gap: 12px 34px; dd { font-size: 19px; } }
+	// Each kind of work, and its days under it.
+	.mh-week {
+		&, tbody, tfoot { display: block; }
+		thead { display: none; }
+		tr { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)) auto; gap: 4px; padding: 12px 0; border-bottom: 1px solid var(--mh-line); }
+		th, td { display: block; padding: 0 !important; border: 0; min-width: 0 !important; }
+		th:first-child { grid-column: 1 / -1; margin-bottom: 4px; }
+		td[data-label]::before { content: attr(data-label); display: block; font-size: 11.5px; line-height: 1.3; min-height: 30px; color: var(--mh-ink-dim); }
+		td.mh-total { align-self: end; min-width: 34px !important; line-height: 42px; }
+		input { width: 100%; height: 42px; padding: 0; }
+	}
+}

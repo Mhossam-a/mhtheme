@@ -1,7 +1,7 @@
 // One piece of work drawn as its steps. The pages, the forms and the quick look all use it.
 import { esc, money, number } from "../core";
 import { picture } from "../icons";
-import { days_to, late_by, short_date, when } from "../words";
+import { days_to, late_by, missing_materials, short_date, when } from "../words";
 import { __ } from "../text";
 import { act } from "./actions";
 import { flow_of_doctype, flow_of_key } from "./registry";
@@ -29,6 +29,10 @@ const VERBS = {
 	repay: () => [__("Pay"), __("Pay the employee")],
 	slips: () => [__("Make the slips"), __("Make the salary slips")],
 	confirm: () => [__("Confirm"), __("Confirm the salary slips")],
+	start_making: () => [__("Start"), __("Move the materials to the workshop")],
+	jobs: () => [__("Jobs"), __("Open the jobs in the workshop")],
+	finish_made: () => [__("Add output"), __("Record what was made")],
+	look_order: () => [__("Look"), __("Open the work order")],
 	payout: () => [__("Pay"), __("Pay the salaries")],
 };
 export function verb(step) {
@@ -50,6 +54,7 @@ const TEXTS = {
 	delivered: () => __("Delivered"),
 	way: () => __("On the way"),
 	failed: () => __("Stopped by an error"),
+	with_jobs: () => __("With each job"),
 	working: () => __("Being made now"),
 };
 const SHELF = { all: () => __("In stock"), some: () => __("Partly in stock"), none: () => __("Not in stock"), asked: () => __("Goods requested") };
@@ -57,22 +62,22 @@ const SHELF = { all: () => __("In stock"), some: () => __("Partly in stock"), no
 export function note(line, key) {
 	const step = line.steps[key];
 	const { state, text, late } = step;
-	if (state === "skip") return __("Direct");
+	if (state === "skip") return text in TEXTS ? TEXTS[text]() : __("Direct");
 	if (state === "done" && step.refused) return __("Refused");
 	if (state === "done") return text ? esc(text) : step.date ? short_date(step.date) : "";
 	if (state === "later") return "";
-	const shelf = step.stock ? SHELF[step.stock]() : "";
-	const first = late ? `<b class="is-late">${late_by(late)}</b>` : step.part ? progress(line, step.part) : "";
+	const shelf = step.lacks ? missing_materials(step.lacks) : step.stock ? SHELF[step.stock]() : esc(step.at || "");
+	const first = late ? `<b class="is-late">${late_by(late)}</b>` : step.part ? progress(line, step.part, key) : "";
 	if (first) return shelf ? `${first}<span>${shelf}</span>` : first;
 	if (step.due && text === "answer") return days_to(step.due) === 0 ? __("Ends today") : __("Valid until {0}", [short_date(step.due)]);
-	if (text in TEXTS) return TEXTS[text]();
+	if (text in TEXTS) return shelf ? `${TEXTS[text]()}<span>${shelf}</span>` : TEXTS[text]();
 	if (!step.due) return shelf;
 	const date = key === "quote" ? __("Needed {0}", [short_date(step.due)]) : when(step.due);
 	return shelf ? `${date}<span>${shelf}</span>` : date;
 }
 
-export const progress = (line, part) =>
-	part.of ? flow_of_line(line).part(number(part.done), number(part.of)) : flow_of_line(line).percent(part.percent);
+export const progress = (line, part, key) =>
+	part.of ? flow_of_line(line).part(number(part.done), number(part.of), key) : flow_of_line(line).percent(part.percent);
 
 export const amount = (line) => (line.amount ? money(line.amount, line.currency) : "");
 
@@ -80,7 +85,7 @@ function step_html(line, key, named) {
 	const step = line.steps[key];
 	const words = verb(step);
 	// It can still be delivered from another place, but it is not what we suggest.
-	const no_goods = step.action?.kind === "deliver" && ["asked", "none"].includes(step.stock);
+	const no_goods = (step.action?.kind === "deliver" && ["asked", "none"].includes(step.stock)) || (step.action?.kind === "start_making" && step.lacks);
 	const name = flow_of_line(line).step_name(key);
 	const head = named ? `<em>${name}</em>` : "";
 	const foot = `<span class="mh-note">${note(line, key)}</span>`;

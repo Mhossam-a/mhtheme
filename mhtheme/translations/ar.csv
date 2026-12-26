@@ -799,3 +799,235 @@ For the next payroll,للرواتب القادمة,Mhtheme
 Leave of your team,إجازات فريقك,Mhtheme
 Your leave,إجازاتك,Mhtheme
 Send the request,أرسل الطلب,Mhtheme
+1 material missing,مادة واحدة ناقصة,Mhtheme
+Two materials missing,مادتان ناقصتان,Mhtheme
+{0} materials missing,{0} مواد ناقصة,Mhtheme
+{0} materials missing,{0} مادة ناقصة,Mhtheme many
+Add output,سجّل الناتج,Mhtheme
+After the work,بعد العمل,Mhtheme
+Before the work,قبل العمل,Mhtheme
+Confirm the bill of materials,أكّد قائمة المواد,Mhtheme
+Confirm the job,أكّد العملية,Mhtheme
+Confirm the work order,أكّد أمر العمل,Mhtheme
+Cost of one,تكلفة الواحدة,Mhtheme
+Cost of the materials,تكلفة المواد,Mhtheme
+Cost of the work,تكلفة العمل,Mhtheme
+Did we use more than planned?,هل استهلكنا أكثر من المخطط؟,Mhtheme
+Done,انتهت,Mhtheme
+"Done, not confirmed yet",انتهت ولم تؤكَّد بعد,Mhtheme
+"Each place, what is done there now, and what comes next.",كل محطة، وما يجري فيها الآن، وما يأتي بعده.,Mhtheme
+End the job,أنهِ العملية,Mhtheme
+Find a name,ابحث عن اسم,Mhtheme
+"Find a product, a customer or a number",ابحث عن منتج أو عميل أو رقم,Mhtheme
+"First say what your product is made of. That is its bill of materials, and work orders are made from it.",حدّد أولًا مما يتكوّن منتجك. هذه هي قائمة مواده، ومنها تُنشأ أوامر العمل.,Mhtheme
+For,لإنتاج,Mhtheme
+For stock,للمخزن,Mhtheme
+For {0},لأمر {0},Mhtheme
+For {0} of {1},تكفي {0} من {1},Mhtheme
+For {0} work orders,لعدد {0} من أوامر العمل,Mhtheme
+Go on,تابع,Mhtheme
+Good,السليم,Mhtheme
+How does production change over time?,كيف يتغيّر الإنتاج مع الوقت؟,Mhtheme
+How far is each work order?,أين وصل كل أمر عمل؟,Mhtheme
+How long should each operation take?,كم يجب أن تستغرق كل عملية؟,Mhtheme
+How many can we make from what is in stock?,كم يمكننا أن نصنع مما في المخزن؟,Mhtheme
+How many were made?,كم صُنع؟,Mhtheme
+How much was spoiled?,كم تلف؟,Mhtheme
+In the workshop,في الورشة,Mhtheme
+Its jobs then show in the workshop.,بعدها تظهر عملياته في الورشة.,Mhtheme
+Job,العملية,Mhtheme
+Jobs,العمليات,Mhtheme
+Jobs come from work orders whose bill of materials has operations.,تأتي العمليات من أوامر العمل التي تحتوي قائمة موادها على عمليات.,Mhtheme
+Jobs of {0}.,عمليات {0}.,Mhtheme
+Made so far,صُنع حتى الآن,Mhtheme
+Make a work order,أنشئ أمر عمل,Mhtheme
+"Make a work order for what you need, and it shows here until it is finished.",أنشئ أمر عمل لما تحتاجه، وسيبقى ظاهرًا هنا حتى ينتهي.,Mhtheme
+Make {0},اصنع {0},Mhtheme
+Materials,المواد,Mhtheme
+Materials for how many?,مواد لكم قطعة؟,Mhtheme
+Materials that are missing,مواد ناقصة,Mhtheme
+Move the materials to the workshop,انقل المواد إلى الورشة,Mhtheme
+Needed by,مطلوب قبل,Mhtheme
+New bill of materials,قائمة مواد جديدة,Mhtheme
+New work order,أمر عمل جديد,Mhtheme
+No job can start yet,لا يمكن بدء أي عملية بعد,Mhtheme
+No job is running,لا توجد عملية جارية,Mhtheme
+No open work orders,لا توجد أوامر عمل مفتوحة,Mhtheme
+No product yet,بلا منتج بعد,Mhtheme
+No work order matches.,لا يوجد أمر عمل مطابق.,Mhtheme
+Nothing is being made,لا شيء قيد التصنيع,Mhtheme
+One job is running,عملية واحدة جارية,Mhtheme
+Two jobs are running,عمليتان جاريتان,Mhtheme
+{0} jobs are running,{0} عمليات جارية,Mhtheme
+{0} jobs are running,{0} عملية جارية,Mhtheme many
+One work order can start now,أمر عمل واحد يمكن أن يبدأ الآن,Mhtheme
+Two work orders can start now,أمرا عمل يمكن أن يبدآ الآن,Mhtheme
+{0} work orders can start now,{0} أوامر عمل يمكن أن تبدأ الآن,Mhtheme
+{0} work orders can start now,{0} أمر عمل يمكن أن يبدأ الآن,Mhtheme many
+One work order is late,أمر عمل واحد متأخر,Mhtheme
+Two work orders are late,أمرا عمل متأخران,Mhtheme
+{0} work orders are late,{0} أوامر عمل متأخرة,Mhtheme
+{0} work orders are late,{0} أمر عمل متأخر,Mhtheme many
+Only for a draft,لمسودة فقط,Mhtheme
+Open it in the workshop,افتحها في الورشة,Mhtheme
+Open the job,افتح العملية,Mhtheme
+Open the jobs in the workshop,افتح العمليات في الورشة,Mhtheme
+Open the work order,افتح أمر العمل,Mhtheme
+Operations,العمليات,Mhtheme
+"Ordered by customers, not being made",طلبها العملاء ولا تُصنع بعد,Mhtheme
+Output,الناتج,Mhtheme
+Pause,إيقاف مؤقت,Mhtheme
+Paused,متوقفة مؤقتًا,Mhtheme
+Place,المحطة,Mhtheme
+Prepare the move,جهّز النقل,Mhtheme
+Prepare the record,جهّز التسجيل,Mhtheme
+Product,المنتج,Mhtheme
+Production,الإنتاج,Mhtheme
+Production is on time,الإنتاج في موعده,Mhtheme
+Production reports,تقارير الإنتاج,Mhtheme
+Quantity it makes,الكمية الناتجة,Mhtheme
+Record what was made,سجّل ما صُنع,Mhtheme
+Request it,اطلبها,Mhtheme
+Request them all,اطلبها كلها,Mhtheme
+Requested or on the way,مطلوبة أو في الطريق,Mhtheme
+Show all jobs,اعرض كل العمليات,Mhtheme
+Spoiled,التالف,Mhtheme
+Start,ابدأ,Mhtheme
+Starts,يبدأ,Mhtheme
+Steps of this work order,خطوات أمر العمل,Mhtheme
+The next job of the order can then start.,بعدها يمكن أن تبدأ العملية التالية.,Mhtheme
+The other {0} stay on this job.,الباقي ({0}) يظل على هذه العملية.,Mhtheme
+Then the materials can move to the workshop.,بعدها يمكن نقل المواد إلى الورشة.,Mhtheme
+There are no open jobs,لا توجد عمليات مفتوحة,Mhtheme
+This job is for {0} only.,هذه العملية لعدد {0} فقط.,Mhtheme
+This work order is finished.,انتهى أمر العمل هذا.,Mhtheme
+Time,الوقت,Mhtheme
+Up to {0},حتى {0},Mhtheme
+Waits for its materials,تنتظر موادها,Mhtheme
+Waits for: {0},تنتظر: {0},Mhtheme
+"What does each open order need, and is it there?",ماذا يحتاج كل أمر مفتوح، وهل هو متوفر؟,Mhtheme
+"What is a product made of, down to the last part?",مما يتكوّن المنتج، حتى أصغر جزء؟,Mhtheme
+"What passed the inspection, and what did not?",ما الذي اجتاز الفحص وما الذي لم يجتزه؟,Mhtheme
+What was done at each place?,ماذا أُنجز في كل محطة؟,Mhtheme
+"Where each work order is, and what holds it.",أين وصل كل أمر عمل، وما الذي يعطّله.,Mhtheme
+"Which machines stopped, and why?",أي الآلات توقفت، ولماذا؟,Mhtheme
+Which materials were used?,ما المواد التي استُخدمت؟,Mhtheme
+Which work orders have their materials?,أي أوامر العمل موادها متوفرة؟,Mhtheme
+Who does this job?,من ينفّذ هذه العملية؟,Mhtheme
+With each job,مع كل عملية,Mhtheme
+Work order,أمر العمل,Mhtheme
+"Work orders can use it then. To change it later, ERPNext makes a new version.",بعدها يمكن استخدامها في أوامر العمل. ولتغييرها لاحقًا ينشئ ERPNext نسخة جديدة.,Mhtheme
+Work orders show here from the start until the last piece is made.,تظهر أوامر العمل هنا من بدايتها حتى صنع آخر قطعة.,Mhtheme
+Workshop,الورشة,Mhtheme
+{0} being made,{0} قيد التصنيع,Mhtheme
+{0} minutes,{0} دقيقة,Mhtheme
+{0} of {1} done,انتهى {0} من {1},Mhtheme
+{0} of {1} jobs,{0} من {1} عمليات,Mhtheme
+{0} of {1} made,صُنع {0} من {1},Mhtheme
+{0} on the way,{0} في الطريق,Mhtheme
+{0} sales orders,{0} من أوامر البيع,Mhtheme
+One project is late,مشروع واحد متأخر,Mhtheme
+Two projects are late,مشروعان متأخران,Mhtheme
+{0} projects are late,{0} مشاريع متأخرة,Mhtheme
+{0} projects are late,{0} مشروعًا متأخرًا,Mhtheme many
+One task is late,مهمة واحدة متأخرة,Mhtheme
+Two tasks are late,مهمتان متأخرتان,Mhtheme
+{0} tasks are late,{0} مهام متأخرة,Mhtheme
+{0} tasks are late,{0} مهمة متأخرة,Mhtheme many
+You have one task,لديك مهمة واحدة,Mhtheme
+You have two tasks,لديك مهمتان,Mhtheme
+{0} tasks are yours,لديك {0} مهام,Mhtheme
+{0} tasks are yours,لديك {0} مهمة,Mhtheme many
+A day has 24 hours only.,اليوم 24 ساعة فقط.,Mhtheme
+"A project is a goal with an end date, and the tasks that lead to it.",المشروع هدف له موعد نهاية، ومهام توصل إليه.,Mhtheme
+Add,إضافة,Mhtheme
+Add work,إضافة عمل,Mhtheme
+After this the hours cannot be changed here. Confirm them?,بعد التأكيد لا يمكن تغيير الساعات من هنا. هل تؤكدها؟,Mhtheme
+After: {0},بعد: {0},Mhtheme
+Choose a project or a kind of work. Next week it is already here.,اختر مشروعًا أو نوع عمل. ستجده جاهزًا هنا في الأسبوع القادم.,Mhtheme
+"Choose one of your tasks, or anything else you did. Next week it is already here.",اختر إحدى مهامك أو أي عمل آخر قمت به. ستجده جاهزًا هنا في الأسبوع القادم.,Mhtheme
+Confirm the hours,تأكيد الساعات,Mhtheme
+Confirm the week,تأكيد الأسبوع,Mhtheme
+Confirmed: {0},مؤكد: {0},Mhtheme
+Cost,التكلفة,Mhtheme
+Dates and settings,المواعيد والإعدادات,Mhtheme
+Done: {0},تم: {0},Mhtheme
+End,النهاية,Mhtheme
+Ends {0},ينتهي {0},Mhtheme
+Finished,انتهى,Mhtheme
+Given to nobody,بلا مسؤول,Mhtheme
+Hours and money,الساعات والمال,Mhtheme
+Hours planned,الساعات المخططة,Mhtheme
+Hours worked,الساعات الفعلية,Mhtheme
+"How far is each project, and how many tasks are late?",إلى أين وصل كل مشروع، وكم مهمة متأخرة؟,Mhtheme
+How much of each one's time is on projects?,كم من وقت كل موظف يذهب إلى المشاريع؟,Mhtheme
+Invoiced,المفوتر,Mhtheme
+Kind of work,نوع العمل,Mhtheme
+Late tasks of others,مهام متأخرة عند غيرك,Mhtheme
+Mark as done,إنهاء المهمة,Mhtheme
+My hours,ساعاتي,Mhtheme
+Name the project and its end date. The tasks can come later.,اكتب اسم المشروع وموعد نهايته. المهام يمكن إضافتها لاحقًا.,Mhtheme
+New project,مشروع جديد,Mhtheme
+New task,مهمة جديدة,Mhtheme
+No dates yet,بلا مواعيد بعد,Mhtheme
+No end date,بلا موعد نهاية,Mhtheme
+No open projects,لا توجد مشاريع مفتوحة,Mhtheme
+No tasks yet,لا مهام بعد,Mhtheme
+No tasks yet. Write the first step.,لا مهام بعد. اكتب الخطوة الأولى.,Mhtheme
+Not saved yet,لم يُحفظ بعد,Mhtheme
+Nothing is written yet.,لم تُكتب ساعات بعد.,Mhtheme
+On another timesheet,في سجل ساعات آخر,Mhtheme
+Open it again,إعادة فتح المهمة,Mhtheme
+Open the plan,فتح الخطة,Mhtheme
+Open the timesheet,فتح سجل الساعات,Mhtheme
+Or something else,أو عمل آخر,Mhtheme
+Other work,عمل آخر,Mhtheme
+Project,المشروع,Mhtheme
+Project reports,تقارير المشاريع,Mhtheme
+Projects,المشاريع,Mhtheme
+Projects are on time,المشاريع في موعدها,Mhtheme
+Save,حفظ,Mhtheme
+Saved. Confirm it when the week is over.,تم الحفظ. أكّده عند نهاية الأسبوع.,Mhtheme
+Saved. Whoever is in charge confirms it.,تم الحفظ. المسؤول هو من يؤكده.,Mhtheme
+Task,المهمة,Mhtheme
+Tasks that are given to you show here.,المهام المسندة إليك تظهر هنا.,Mhtheme
+The customer pays,على حساب العميل,Mhtheme
+The customer pays for,على حساب العميل,Mhtheme
+The customer pays for these hours,هذه الساعات على حساب العميل,Mhtheme
+The filled part of each line is the work that is done. It should reach today.,الجزء الممتلئ من كل شريط هو ما أُنجز، والمفترض أن يصل إلى خط اليوم.,Mhtheme
+The hours are then counted on their tasks and projects.,بعدها تُحسب الساعات على مهامها ومشاريعها.,Mhtheme
+The hours you typed are not saved. Leave them?,الساعات التي كتبتها لم تُحفظ. هل تتركها؟,Mhtheme
+The work,العمل,Mhtheme
+There are more open projects than this page shows. Close the ones that ended.,المشاريع المفتوحة أكثر مما تعرضه هذه الصفحة. أغلق ما انتهى منها.,Mhtheme
+This project has more tasks than this page shows.,مهام هذا المشروع أكثر مما تعرضه هذه الصفحة.,Mhtheme
+To invoice,للفوترة,Mhtheme
+"Type a task, then press Enter",اكتب مهمة ثم اضغط Enter,Mhtheme
+Week after,الأسبوع التالي,Mhtheme
+Week before,الأسبوع السابق,Mhtheme
+What did you work on?,على ماذا عملت؟,Mhtheme
+Which goods went into each project?,ما البضائع التي صُرفت لكل مشروع؟,Mhtheme
+Which hours can we invoice?,ما الساعات التي يمكن فوترتها؟,Mhtheme
+Which projects make money?,أي المشاريع مربحة؟,Mhtheme
+"Which tasks ended late, and by how much?",أي المهام انتهت متأخرة، وبكم يوم؟,Mhtheme
+Who worked on what each day?,من عمل على ماذا كل يوم؟,Mhtheme
+Without a project,بلا مشروع,Mhtheme
+Work,العمل,Mhtheme
+Work done,المنجز,Mhtheme
+"Write hours like 2, 1.5 or 1:30.",اكتب الساعات هكذا: 2 أو 1.5 أو 1:30.,Mhtheme
+Write my hours,تسجيل ساعاتي,Mhtheme
+You have no open tasks,لا مهام مفتوحة لديك,Mhtheme
+Your hours this week,ساعاتك هذا الأسبوع,Mhtheme
+"Your hours, {0} to {1}",ساعاتك من {0} إلى {1},Mhtheme
+Your tasks,مهامك,Mhtheme
+no plan,بلا تخطيط,Mhtheme
+of {0} planned,من {0} مخططة,Mhtheme
+{0} hours,{0} ساعات,Mhtheme
+{0} hours,{0} ساعة,Mhtheme many
+{0} of {1} tasks,{0} من {1} مهام,Mhtheme
+{0} of {1} tasks done,أُنجز {0} من {1} مهام,Mhtheme
+One hour,ساعة واحدة,Mhtheme
+Two hours,ساعتان,Mhtheme
+All the tasks are done.,انتهت كل المهام.,Mhtheme
+Finish the project,إنهاء المشروع,Mhtheme
+The project leaves the list of open projects. Finish it?,سيخرج المشروع من قائمة المشاريع المفتوحة. هل تنهيه؟,Mhtheme
+A saved week needs at least one entry. Ask whoever is in charge to delete the timesheet.,الأسبوع المحفوظ يحتاج إلى بند واحد على الأقل. اطلب من المسؤول حذف سجل الساعات.,Mhtheme

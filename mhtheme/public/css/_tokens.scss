@@ -143,3 +143,11 @@ html.mh {
 	stroke: none;
 	.a { opacity: 0.36; }
 }
+
+// ERPNext draws "completed" in green on the overview of a project. These pages are islands with their own
+// colours, and only what is set on the island itself reaches inside.
+html.mh .frappe-island {
+	--surface-green-7: var(--mh-brand);
+	--surface-green-6: var(--mh-brand);
+	--ink-green-7: var(--mh-ink);
+}

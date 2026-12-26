@@ -114,7 +114,7 @@ export class Board {
 		const none = `<div class="mh-empty"><p>${words.no_match()}</p>
 			${this.step ? `<button type="button" class="btn btn-default" data-filter="${this.step}">${__("Show all")}</button>` : ""}</div>`;
 		this.$el.find(".mh-lines").html(`<div class="mh-line mh-line-head"><span>${words.who_and_items()}</span>
-			<span>${__("Amount")}</span>${heads}</div>${body || none}
+			<span>${words.amount?.() || __("Amount")}</span>${heads}</div>${body || none}
 			${rows.length > this.shown ? `<button type="button" class="btn btn-default mh-more" data-more>${__("Show {0} more", [Math.min(PAGE, rows.length - this.shown)])}</button>` : ""}`);
 	}
 
@@ -126,7 +126,7 @@ export class Board {
 		return `<div class="mh-line" data-line="${this.lines.indexOf(line)}">
 			<button type="button" class="mh-who" data-open title="${esc(`${line.name}: ${items}`)}">
 				<b>${line.who ? esc(line.who) : this.flow.board.words.nobody()}</b><span>${esc(items)}</span><span class="mh-code">${esc(line.name)}</span></button>
-			<span class="mh-amount">${amount(line) || `<i>${__("No price yet")}</i>`}</span>
+			<span class="mh-amount">${this.flow.board.amount?.(line) || amount(line) || `<i>${__("No price yet")}</i>`}</span>
 			${steps_html(line)}
 			<div class="mh-phone"><span>${note(line, line.current) || this.flow.step_name(line.current)}</span>
 				${words ? `<button type="button" class="btn btn-primary" data-step="${line.current}">${esc(words[1])}</button>` : ""}</div></div>`;

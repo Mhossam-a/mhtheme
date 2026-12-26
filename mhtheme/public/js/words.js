@@ -1,5 +1,6 @@
 // Arabic counts in four ways: one, two, a few and many. The "many" context lets a translation tell the
 // last two apart. English reads the same in both.
+import { number } from "./core";
 import { __ } from "./text";
 
 const pick = (n, one, two, few, many) => (n === 1 ? one() : n === 2 ? two() : n <= 10 ? few() : many());
@@ -60,6 +61,79 @@ export const late_moves = (n) =>
 		() => __("Two movements are late"),
 		() => __("{0} movements are late", [n]),
 		() => __("{0} movements are late", [n], "many")
+	);
+
+export const late_orders = (n) =>
+	pick(
+		n,
+		() => __("One work order is late"),
+		() => __("Two work orders are late"),
+		() => __("{0} work orders are late", [n]),
+		() => __("{0} work orders are late", [n], "many")
+	);
+
+export const ready_orders = (n) =>
+	pick(
+		n,
+		() => __("One work order can start now"),
+		() => __("Two work orders can start now"),
+		() => __("{0} work orders can start now", [n]),
+		() => __("{0} work orders can start now", [n], "many")
+	);
+
+export const running_jobs = (n) =>
+	pick(
+		n,
+		() => __("One job is running"),
+		() => __("Two jobs are running"),
+		() => __("{0} jobs are running", [n]),
+		() => __("{0} jobs are running", [n], "many")
+	);
+
+export const missing_materials = (n) =>
+	pick(
+		n,
+		() => __("1 material missing"),
+		() => __("Two materials missing"),
+		() => __("{0} materials missing", [n]),
+		() => __("{0} materials missing", [n], "many")
+	);
+
+export const late_projects = (n) =>
+	pick(
+		n,
+		() => __("One project is late"),
+		() => __("Two projects are late"),
+		() => __("{0} projects are late", [n]),
+		() => __("{0} projects are late", [n], "many")
+	);
+
+export const late_tasks = (n) =>
+	pick(
+		n,
+		() => __("One task is late"),
+		() => __("Two tasks are late"),
+		() => __("{0} tasks are late", [n]),
+		() => __("{0} tasks are late", [n], "many")
+	);
+
+export const open_tasks = (n) =>
+	pick(
+		n,
+		() => __("You have one task"),
+		() => __("You have two tasks"),
+		() => __("{0} tasks are yours", [n]),
+		() => __("{0} tasks are yours", [n], "many")
+	);
+
+// Arabic says "1.5 hour", so parts of an hour count as many.
+export const hours = (n) =>
+	pick(
+		n % 1 ? 11 : n,
+		() => __("One hour"),
+		() => __("Two hours"),
+		() => __("{0} hours", [number(n)]),
+		() => __("{0} hours", [number(n)], "many")
 	);
 
 export const items = (n) =>

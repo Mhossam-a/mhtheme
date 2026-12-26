@@ -5,7 +5,7 @@ from frappe import _
 from frappe.utils import cint
 from werkzeug.wrappers import Response
 
-from mhtheme import accounts, buying, palette, pay, people, selling, stock
+from mhtheme import accounts, buying, making, palette, pay, people, projects, selling, stock
 
 DEFAULT_PREFS = {"density": "", "all_fields": [], "off": 0}
 CACHE_KEY = "mhtheme_stylesheet"
@@ -84,6 +84,8 @@ def extend_bootinfo(bootinfo):
 		"selling": bool(cint(settings.enabled) and selling.available()),
 		"accounts": bool(cint(settings.enabled) and accounts.available()),
 		"stock": bool(cint(settings.enabled) and stock.available()),
+		"making": bool(cint(settings.enabled) and making.available()),
+		"projects": bool(cint(settings.enabled) and projects.available()),
 		"people": bool(cint(settings.enabled) and people.available()),
 		"attendance": bool(cint(settings.enabled) and people.available() and people.can("Attendance")),
 		"expenses": bool(cint(settings.enabled) and pay.claims_available()),

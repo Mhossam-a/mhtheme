@@ -3,6 +3,7 @@
 import { esc } from "../core";
 import { __ } from "../text";
 import { open_request } from "../people/request";
+import { ask_quantity } from "../making/quantity";
 
 let busy = false;
 
@@ -22,6 +23,9 @@ async function run(action) {
 	if (kind === "compare") return frappe.set_route("mh-home", "buy", "compare", action.source, action.name);
 	if (["slips", "confirm", "payout"].includes(kind)) return frappe.set_route("Form", action.doctype, action.name);
 	if (kind === "look") return open_request(action, () => $(document).trigger("mh-changed"));
+	if (kind === "look_order") return frappe.set_route("Form", action.doctype, action.name);
+	if (kind === "jobs") return frappe.set_route("mh-home", "make", "floor", action.name);
+	if (kind === "start_making" || kind === "finish_made") return ask_quantity(action);
 	if (kind === "repay") return open_draft(action.method, action.args);
 	if (kind === "price") return enter_price(action);
 	if (kind === "pay" || kind === "collect") return pay(action);
