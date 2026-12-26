@@ -1031,3 +1031,184 @@ All the tasks are done.,انتهت كل المهام.,Mhtheme
 Finish the project,إنهاء المشروع,Mhtheme
 The project leaves the list of open projects. Finish it?,سيخرج المشروع من قائمة المشاريع المفتوحة. هل تنهيه؟,Mhtheme
 A saved week needs at least one entry. Ask whoever is in charge to delete the timesheet.,الأسبوع المحفوظ يحتاج إلى بند واحد على الأقل. اطلب من المسؤول حذف سجل الساعات.,Mhtheme
+It then shows with the company's assets.,بعدها يظهر ضمن أصول الشركة.,Mhtheme
+Action,الإجراء,Mhtheme
+Add an asset,إضافة أصل,Mhtheme
+"Add what the company owns: what it is, where it is and what it cost. Purchases of assets come here by themselves.",أضف ما تملكه الشركة: ما هو، وأين هو، وكم كلّف. مشتريات الأصول تظهر هنا تلقائيًا.,Mhtheme
+Also from this customer,من العميل نفسه أيضًا,Mhtheme
+"An asset is something the company keeps and uses, like a car or a laptop.",الأصل شيء تحتفظ به الشركة وتستخدمه، مثل سيارة أو لابتوب.,Mhtheme
+Answer by {0},الرد قبل {0},Mhtheme
+Asset reports,تقارير الأصول,Mhtheme
+Assets,الأصول,Mhtheme
+At which hours do issues come in?,في أي ساعات تصل البلاغات؟,Mhtheme
+Back to the list,العودة إلى القائمة,Mhtheme
+Being worked on,قيد العمل,Mhtheme
+Broken since,معطّل منذ,Mhtheme
+Broken,معطّل,Mhtheme
+By kind,حسب النوع,Mhtheme
+By person,حسب الشخص,Mhtheme
+By place,حسب المكان,Mhtheme
+Can stay empty.,يمكن تركه فارغًا.,Mhtheme
+Confirm it,تأكيد,Mhtheme
+Confirm the asset,تأكيد الأصل,Mhtheme
+Confirm the inspection,تأكيد الفحص,Mhtheme
+Confirm the plan,تأكيد الخطة,Mhtheme
+Confirm the repair,تأكيد الإصلاح,Mhtheme
+Confirm the service,تأكيد الصيانة,Mhtheme
+Confirm the visit,تأكيد الزيارة,Mhtheme
+Depreciation,الإهلاك,Mhtheme
+Did not pass,لم ينجح,Mhtheme
+Do issues grow or shrink over time?,هل تزيد البلاغات أم تقل مع الوقت؟,Mhtheme
+Do we reach our quality goals?,هل نحقق أهداف الجودة؟,Mhtheme
+"Draft, not confirmed yet",مسودة لم تؤكد بعد,Mhtheme
+Due for service,موعد صيانتها قريب,Mhtheme
+Due,الموعد,Mhtheme
+Empty when nobody has it.,اتركه فارغًا إن لم يكن مع أحد.,Mhtheme
+Ends,ينتهي,Mhtheme
+Every customer has an answer,كل العملاء تلقوا ردًا,Mhtheme
+Everything works,كل شيء يعمل,Mhtheme
+Find a customer or an issue,ابحث عن عميل أو بلاغ,Mhtheme
+"Find a thing, a person or a place",ابحث عن أصل أو شخص أو مكان,Mhtheme
+Finish the inspection,أكمل الفحص,Mhtheme
+Go on with it,استئناف,Mhtheme
+Goals,الأهداف,Mhtheme
+Goods show here when their item asks for an inspection.,تظهر البضاعة هنا إذا كان صنفها يتطلب فحصًا.,Mhtheme
+Has an answer,لها حل مكتوب,Mhtheme
+How did the value of each kind change?,كيف تغيرت قيمة كل نوع؟,Mhtheme
+How long do customers wait for a first answer?,كم ينتظر العملاء أول رد؟,Mhtheme
+"How many issues are open, and with whom?",كم بلاغًا مفتوحًا، ومع من؟,Mhtheme
+I take it,سأتولاه,Mhtheme
+In charge,المسؤول,Mhtheme
+Inspect,افحص,Mhtheme
+Inspection,الفحص,Mhtheme
+Inspections,الفحوصات,Mhtheme
+Insurance ends {0},ينتهي التأمين {0},Mhtheme
+Issues,البلاغات,Mhtheme
+It is solved,تم الحل,Mhtheme
+Its depreciation is then posted on time.,بعدها يُسجَّل إهلاكه في مواعيده.,Mhtheme
+Its depreciation was not posted,لم يُسجَّل إهلاكه,Mhtheme
+Its visits then show on the support page.,بعدها تظهر زياراتها في صفحة الدعم.,Mhtheme
+Made here,من إنتاجنا,Mhtheme
+Move it or hand it over,نقله أو تسليمه لموظف,Mhtheme
+New inspection,فحص جديد,Mhtheme
+New issue,بلاغ جديد,Mhtheme
+New warranty claim,مطالبة ضمان جديدة,Mhtheme
+Next one,التالي,Mhtheme
+No assets yet,لا توجد أصول بعد,Mhtheme
+No open issues,لا توجد بلاغات مفتوحة,Mhtheme
+No place,بلا مكان,Mhtheme
+No text,بلا نص,Mhtheme
+Not checked yet,لم يُفحص بعد,Mhtheme
+Nothing matches.,لا توجد نتائج.,Mhtheme
+Nothing to repair or service,لا شيء يحتاج إلى إصلاح أو صيانة,Mhtheme
+Nothing waits for an inspection,لا شيء ينتظر الفحص,Mhtheme
+Nothing was written yet.,لم يُكتب شيء بعد.,Mhtheme
+Now,الآن,Mhtheme
+One customer waits for an answer,عميل واحد ينتظر ردًا,Mhtheme
+Two customers wait for an answer,عميلان ينتظران ردًا,Mhtheme
+{0} customers wait for an answer,{0} عملاء ينتظرون ردًا,Mhtheme
+{0} customers wait for an answer,{0} عميلًا ينتظرون ردًا,Mhtheme many
+One inspection to do,فحص واحد مطلوب,Mhtheme
+Two inspections to do,فحصان مطلوبان,Mhtheme
+{0} inspections to do,{0} فحوصات مطلوبة,Mhtheme
+{0} inspections to do,{0} فحصًا مطلوبًا,Mhtheme many
+One minute,دقيقة,Mhtheme
+Two minutes,دقيقتان,Mhtheme
+One problem is open,مشكلة واحدة مفتوحة,Mhtheme
+Two problems are open,مشكلتان مفتوحتان,Mhtheme
+{0} problems are open,{0} مشكلات مفتوحة,Mhtheme
+{0} problems are open,{0} مشكلة مفتوحة,Mhtheme many
+One thing needs a hand,أصل واحد يحتاج إلى متابعة,Mhtheme
+Two things need a hand,أصلان يحتاجان إلى متابعة,Mhtheme
+{0} things need a hand,{0} أصول تحتاج إلى متابعة,Mhtheme
+{0} things need a hand,{0} أصلًا يحتاج إلى متابعة,Mhtheme many
+One thing,أصل واحد,Mhtheme
+Two things,أصلان,Mhtheme
+{0} things,{0} أصول,Mhtheme
+{0} things,{0} أصلًا,Mhtheme many
+Open issues,البلاغات المفتوحة,Mhtheme
+Open its repair,فتح طلب إصلاحه,Mhtheme
+Open problems,مشكلات مفتوحة,Mhtheme
+Past its time,تجاوز موعده,Mhtheme
+Plan its service,جدولة صيانته,Mhtheme
+"Press anything to move it, hand it over or report a fault.",اضغط على أي أصل لنقله أو تسليمه أو الإبلاغ عن عطل.,Mhtheme
+Price,السعر,Mhtheme
+Problem,المشكلة,Mhtheme
+Problems you reported,مشكلات أبلغت عنها,Mhtheme
+Procedure,الإجراء المتبع,Mhtheme
+Put on hold,تعليق,Mhtheme
+Quality reports,تقارير الجودة,Mhtheme
+Quality,الجودة,Mhtheme
+Repair,الإصلاح,Mhtheme
+Repairs and services show here when they come up.,تظهر هنا الأعطال والصيانات عندما يحين موعدها.,Mhtheme
+Report a fault,الإبلاغ عن عطل,Mhtheme
+Report a problem,الإبلاغ عن مشكلة,Mhtheme
+"Report what went wrong, and whoever is in charge of quality sees it.",أبلغ عما حدث، وسيراه المسؤول عن الجودة.,Mhtheme
+Review: {0},مراجعة: {0},Mhtheme
+Service is late,صيانته متأخرة,Mhtheme
+Service,الصيانة,Mhtheme
+Services,الصيانات,Mhtheme
+Should be: {0},المطلوب: {0},Mhtheme
+Since today,منذ اليوم,Mhtheme
+Since,منذ,Mhtheme
+Solved,تم حله,Mhtheme
+Solved: {0},تم الحل: {0},Mhtheme
+Speed,السرعة,Mhtheme
+Steps,الخطوات,Mhtheme
+Support reports,تقارير الدعم,Mhtheme
+Support,الدعم,Mhtheme
+Targets,المستهدفات,Mhtheme
+The asset is then back in use.,بعدها يعود الأصل إلى الخدمة.,Mhtheme
+The claim or the plan it belongs to is then updated.,بعدها تُحدَّث المطالبة أو الخطة التابعة لها.,Mhtheme
+The goods can then be received or sent.,بعدها يمكن استلام البضاعة أو تسليمها.,Mhtheme
+The goods did not pass. Their document says so when someone confirms it.,البضاعة لم تنجح في الفحص. سيظهر ذلك عند تأكيد مستندها.,Mhtheme
+The next one is on {0}.,الصيانة التالية {0}.,Mhtheme
+The next one is then planned.,بعدها تُجدول الصيانة التالية.,Mhtheme
+The open issues below wait for the customers.,البلاغات المفتوحة بالأسفل تنتظر رد العملاء.,Mhtheme
+The place and the person then change on the asset.,بعدها يتغير المكان والشخص في الأصل.,Mhtheme
+There are more assets than this page shows.,الأصول أكثر مما تعرضه هذه الصفحة.,Mhtheme
+These goods wait at the door until someone checks them.,هذه البضاعة متوقفة حتى يفحصها أحد.,Mhtheme
+To check,للمراجعة,Mhtheme
+To move,للنقل,Mhtheme
+Under warranty,ضمن الضمان,Mhtheme
+Unknown sender,مرسل غير معروف,Mhtheme
+Used since,مستخدم منذ,Mhtheme
+Visit,الزيارة,Mhtheme
+Visits that are planned,زيارات مجدولة,Mhtheme
+Visits,الزيارات,Mhtheme
+Waiting for them,بانتظار العميل,Mhtheme
+Waiting for us,بانتظار ردنا,Mhtheme
+Warranty claim,مطالبة ضمان,Mhtheme
+Warranty claims,مطالبات الضمان,Mhtheme
+Warranty,الضمان,Mhtheme
+"What customers claim under warranty, the oldest first.",ما يطالب به العملاء ضمن الضمان، والأقدم أولًا.,Mhtheme
+What customers write or call about shows here until it is solved.,ما يكتبه العملاء أو يتصلون بشأنه يظهر هنا حتى يُحل.,Mhtheme
+"What do we own, and what is it worth?",ماذا نملك، وكم قيمته؟,Mhtheme
+What fails most,الأكثر فشلًا في الفحص,Mhtheme
+What happened to each asset?,ماذا حدث لكل أصل؟,Mhtheme
+What was agreed,ما تم الاتفاق عليه,Mhtheme
+What was done,ما الذي تم,Mhtheme
+What was posted for each asset?,ماذا سُجِّل لكل أصل؟,Mhtheme
+"What was serviced, and what is next?",ما الذي تمت صيانته، وما التالي؟,Mhtheme
+What we own,ما نملكه,Mhtheme
+"When it is fixed, change the status and confirm.",عند إصلاحه، غيّر الحالة ثم أكّد.,Mhtheme
+Where does it go?,إلى أين ينتقل؟,Mhtheme
+Where everything is,أين كل شيء,Mhtheme
+Who has it,مع من,Mhtheme
+"Who waits longest comes first, after what is urgent or late.",الأطول انتظارًا أولًا، بعد العاجل والمتأخر.,Mhtheme
+"With attachments, see the document",مع مرفقات، راجع المستند,Mhtheme
+With nobody,ليس مع أحد,Mhtheme
+With {0},مع {0},Mhtheme
+Without a kind,بلا نوع,Mhtheme
+Worth now,القيمة الآن,Mhtheme
+Worth {0},قيمته {0},Mhtheme
+"Write down what a customer asks for. With an email account in ERPNext, their mails come here by themselves.",سجّل ما يطلبه العميل. وإذا كان في ERPNext حساب بريد، تصل رسائل العملاء هنا تلقائيًا.,Mhtheme
+You have no open problems,لا مشكلات مفتوحة لديك,Mhtheme
+"You may not see receipts and deliveries, so goods that wait for an inspection cannot be listed here.",لا تملك صلاحية رؤية الاستلام والتسليم، لذلك لا يمكن عرض البضاعة التي تنتظر الفحص هنا.,Mhtheme
+{0} of {1} failed,فشل {0} من {1},Mhtheme
+{0} was serviced today.,تمت صيانة {0} اليوم.,Mhtheme
+{0}% of {1} inspections passed in the last three months.,نجح {0}% من {1} فحصًا في آخر ثلاثة أشهر.,Mhtheme
+Not solved yet,لم يُحل بعد,Mhtheme
+Customer issue,بلاغ عميل,Mhtheme
+Checked for,المستند,Mhtheme
+Location,المكان,Mhtheme

@@ -5,7 +5,7 @@ from frappe import _
 from frappe.utils import cint
 from werkzeug.wrappers import Response
 
-from mhtheme import accounts, buying, making, palette, pay, people, projects, selling, stock
+from mhtheme import accounts, assets, buying, making, palette, pay, people, projects, quality, selling, stock, support
 
 DEFAULT_PREFS = {"density": "", "all_fields": [], "off": 0}
 CACHE_KEY = "mhtheme_stylesheet"
@@ -86,11 +86,23 @@ def extend_bootinfo(bootinfo):
 		"stock": bool(cint(settings.enabled) and stock.available()),
 		"making": bool(cint(settings.enabled) and making.available()),
 		"projects": bool(cint(settings.enabled) and projects.available()),
+		"assets": bool(cint(settings.enabled) and assets.available()),
+		"support": bool(cint(settings.enabled) and support.available()),
+		"quality": bool(cint(settings.enabled) and quality.available()),
 		"people": bool(cint(settings.enabled) and people.available()),
 		"attendance": bool(cint(settings.enabled) and people.available() and people.can("Attendance")),
 		"expenses": bool(cint(settings.enabled) and pay.claims_available()),
 		"payroll": bool(cint(settings.enabled) and pay.payroll_available()),
 	}
+	if bootinfo.mhtheme["enabled"] and bootinfo.mhtheme["support"]:
+		_show_support(bootinfo)
+
+
+def _show_support(bootinfo):
+	"""ERPNext ships Support off its rail. It comes on, unless someone arranged the rail their own way."""
+	entry = next((e for e in (bootinfo.get("dock") or {}).get("erpnext") or [] if e.get("link_to") == "Support" and e.get("hidden")), None)
+	if entry and not frappe.db.exists("Dock", {"app": "erpnext", "standard": 0, "user": ["in", ["", frappe.session.user]]}):
+		entry["hidden"] = 0
 
 
 def get_prefs():

@@ -1,0 +1,92 @@
+// ---- lists with one thing to do on each row, of assets, support and quality
+.mh-hands {
+	margin-bottom: 44px;
+	li { display: flex; align-items: center; gap: 12px; .mh-who { flex: 1; min-width: 0; } .mh-who span { white-space: normal; } .mh-do { flex: none; margin: 0; } i { font-style: normal; } }
+}
+.mh-mail + .mh-hands, .mh-gates + .mh-hands { margin-top: 46px; }
+
+// ---- assets: where everything is
+.mh-where { h2 { margin: 0; } }
+.mh-by {
+	display: flex;
+	gap: 4px;
+	padding: 3px;
+	border-radius: 10px;
+	background: var(--mh-wash);
+	button { min-height: 32px; padding: 3px 13px; border: 0; border-radius: 8px; background: none; color: var(--mh-ink-dim); &:hover { color: var(--mh-ink); } &[aria-pressed="true"] { background: var(--mh-sheet); color: var(--mh-brand-ink); font-weight: 500; box-shadow: 0 1px 2px rgb(0 0 0 / 14%); } }
+}
+.mh-owned {
+	margin-top: 20px;
+	h2 { display: flex; align-items: baseline; gap: 7px; font-size: 17px; b { color: var(--mh-ink-dim); font-weight: 500; } small { margin-inline-start: auto; font: 400 13.5px/1.5 var(--mh-text, inherit); color: var(--mh-ink-dim); } }
+	ul { margin: 0; padding: 0; list-style: none; }
+	li { border-bottom: 1px solid var(--mh-line); }
+	.mh-who { width: 100%; i { font-style: normal; } }
+}
+
+// ---- support: who waits, and what they wrote
+.mh-mail {
+	display: grid;
+	grid-template-columns: minmax(270px, 350px) minmax(0, 1fr);
+	border-top: 2px solid var(--mh-ink);
+	max-width: 1240px;
+	> nav { padding-block: 6px 20px; border-inline-end: 1px solid var(--mh-line); .mh-filter { margin: 10px 0; margin-inline-end: 16px; } }
+	nav h2 { margin: 14px 0 6px; font-size: 15px; b { color: var(--mh-ink-dim); font-weight: 500; } }
+	ul, ol { margin: 0; padding: 0; list-style: none; }
+	nav li button {
+		display: block;
+		width: 100%;
+		padding: 10px 12px 11px;
+		border: 0;
+		border-start-start-radius: 10px;
+		border-end-start-radius: 10px;
+		background: none;
+		color: inherit;
+		text-align: start;
+		> span { display: flex; gap: 10px; b { flex: 1; min-width: 0; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } time { flex: none; font-size: 13px; color: var(--mh-ink-dim); } }
+		em { display: block; font-style: normal; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+		small { font-size: 13px; color: var(--mh-ink-dim); i { font-style: normal; font-weight: 500; color: var(--mh-ink); } }
+		time.is-late, small i.is-late { color: var(--mh-late); }
+		&:hover { background: var(--mh-wash); }
+		&[aria-current] { background: var(--mh-brand-soft); b { color: var(--mh-brand-ink); } }
+	}
+	> article { padding: 20px 32px 10px; min-width: 0; > header h2 { margin: 0; font-size: 21px; } > header p { margin: 3px 0 0; color: var(--mh-ink-dim); b { font-weight: 500; } } h3 { margin: 30px 0 6px; font-size: 14.5px; font-weight: 500; } }
+	footer { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+}
+.mh-to-list { display: none; }
+.mh-talk {
+	margin-top: 18px !important;
+	max-width: 760px;
+	li { margin: 0 0 14px; margin-inline-end: 12%; padding: 12px 16px 13px; border-radius: 14px; border-start-start-radius: 3px; background: var(--mh-wash); }
+	li.is-ours { margin-inline: 12% 0; border-start-start-radius: 14px; border-start-end-radius: 3px; background: var(--mh-brand-soft); }
+	header { display: flex; justify-content: space-between; gap: 14px; font-size: 13.2px; color: var(--mh-ink-dim); b { font-weight: 500; } }
+	p { margin: 4px 0 0; white-space: pre-line; overflow-wrap: anywhere; line-height: 1.65; }
+	small { color: var(--mh-ink-dim); }
+}
+
+// ---- quality: goods at the gate, and what fails most
+.mh-gates {
+	display: grid;
+	gap: 32px;
+	max-width: 1040px;
+	h2 { margin: 0; padding-bottom: 8px; border-bottom: 2px solid var(--mh-ink); b { color: var(--mh-ink-dim); font-weight: 500; } }
+	ul { margin: 0; padding: 0; list-style: none; }
+	li { display: flex; align-items: center; gap: 18px; min-height: 68px; border-bottom: 1px solid var(--mh-line); .mh-who { flex: 1; min-width: 0; } }
+}
+.mh-rates {
+	max-width: 820px;
+	h2 { margin: 0; }
+	ul { margin: 12px 0 0; padding: 0; list-style: none; }
+	li { display: grid; grid-template-columns: minmax(150px, 260px) minmax(80px, 1fr) auto; align-items: center; gap: 18px; min-height: 46px; border-bottom: 1px solid var(--mh-line); > span:last-child { font-size: 13.5px; color: var(--mh-ink-dim); } }
+}
+.mh-share { height: 10px; border-radius: 4px; background: var(--mh-wash); overflow: hidden; i { display: block; height: 100%; border-radius: 4px; background: var(--mh-late); } }
+
+@media (max-width: 991px) {
+	.mh-mail { display: block; > nav { border: 0; } nav li button { border-radius: 10px; } > article { display: none; padding: 14px 0; } &.is-reading { > nav { display: none; } > article { display: block; } } footer .btn { flex: 1 1 45%; min-height: 44px; } }
+	.mh-to-list { display: block; margin-bottom: 10px; }
+	.mh-talk li { margin-inline-end: 4%; &.is-ours { margin-inline: 4% 0; } }
+}
+@media (max-width: 600px) {
+	.mh-by { flex: 1 1 100%; button { flex: 1; min-height: 38px; } }
+	.mh-gates li { flex-wrap: wrap; gap: 4px 12px; padding: 8px 0 12px; .mh-who { flex: 1 1 70%; } .btn { flex: 1 1 100%; min-height: 44px; } }
+	.mh-rates li { grid-template-columns: minmax(0, 1fr) auto; .mh-share { grid-column: 1 / -1; grid-row: 2; margin-bottom: 10px; } }
+}

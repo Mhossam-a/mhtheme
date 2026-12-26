@@ -9,7 +9,7 @@ import frappe
 from frappe import _
 from frappe.utils import cint, flt, get_datetime, get_fullname, getdate, nowdate, strip_html
 
-from mhtheme.lines import by_key, can, check_user, company_of_user, permitted_reports, read_list, read_rows
+from mhtheme.lines import by_key, can, check_user, company_of_user, permitted_reports, read_list, read_rows, reads
 
 ENDED = ("Completed", "Cancelled", "Template")
 PROJECTS = 60
@@ -32,12 +32,7 @@ def available():
 
 
 def sees_projects():
-	return _reads("Project") and _reads("Task")
-
-
-def _reads(doctype):
-	"""Read by role. Who is only given one task may read that one, and Frappe then also says yes to the whole."""
-	return bool(frappe.permissions.get_role_permissions(frappe.get_meta(doctype)).get("read"))
+	return reads("Project") and reads("Task")
 
 
 def _own():
@@ -122,7 +117,7 @@ def _project(p, tasks, names, customers):
 def _mine(names):
 	user = frappe.session.user.replace("%", "").replace("_", r"\_")
 	filters = {"_assign": ["like", f'%"{user}"%'], "status": ["not in", ENDED], "is_group": 0}
-	if _reads("Task"):
+	if reads("Task"):
 		rows = read_list("Task", filters, TASK_FIELDS, order_by="exp_end_date asc", limit=200)
 	else:
 		# Whoever is given a task may read that one, without a role for tasks.

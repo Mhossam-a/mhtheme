@@ -14,6 +14,11 @@ def can(doctype, ptype="read"):
 	return bool(frappe.db.exists("DocType", doctype)) and bool(frappe.has_permission(doctype, ptype))
 
 
+def reads(doctype):
+	"""Read by role. Who is only given one document may read that one, and Frappe then also says yes to the whole."""
+	return bool(frappe.db.exists("DocType", doctype)) and bool(frappe.permissions.get_role_permissions(frappe.get_meta(doctype)).get("read"))
+
+
 def company_of_user():
 	return frappe.defaults.get_user_default("Company")
 

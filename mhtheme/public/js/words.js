@@ -136,6 +136,63 @@ export const hours = (n) =>
 		() => __("{0} hours", [number(n)], "many")
 	);
 
+export const assets_to_see = (n) =>
+	pick(
+		n,
+		() => __("One thing needs a hand"),
+		() => __("Two things need a hand"),
+		() => __("{0} things need a hand", [n]),
+		() => __("{0} things need a hand", [n], "many")
+	);
+
+export const things = (n) =>
+	pick(
+		n,
+		() => __("One thing"),
+		() => __("Two things"),
+		() => __("{0} things", [n]),
+		() => __("{0} things", [n], "many")
+	);
+
+export const waiting_customers = (n) =>
+	pick(
+		n,
+		() => __("One customer waits for an answer"),
+		() => __("Two customers wait for an answer"),
+		() => __("{0} customers wait for an answer", [n]),
+		() => __("{0} customers wait for an answer", [n], "many")
+	);
+
+export const inspections = (n) =>
+	pick(
+		n,
+		() => __("One inspection to do"),
+		() => __("Two inspections to do"),
+		() => __("{0} inspections to do", [n]),
+		() => __("{0} inspections to do", [n], "many")
+	);
+
+export const problems_open = (n) =>
+	pick(
+		n,
+		() => __("One problem is open"),
+		() => __("Two problems are open"),
+		() => __("{0} problems are open", [n]),
+		() => __("{0} problems are open", [n], "many")
+	);
+
+const minutes = (n) =>
+	pick(
+		n,
+		() => __("One minute"),
+		() => __("Two minutes"),
+		() => __("{0} minutes", [n]),
+		() => __("{0} minutes", [n], "many")
+	);
+
+// How long someone waits, in the one unit that says enough.
+export const ago = (n) => (n < 1 ? __("Now") : n < 60 ? minutes(n) : n < 60 * 48 ? hours(Math.floor(n / 60)) : days(Math.floor(n / 1440)));
+
 export const items = (n) =>
 	pick(
 		n,
