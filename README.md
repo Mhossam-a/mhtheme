@@ -2,7 +2,7 @@
 
 إعادة تصميم ERPNext 16، موديول موديول. عربي وإنجليزي.
 
-**الموديولات الجاهزة:** المشتريات والمبيعات. باقي الأقسام بتفتح صفحات ERPNext الأصلية بشكل الثيم، لحد ما دورها ييجي.
+**الموديولات الجاهزة:** المشتريات والمبيعات والمخازن. باقي الأقسام بتفتح صفحات ERPNext الأصلية بشكل الثيم، لحد ما دورها ييجي.
 
 ## المشتريات
 
@@ -27,6 +27,19 @@
 | **التسليم** | بيبدأ من أمر البيع. ولو البضاعة مش موجودة، الخطوة الجاية بتبقى طلبها. |
 | **التحصيل** | شاشة الدفع بالمطلوب بس: مين، كام، وفين. |
 | **التقارير** | كل تقرير باسم السؤال اللي بيجاوب عليه. |
+
+## المخازن
+
+| الشاشة | بتعمل إيه |
+|---|---|
+| **الصفحة الرئيسية** | تلات قوايم: الداخل، والخارج، والمنقول بين المخازن، والمتأخر فوق. وتحتهم كل صنف وكميته في كل مخزن، واللي قرب يخلص الأول. |
+| **النقل** | اضغط على أي كمية وانقلها أو صحّحها أو شوف حركاتها. والموجود في المخزن مكتوب جنب كل صنف. |
+| **الجرد** | اكتب اللي عدّيته والفرق بيظهر في وقته. اللي كتبته بيفضل محفوظ على الجهاز، ومفيش كمية بتتغير غير لما تأكد. |
+| **التقارير** | كل تقرير باسم السؤال اللي بيجاوب عليه. |
+
+## الألوان
+
+كل قسم له لون واحد ثابت، فتعرف إنت فين من أول نظرة: المشتريات توتي، المبيعات أزرق، المخازن برونزي، الحسابات بنفسجي. واللون المميز للمتأخر بس.
 
 الثيم مش بيعدّل ملفات ERPNext. الأزرار بتفتح مسودات ERPNext نفسها، فكل القواعد ودورات الاعتماد شغالة زي ما هي. وكل مستخدم بيشوف اللي صلاحياته تسمح بيه بس.
 
@@ -56,9 +69,10 @@ bench restart
 
 ## For developers
 
-- `mhtheme/buying.py` and `mhtheme/selling.py` read each module as lines of steps, with the pieces in `mhtheme/lines.py`.
-- `mhtheme/public/js/flow/` draws the pages and forms of every module. `buying/` and `selling/` describe each one.
+- `mhtheme/buying.py`, `mhtheme/selling.py` and `mhtheme/stock.py` read each module, with the pieces in `mhtheme/lines.py`.
+- `mhtheme/public/js/flow/` draws the pages and forms of every module. `buying/`, `selling/` and `stock/` describe each one.
 - `mhtheme/public/js/modules.js` decides which module a page belongs to and how each module opens.
+- `mhtheme/public/css/_modules.scss` holds the colour of every module.
 - `mhtheme/order_page.py` and `mhtheme/www/order-status.html` are the customer's page and its link.
 - `mhtheme/palette.py` and `mhtheme/theme.py` build the colours of buttons and backgrounds from Mhtheme Settings.
 - Every phrase has the translation context `Mhtheme`, so the theme never changes a word of ERPNext.

@@ -3,14 +3,24 @@
 import { boot, esc } from "./core";
 import { doctype_picture, module_picture, picture } from "./icons";
 import { __ } from "./text";
-import { first_flow, flow_of_doctype, flow_of_key, flow_of_module, starts_with } from "./flow/registry";
+import { first_flow, flow_of_doctype, flow_of_key, flow_of_module, start_page } from "./flow/registry";
 
 // Documents people start themselves. The others are made from the one before them.
-const START = ["Material Request", "Purchase Order", "Purchase Receipt", "Supplier", "Item", "Quotation", "Sales Order", "Delivery Note", "Sales Invoice", "Customer"];
+const START = ["Material Request", "Purchase Order", "Purchase Receipt", "Supplier", "Item", "Quotation", "Sales Order", "Delivery Note", "Sales Invoice", "Customer", "Stock Entry", "Stock Reconciliation"];
 
 export function patch_shell() {
 	patch_sidebar();
 	patch_dock();
+	patch_status();
+}
+
+// ERPNext paints a draft red, the same as what is overdue. A draft is only not finished.
+function patch_status() {
+	const { get_indicator } = frappe;
+	frappe.get_indicator = function (doc, ...args) {
+		const found = get_indicator.call(this, doc, ...args);
+		return found?.[1] === "red" && found[2] === "docstatus,=,0" ? [found[0], "gray", found[2]] : found;
+	};
 }
 
 export function setup_modules() {
@@ -86,8 +96,8 @@ function dress(sidebar) {
 // Goods come and go for an order, so their documents start from the list of orders that wait.
 export function start(doctype) {
 	if (frappe.is_mobile()) frappe.app.sidebar.close();
-	const flow = starts_with(doctype);
-	if (flow) return frappe.set_route("mh-home", flow.key, flow.goods.path);
+	const page = start_page(doctype);
+	if (page) return frappe.set_route(...page);
 	frappe.new_doc(doctype);
 }
 

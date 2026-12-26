@@ -2,6 +2,7 @@ import { boot, prefs, setup_prefs } from "./core";
 import { patch_shell, setup_modules } from "./modules";
 import "./buying";
 import "./selling";
+import "./stock";
 import { setup_forms } from "./flow/form";
 import { setup_customer_link } from "./customer_link";
 import { setup_quick_look } from "./quick_look";

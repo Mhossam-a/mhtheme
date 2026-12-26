@@ -1,4 +1,4 @@
-// The modules that have pages of their own. Each one describes itself in its folder (buying/, selling/),
+// The modules that have pages of their own. Each one describes itself in its folder (buying/, selling/, stock/),
 // and everything in this folder works from that description.
 //
 //   key       the part of the address: mh-home/<key>, and what a line says it belongs to
@@ -6,6 +6,8 @@
 //   api       the Python file that reads it
 //   on        whether this user has any part in it
 //   steps     the way a piece of work goes, first to last
+//   lines     what reads the steps of one document. Without it, forms have no steps at the top.
+//   starts    documents that start from a page here instead of an empty form
 //   doctypes  the documents of those steps, with what a person fills in on each
 const flows = [];
 
@@ -17,4 +19,7 @@ export const flow_of_doctype = (doctype) => flows.find((f) => doctype in f.docty
 export const flow_of_form = (frm) =>
 	frm.doctype === "Payment Entry" ? flows.find((f) => f.on && f.party_type === frm.doc.party_type) : flow_of_doctype(frm.doctype);
 export const first_flow = () => flows.find((f) => f.on);
-export const starts_with = (doctype) => flows.find((f) => f.on && f.goods.doctype === doctype);
+export const start_page = (doctype) => {
+	const flow = flows.find((f) => f.on && f.starts?.[doctype]);
+	return flow && ["mh-home", flow.key, flow.starts[doctype]];
+};

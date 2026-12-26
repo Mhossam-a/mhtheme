@@ -4,7 +4,7 @@
 import { esc, money, number, prefs, save_prefs } from "../core";
 import { hidden_fields } from "../words";
 import { __ } from "../text";
-import { flow_of_form } from "./registry";
+import { flow_of_form, flow_of_module } from "./registry";
 import { fetch_lines, on_step, steps_box, verb } from "./line";
 import { act } from "./actions";
 
@@ -76,7 +76,7 @@ function prepare(frm) {
 		.on("click", ".mh-card [data-field]", (e) => frm.scroll_to_field(e.currentTarget.dataset.field))
 		.on("click", ".mh-card [data-main]", () => frm.page.btn_primary.trigger("click"))
 		.on("click", ".mh-card [data-next]", () => act(next_step(frm).action))
-		.on("click", ".mh-card [data-board]", () => frappe.set_route("mh-home", flow_of_form(frm).key))
+		.on("click", ".mh-card [data-board]", () => frappe.set_route("mh-home", (flow_of_module(frappe.app.sidebar?.current_module) || flow_of_form(frm)).key))
 		.on("click", ".mh-card [data-side]", (e) => frm.mh_side[e.currentTarget.dataset.side].run());
 	frm.mh_path = $('<nav class="mh-path"></nav>').on("click", "[data-step]", (e) => on_step(frm.mh_line, e.currentTarget.dataset.step));
 	$(frm.layout.wrapper).prepend(frm.mh_path);
@@ -106,8 +106,20 @@ function prepare(frm) {
 	$wrapper.on("grid-row-render", (e, row) => hint(frm, row));
 	const refresh_grids = frappe.utils.debounce(() => flow_of_form(frm) && facts(frm), 400);
 	$wrapper.on("change", ".form-grid", refresh_grids);
+	open_sections(frm);
 	place_card(frm);
 	window.matchMedia("(min-width: 992px)").addEventListener("change", () => place_card(frm));
+}
+
+// ERPNext starts some sections closed, and a closed one can hold what the person came to fill in.
+function open_sections(frm) {
+	const task = own(frm).task;
+	for (const section of frm.layout.sections) {
+		if (section.df.collapsible && section.fields_list.some((f) => task.includes(f.df.fieldname))) {
+			section.expanded_by_user = true;
+			section.collapse(false);
+		}
+	}
 }
 
 // Beside the form where there is room, and after it on a phone.
@@ -180,7 +192,7 @@ function main_button(frm) {
 	// With an approval workflow, or without permission, ERPNext shows no such button and neither do we.
 	if (!$button?.length || $button.hasClass("hide") || $button.hasClass("hidden")) return "";
 	const { current_status } = frm.toolbar;
-	const label = current_status === "Submit" ? own(frm).submit() : current_status === "Save" ? __("Save draft") : null;
+	const label = current_status === "Submit" ? own(frm).submit(frm) : current_status === "Save" ? __("Save draft") : null;
 	return label ? `<button type="button" class="btn btn-primary" data-main>${label}</button>` : "";
 }
 
@@ -219,7 +231,7 @@ function card(frm) {
 			: "";
 		const button = main_button(frm);
 		if (!button && frm.mh_approve) foot += `<p>${__("This needs an approval. Choose it from Actions at the top.")}</p>`;
-		foot += button + (!gaps.length && !frm.is_dirty() && button ? `<p>${own(frm).after()}</p>` : "");
+		foot += button + (!gaps.length && !frm.is_dirty() && button ? `<p>${own(frm).after(frm)}</p>` : "");
 	} else if (doc.docstatus === 1 && frm.mh_line) {
 		const step = next_step(frm);
 		const words = step && verb(step);
@@ -252,6 +264,7 @@ const source = (frm) =>
 
 async function path(frm) {
 	const name = frm.docname;
+	if (!flow_of_form(frm).lines) return;
 	const from = own(frm).source ? own(frm).source(frm, flow_of_form(frm).doctypes) : frm.is_new() ? source(frm) : [frm.doctype, name];
 	if (!from) {
 		frm.mh_line = null;

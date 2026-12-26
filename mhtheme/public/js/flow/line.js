@@ -22,6 +22,8 @@ const VERBS = {
 	stock: () => [__("Request goods"), __("Request the missing goods")],
 	invoice: () => [__("Invoice"), __("Create the invoice")],
 	collect: () => [__("Collect"), __("Record the customer's payment")],
+	move: () => [__("Move"), __("Record the move")],
+	arrive: () => [__("Arrived"), __("Record the arrival")],
 	finish: () => [__("Finish"), __("Finish the draft")],
 };
 export function verb(step) {
@@ -41,6 +43,7 @@ const TEXTS = {
 	asked: () => __("No answer yet"),
 	answer: () => __("No answer yet"),
 	delivered: () => __("Delivered"),
+	way: () => __("On the way"),
 };
 const SHELF = { all: () => __("In stock"), some: () => __("Partly in stock"), none: () => __("Not in stock"), asked: () => __("Goods requested") };
 
@@ -98,7 +101,10 @@ export function on_step(line, key) {
 	if (docs.length) frappe.set_route("List", docs[0].doctype, "List", { name: ["in", docs.map((d) => d.name)] });
 }
 
-export const fetch_lines = (doctype, name) => frappe.xcall(flow_of_doctype(doctype).lines, { doctype, name });
+export async function fetch_lines(doctype, name) {
+	const method = flow_of_doctype(doctype)?.lines;
+	return method ? frappe.xcall(method, { doctype, name }) : [];
+}
 
 export const steps_box = (line, small) =>
 	`<div class="mh-steps ${small ? "is-small" : ""}" style="--mh-steps: ${flow_of_line(line).steps.length}">${steps_html(line, true)}</div>`;

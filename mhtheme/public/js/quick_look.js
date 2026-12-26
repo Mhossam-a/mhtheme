@@ -1,6 +1,5 @@
 import { boot, esc, money, status_pill } from "./core";
 import { picture as icon } from "./icons";
-import { flow_of_doctype } from "./flow/registry";
 import { fetch_lines, on_step, steps_box } from "./flow/line";
 import { __ } from "./text";
 
@@ -99,7 +98,7 @@ async function show(doctype, name) {
 	try {
 		[doc, lines] = await Promise.all([
 			frappe.db.get_doc(doctype, name),
-			flow_of_doctype(doctype) ? fetch_lines(doctype, name).catch(() => []) : [],
+			fetch_lines(doctype, name).catch(() => []),
 		]);
 	} catch {
 		if (mine === request) close();

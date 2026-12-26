@@ -352,3 +352,125 @@ Confirm the payment,أكّد الدفع,Mhtheme
 The amount then comes off what you owe the supplier.,بعدها يُخصم المبلغ مما عليك للمورد.,Mhtheme
 Goods without an order,بضاعة بدون أمر بيع,Mhtheme sell
 How do orders change over time?,كيف تتغير أوامر البيع مع الوقت؟,Mhtheme sell
+1 item,صنف واحد,Mhtheme
+Two items,صنفان,Mhtheme
+{0} items,{0} أصناف,Mhtheme
+One movement is late,حركة واحدة متأخرة,Mhtheme
+Two movements are late,حركتان متأخرتان,Mhtheme
+{0} movements are late,{0} حركات متأخرة,Mhtheme
+All of them match. There is nothing to correct.,كلها مطابقة، ولا يوجد ما يحتاج تصحيحًا.,Mhtheme
+Arrived,وصلت,Mhtheme
+Ask the stock manager to give you access.,اطلب الصلاحية من مدير المخازن.,Mhtheme
+At what quantity should we order again?,عند أي كمية نطلب من جديد؟,Mhtheme
+Change in value,التغير في القيمة,Mhtheme
+Coming in,داخل,Mhtheme
+Confirm,أكّد,Mhtheme
+Confirm that it left,أكّد خروجها,Mhtheme
+Confirm the count,أكّد الجرد,Mhtheme
+Confirm the issue,أكّد الصرف,Mhtheme
+Confirm the move,أكّد النقل,Mhtheme
+Correct the quantity,صحّح الكمية,Mhtheme
+Count not finished,جرد لم يكتمل,Mhtheme
+Count of {0},جرد {0},Mhtheme
+Count stock,اجرد مخزنًا,Mhtheme
+Count them on the form,اجردها من النموذج,Mhtheme
+Counted {0},آخر جرد {0},Mhtheme
+Does the stock match the accounts?,هل المخزون مطابق للحسابات؟,Mhtheme
+Down to its order level of {0},وصل إلى حد الطلب {0},Mhtheme
+Empty,فارغ,Mhtheme
+From,من,Mhtheme
+From {0},من {0},Mhtheme
+From {0} to {1},من {0} إلى {1},Mhtheme
+To,إلى,Mhtheme
+To {0},إلى {0},Mhtheme
+Going out,خارج,Mhtheme
+Goods,بضاعة,Mhtheme
+Goods are on time,البضاعة تتحرك في موعدها,Mhtheme
+"Goods show here once they come in from a purchase. If you already have goods, record them as they are now.",تظهر البضاعة هنا عند استلامها من مشترياتك. وإن كانت عندك بضاعة الآن فسجّلها كما هي.,Mhtheme
+How does the stock change over time?,كيف يتغير المخزون مع الوقت؟,Mhtheme
+How much is left after what is promised and coming?,كم يتبقى بعد المحجوز والقادم؟,Mhtheme
+How much is left of each batch?,كم بقي من كل دفعة؟,Mhtheme
+How much is there in total?,كم يوجد في المجموع؟,Mhtheme
+"How much of each item is there, and what is it worth?",كم يوجد من كل صنف، وكم قيمته؟,Mhtheme
+Issue,صرف,Mhtheme
+Issue from {0},صرف من {0},Mhtheme
+"It is not recorded in this warehouse. If it is there, press Enter to add it.",غير مسجّل في هذا المخزن. إن وجدته فاضغط Enter لإضافته.,Mhtheme
+It stays on the way until someone records its arrival.,تبقى في الطريق حتى يسجّل أحد وصولها.,Mhtheme
+"Item name, code or barcode",اسم الصنف أو كوده أو الباركود,Mhtheme
+Items that differ,أصناف مختلفة,Mhtheme
+Less than recorded,أقل من المسجّل,Mhtheme
+More than recorded,أكثر من المسجّل,Mhtheme
+Matches,مطابق,Mhtheme
+Move,انقل,Mhtheme
+Move goods,انقل بضاعة,Mhtheme
+Move it to another warehouse,انقله إلى مخزن آخر,Mhtheme
+Movement,الحركة,Mhtheme
+Moving between warehouses,بين المخازن,Mhtheme
+Never counted,لم يُجرد من قبل,Mhtheme
+No goods are on their way to you.,لا توجد بضاعة قادمة إليك.,Mhtheme
+No item matches.,لا يوجد صنف مطابق.,Mhtheme
+Not enough in stock,غير كافٍ في المخزن,Mhtheme
+Nothing changes until you confirm the count. Items you leave empty stay as they are.,لا يتغير شيء حتى تؤكد الجرد. والصنف الذي تتركه فارغًا يبقى كما هو.,Mhtheme
+"Nothing is recorded here. Search for what you find, then press Enter to add it.",لا يوجد شيء مسجّل هنا. ابحث عما تجده ثم اضغط Enter لإضافته.,Mhtheme
+Nothing is recorded in any warehouse yet.,لا يوجد شيء مسجّل في أي مخزن بعد.,Mhtheme
+Nothing is running out.,لا يوجد صنف على وشك النفاد.,Mhtheme
+Nothing is waiting in the warehouse,لا يوجد شيء معلّق في المخازن,Mhtheme
+Nothing is waiting to leave.,لا توجد بضاعة تنتظر الخروج.,Mhtheme
+Nothing is waiting to move.,لا توجد بضاعة تنتظر النقل.,Mhtheme
+Old and expiring,القديم وما تقترب نهايته,Mhtheme
+On the way,في الطريق,Mhtheme
+Open the item,افتح الصنف,Mhtheme
+Record goods you have,سجّل بضاعتك الحالية,Mhtheme
+Record the arrival,سجّل الوصول,Mhtheme
+Record the move,سجّل النقل,Mhtheme
+Request more,اطلب المزيد,Mhtheme
+Review the differences,راجع الفروق,Mhtheme
+Running out,على وشك النفاد,Mhtheme
+See what happened to it,شاهد حركاته,Mhtheme
+Show more items,اعرض أصنافًا أخرى,Mhtheme
+Start over,ابدأ من جديد,Mhtheme
+Stock,المخازن,Mhtheme
+Stock count,جرد,Mhtheme
+Stock reports,تقارير المخازن,Mhtheme
+The one that waited longest is on top. You do not have to count all of it at once.,الأطول انتظارًا في الأعلى. ولا يلزم أن تجرده كله مرة واحدة.,Mhtheme
+The quantities in the stock become what was counted.,تصبح كميات المخزن هي ما تم عدّه.,Mhtheme
+The quantities in the stock change right away.,تتغير كميات المخزن مباشرة.,Mhtheme
+The warehouses are empty,المخازن فارغة,Mhtheme
+This item has batches or serial numbers. Count it on the form.,هذا الصنف له دفعات أو أرقام تسلسلية. اجرده من النموذج.,Mhtheme
+"This warehouse holds {0} more items than one count can take. Confirm this count, then count the rest on the form.",في هذا المخزن {0} صنفًا أكثر مما يتسع له جرد واحد. أكّد هذا الجرد ثم اجرد الباقي من النموذج.,Mhtheme
+Type what you count in {0},اكتب ما تعدّه في {0},Mhtheme
+Value,القيمة,Mhtheme
+What expires soon?,ما الذي تنتهي صلاحيته قريبًا؟,Mhtheme
+"What happened to an item, movement by movement?",ماذا حدث لصنف معيّن، حركة بحركة؟,Mhtheme
+What has been here for too long?,ما الراكد من وقت طويل؟,Mhtheme
+"What has to come in, go out or move now, and what is in every warehouse.",ما ينتظر الدخول أو الخروج أو النقل الآن، وما يوجد في كل مخزن.,Mhtheme
+What is each warehouse worth?,كم قيمة كل مخزن؟,Mhtheme
+What is where,أين توجد البضاعة,Mhtheme
+What there is,الموجود,Mhtheme
+What to do,المطلوب عمله,Mhtheme
+What was requested and did not move yet?,ما الذي طُلب نقله ولم يتحرك بعد؟,Mhtheme
+Where did a serial number go?,أين ذهب رقم تسلسلي معيّن؟,Mhtheme
+Which goods left late?,أي بضاعة خرجت متأخرة؟,Mhtheme
+Which item is it?,أي صنف منها؟,Mhtheme
+Which items are short?,أي أصناف ناقصة؟,Mhtheme
+Which warehouse are you counting?,أي مخزن ستجرد؟,Mhtheme
+You do not have permission to count stock,ليست لديك صلاحية الجرد,Mhtheme
+in {0},في {0},Mhtheme
+{0} coming,{0} قادم,Mhtheme
+{0} promised,{0} محجوز,Mhtheme
+{0} in other warehouses,{0} في مخازن أخرى,Mhtheme
+{0} differ from what is recorded,{0} تختلف عن المسجّل,Mhtheme
+{0} extra,زيادة {0},Mhtheme
+{0} missing,ناقص {0},Mhtheme
+{0} items have batches or serial numbers and are not in this list.,{0} من الأصناف لها دفعات أو أرقام تسلسلية، وليست في هذه القائمة.,Mhtheme
+{0} of {1} counted,تم عدّ {0} من {1},Mhtheme
+{0} of {1} moved,نُقل {0} من {1},Mhtheme
+{0}% moved,نُقل {0}%,Mhtheme
+{0} recorded,المسجّل {0},Mhtheme
+{0} short of what is promised,ينقص {0} عن المحجوز,Mhtheme
+{0} items,{0} صنفًا,Mhtheme many
+{0} movements are late,{0} حركة متأخرة,Mhtheme many
+Total,المجموع,Mhtheme stock
+Confirm the receipt,أكّد الإضافة,Mhtheme stock
+Check the quantities and try again.,راجع الكميات ثم حاول مرة أخرى.,Mhtheme
+The goods then wait to be moved in Stock.,تنتظر البضاعة بعدها النقل من شاشة المخازن.,Mhtheme

@@ -5,8 +5,8 @@ from mhtheme import selling
 from mhtheme.tests.test_mhtheme import NEW_USER, TestCase
 
 
-class TestSelling(TestCase):
-	"""One sale, from the quotation to the money, on a company of its own."""
+class TradeCase(TestCase):
+	"""A company of its own, with a customer and goods."""
 
 	def setUp(self):
 		if not frappe.db.exists("DocType", "Sales Order"):
@@ -66,6 +66,10 @@ class TestSelling(TestCase):
 		}).insert()
 		doc.submit()
 		return doc
+
+
+class TestSelling(TradeCase):
+	"""One sale, from the quotation to the money."""
 
 	def _line(self, name):
 		return next((line for line in selling.board()["lines"] if line["name"] == name), None)

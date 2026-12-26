@@ -6,6 +6,7 @@ import { Board } from "../flow/board";
 import { Goods } from "../flow/goods";
 import { Reports } from "../flow/reports";
 import { money_out } from "../flow/payment";
+import { act } from "../flow/actions";
 import { add_flow } from "../flow/registry";
 import { Compare } from "./compare";
 
@@ -43,6 +44,9 @@ const ordered = {
 	},
 };
 
+// A request can also ask for goods that are in another warehouse, and nobody has to sell us those.
+const moves = (doc) => ["Material Transfer", "Material Issue"].includes(doc.material_request_type);
+
 add_flow({
 	key: "buy",
 	party_type: "Supplier",
@@ -66,7 +70,11 @@ add_flow({
 			step: "request",
 			task: ["material_request_type", "customer", "schedule_date", "set_warehouse", "set_from_warehouse", "items"],
 			submit: () => __("Submit the request"),
-			after: () => __("Then you can ask suppliers for a price."),
+			after: ({ doc }) => (moves(doc) ? __("The goods then wait to be moved in Stock.") : __("Then you can ask suppliers for a price.")),
+			side: ({ doc }) =>
+				moves(doc) && doc.docstatus === 1 && doc.status !== "Stopped" && flt(doc.per_ordered) < 99.99 && frappe.model.can_create("Stock Entry")
+					? [{ label: __("Record the move"), run: () => act({ kind: "move", method: "erpnext.stock.doctype.material_request.material_request.make_stock_entry", source: doc.name }) }]
+					: [],
 		},
 		"Request for Quotation": {
 			step: "quote",
@@ -133,9 +141,9 @@ add_flow({
 		side: prices,
 		go: (item) => frappe.set_route("Form", "Item", item),
 	},
+	starts: { "Purchase Receipt": "receive" },
 	goods: {
 		step: "receipt",
-		path: "receive",
 		doctype: "Purchase Receipt",
 		order: "Purchase Order",
 		name: () => __("Receive goods"),

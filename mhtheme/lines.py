@@ -145,5 +145,22 @@ def not_billed(notes, moved, billed):
 	return flt(moved) > flt(billed) + 0.01
 
 
+def on_shelf(places, always=False):
+	"""What is on the shelf now, for each item in its warehouse. Items that are not kept in stock are left out."""
+	places = {(item, warehouse) for item, warehouse in places if item and warehouse}
+	if not places or not can("Bin"):
+		return {}
+	# Where stock may go below zero, the count on the shelf does not decide what can leave.
+	if not always and cint(frappe.db.get_single_value("Stock Settings", "allow_negative_stock")):
+		return {}
+	kept = set(frappe.get_all("Item", filters={"name": ["in", list({i for i, w in places})], "is_stock_item": 1}, pluck="name", limit=0))
+	out = {place: 0.0 for place in places if place[0] in kept}
+	for b in frappe.get_all("Bin", filters={"item_code": ["in", list(kept)], "warehouse": ["in", list({w for i, w in places})]},
+	                        fields=["item_code", "warehouse", "actual_qty"], limit=0) if kept else []:
+		if (b.item_code, b.warehouse) in out:
+			out[(b.item_code, b.warehouse)] = flt(b.actual_qty)
+	return out
+
+
 def permitted_reports(names):
 	return [n for n in names if frappe.db.exists("Report", {"name": n, "disabled": 0}) and frappe.get_cached_doc("Report", n).is_permitted()]

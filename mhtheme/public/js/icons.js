@@ -31,6 +31,9 @@ const PICTURES = {
 	crm: '<path class="a" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20z"/><path d="M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10z"/>',
 	support: '<path class="a" d="M4 11a8 8 0 0 1 16 0v3H4z"/><path d="M2 11h5v8H4a2 2 0 0 1-2-2zm15 0h5v6a2 2 0 0 1-2 2h-3zm-4 9h6v2h-6z"/>',
 	quality: '<path class="a" d="M12 1l9 4v7c0 5-4 9-9 11-5-2-9-6-9-11V5z"/><path d="M10.8 16.2 6.6 12l1.9-1.9 2.3 2.3 4.9-4.9 1.9 1.9z"/>',
+	move: '<path class="a" d="M2 5h9v14H2zm11 0h9v14h-9z"/><path d="M5 10.8h9.5V7l6 5-6 5v-3.8H5z"/>',
+	count: '<path class="a" d="M4 3h16v18H4z"/><path d="M7 7.2 8.2 6l1.3 1.3L12 4.8 13.2 6 9.5 9.7zM14 7h4v2h-4zM7 12h11v2H7zm0 4h11v2H7z"/>',
+	days: '<path class="a" d="M3 5h18v16H3z"/><path d="M3 5h18v5H3zM7 2h2.4v5H7zm7.6 0H17v5h-2.4zM7 13h4v4H7z"/>',
 	settings: '<path class="a" d="M3 5h18v3H3zm0 6h18v3H3zm0 6h18v3H3z"/><path d="M7 3h3v7H7zm7 6h3v7h-3zm-6 6h3v7H8z"/>',
 };
 
@@ -51,6 +54,9 @@ const OF_DOCTYPE = {
 	"Payment Entry": "pay",
 	Supplier: "sup",
 	Item: "item",
+	Warehouse: "stock",
+	"Stock Entry": "move",
+	"Stock Reconciliation": "count",
 	"Price List": "price",
 };
 export const doctype_picture = (doctype) => OF_DOCTYPE[doctype];
@@ -73,5 +79,14 @@ const OF_MODULE = {
 	Home: "home",
 	"HR Setup": "hr",
 	Payroll: "pay",
+	Accounts: "acc",
+	Setup: "settings",
+	Recruitment: "hr",
+	Tenure: "hr",
+	Performance: "rep",
+	Leaves: "days",
+	"Shift & Attendance": "days",
+	Expenses: "pi",
+	"Tax & Benefits": "acc",
 };
 export const module_picture = (module) => OF_MODULE[module];

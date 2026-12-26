@@ -1,0 +1,64 @@
+// Every module has one colour, so people know where they are before they read a word. They share one
+// depth, so the desk stays calm when the module changes. No green, and orange is only for what is late.
+$modules: (
+	"buying": #9b1f58,
+	"selling": #1746a2,
+	"stock": #7a4a12,
+	"accounts": #50327a,
+	"manufacturing": #3a5166,
+	"projects": #14558a,
+	"assets": #76393a,
+	"crm": #7f2f7d,
+	"support": #3b4f9b,
+	"quality": #494a8f,
+	"hr_setup": #a02c38,
+	"recruitment": #a02c38,
+	"tenure": #a02c38,
+	"performance": #a02c38,
+	"leaves": #a02c38,
+	"shift_&_attendance": #a02c38,
+	"expenses": #a02c38,
+	"payroll": #a02c38,
+	"tax_&_benefits": #a02c38,
+);
+
+// Settings, users and what other apps add stay in ink.
+html.mh {
+	--mh-rail: #2b2b33;
+	--mh-rail-press: #1f1f26;
+	--mh-hue: var(--mh-brand);
+	--mh-on-hue: var(--mh-on-brand);
+	--mh-tint: var(--mh-brand-soft);
+	--mh-late: #b84300;
+	--mh-wash: #f5f5f7;
+	&[data-theme="dark"] { --mh-late: #ffa066; --mh-wash: color-mix(in srgb, #fff 5%, var(--mh-sheet)); --mh-rail: #101014; --mh-rail-press: #000; }
+}
+
+@each $module, $color in $modules {
+	html.mh[data-mh-module="#{$module}"], html.mh[data-mh-module="#{$module}"] [data-theme="light"] {
+		--mh-rail: #{$color};
+		--mh-rail-press: color-mix(in srgb, #000 20%, #{$color});
+		--mh-brand: #{$color};
+		--mh-brand-hover: color-mix(in srgb, #000 18%, #{$color});
+		--mh-brand-press: color-mix(in srgb, #000 32%, #{$color});
+		--mh-on-brand: #fff;
+		--mh-brand-ink: #{$color};
+		--mh-brand-soft: color-mix(in srgb, #{$color} 8%, #fff);
+		--mh-brand-line: color-mix(in srgb, #{$color} 34%, #fff);
+		--mh-wash: color-mix(in srgb, #{$color} 3.5%, #f8f8fa);
+	}
+	html.mh[data-mh-module="#{$module}"][data-theme="dark"], html.mh[data-mh-module="#{$module}"] [data-theme="dark"] {
+		--mh-rail: color-mix(in srgb, #000 32%, #{$color});
+		--mh-rail-press: color-mix(in srgb, #000 48%, #{$color});
+		--mh-brand: color-mix(in oklab, #fff 52%, #{$color});
+		--mh-brand-hover: color-mix(in oklab, #fff 62%, #{$color});
+		--mh-brand-press: color-mix(in oklab, #fff 44%, #{$color});
+		--mh-on-brand: color-mix(in srgb, #000 72%, #{$color});
+		--mh-brand-ink: color-mix(in oklab, #fff 60%, #{$color});
+		--mh-brand-soft: color-mix(in srgb, #{$color} 34%, var(--mh-sheet));
+		--mh-brand-line: color-mix(in srgb, #{$color} 60%, #888);
+		--mh-wash: color-mix(in srgb, #fff 5%, var(--mh-sheet));
+	}
+}
+// Beside bronze, orange would not stand out.
+html.mh[data-mh-module="stock"] { --mh-late: #c0211a; &[data-theme="dark"] { --mh-late: #ff9b8c; } }

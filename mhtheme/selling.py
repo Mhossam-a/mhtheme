@@ -7,11 +7,11 @@ do we have the goods, was it invoiced, and who still owes us. It never changes a
 from collections import defaultdict
 
 import frappe
-from frappe.utils import add_days, cint, date_diff, flt, getdate, nowdate, strip_html
+from frappe.utils import add_days, date_diff, flt, getdate, nowdate, strip_html
 
 from mhtheme.lines import (
 	MOST, act_make, act_open, by_key, can, check_user, company_of_user, docs_of, drafted_quantities, make_line, not_billed,
-	part_of, permitted_reports, read_list, read_rows, step_done, step_later, step_now, step_skip, unique,
+	on_shelf, part_of, permitted_reports, read_list, read_rows, step_done, step_later, step_now, step_skip, unique,
 )
 
 STEPS = ["quote", "order", "delivery", "invoice", "pay"]
@@ -91,7 +91,7 @@ class Reader:
 		                            sales_order=["in", keys], docstatus=["<", 2]), "sales_order")
 		note_docs = self._deliveries({r.parent for found in notes.values() for r in found})
 		invoice_docs, payments = self._invoices({r.parent for found in invoices.values() for r in found})
-		stock = _stock((r.item_code, r.warehouse) for r in rows)
+		stock = on_shelf((r.item_code, r.warehouse) for r in rows)
 		asked = {r.sales_order for r in read_rows("Material Request Item", "Material Request", None, ["sales_order"],
 		                                          sales_order=["in", keys], docstatus=["<", 2])}
 		return [
@@ -312,21 +312,6 @@ def _last(docs):
 # ---- the goods
 
 
-def _stock(places):
-	"""What is on the shelf now, for each item in its warehouse. Items that are not kept in stock are left out."""
-	places = {(item, warehouse) for item, warehouse in places if item and warehouse}
-	# Where stock may go below zero, the count on the shelf does not decide what can leave.
-	if not places or not can("Bin") or cint(frappe.db.get_single_value("Stock Settings", "allow_negative_stock")):
-		return {}
-	kept = set(frappe.get_all("Item", filters={"name": ["in", list({i for i, w in places})], "is_stock_item": 1}, pluck="name", limit=0))
-	out = {place: 0.0 for place in places if place[0] in kept}
-	for b in frappe.get_all("Bin", filters={"item_code": ["in", list(kept)], "warehouse": ["in", list({w for i, w in places})]},
-	                        fields=["item_code", "warehouse", "actual_qty"], limit=0) if kept else []:
-		if (b.item_code, b.warehouse) in out:
-			out[(b.item_code, b.warehouse)] = flt(b.actual_qty)
-	return out
-
-
 def _ready(items, stock):
 	"""Whether what is left of an order can leave now: all of it, some of it, or none."""
 	shelf, left, have = dict(stock), 0, 0
@@ -459,7 +444,7 @@ def facts(doctype: str, rows: str | list, party: str | None = None):
 	if doctype not in DOCTYPES:
 		raise frappe.PermissionError
 	rows = [frappe._dict(r) for r in frappe.parse_json(rows)[:200]]
-	stock = _stock((r.item_code, r.warehouse) for r in rows)
+	stock = on_shelf((r.item_code, r.warehouse) for r in rows)
 	prices = _last_prices(unique(r.item_code for r in rows), party) if party and doctype != "Delivery Note" else {}
 	ordered = {}
 	if doctype == "Delivery Note" and (wanted := unique(r.so_detail for r in rows)):

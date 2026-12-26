@@ -43,8 +43,10 @@ function enter_price({ method, choices }) {
 const pay = ({ doctype, name }) =>
 	open_draft("erpnext.accounts.doctype.payment_entry.payment_entry.get_payment_entry", { dt: doctype, dn: name });
 
-async function open_draft(method, args) {
+export async function open_draft(method, args) {
 	const { message } = await frappe.call({ method, args, freeze: true });
+	if (!message) return false;
 	const [doc] = frappe.model.sync(message);
 	frappe.set_route("Form", doc.doctype, doc.name);
+	return true;
 }

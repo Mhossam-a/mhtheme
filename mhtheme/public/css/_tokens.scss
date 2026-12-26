@@ -135,64 +135,6 @@ html.mh {
 	a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--mh-brand); outline-offset: 2px; }
 }
 
-// Each module with pages of its own has one colour: mulberry for buying, cobalt for selling. The others stay in ink.
-html.mh {
-	--mh-rail: #2b2b33;
-	--mh-rail-press: #1f1f26;
-	--mh-hue: var(--mh-brand);
-	--mh-on-hue: var(--mh-on-brand);
-	--mh-tint: var(--mh-brand-soft);
-	--mh-late: #b84300;
-	--mh-wash: #f5f5f7;
-	&[data-theme="dark"] { --mh-late: #ffa066; --mh-wash: color-mix(in srgb, #fff 5%, var(--mh-sheet)); --mh-rail: #101014; --mh-rail-press: #000; }
-}
-html.mh[data-mh-module="buying"], html.mh[data-mh-module="buying"] [data-theme="light"] {
-	--mh-rail: #9b1f58;
-	--mh-rail-press: #7d1546;
-	--mh-brand: #9b1f58;
-	--mh-brand-hover: #7d1546;
-	--mh-brand-press: #690f39;
-	--mh-on-brand: #fff;
-	--mh-brand-ink: #9b1f58;
-	--mh-brand-soft: #fbeef4;
-	--mh-brand-line: #e3b3cb;
-}
-html.mh[data-mh-module="buying"][data-theme="dark"], html.mh[data-mh-module="buying"] [data-theme="dark"] {
-	--mh-rail: #6d1540;
-	--mh-rail-press: #560e31;
-	--mh-brand: #f08db8;
-	--mh-brand-hover: #f7a9ca;
-	--mh-brand-press: #dd749f;
-	--mh-on-brand: #33071d;
-	--mh-brand-ink: #f5a3c6;
-	--mh-brand-soft: #43202f;
-	--mh-brand-line: #7a3f58;
-}
-
-
-html.mh[data-mh-module="selling"], html.mh[data-mh-module="selling"] [data-theme="light"] {
-	--mh-rail: #1746a2;
-	--mh-rail-press: #0f3682;
-	--mh-brand: #1746a2;
-	--mh-brand-hover: #0f3682;
-	--mh-brand-press: #0b2a68;
-	--mh-on-brand: #fff;
-	--mh-brand-ink: #1746a2;
-	--mh-brand-soft: #edf2fd;
-	--mh-brand-line: #aec3ee;
-}
-html.mh[data-mh-module="selling"][data-theme="dark"], html.mh[data-mh-module="selling"] [data-theme="dark"] {
-	--mh-rail: #12316f;
-	--mh-rail-press: #0d2555;
-	--mh-brand: #8fb3ff;
-	--mh-brand-hover: #adc7ff;
-	--mh-brand-press: #7299ec;
-	--mh-on-brand: #06163a;
-	--mh-brand-ink: #a5c1ff;
-	--mh-brand-soft: #1f2d4d;
-	--mh-brand-line: #3f5a94;
-}
-
 .mh-pic {
 	width: 20px;
 	height: 20px;

@@ -35,6 +35,10 @@ html.mh .frappe-list {
 		.list-row-col[data-fieldname^="per_"] { flex: 0 1 52px !important; }
 		.list-row-col[data-fieldname$="_total"] { flex: 0 1 118px !important; }
 	}
+	// A stock entry says its type in its first column and "in transit" in its status. The room goes to the warehouses.
+	.list-row, .list-row-head {
+		&:has([data-fieldname="stock_entry_type"]) [data-fieldname="purpose"], &:has([data-fieldname="stock_entry_type"]) [data-fieldname="per_transferred"], [data-fieldname="is_return"] { display: none; }
+	}
 	// On a phone ERPNext lets a row grow wider than the screen, which cuts the amount and the status.
 	@media (max-width: 767px) {
 		.result, .list-row-container { display: block !important; width: 100%; }

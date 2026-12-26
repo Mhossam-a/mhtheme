@@ -149,9 +149,9 @@ add_flow({
 		side: owing,
 		go: (customer) => frappe.set_route("List", "Sales Invoice", "List", { customer, docstatus: 1, outstanding_amount: [">", 0] }),
 	},
+	starts: { "Delivery Note": "deliver" },
 	goods: {
 		step: "delivery",
-		path: "deliver",
 		doctype: "Delivery Note",
 		order: "Sales Order",
 		name: () => __("Deliver goods"),
