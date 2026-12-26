@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{{ dir }}">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="robots" content="noindex, nofollow">
+	<meta name="referrer" content="no-referrer">
+	<title>{{ title | e }}</title>
+	{{ include_style("mhtheme_order.bundle.css") }}
+</head>
+<body>
+	<header>
+		{% if found %}<p>{{ company | e }}</p>{% endif %}
+		<h1>{{ title | e }}</h1>
+		{% if not found %}<p>{{ _("It may have expired. Ask the company that sent it for a new one.", context="Mhtheme") }}</p>{% elif note %}<p>{{ note | e }}</p>{% endif %}
+	</header>
+	{% if found %}
+	<main>
+		<div class="strands" aria-hidden="true" data-strands="{{ strands | tojson | forceescape }}" data-stages="{{ stages | tojson | forceescape }}"></div>
+		<p class="key"><span><i></i>{{ _("Still coming", context="Mhtheme") }}</span><span><i class="done"></i>{{ stages[-1] | e }}</span></p>
+		<section>
+			<h2>{{ _("Your items", context="Mhtheme") }}</h2>
+			<table>
+				<thead><tr><th></th><th>{{ stages[-1] | e }}</th></tr></thead>
+				<tbody>{% for item in items %}
+				<tr><td>{{ item.name | e }} <span>{{ item.unit | e }}</span></td><td>{{ item.text | e }}</td></tr>{% endfor %}
+				</tbody>
+			</table>
+			<dl>
+				<div><dt>{{ _("Order total", context="Mhtheme") }}</dt><dd>{{ total | e }}</dd></div>
+				{% if owed %}<div><dt>{{ _("Left to pay", context="Mhtheme") }}</dt><dd>{{ owed | e }}</dd></div>{% endif %}
+			</dl>
+			{% if phone or email %}<p class="contact">
+				{% if phone %}<a href="tel:{{ phone | e }}">{{ _("Call {0}", context="Mhtheme").format('\u2066' ~ phone ~ '\u2069') | e }}</a>{% endif %}
+				{% if email %}<a href="mailto:{{ email | e }}?subject={{ order | urlencode }}">{{ _("Email us", context="Mhtheme") }}</a>{% endif %}
+			</p>{% endif %}
+			<p class="number">{{ _("Order {0}", context="Mhtheme").format('\u2066' ~ order ~ '\u2069') | e }}</p>
+		</section>
+	</main>
+	{{ include_script("mhtheme_order.bundle.js") }}
+	{% endif %}
+</body>
+</html>

@@ -1,0 +1,38 @@
+@import "./fonts";
+
+// The names the ribbons use are the same as on the desk.
+:root { --mh-hue: #ee4b34; --mh-hue-end: #ffa468; --mh-silver: #c3c8d2; --mh-silver-light: #dfe2e8; --sheet: #fff; --field: #f6f7f9; --ink: #14171f; --line: #e3e5eb; --dim: #555b69; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --mh-silver: #5b6170; --mh-silver-light: #7d8494; --sheet: #171a22; --field: #1e222b; --ink: #f1f2f6; --line: #363b49; --dim: #b4bac8; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--sheet); color: var(--ink); font: 400 16px/1.7 "Mhtheme", "Segoe UI", Tahoma, sans-serif; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+header { padding: 34px 24px 28px; }
+header > *, main { max-width: 720px; margin-inline: auto; }
+h1 { margin-block: 10px 4px; font-size: clamp(27px, 7vw, 40px); line-height: 1.4; font-weight: 600; text-wrap: balance; }
+h2 { margin: 0; font-size: 19px; font-weight: 600; }
+header p { margin-block: 0; color: var(--dim); }
+header p:first-child { color: var(--ink); font-weight: 500; }
+.strands {
+	position: relative;
+	overflow: hidden;
+	background: var(--field);
+	svg { position: absolute; top: 0; left: 0; }
+	.mh-strand { fill: var(--mh-silver); }
+	.mh-sheen { fill: none; stroke: #fff; stroke-opacity: 0.38; }
+	.line { stroke: var(--line); stroke-width: 1; }
+	span { position: absolute; line-height: 1.6; white-space: nowrap; }
+	.stage { padding-inline-start: 8px; font-size: 13.5px; color: var(--dim); }
+	.stage:last-child { transform: none; inset-inline-start: auto !important; inset-inline-end: 36px; }
+	.name { max-width: calc(100% - 48px); overflow: hidden; text-overflow: ellipsis; padding-inline-end: 8px; background: var(--field); font-size: 15px; font-weight: 500; line-height: 30px; }
+}
+.key { display: flex; gap: 26px; margin: 0; padding: 14px 24px 0; font-size: 14px; color: var(--dim); i { display: inline-block; width: 30px; height: 9px; margin-inline-end: 9px; background: linear-gradient(90deg, var(--mh-hue), var(--mh-hue-end)); &.done { background: var(--mh-silver); } } }
+section { padding: 26px 24px 48px; }
+table { width: 100%; border-collapse: collapse; }
+th { font-weight: 400; font-size: 14px; color: var(--dim); }
+td, th { padding: 12px 0; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
+td:last-child, th:last-child { text-align: end; white-space: nowrap; padding-inline-start: 20px; }
+td span { color: var(--dim); font-size: 14px; }
+dl { margin: 18px 0 0; }
+dl div { display: flex; justify-content: space-between; gap: 20px; padding: 4px 0; }
+dd { margin: 0; font-weight: 600; }
+.contact { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 0; a { flex: 1 1 auto; padding: 13px 26px; border: 1px solid var(--ink); border-radius: 8px; background: var(--ink); color: var(--sheet); font-weight: 600; text-align: center; text-decoration: none; & + a { background: none; color: inherit; } &:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; } } }
+.number { margin: 22px 0 0; font-size: 14px; color: var(--dim); }

@@ -1,0 +1,16 @@
+import frappe
+from frappe import _
+from frappe.model.document import Document
+
+from mhtheme import palette
+from mhtheme.theme import CACHE_KEY
+
+
+class MhthemeSettings(Document):
+	def validate(self):
+		if self.custom_brand_color and not palette.is_hex(self.custom_brand_color):
+			frappe.throw(_("Write the brand color as six digits, for example #1C3FFF.", context="Mhtheme"))
+
+	def on_update(self):
+		frappe.cache.delete_value(CACHE_KEY)
+		frappe.clear_cache()

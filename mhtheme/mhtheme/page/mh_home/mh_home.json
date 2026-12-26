@@ -1,0 +1,15 @@
+{
+ "creation": "2026-12-24 09:00:00",
+ "doctype": "Page",
+ "icon": "",
+ "modified": "2026-12-24 09:00:00",
+ "modified_by": "Administrator",
+ "module": "Mhtheme",
+ "name": "mh-home",
+ "owner": "Administrator",
+ "page_name": "mh-home",
+ "roles": [],
+ "standard": "Yes",
+ "title": "Home",
+ "system_page": 1
+}

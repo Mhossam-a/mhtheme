@@ -1,0 +1,231 @@
+Pin this page,ثبّت الصفحة,Mhtheme
+Unpin this page,ألغِ التثبيت,Mhtheme
+Document path,مسار المستند,Mhtheme
+{0}% done,تم {0}%,Mhtheme
+{0} documents,{0} مستندات,Mhtheme
+Create,أنشئ,Mhtheme
+Essentials,الأساسيات,Mhtheme
+"Essentials, {0} hidden",الأساسيات، {0} حقل مخفي,Mhtheme
+Shows required fields and fields that have a value,يعرض الحقول المطلوبة والحقول التي بها قيمة فقط,Mhtheme
+Quick look,نظرة سريعة,Mhtheme
+Previous,السابق,Mhtheme
+Next,التالي,Mhtheme
+{0} more rows,{0} صفوف أخرى,Mhtheme
+Open,افتح,Mhtheme
+Spacing,المسافات,Mhtheme
+Comfortable,مريح,
+Comfortable,مريح,Mhtheme
+Compact,مضغوط,
+Compact,مضغوط,Mhtheme
+Done,تم,Mhtheme
+Undo,تراجع,Mhtheme
+Approve: {0},اعتماد: {0},Mhtheme
+You can pin up to {0} pages. Unpin one first.,يمكنك تثبيت {0} صفحة كحد أقصى. ألغِ تثبيت صفحة أولاً.,Mhtheme
+Unknown spacing: {0},اختيار مسافات غير معروف: {0},Mhtheme
+Mhtheme Settings,إعدادات mhtheme,
+Mhtheme Settings,إعدادات mhtheme,Mhtheme
+Use the theme,تفعيل الثيم,
+Colors and logo,الألوان والشعار,
+Color scheme,مجموعة الألوان,
+Your brand color,لون شركتك,
+Login page logo,شعار صفحة الدخول,
+Working screens,شاشات العمل,
+Show the document path on forms,إظهار مسار المستند في النماذج,
+Show quick look in lists,إظهار النظرة السريعة في القوائم,
+Default spacing,المسافات الافتراضية,
+Login page,صفحة الدخول,
+Heading,العنوان,Mhtheme
+Supporting line,السطر المساعد,
+Mhtheme,mhtheme,
+Mhtheme,mhtheme,Mhtheme
+Replaces the scheme. The theme adjusts it where text would be hard to read.,يحل محل مجموعة الألوان. الثيم يعدّل درجته إذا صعبت قراءة النص عليه.,
+Each user can change this for themselves in Switch Theme.,يستطيع كل مستخدم تغييرها لنفسه من نافذة تبديل المظهر.,
+Skipped,بدون,Mhtheme
+Not yet,لسه,Mhtheme
+"Write the brand color as six digits, for example #1C3FFF.",اكتب لون الشركة بستة رموز، مثل #1C3FFF.,Mhtheme
+Home,الرئيسية,Mhtheme
+Areas,الأقسام,Mhtheme
+Selling,البيع,Mhtheme
+Buying,الشراء,Mhtheme
+Stock,المخزن,Mhtheme
+People,الناس,Mhtheme
+Money,الفلوس,Mhtheme
+Nothing is waiting at this station.,مفيش حاجة مستنية في المحطة دي.,Mhtheme
+Nothing is waiting for you,مفيش حاجة مستنياك,Mhtheme
+Tasks and approvals assigned to you appear here.,المهام والاعتمادات اللي عليك بتظهر هنا.,Mhtheme
+Make the quotation,اعمل عرض سعر,Mhtheme
+Turn into an order,حوّله لأمر بيع,Mhtheme
+Prepare the delivery,جهّز التسليم,Mhtheme
+Make the invoice,أصدر الفاتورة,Mhtheme
+Make the order,اعمل أمر شراء,Mhtheme
+Record the arrival,سجّل الاستلام,Mhtheme
+Record the bill,سجّل فاتورة المورد,Mhtheme
+Record the payment,سجّل التحصيل,Mhtheme
+Pay the supplier,ادفع للمورد,Mhtheme
+Use the original ERPNext look,ارجع لشكل ERPNext الأصلي,Mhtheme
+Use the look of the theme,استخدم شكل الثيم,Mhtheme
+The look of the theme is off. Turn it on from Switch Theme.,شكل الثيم مقفول. شغّله من تبديل المظهر.,Mhtheme
+Open the home page after login,فتح الصفحة الرئيسية بعد الدخول,
+Ink,حبر,
+Ink,حبر,Mhtheme
+Cobalt,كوبالت,
+Cobalt,كوبالت,Mhtheme
+"Ink uses black buttons, Cobalt uses blue ones.",حبر أزراره سوداء وكوبالت أزراره زرقاء.,
+Lead,عميل محتمل,Mhtheme
+Quotation,عرض سعر,Mhtheme
+Sales Order,أمر بيع,Mhtheme
+Delivery Note,تسليم,Mhtheme
+Sales Invoice,فاتورة بيع,Mhtheme
+Payment Entry,تحصيل وسداد,Mhtheme
+Material Request,طلب مواد,Mhtheme
+Purchase Order,أمر شراء,Mhtheme
+Purchase Receipt,استلام,Mhtheme
+Purchase Invoice,فاتورة مورد,Mhtheme
+Item,صنف,Mhtheme
+Stock Entry,تحويل مخزني,Mhtheme
+Stock Reconciliation,جرد,Mhtheme
+Employee,موظف,Mhtheme
+Attendance,حضور,Mhtheme
+Timesheet,ساعات العمل,Mhtheme
+Leave Application,إجازة,Mhtheme
+Expense Claim,مصروفات,Mhtheme
+Salary Slip,مرتب,Mhtheme
+Journal Entry,قيد يومية,Mhtheme
+Bank Account,حساب بنكي,Mhtheme
+"A screen, a customer, a supplier or a document",شاشة، أو عميل، أو مورد، أو رقم مستند,Mhtheme
+"Anyone who has this link can see the items, quantities and dates of order {0}, without signing in. Create it?",أي حد معاه الرابط ده يقدر يشوف أصناف الأمر {0} وكمياته ومواعيده من غير تسجيل دخول. نعمله؟,Mhtheme
+Arrived,وصل,Mhtheme
+Asked for,مطلوب,Mhtheme
+Being prepared,بيتجهّز,Mhtheme
+On the road,في الطريق,Mhtheme
+Collected,تحصيل,Mhtheme
+Paid,سداد,Mhtheme
+Requested,مطلوب,Mhtheme
+Approved,اتوافق عليه,Mhtheme
+Waiting for payment,مستني الصرف,Mhtheme
+Closed,خلص,Mhtheme
+Due,مستحق,Mhtheme
+"Written, not submitted",مكتوب ولسه متعتمدش,Mhtheme
+Waiting for the bank,مستني البنك,Mhtheme
+Matched,اتطابق,Mhtheme
+Ask for leave,اطلب إجازة,Mhtheme
+All {0} stations,كل محطات {0},Mhtheme
+Two others,اتنين تانيين,Mhtheme
+Billed,اتفوتر,Mhtheme
+Claim an expense,سجّل مصروف,Mhtheme
+Clear,الغي التحديد,Mhtheme
+Close,اقفل,Mhtheme
+Copy the link,انسخ الرابط,Mhtheme
+Days left: {0},باقي لك {0} يوم,Mhtheme
+Delivered,اتسلّم,Mhtheme
+Documents,المستندات,Mhtheme
+Documents and names,مستندات وأسماء,Mhtheme
+Draft,مسودة,Mhtheme
+Drafts not submitted yet:,مسودات لسه متعتمدتش:,Mhtheme
+ERPNext modules,أقسام ERPNext كلها,Mhtheme
+Each thread is one request. Colour means late,كل شريط طلب، والملون متأخر,Mhtheme
+Empty,فاضي,Mhtheme
+Everything is on time,كله في ميعاده,Mhtheme
+Find anything,ابحث عن أي حاجة,Mhtheme
+Finished,خلص,Mhtheme
+Follow-up link for the customer,رابط متابعة للعميل,Mhtheme
+"Hello {0},",أهلاً {0}،,Mhtheme
+How far each item went,كل صنف وصل لفين,Mhtheme
+Invoice {0} for {1} was due on {2}. Please let us know when we can expect the payment.,فاتورة {0} بمبلغ {1} كان ميعاد سدادها {2}. من فضلكم عرّفونا ميعاد السداد المتوقع.,Mhtheme
+Largest,الأكبر,Mhtheme
+Late only,المتأخر بس,Mhtheme
+Late: {0},متأخر: {0},Mhtheme
+Late: {0}. The oldest is from {1},متأخر: {0}. أقدمهم من {1},Mhtheme
+Link,الرابط,Mhtheme
+Match with the bank,طابق مع البنك,Mhtheme
+My day,يومي,Mhtheme
+My requests,طلباتي,Mhtheme
+My salary,مرتبي,Mhtheme
+New {0},{0} جديد,Mhtheme
+"Next, at {0}",اللي بعده الساعة {0},Mhtheme
+No events today. Add one from your calendar and it appears here by the hour.,مفيش مواعيد النهارده. ضيف ميعاد من التقويم وهيظهر هنا بالساعة.,Mhtheme
+Nothing has this name. Try a shorter word.,مفيش حاجة بالاسم ده. جرّب كلمة أقصر.,Mhtheme
+Nothing is held up in {0},مفيش حاجة واقفة في {0},Mhtheme
+Nothing is late here,مفيش حاجة متأخرة هنا,Mhtheme
+Nothing is on the way here. New documents appear as soon as they are submitted.,مفيش حاجة في الطريق هنا. أي مستند جديد هيظهر أول ما يتعتمد.,Mhtheme
+Now {0},دلوقتي {0},Mhtheme
+"Now, until {0}",دلوقتي، لحد {0},Mhtheme
+Oldest,الأقدم,Mhtheme
+On time,في ميعاده,Mhtheme
+One day late,متأخر يوم,Mhtheme
+One document,مستند واحد,Mhtheme
+One request,طلب واحد,Mhtheme
+Open as a time line,افتحها على خط الأيام,Mhtheme
+Open the ERPNext list,افتح قايمة ERPNext,Mhtheme
+Open them in a list,افتحهم في قايمة,Mhtheme
+Ordered,اتطلب,Mhtheme
+Picked,اتجهّز,Mhtheme
+Reminder: invoice {0},تذكير: فاتورة {0},Mhtheme
+Report,تقرير,Mhtheme
+Screens,شاشات,Mhtheme
+See the flow,شوف الحركة,Mhtheme
+See them all,شوفهم كلهم,Mhtheme
+See what they see,شوفه زي العميل,Mhtheme
+Select what is late,حدد كل المتأخر,Mhtheme
+Selected: {0},محدد: {0},Mhtheme
+"Selected: {0}, worth {1}",محدد: {0} بقيمة {1},Mhtheme
+Show {0} more,اعرض {0} كمان,Mhtheme
+Start preparing,ابدأ التجهيز,Mhtheme
+Submit the order first.,اعتمد الأمر الأول.,Mhtheme
+Tasks and approvals,المهام والاعتمادات,Mhtheme
+Tasks waiting for you: {0},مهام مستنياك: {0},Mhtheme
+The documents did not load,المستندات محمّلتش,Mhtheme
+This thickness is {0}. Colour means late,السُمك ده {0}، والملون متأخر,Mhtheme
+Today,النهارده,Mhtheme
+Try again,جرّب تاني,Mhtheme
+Two days late,متأخر يومين,Mhtheme
+Two documents,مستندين,Mhtheme
+Two requests,طلبين,Mhtheme
+Waiting for an answer: {0},مستني رد: {0},Mhtheme
+Waiting: {0},مستني: {0},Mhtheme
+Works for {0} days.,الرابط شغال {0} يوم.,Mhtheme
+Write a reminder,اكتب تذكير,Mhtheme
+Your day did not load. Refresh the page to try again.,يومك محمّلش. حدّث الصفحة وجرّب تاني.,Mhtheme
+{0} days late,متأخر {0} أيام,Mhtheme
+{0} days late,متأخر {0} يوم,Mhtheme many
+{0} documents,{0} مستند,Mhtheme many
+{0} is past its date,{0} عدّى ميعادهم,Mhtheme
+{0} more items in the table below,{0} صنف كمان في الجدول تحت,Mhtheme
+{0} of it is late. The oldest is {1},{0} منها متأخرة، وأقدمها {1},Mhtheme
+{0} of {1},{0} من {1},Mhtheme
+{0} others,{0} تانيين,Mhtheme
+{0} others,{0} غيرهم,Mhtheme many
+{0} requests,{0} طلبات,Mhtheme
+{0} requests,{0} طلب,Mhtheme many
+{0} still on the way,{0} لسه في الطريق,Mhtheme
+"{0}, worth {1}",{0} بقيمة {1},Mhtheme
+Show how far each item went on forms,إظهار كل صنف وصل لفين في النماذج,
+Show the documents of the area above lists,إظهار مستندات القسم فوق القوائم,
+Customer,عميل,Mhtheme
+Supplier,مورد,Mhtheme
+Warehouse,مخزن,Mhtheme
+Opportunity,فرصة بيع,Mhtheme
+Employee Advance,سلفة,Mhtheme
+Order {0},طلب رقم {0},Mhtheme
+All of your order has arrived,طلبك وصل كله,Mhtheme
+Part of your order has arrived,جزء من طلبك وصل,Mhtheme
+Your order is being prepared,طلبك بيتجهّز,Mhtheme
+Expected on {0},الميعاد {0},Mhtheme
+It was expected on {0}. Contact us for the new date.,كان ميعاده {0}. كلّمنا نقولك الميعاد الجديد.,Mhtheme
+Confirmed,اتأكد,Mhtheme
+Ready,اتجهّز,Mhtheme
+With you,عندك,Mhtheme
+Your items,أصنافك,Mhtheme
+Order total,إجمالي الطلب,Mhtheme
+Left to pay,الباقي عليك,Mhtheme
+Call {0},اتصل بـ {0},Mhtheme
+Email us,راسلنا,Mhtheme
+This link does not work,الرابط ده مش شغال,Mhtheme
+It may have expired. Ask the company that sent it for a new one.,ممكن يكون انتهى. اطلب رابط جديد من الشركة اللي بعتته.,Mhtheme
+{0} other items,{0} أصناف تانية,Mhtheme
+Nos,قطعة,Mhtheme
+Unit,وحدة,Mhtheme
+Welcome back,أهلاً بيك من تاني,Mhtheme
+Find,كل حاجة,Mhtheme
+More than {0} still on the way,أكتر من {0} لسه في الطريق,Mhtheme
+Still coming,لسه جاي,Mhtheme

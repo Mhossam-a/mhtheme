@@ -1,0 +1,187 @@
+// Points Frappe's own variables at the palette that mhtheme/palette.py builds. Everything Frappe
+// draws from a variable follows, so the files after this one only hold what variables can't reach.
+html.mh {
+	--font-stack: "Mhtheme", "Segoe UI", Tahoma, sans-serif;
+	--mh-title: "Mhtheme", sans-serif;
+
+	--primary: var(--mh-brand);
+	--primary-color: var(--mh-brand);
+	--brand-color: var(--mh-brand);
+	--btn-primary: var(--mh-brand);
+	--border-primary: var(--mh-brand);
+	--progress-bar-bg: var(--mh-brand);
+	--checkbox-gradient: linear-gradient(var(--mh-brand), var(--mh-brand));
+	--date-active-bg: var(--mh-brand);
+	--date-active-text: var(--mh-on-brand);
+
+	--bg-color: var(--mh-canvas);
+	--navbar-bg: var(--mh-canvas);
+	--fg-color: var(--mh-sheet);
+	--card-bg: var(--mh-sheet);
+	--border-color: var(--mh-line);
+	--table-border-color: var(--mh-line);
+	--dark-border-color: var(--mh-line);
+	--modal-bg: var(--mh-sheet);
+	--popover-bg: var(--mh-sheet);
+	--toast-bg: var(--mh-sheet);
+	--desk-sidebar-bg: var(--mh-panel);
+	--focus-default: 0 0 0 3px var(--mh-brand-line);
+	--focus-outline-default: 2px solid var(--mh-brand);
+
+	// Status colours. Finished work is blue here, because green says nothing the word does not.
+	--bg-red: #ffe4df;
+	--text-on-red: #a32512;
+	--bg-yellow: #ffefc0;
+	--text-on-yellow: #6b4d00;
+	--bg-orange: #ffe6d1;
+	--text-on-orange: #8a3f08;
+	--bg-blue: #eceef3;
+	--text-on-blue: #3a4152;
+	--bg-green: #e4e9ff;
+	--text-on-green: #1c38c9;
+	--green-500: #1c3fff;
+	--green-600: #1c38c9;
+	--indicator-dot-green: #1c3fff;
+
+
+	--mh-row: 50px;
+	--mh-gap: 18px;
+	--mh-field-gap: 14px;
+
+	&[data-mh-density="compact"] {
+		--mh-row: 34px;
+		--mh-gap: 10px;
+		--mh-field-gap: 6px;
+	}
+
+	&[data-theme="dark"] {
+		--bg-red: #57251c;
+		--text-on-red: #ffc4b8;
+		--bg-yellow: #4a3a0b;
+		--text-on-yellow: #ffe08a;
+		--bg-orange: #553113;
+		--text-on-orange: #ffcda3;
+		--bg-blue: #343842;
+		--text-on-blue: #d5d9e3;
+		--bg-green: #26305f;
+		--text-on-green: #c3ceff;
+	}
+}
+
+// Version 16 sets these again for each theme, so the plain `html.mh` is not enough.
+html.mh, html.mh[data-theme] {
+	--green-avatar-bg: #ffe08a;
+	--green-avatar-color: #5c4200;
+	--dark-green-avatar-bg: #e4e9ff;
+	--dark-green-avatar-color: #1c38c9;
+}
+
+html.mh body {
+	font-family: var(--font-stack);
+	background: var(--mh-canvas);
+	font-variant-numeric: tabular-nums;
+}
+
+// Letter spacing cuts the joins between Arabic letters, and Frappe sets it almost everywhere.
+html.mh[dir="rtl"] body * {
+	letter-spacing: 0 !important;
+}
+
+html.mh {
+	h1, h2, h3, .modal-title, .title-text, .widget-group-title {
+		font-family: var(--mh-title);
+	}
+
+	.btn-primary,
+	.es-button[data-variant="solid"]:not([data-theme="red"]) {
+		--bt-solid-bg: var(--mh-brand);
+		--bt-solid-bg-hover: var(--mh-brand-hover);
+		--bt-solid-bg-active: var(--mh-brand-press);
+		--bt-solid-fg: var(--mh-on-brand);
+		color: var(--mh-on-brand);
+		--icon-stroke: var(--mh-on-brand);
+	}
+	.btn-primary {
+		background: var(--mh-brand);
+		border-color: transparent;
+		&:hover, &:focus { background: var(--mh-brand-hover); color: var(--mh-on-brand); }
+		&:active { background: var(--mh-brand-press) !important; color: var(--mh-on-brand) !important; }
+	}
+
+	.btn:not(.btn-reset):not(.icon-btn), .es-button { border-radius: 8px; }
+
+	// Secondary buttons sit on the tinted page, so they get a soft fill.
+	.page-head .btn-default:not(.btn-reset),
+	.page-head .es-button:not([data-variant]),
+	.page-head .es-button[data-variant="subtle"] {
+		background: var(--mh-shell-raised);
+		box-shadow: none;
+		&:hover { background: var(--mh-line); }
+	}
+
+	input[type="checkbox"]:checked { background-color: var(--mh-brand); }
+
+	.indicator-pill, .es-badge { border-radius: 999px; font-weight: 500; }
+	// Version 16 draws its badges from other variables. The height leaves room for Arabic letters.
+	.es-badge { height: 24px; padding-inline: 10px; line-height: 22px; }
+	.es-badge__label { line-height: 22px; }
+	@each $theme, $color in (red: red, green: green, blue: blue, light-blue: blue, cyan: blue, orange: orange, yellow: yellow, amber: yellow) {
+		.es-badge[data-theme="#{$theme}"] { --c-fill: var(--bg-#{$color}); --c-fg: var(--text-on-#{$color}); }
+	}
+
+	.modal-content { border-radius: 14px; box-shadow: var(--mh-shadow-lift); }
+
+	::selection { background: var(--mh-hue); color: var(--mh-on-hue); }
+
+	a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--mh-brand); outline-offset: 2px; }
+}
+
+.mh-icon {
+	width: 18px;
+	height: 18px;
+	flex: none;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.5;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+// Each area has one colour, with a second one it runs into along a ribbon.
+@mixin area($hue, $end, $ink) {
+	--mh-hue: #{$hue};
+	--mh-hue-end: #{$end};
+	--mh-on-hue: #{$ink};
+}
+html, [data-mh-area="sell"], [data-mh-hue="sell"] { @include area(#ee4b34, #ffa468, #14171f); }
+[data-mh-area="buy"], [data-mh-hue="buy"] { @include area(#3454f0, #83a8ff, #fff); }
+[data-mh-area="stock"], [data-mh-hue="stock"] { @include area(#f09a12, #ffd36b, #14171f); }
+[data-mh-area="people"], [data-mh-hue="people"] { @include area(#dd4384, #ffa7bd, #14171f); }
+[data-mh-area="money"], [data-mh-hue="money"] { @include area(#1f86dc, #7cc8f3, #14171f); }
+[data-mh-area="mine"] { @include area(#dd4384, #ffa7bd, #14171f); }
+
+html.mh {
+	--mh-tint: color-mix(in srgb, var(--mh-hue) 9%, var(--mh-sheet));
+	--mh-silver: #c3c8d2;
+	--mh-silver-light: #dfe2e8;
+	--mh-field: #f6f7f9;
+	--mh-late: #b8301a;
+	--mh-guide: #e2e5ea;
+	&[data-theme="dark"] {
+		--mh-silver: #5b6170;
+		--mh-silver-light: #7d8494;
+		--mh-field: color-mix(in srgb, #fff 3%, var(--mh-sheet));
+		--mh-late: #ff9c88;
+		--mh-guide: var(--mh-line);
+	}
+}
+// Blue is too dark to read as a ribbon on a dark page.
+html.mh[data-theme="dark"][data-mh-area="buy"], html.mh[data-theme="dark"] [data-mh-hue="buy"] { @include area(#6f8bff, #a9c0ff, #14171f); }
+
+.mh-shape {
+	width: 24px;
+	height: 24px;
+	flex: none;
+	fill: var(--mh-ink);
+	.accent { fill: var(--mh-hue); }
+}

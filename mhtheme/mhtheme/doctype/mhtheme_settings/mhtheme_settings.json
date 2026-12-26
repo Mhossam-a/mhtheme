@@ -1,0 +1,146 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 14:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "enabled",
+  "colors_section",
+  "scheme",
+  "custom_brand_color",
+  "column_break_1",
+  "logo",
+  "work_section",
+  "open_home",
+  "show_document_path",
+  "show_items",
+  "show_line",
+  "show_quick_look",
+  "column_break_2",
+  "default_density",
+  "login_section",
+  "login_title",
+  "login_text"
+ ],
+ "fields": [
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Use the theme",
+   "default": "1"
+  },
+  {
+   "fieldname": "colors_section",
+   "fieldtype": "Section Break",
+   "label": "Colors and logo"
+  },
+  {
+   "fieldname": "scheme",
+   "fieldtype": "Select",
+   "label": "Color scheme",
+   "options": "Ink\nCobalt",
+   "default": "Ink",
+   "description": "Ink uses black buttons, Cobalt uses blue ones."
+  },
+  {
+   "fieldname": "custom_brand_color",
+   "fieldtype": "Color",
+   "label": "Your brand color",
+   "description": "Replaces the scheme. The theme adjusts it where text would be hard to read."
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "logo",
+   "fieldtype": "Attach Image",
+   "label": "Login page logo"
+  },
+  {
+   "fieldname": "work_section",
+   "fieldtype": "Section Break",
+   "label": "Working screens"
+  },
+  {
+   "fieldname": "open_home",
+   "fieldtype": "Check",
+   "label": "Open the home page after login",
+   "default": "1"
+  },
+  {
+   "fieldname": "show_document_path",
+   "fieldtype": "Check",
+   "label": "Show the document path on forms",
+   "default": "1"
+  },
+  {
+   "fieldname": "show_items",
+   "fieldtype": "Check",
+   "label": "Show how far each item went on forms",
+   "default": "1"
+  },
+  {
+   "fieldname": "show_line",
+   "fieldtype": "Check",
+   "label": "Show the documents of the area above lists",
+   "default": "1"
+  },
+  {
+   "fieldname": "show_quick_look",
+   "fieldtype": "Check",
+   "label": "Show quick look in lists",
+   "default": "1"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "default_density",
+   "fieldtype": "Select",
+   "label": "Default spacing",
+   "options": "Comfortable\nCompact",
+   "default": "Comfortable",
+   "description": "Each user can change this for themselves in Switch Theme."
+  },
+  {
+   "fieldname": "login_section",
+   "fieldtype": "Section Break",
+   "label": "Login page"
+  },
+  {
+   "fieldname": "login_title",
+   "fieldtype": "Data",
+   "label": "Heading"
+  },
+  {
+   "fieldname": "login_text",
+   "fieldtype": "Data",
+   "label": "Supporting line"
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-24 16:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Mhtheme",
+ "name": "Mhtheme Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "write": 1,
+   "email": 1,
+   "print": 1,
+   "share": 1,
+   "role": "System Manager"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
