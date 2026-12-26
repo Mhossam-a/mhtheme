@@ -1,0 +1,107 @@
+// The shell around every page: which module the person is in, and how each module opens.
+// Buying is the first one with pages of its own. The others open as ERPNext ships them.
+import { boot, esc } from "./core";
+import { doctype_picture, module_picture, picture } from "./icons";
+import { __ } from "./text";
+import { in_buying } from "./buying/doctypes";
+
+const HOME = { Buying: "buy" };
+const ROUTE = Object.fromEntries(Object.entries(HOME).map(([module, key]) => [key, module]));
+const has_home = (module) => module in HOME && (module !== "Buying" || boot.buying);
+
+// Documents people start themselves. The others are made from the one before them.
+const START = ["Material Request", "Purchase Order", "Purchase Receipt", "Supplier", "Item"];
+
+export function patch_shell() {
+	patch_sidebar();
+	patch_dock();
+}
+
+export function setup_modules() {
+	$(document).on("page-change", follow);
+	follow();
+}
+
+export const module_of_page = (route = frappe.get_route()) => (route?.[0] === "mh-home" ? ROUTE[route[1] || "buy"] : null);
+
+function patch_sidebar() {
+	const Sidebar = frappe.ui.Sidebar;
+	const shell_for_route = Sidebar.prototype.shell_for_route;
+	// Without this ERPNext does not know which sidebar belongs to the page, and shows the last one.
+	Sidebar.prototype.shell_for_route = function (route) {
+		const module = module_of_page(route);
+		if (module && frappe.boot.module_sidebars?.[module]) return module;
+		const shell = shell_for_route.call(this, route);
+		// ERPNext keeps the sidebar on screen for any document of the same app, so an order opened
+		// from Setup would stay beside the setup pages. A buying document belongs in Buying.
+		const lost = shell && has_home("Buying") && ["Form", "List"].includes(route?.[0]) && in_buying(route[1])
+			&& !this.shell_can_show(shell, route, { listed_only: true });
+		return lost && this.shell_can_show("Buying", route) ? "Buying" : shell;
+	};
+	const open_landing = Sidebar.prototype.open_landing;
+	Sidebar.prototype.open_landing = function (module, options) {
+		if (!has_home(module)) return open_landing.call(this, module, options);
+		frappe.set_route("mh-home", HOME[module]);
+		return true;
+	};
+	const make_sidebar = Sidebar.prototype.make_sidebar;
+	Sidebar.prototype.make_sidebar = function (...args) {
+		const out = make_sidebar.apply(this, args);
+		dress(this);
+		return out;
+	};
+	const get_route = frappe.ui.sidebar_item.get_route;
+	frappe.ui.sidebar_item.get_route = function (item, edit_mode, shell) {
+		const module = shell || frappe.app?.sidebar?.current_module;
+		const is_home = item.link_type === "Workspace" && item.link_to === module && has_home(module);
+		if (!is_home || edit_mode) return get_route.call(this, item, edit_mode, shell);
+		return `/desk/${frappe.router.shell_slug(module)}/mh-home/${HOME[module]}`;
+	};
+}
+
+// In Buying, each document has its picture and, where people start one, a button for a new one.
+function dress(sidebar) {
+	document.documentElement.setAttribute("data-mh-module", frappe.scrub(sidebar.current_module || ""));
+	if (!has_home(sidebar.current_module)) return;
+	const items = (list) => list.flatMap((i) => [i, ...items(i.nested_items || [])]);
+	const by_path = {};
+	for (const item of items(sidebar.sidebar_items || frappe.boot.module_sidebars[sidebar.current_module]?.items || [])) {
+		if (item.type === "Link") by_path[frappe.ui.sidebar_item.get_route(item, false, sidebar.current_module)] ||= item;
+	}
+	sidebar.$sidebar.find("a.item-anchor[href]").each((i, a) => {
+		const item = by_path[a.getAttribute("href")];
+		if (!item) return;
+		const name = item.link_type === "DocType" ? doctype_picture(item.link_to) : item.link_type === "Workspace" && item.link_to === sidebar.current_module ? "home" : null;
+		const $icon = $(a).find(".sidebar-item-icon");
+		if (name && $icon.children().length) $icon.html(picture(name));
+		if (item.link_type !== "DocType" || !START.includes(item.link_to) || !frappe.model.can_create(item.link_to)) return;
+		$(`<button type="button" class="mh-new" aria-label="${esc(__("New: {0}", [window.__(item.label || item.link_to)]))}">${picture("plus")}</button>`)
+			.on("click", (e) => {
+				e.preventDefault();
+				e.stopPropagation();
+				start(item.link_to);
+			})
+			.appendTo($(a).parent());
+	});
+}
+
+// Goods arrive for an order, so a receipt starts from the list of orders that wait for them.
+export function start(doctype) {
+	if (frappe.is_mobile()) frappe.app.sidebar.close();
+	if (doctype === "Purchase Receipt") return frappe.set_route("mh-home", "buy", "receive");
+	frappe.new_doc(doctype);
+}
+
+function patch_dock() {
+	const make_dock_item = frappe.ui.Dock.prototype.make_dock_item;
+	frappe.ui.Dock.prototype.make_dock_item = function (entry) {
+		const $item = make_dock_item.call(this, entry);
+		const name = module_picture(entry.module);
+		if ($item && name) $item.find(".dock-item-icon").html(picture(name));
+		return $item;
+	};
+}
+
+function follow() {
+	document.documentElement.setAttribute("data-mh-module", frappe.scrub(frappe.app?.sidebar?.current_module || ""));
+}

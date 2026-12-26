@@ -11,10 +11,6 @@
   "column_break_1",
   "logo",
   "work_section",
-  "open_home",
-  "show_document_path",
-  "show_items",
-  "show_line",
   "show_quick_look",
   "column_break_2",
   "default_density",
@@ -63,30 +59,6 @@
    "label": "Working screens"
   },
   {
-   "fieldname": "open_home",
-   "fieldtype": "Check",
-   "label": "Open the home page after login",
-   "default": "1"
-  },
-  {
-   "fieldname": "show_document_path",
-   "fieldtype": "Check",
-   "label": "Show the document path on forms",
-   "default": "1"
-  },
-  {
-   "fieldname": "show_items",
-   "fieldtype": "Check",
-   "label": "Show how far each item went on forms",
-   "default": "1"
-  },
-  {
-   "fieldname": "show_line",
-   "fieldtype": "Check",
-   "label": "Show the documents of the area above lists",
-   "default": "1"
-  },
-  {
    "fieldname": "show_quick_look",
    "fieldtype": "Check",
    "label": "Show quick look in lists",
@@ -122,7 +94,7 @@
  ],
  "issingle": 1,
  "links": [],
- "modified": "2026-12-24 16:00:00.000000",
+ "modified": "2026-12-26 14:00:00.000000",
  "modified_by": "Administrator",
  "module": "Mhtheme",
  "name": "Mhtheme Settings",

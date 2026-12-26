@@ -14,10 +14,10 @@ html.mh .std-form-layout {
 	.form-section.card-section, .form-dashboard-section {
 		background: var(--mh-sheet);
 		border: 0;
-		border-top: 1px solid var(--mh-line-soft);
 		margin: 0 15px;
 		padding: 12px 0 var(--mh-field-gap);
 	}
+	.form-dashboard-section, .form-section:not(.mh-folded, .empty-section, .hide-control) ~ .form-section { border-top: 1px solid var(--mh-line-soft); }
 	.form-tabs-list + .form-tab-content .tab-pane { padding-top: 14px; }
 	.section-head { font-family: var(--mh-title); font-weight: 600; font-size: 15px; }
 }
@@ -30,10 +30,10 @@ html.mh .frappe-control:not([data-fieldtype="Table"]) {
 // Input fields look like fields. Read-only values lose the box, so the two are never confused.
 html.mh .std-form-layout {
 	.form-control:not(:disabled):not([readonly]) {
-		background: var(--mh-shell-raised);
-		border: 1px solid transparent;
+		background: var(--mh-sheet);
+		border: 1px solid var(--mh-line-strong);
 		border-radius: 8px;
-		&:hover { border-color: var(--mh-line-strong); }
+		&:hover { border-color: var(--mh-ink-dim); }
 		&:focus { border-color: var(--mh-brand); box-shadow: 0 0 0 3px var(--mh-brand-soft); }
 	}
 	.like-disabled-input { background: transparent; padding-inline: 0; border-bottom: 1px solid var(--mh-line); border-radius: 0; color: var(--mh-ink); }
@@ -44,32 +44,18 @@ html.mh .form-grid {
 	border-radius: 10px;
 	overflow: hidden;
 	.grid-heading-row { background: var(--mh-panel); }
-	.form-control:not(:disabled) { border-color: transparent; }
+	.form-control:not(:disabled) { border-color: transparent; background: transparent; }
+	// The item is what people read in a row, so it gets the room and a second line instead of a cut.
+	.grid-static-col[data-fieldname="item_code"] {
+		min-width: 170px;
+		padding-block: 6px;
+		.static-area { white-space: normal; line-height: 1.4; }
+		.static-area a { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; white-space: normal; unicode-bidi: plaintext; }
+		.indicator::before { display: none; }
+	}
 	.grid-footer .btn { background: var(--mh-brand-soft); color: var(--mh-brand-ink); }
 }
 html.mh .form-sidebar, html.mh .form-footer { background: transparent; }
-
-// ---- essentials
-.mh-essentials-button {
-	margin-inline-start: auto;
-	margin-inline-end: 12px;
-	flex: none;
-	display: inline-flex;
-	align-items: center;
-	gap: 6px;
-	height: 28px;
-	padding-inline: 10px;
-	border: 0;
-	border-radius: 7px;
-	background: transparent;
-	color: var(--mh-ink-mid);
-	font-size: 13px;
-	.mh-icon { width: 16px; height: 16px; }
-	&:hover { background: var(--mh-brand-soft); color: var(--mh-brand-ink); }
-	&[aria-pressed="true"] { background: var(--mh-brand-soft); color: var(--mh-brand-ink); font-weight: 600; }
-	&.alone { display: flex; margin-block: 8px 4px; }
-}
-.mh-essentials .mh-extra { display: none !important; }
 
 // Frappe puts the whole form on one white card. The lines replace it.
 html.mh [data-page-route^="Form"] .layout-main-section.frappe-card,

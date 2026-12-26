@@ -1,31 +1,24 @@
 import { boot, prefs, setup_prefs } from "./core";
-import { open_home_first, setup_navigation } from "./navigation";
-import { setup_rail } from "./rail";
-import { setup_line_on_lists } from "./line";
-import { setup_document_path } from "./document_path";
-import { setup_item_threads } from "./item_threads";
+import { patch_shell, setup_modules } from "./modules";
+import { setup_buying_forms } from "./buying/form";
 import { setup_customer_link } from "./customer_link";
-import { setup_essentials } from "./essentials";
 import { setup_quick_look } from "./quick_look";
 import { setup_appearance } from "./appearance";
-import { Home } from "./home";
+import { Home } from "./buying";
 
 Object.assign(mhtheme, { Home });
 
 if (boot.enabled) setup_appearance();
 
 if (boot.enabled && !prefs.off) {
-	document.documentElement.classList.add("mh", `mh-v${boot.version}`);
-	open_home_first();
+	document.documentElement.classList.add("mh");
 	setup_prefs();
+	// Before the desk starts, so its first sidebar is already ours.
+	patch_shell();
 	$(document).on("app_ready", () => {
-		setup_navigation();
-		setup_rail();
-		setup_line_on_lists();
+		setup_modules();
 		setup_quick_look();
-		setup_document_path();
-		setup_item_threads();
 		setup_customer_link();
-		setup_essentials();
+		if (boot.buying) setup_buying_forms();
 	});
 }

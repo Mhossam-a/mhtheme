@@ -1,4 +1,4 @@
-import { boot, prefs, density, apply_density, save_prefs } from "./core";
+import { prefs, density, apply_density, save_prefs } from "./core";
 import { __ } from "./text";
 
 // Adds two choices next to light and dark, in the dialog people already use for the look of the desk.
@@ -17,7 +17,7 @@ export function setup_appearance() {
 export async function use_theme(on) {
 	await save_prefs({ off: on ? 0 : 1 });
 	// The page is loaded again from the server, so nothing of the other look is left behind.
-	window.location.assign(boot.version >= 16 ? "/desk" : "/app");
+	window.location.assign("/desk");
 }
 
 function look() {

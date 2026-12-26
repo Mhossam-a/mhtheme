@@ -2,7 +2,7 @@ import json
 
 import frappe
 
-from mhtheme import document_path, flow, order_page, palette, prefs, theme
+from mhtheme import buying, order_page, palette, prefs, theme
 
 try:
 	from frappe.tests import IntegrationTestCase as TestCase
@@ -54,66 +54,10 @@ class TestMhtheme(TestCase):
 
 	def test_preferences_belong_to_one_user(self):
 		frappe.set_user(NEW_USER)
-		prefs.save(density="compact", pins=json.dumps([{"label": "A", "route": ["List", "ToDo"], "junk": 1}]))
-		self.assertEqual(theme.get_prefs()["pins"], [{"label": "A", "route": ["List", "ToDo"]}])
+		prefs.save(density="compact", all_fields=json.dumps(["Purchase Order"]))
+		self.assertEqual(theme.get_prefs()["all_fields"], ["Purchase Order"])
 		frappe.set_user("Administrator")
 		self.assertNotEqual(theme.get_prefs()["density"], "compact")
-
-	def test_path_shows_nothing_without_permission(self):
-		if not frappe.db.exists("DocType", "Sales Order"):
-			self.skipTest("ERPNext is not installed")
-		order = frappe.get_all("Sales Order", pluck="name", limit=1)
-		if not order:
-			self.skipTest("No sales orders on this site")
-		self.assertTrue(document_path.get("Sales Order", order[0]))
-		frappe.set_user(NEW_USER)
-		self.assertIsNone(document_path.get("Sales Order", order[0]))
-
-	def test_home_shows_only_what_the_user_may_read(self):
-		frappe.set_user(NEW_USER)
-		self.assertNotIn("sell", [a["key"] for a in flow.areas()])
-		self.assertRaises(frappe.PermissionError, flow.threads, "sell")
-		self.assertRaises(frappe.PermissionError, flow.station, "sell", "invoice")
-		self.assertEqual(flow.search("SAL-ORD"), [])
-		self.assertEqual(flow.mine()["tasks"], [])
-
-	def test_home_refuses_unknown_names(self):
-		self.assertRaises(frappe.PermissionError, flow.threads, "User")
-		self.assertRaises(frappe.PermissionError, flow.station, "sell", "User")
-
-	def test_every_document_is_in_one_thread(self):
-		for area in flow.areas():
-			if not area["stations"]:
-				continue
-			data = flow.threads(area["key"])
-			for i, station in enumerate(data["stations"]):
-				with self.subTest(area=area["key"], station=station["key"]):
-					threads = [t for t in data["threads"] if t["station"] == i]
-					self.assertEqual(sum(t.get("rest") or 1 for t in threads), station["count"])
-					self.assertAlmostEqual(sum(t["value"] for t in threads), station["value"], 2)
-					rows = flow.station(area["key"], station["key"])["rows"]
-					self.assertAlmostEqual(sum(r["value"] for r in rows), station["value"], 2)
-			open_threads = [t for t in data["threads"] if t["station"] < len(data["stations"]) - 1]
-			self.assertAlmostEqual(sum(t["value"] for t in open_threads), data["open"], 2)
-			self.assertAlmostEqual(sum(t["value"] for t in open_threads if t["days"] > 0), data["late"], 2)
-
-	def test_an_order_counts_only_what_is_left_of_it(self):
-		if not frappe.db.exists("DocType", "Sales Order"):
-			self.skipTest("ERPNext is not installed")
-		for row in flow.station("sell", "order")["rows"]:
-			order = frappe.get_doc("Sales Order", row["name"])
-			left = order.base_grand_total * (1 - order.per_delivered / 100)
-			self.assertAlmostEqual(row["value"], left, 2)
-
-	def test_the_rest_of_a_busy_station_is_joined(self):
-		rows = [
-			{"id": str(i), "station": i % 3, "value": 100 + i, "days": i % 2, "doctype": "X", "name": str(i)}
-			for i in range(90)
-		]
-		out = flow._choose(rows, 3)
-		self.assertLessEqual(len(out), flow.NAMED + 6)
-		self.assertEqual(sum(t.get("rest") or 1 for t in out), 90)
-		self.assertEqual(sum(t["value"] for t in out), sum(r["value"] for r in rows))
 
 	def _order(self):
 		if not frappe.db.exists("DocType", "Sales Order"):

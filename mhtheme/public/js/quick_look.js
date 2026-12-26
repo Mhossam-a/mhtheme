@@ -1,5 +1,7 @@
-import { boot, esc, icon, money, status_pill } from "./core";
-import { fetch_path, has_path, path_element } from "./document_path";
+import { boot, esc, money, status_pill } from "./core";
+import { picture as icon } from "./icons";
+import { in_buying } from "./buying/doctypes";
+import { fetch_lines, on_step, steps_html } from "./buying/line";
 import { __ } from "./text";
 
 // Always filled in, and rarely what someone opens a quick look for.
@@ -93,21 +95,21 @@ async function show(doctype, name) {
 			.appendTo(document.body);
 	}
 	await new Promise((resolve) => frappe.model.with_doctype(doctype, resolve));
-	let doc, stages;
+	let doc, lines;
 	try {
-		[doc, stages] = await Promise.all([
+		[doc, lines] = await Promise.all([
 			frappe.db.get_doc(doctype, name),
-			has_path(doctype) && boot.show_path ? fetch_path(doctype, name).catch(() => null) : null,
+			in_buying(doctype) ? fetch_lines(doctype, name).catch(() => []) : [],
 		]);
 	} catch {
 		if (mine === request) close();
 		return;
 	}
 	if (mine !== request || !$panel) return;
-	draw(doctype, doc, stages);
+	draw(doctype, doc, lines[0]);
 }
 
-function draw(doctype, doc, stages) {
+function draw(doctype, doc, line) {
 	const meta = frappe.get_meta(doctype);
 	const title = doc[meta.title_field] || doc.name;
 	const fields = meta.fields.filter(
@@ -127,11 +129,11 @@ function draw(doctype, doc, stages) {
 	$body.append(`<header><h2>${esc(title)}</h2>
 		<p><bdi>${esc(doc.name)}</bdi>${status_pill(doc, doctype)}</p>
 		${doc.grand_total ? `<strong class="mh-panel-total">${esc(money(doc.grand_total, doc.currency))}</strong>` : ""}</header>`);
-	if (stages?.length) $body.append(path_element(stages).addClass("is-small"));
+	if (line) $(`<div class="mh-six is-small">${steps_html(line, true)}</div>`).on("click", "[data-step]", (e) => on_step(line, e.currentTarget.dataset.step)).appendTo($body);
 	$body.append(
 		`<dl>${fields
 			.slice(0, 12)
-			.map((df) => `<div><dt>${esc(__(df.label, null, doctype))}</dt><dd>${show_value(df, doc)}</dd></div>`)
+			.map((df) => `<div><dt>${esc(window.__(df.label, null, doctype))}</dt><dd>${show_value(df, doc)}</dd></div>`)
 			.join("")}</dl>`
 	);
 	if (table) $body.append(draw_table(table, doc));
@@ -148,7 +150,7 @@ function show_value(df, doc) {
 	if (df.fieldtype === "Text Editor" || df.fieldtype === "HTML Editor") return esc(strip_html(value));
 	if (typeof value !== "string") return frappe.format(value, df, { inline: true }, doc);
 	if (["Date", "Datetime", "Time", "Duration"].includes(df.fieldtype)) return frappe.format(value, df, { inline: true }, doc);
-	return esc(df.fieldtype === "Select" ? __(value) : value);
+	return esc(df.fieldtype === "Select" ? window.__(value) : value);
 }
 
 function draw_table(df, doc) {
@@ -162,7 +164,7 @@ function draw_table(df, doc) {
 	const shown = [...new Set(pick.filter(Boolean))];
 	const cell = (c, row) =>
 		c.fieldname === "item_code" && row.item_name ? esc(row.item_name) : has(row[c.fieldname]) ? show_value(c, row) : "";
-	return `<table><thead><tr>${shown.map((c) => `<th class="${number(c) ? "num" : ""}">${esc(__(c.label, null, df.options))}</th>`).join("")}</tr></thead>
+	return `<table><thead><tr>${shown.map((c) => `<th class="${number(c) ? "num" : ""}">${esc(window.__(c.label, null, df.options))}</th>`).join("")}</tr></thead>
 		<tbody>${rows.slice(0, 8).map((r) => `<tr>${shown.map((c) => `<td class="${number(c) ? "num" : ""}">${cell(c, r)}</td>`).join("")}</tr>`).join("")}</tbody></table>
 		${rows.length > 8 ? `<p class="mh-more">${__("{0} more rows", [rows.length - 8])}</p>` : ""}`;
 }

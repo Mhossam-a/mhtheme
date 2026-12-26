@@ -1,220 +1,130 @@
-// ---- the areas, in the colour of the one you are in
-.mh-rail {
-	display: flex;
-	button {
-		display: grid;
-		justify-items: center;
-		align-content: center;
-		gap: 5px;
-		min-width: 0;
-		border: 0;
-		border-radius: 10px;
-		background: transparent;
-		color: var(--mh-ink-dim);
-		font-size: 12.5px;
-		font-weight: 500;
-		transition: background 200ms;
-		span { max-width: 100%; line-height: 1.5; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-		.mh-shape { width: 24px; height: 24px; fill: currentColor; .accent { fill: color-mix(in srgb, currentColor 40%, var(--mh-sheet)); } }
-		.mh-icon { width: 24px; height: 24px; stroke-width: 2.4; }
-		&:hover { color: var(--mh-ink); }
-		&[aria-pressed="true"] { background: var(--mh-tint); color: var(--mh-ink); font-weight: 600; .mh-shape { fill: var(--mh-hue); .accent { fill: color-mix(in srgb, var(--mh-hue) 35%, var(--mh-sheet)); } } .mh-icon { stroke: var(--mh-hue); } }
-		&:focus-visible { outline: 2px solid var(--mh-ink); outline-offset: -2px; }
-	}
-}
+// ---- the rail: every module by name, in the colour of the one you are in
 @media (min-width: 768px) {
-	.mh-rail {
-		flex-direction: column;
-		align-items: center;
-		gap: 2px;
-		flex: 1 1 auto;
-		width: 100%;
-		min-height: 0;
-		overflow-y: auto;
-		scrollbar-width: none;
-		button { flex: 0 0 auto; width: 74px; height: 66px; }
-	}
-	// Out of the way until version 16 has drawn the dock that holds it.
-	html.mh-v16 body > .mh-rail { display: none; }
-	html.mh-v15 {
-		.mh-rail { position: fixed; z-index: 1021; inset-block: 0; inset-inline-start: 0; width: 92px; padding-block: 14px; background: var(--mh-sheet); border-inline-end: 1px solid var(--mh-line); }
-		// Frappe 15 sets the padding of the page to zero with !important.
-		body { padding-inline-start: 92px !important; }
-	}
-}
-@media (max-width: 767px) {
-	.mh-rail {
-		position: fixed;
-		z-index: 1021;
-		inset-inline: 0;
-		bottom: 0;
-		padding: 5px 4px calc(5px + env(safe-area-inset-bottom));
-		background: var(--mh-sheet);
-		border-top: 1px solid var(--mh-line);
-		button { flex: 1 1 0; height: 56px; padding: 0 2px; font-size: 11px; .mh-shape, .mh-icon { width: 21px; height: 21px; } }
-	}
-	html.mh-v15 body { padding-bottom: calc(66px + env(safe-area-inset-bottom)) !important; }
-	// Version 16 has a bar of its own here, and decides where it shows. The areas take its place.
-	html.mh-v16 {
-		--desk-mobile-nav-height: calc(66px + env(safe-area-inset-bottom));
-		body frappe-mobile-nav.desk-mobile-nav { display: none; }
-		body:not(.has-mobile-nav) > .mh-rail { display: none; }
-	}
-}
-@media print { .mh-rail { display: none; } html.mh body { padding: 0 !important; } }
+	html.mh .dock {
+		--dock-width: 88px;
+		--dock-bg: var(--mh-rail);
+		--dock-ink: color-mix(in srgb, #fff 84%, var(--mh-rail));
+		--dock-ink-hover: #fff;
+		--dock-ink-active: var(--mh-rail);
+		border-color: transparent !important;
 
-// ---- version 16: the dock holds the areas. Its own modules are in "Everything".
-html.mh .dock {
-	--dock-width: 92px;
-	--dock-bg: var(--mh-sheet);
-	--dock-ink: var(--mh-ink-dim);
-	--dock-ink-hover: var(--mh-ink);
-	--dock-ink-active: var(--mh-ink);
-	border-color: var(--mh-line) !important;
-
-	.dock-items { display: none; }
-	.dock-logo, .dock-utilities { border-color: transparent !important; }
-	.dock-utilities {
-		flex-direction: row;
-		justify-content: center;
-		padding: 0 0 6px !important;
-		margin: 0 !important;
-		.dock-item { width: 27px; color: var(--mh-ink-dim); &:hover { background: var(--mh-shell-raised); color: var(--mh-ink); } }
+		.dock-logo, .dock-utilities { border-color: rgb(255 255 255 / 18%) !important; }
+		.dock-utilities {
+			flex-direction: row;
+			justify-content: center;
+			gap: 0;
+			padding-bottom: 10px !important;
+			.dock-item { width: 26px; color: var(--dock-ink); &:hover { background: var(--mh-rail-press); color: #fff; } }
+		}
+		.dock-item-dot { background: #ffd9a8; }
+		.dock-items { overflow-y: auto; scrollbar-width: none; min-height: 0; }
+		.dock-items .dock-item {
+			width: 82px;
+			height: auto;
+			min-height: 54px;
+			padding: 7px 2px 5px;
+			flex-direction: column;
+			justify-content: center;
+			gap: 3px;
+			border-radius: 9px;
+			&:hover { background: var(--mh-rail-press); }
+			&.active { background: #fff; box-shadow: none; }
+			&:focus-visible { outline-color: #fff; outline-offset: -3px; }
+			.mh-pic { width: 21px; height: 21px; }
+		}
+		.dock-item-label {
+			display: -webkit-box;
+			-webkit-box-orient: vertical;
+			-webkit-line-clamp: 2;
+			overflow: hidden;
+			max-width: 100%;
+			font-size: 11.3px;
+			letter-spacing: 0;
+			line-height: 1.35;
+			text-align: center;
+			overflow-wrap: anywhere;
+		}
+		.dock-item.active .dock-item-label { font-weight: 500; }
 	}
-	.dock-item-dot { background: var(--mh-hue); }
+	html.mh[data-theme="dark"] .dock { --dock-ink-active: #fff; .dock-items .dock-item.active { background: rgb(255 255 255 / 18%); } }
 }
 
+// ---- the sidebar
 html.mh .body-sidebar {
+	--desk-sidebar-bg: var(--mh-wash);
+	background: var(--mh-wash);
 	border-color: var(--mh-line);
 
 	.standard-sidebar-item {
-		&.active-sidebar {
-			background: var(--mh-shell-raised);
-			.item-anchor { color: var(--mh-brand-ink); }
-			.sidebar-item-label { font-weight: 600; }
-		}
-		.item-anchor { height: 32px; }
+		display: flex;
+		align-items: center;
+		&:hover { background: color-mix(in srgb, var(--mh-ink) 6%, transparent); }
+		.item-anchor { flex: 1; min-width: 0; height: 34px; background: transparent; }
 		// Arabic letters go lower than the line height Frappe gives these labels.
-		.sidebar-item-label { line-height: 2; }
-	}
-	.header-title { font-family: var(--mh-title); font-weight: 500; }
-}
-
-// ---- both versions: the home page and the pinned pages
-.mh-nav { display: flex; }
-.mh-nav a {
-	display: flex;
-	align-items: center;
-	gap: 8px;
-	min-width: 0;
-	text-decoration: none;
-	border-radius: 8px;
-	span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-	.mh-icon { width: 16px; height: 16px; }
-}
-
-.standard-items-band .mh-nav {
-	flex-direction: column;
-	padding: 2px 8px 10px;
-	margin-bottom: 8px;
-	border-bottom: 1px solid var(--mh-line);
-
-	a {
-		height: 32px;
-		padding-inline: 8px;
-		color: var(--mh-ink-mid);
-		font-size: 13px;
-		&:hover { background: var(--mh-brand-soft); color: var(--mh-brand-ink); }
-		&.active { background: var(--mh-shell-raised); color: var(--mh-brand-ink); font-weight: 600; }
-	}
-	.mh-pin .mh-icon { fill: var(--mh-hue); stroke: var(--mh-hue); }
-}
-@media (min-width: 768px) {
-	.body-sidebar-container:not(.expanded) .mh-nav span { display: none; }
-}
-
-// ---- version 15: the bar at the top
-html.mh-v15 .navbar {
-	background: var(--mh-shell);
-	border-bottom: 1px solid var(--mh-line-soft);
-	--icon-stroke: var(--mh-shell-ink);
-
-	.navbar-nav .nav-link, .text-muted, #navbar-breadcrumbs a { color: var(--mh-shell-ink) !important; }
-	.vertical-bar { background: var(--mh-shell-line); }
-	.search-bar input {
-		background: var(--mh-shell-raised);
-		color: var(--mh-shell-ink);
-		border-color: transparent;
-		&::placeholder { color: var(--mh-shell-ink-dim); }
-		&:focus { background: var(--mh-sheet); color: var(--mh-ink); }
-	}
-	.dropdown-menu { --icon-stroke: var(--mh-ink); .text-muted { color: var(--text-muted) !important; } }
-
-	.mh-nav {
-		gap: 4px;
-		margin-inline: 14px;
-		min-width: 0;
-		.mh-pins { display: flex; gap: 4px; min-width: 0; overflow: hidden; }
-		a {
-			height: 32px;
-			padding-inline: 10px;
-			color: var(--mh-shell-ink-dim);
-			font-size: 13px;
-			&:hover { background: var(--mh-shell-raised); color: var(--mh-shell-ink); }
-			&.active { background: var(--mh-brand); color: var(--mh-on-brand); font-weight: 600; }
+		.sidebar-item-label { line-height: 2.1; font-size: 14px; }
+		.sidebar-item-icon .mh-pic { color: var(--mh-brand-ink); width: 19px; height: 19px; }
+		&.active-sidebar {
+			background: var(--mh-sheet);
+			box-shadow: 0 0 0 1px var(--mh-line);
+			.item-anchor { color: var(--mh-brand-ink); }
+			.sidebar-item-label { font-weight: 500; }
 		}
-		.mh-pin { max-width: 150px; }
-		.mh-pin .mh-icon { display: none; }
 	}
-	@media (max-width: 991px) { .mh-pins { display: none !important; } }
-	@media (max-width: 767px) { .mh-nav-home span { display: none; } }
+	.header-title { font-family: var(--mh-title); font-weight: 600; font-size: 16px; line-height: 1.8; }
 }
-html.mh-v15 .desk-sidebar .standard-sidebar-item.selected {
-	background: var(--mh-sheet);
-	box-shadow: var(--mh-shadow);
-	.sidebar-item-label { color: var(--mh-brand-ink); font-weight: 600; }
-}
-
-// ---- page header
-html.mh .page-head { background: var(--mh-canvas); border-bottom-color: transparent; }
-html.mh .page-head .title-text { font-weight: 600; }
-.mh-star {
+.mh-new {
 	flex: none;
 	display: grid;
 	place-items: center;
 	width: 28px;
 	height: 28px;
-	margin-inline-start: 6px;
+	margin-inline-end: 3px;
+	border: 0;
 	border-radius: 7px;
-	color: var(--mh-line-strong);
-	&:hover { background: var(--mh-brand-soft); color: var(--mh-brand-ink); }
-	&[aria-pressed="true"] .mh-icon { fill: var(--mh-hue); stroke: var(--mh-hue); }
+	background: none;
+	color: var(--mh-ink-dim);
+	.mh-pic { width: 14px; height: 14px; }
+	&:hover, &:focus-visible { background: var(--mh-brand); color: var(--mh-on-brand); }
 }
+@media (min-width: 768px) { .body-sidebar-container:not(.expanded):not(.sidebar-hidden) .mh-new { display: none; } }
 
-// ---- workspaces: widgets become sheets
+// ---- page header
+html.mh .page-head { background: var(--mh-canvas); border-bottom-color: var(--mh-line-soft); }
+html.mh .page-head .title-text { font-weight: 600; }
+html.mh #page-mh-home .page-head-content { padding-inline: 28px; }
+
+// ---- workspaces
 html.mh {
 	.widget.dashboard-widget-box, .widget.number-widget-box, .widget.quick-list-widget-box {
 		background: var(--mh-sheet);
-		border-color: var(--mh-line-soft);
+		border-color: var(--mh-line);
 		border-radius: 12px;
 	}
-	.number-widget-box .widget-content .number { font-family: var(--mh-title); font-weight: 500; }
-	.widget.shortcut-widget-box:hover .widget-title { color: var(--mh-brand-ink); }
+	.number-widget-box .widget-content .number { font-family: var(--mh-title); font-weight: 600; }
 	.widget.links-widget-box .link-item:hover { background: var(--mh-brand-soft); color: var(--mh-brand-ink); }
 }
 
-html.mh .layout-main-section:has(> .editor-js-container), html.mh .layout-main-section:has(.codex-editor) { background: transparent; border: 0; box-shadow: none; }
-@media (min-width: 768px) {
-	html.mh #page-mh-home .page-head { display: none; }
-}
-html.mh #page-mh-home .layout-main-section { background: transparent; border: 0; box-shadow: none; }
-
-// The home page has its own menu, so the module sidebar steps aside.
-@media (min-width: 768px) {
-	html.mh-v16 body[data-route^="mh-home"] .body-sidebar-container .body-sidebar { display: none; }
-}
+// ---- our own pages use the whole width
 html.mh #page-mh-home {
+	.layout-main-section { background: transparent; border: 0; box-shadow: none; }
 	.layout-main-section, .layout-main-section-wrapper { padding: 0; margin: 0; overflow: visible; }
-	.container, .page-body, .page-wrapper { max-width: none; width: 100%; padding: 0; margin: 0; }
+	.page-body.container, .page-wrapper { max-width: none; width: 100%; padding: 0; margin: 0; }
 	.row { margin: 0; }
+}
+
+// ---- spacing choice in Switch Theme
+.mh-density {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 24px;
+	margin: 8px 0 12px;
+	legend { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+	label { display: flex; align-items: center; gap: 8px; cursor: pointer; margin: 0; }
+	input { accent-color: var(--mh-brand); }
+}
+.mh-density-sample {
+	display: grid; width: 44px; height: 36px; padding: 5px; border-radius: 6px; background: var(--mh-panel); align-content: start; gap: 6px;
+	&[data-size="compact"] { gap: 3px; }
+	i { height: 3px; border-radius: 2px; background: var(--mh-line-strong); }
+	&[data-size="comfortable"] i:last-child { display: none; }
 }

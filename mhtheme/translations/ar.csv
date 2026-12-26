@@ -1,12 +1,3 @@
-Pin this page,ثبّت الصفحة,Mhtheme
-Unpin this page,ألغِ التثبيت,Mhtheme
-Document path,مسار المستند,Mhtheme
-{0}% done,تم {0}%,Mhtheme
-{0} documents,{0} مستندات,Mhtheme
-Create,أنشئ,Mhtheme
-Essentials,الأساسيات,Mhtheme
-"Essentials, {0} hidden",الأساسيات، {0} حقل مخفي,Mhtheme
-Shows required fields and fields that have a value,يعرض الحقول المطلوبة والحقول التي بها قيمة فقط,Mhtheme
 Quick look,نظرة سريعة,Mhtheme
 Previous,السابق,Mhtheme
 Next,التالي,Mhtheme
@@ -17,10 +8,6 @@ Comfortable,مريح,
 Comfortable,مريح,Mhtheme
 Compact,مضغوط,
 Compact,مضغوط,Mhtheme
-Done,تم,Mhtheme
-Undo,تراجع,Mhtheme
-Approve: {0},اعتماد: {0},Mhtheme
-You can pin up to {0} pages. Unpin one first.,يمكنك تثبيت {0} صفحة كحد أقصى. ألغِ تثبيت صفحة أولاً.,Mhtheme
 Unknown spacing: {0},اختيار مسافات غير معروف: {0},Mhtheme
 Mhtheme Settings,إعدادات mhtheme,
 Mhtheme Settings,إعدادات mhtheme,Mhtheme
@@ -30,7 +17,6 @@ Color scheme,مجموعة الألوان,
 Your brand color,لون شركتك,
 Login page logo,شعار صفحة الدخول,
 Working screens,شاشات العمل,
-Show the document path on forms,إظهار مسار المستند في النماذج,
 Show quick look in lists,إظهار النظرة السريعة في القوائم,
 Default spacing,المسافات الافتراضية,
 Login page,صفحة الدخول,
@@ -40,32 +26,10 @@ Mhtheme,mhtheme,
 Mhtheme,mhtheme,Mhtheme
 Replaces the scheme. The theme adjusts it where text would be hard to read.,يحل محل مجموعة الألوان. الثيم يعدّل درجته إذا صعبت قراءة النص عليه.,
 Each user can change this for themselves in Switch Theme.,يستطيع كل مستخدم تغييرها لنفسه من نافذة تبديل المظهر.,
-Skipped,بدون,Mhtheme
-Not yet,لسه,Mhtheme
-"Write the brand color as six digits, for example #1C3FFF.",اكتب لون الشركة بستة رموز، مثل #1C3FFF.,Mhtheme
 Home,الرئيسية,Mhtheme
-Areas,الأقسام,Mhtheme
-Selling,البيع,Mhtheme
-Buying,الشراء,Mhtheme
-Stock,المخزن,Mhtheme
-People,الناس,Mhtheme
-Money,الفلوس,Mhtheme
-Nothing is waiting at this station.,مفيش حاجة مستنية في المحطة دي.,Mhtheme
-Nothing is waiting for you,مفيش حاجة مستنياك,Mhtheme
-Tasks and approvals assigned to you appear here.,المهام والاعتمادات اللي عليك بتظهر هنا.,Mhtheme
-Make the quotation,اعمل عرض سعر,Mhtheme
-Turn into an order,حوّله لأمر بيع,Mhtheme
-Prepare the delivery,جهّز التسليم,Mhtheme
-Make the invoice,أصدر الفاتورة,Mhtheme
-Make the order,اعمل أمر شراء,Mhtheme
-Record the arrival,سجّل الاستلام,Mhtheme
-Record the bill,سجّل فاتورة المورد,Mhtheme
-Record the payment,سجّل التحصيل,Mhtheme
 Pay the supplier,ادفع للمورد,Mhtheme
 Use the original ERPNext look,ارجع لشكل ERPNext الأصلي,Mhtheme
-Use the look of the theme,استخدم شكل الثيم,Mhtheme
 The look of the theme is off. Turn it on from Switch Theme.,شكل الثيم مقفول. شغّله من تبديل المظهر.,Mhtheme
-Open the home page after login,فتح الصفحة الرئيسية بعد الدخول,
 Ink,حبر,
 Ink,حبر,Mhtheme
 Cobalt,كوبالت,
@@ -92,115 +56,20 @@ Expense Claim,مصروفات,Mhtheme
 Salary Slip,مرتب,Mhtheme
 Journal Entry,قيد يومية,Mhtheme
 Bank Account,حساب بنكي,Mhtheme
-"A screen, a customer, a supplier or a document",شاشة، أو عميل، أو مورد، أو رقم مستند,Mhtheme
 "Anyone who has this link can see the items, quantities and dates of order {0}, without signing in. Create it?",أي حد معاه الرابط ده يقدر يشوف أصناف الأمر {0} وكمياته ومواعيده من غير تسجيل دخول. نعمله؟,Mhtheme
-Arrived,وصل,Mhtheme
-Asked for,مطلوب,Mhtheme
-Being prepared,بيتجهّز,Mhtheme
-On the road,في الطريق,Mhtheme
-Collected,تحصيل,Mhtheme
-Paid,سداد,Mhtheme
-Requested,مطلوب,Mhtheme
-Approved,اتوافق عليه,Mhtheme
-Waiting for payment,مستني الصرف,Mhtheme
-Closed,خلص,Mhtheme
-Due,مستحق,Mhtheme
-"Written, not submitted",مكتوب ولسه متعتمدش,Mhtheme
-Waiting for the bank,مستني البنك,Mhtheme
-Matched,اتطابق,Mhtheme
-Ask for leave,اطلب إجازة,Mhtheme
-All {0} stations,كل محطات {0},Mhtheme
-Two others,اتنين تانيين,Mhtheme
-Billed,اتفوتر,Mhtheme
-Claim an expense,سجّل مصروف,Mhtheme
-Clear,الغي التحديد,Mhtheme
-Close,اقفل,Mhtheme
 Copy the link,انسخ الرابط,Mhtheme
-Days left: {0},باقي لك {0} يوم,Mhtheme
 Delivered,اتسلّم,Mhtheme
-Documents,المستندات,Mhtheme
-Documents and names,مستندات وأسماء,Mhtheme
 Draft,مسودة,Mhtheme
-Drafts not submitted yet:,مسودات لسه متعتمدتش:,Mhtheme
-ERPNext modules,أقسام ERPNext كلها,Mhtheme
-Each thread is one request. Colour means late,كل شريط طلب، والملون متأخر,Mhtheme
-Empty,فاضي,Mhtheme
-Everything is on time,كله في ميعاده,Mhtheme
-Find anything,ابحث عن أي حاجة,Mhtheme
-Finished,خلص,Mhtheme
 Follow-up link for the customer,رابط متابعة للعميل,Mhtheme
-"Hello {0},",أهلاً {0}،,Mhtheme
-How far each item went,كل صنف وصل لفين,Mhtheme
-Invoice {0} for {1} was due on {2}. Please let us know when we can expect the payment.,فاتورة {0} بمبلغ {1} كان ميعاد سدادها {2}. من فضلكم عرّفونا ميعاد السداد المتوقع.,Mhtheme
-Largest,الأكبر,Mhtheme
-Late only,المتأخر بس,Mhtheme
-Late: {0},متأخر: {0},Mhtheme
-Late: {0}. The oldest is from {1},متأخر: {0}. أقدمهم من {1},Mhtheme
 Link,الرابط,Mhtheme
-Match with the bank,طابق مع البنك,Mhtheme
-My day,يومي,Mhtheme
-My requests,طلباتي,Mhtheme
-My salary,مرتبي,Mhtheme
-New {0},{0} جديد,Mhtheme
-"Next, at {0}",اللي بعده الساعة {0},Mhtheme
-No events today. Add one from your calendar and it appears here by the hour.,مفيش مواعيد النهارده. ضيف ميعاد من التقويم وهيظهر هنا بالساعة.,Mhtheme
-Nothing has this name. Try a shorter word.,مفيش حاجة بالاسم ده. جرّب كلمة أقصر.,Mhtheme
-Nothing is held up in {0},مفيش حاجة واقفة في {0},Mhtheme
-Nothing is late here,مفيش حاجة متأخرة هنا,Mhtheme
-Nothing is on the way here. New documents appear as soon as they are submitted.,مفيش حاجة في الطريق هنا. أي مستند جديد هيظهر أول ما يتعتمد.,Mhtheme
-Now {0},دلوقتي {0},Mhtheme
-"Now, until {0}",دلوقتي، لحد {0},Mhtheme
-Oldest,الأقدم,Mhtheme
-On time,في ميعاده,Mhtheme
-One day late,متأخر يوم,Mhtheme
-One document,مستند واحد,Mhtheme
-One request,طلب واحد,Mhtheme
-Open as a time line,افتحها على خط الأيام,Mhtheme
-Open the ERPNext list,افتح قايمة ERPNext,Mhtheme
-Open them in a list,افتحهم في قايمة,Mhtheme
 Ordered,اتطلب,Mhtheme
-Picked,اتجهّز,Mhtheme
-Reminder: invoice {0},تذكير: فاتورة {0},Mhtheme
 Report,تقرير,Mhtheme
-Screens,شاشات,Mhtheme
-See the flow,شوف الحركة,Mhtheme
-See them all,شوفهم كلهم,Mhtheme
 See what they see,شوفه زي العميل,Mhtheme
-Select what is late,حدد كل المتأخر,Mhtheme
-Selected: {0},محدد: {0},Mhtheme
-"Selected: {0}, worth {1}",محدد: {0} بقيمة {1},Mhtheme
-Show {0} more,اعرض {0} كمان,Mhtheme
-Start preparing,ابدأ التجهيز,Mhtheme
 Submit the order first.,اعتمد الأمر الأول.,Mhtheme
-Tasks and approvals,المهام والاعتمادات,Mhtheme
-Tasks waiting for you: {0},مهام مستنياك: {0},Mhtheme
-The documents did not load,المستندات محمّلتش,Mhtheme
-This thickness is {0}. Colour means late,السُمك ده {0}، والملون متأخر,Mhtheme
-Today,النهارده,Mhtheme
-Try again,جرّب تاني,Mhtheme
 Two days late,متأخر يومين,Mhtheme
-Two documents,مستندين,Mhtheme
-Two requests,طلبين,Mhtheme
-Waiting for an answer: {0},مستني رد: {0},Mhtheme
-Waiting: {0},مستني: {0},Mhtheme
 Works for {0} days.,الرابط شغال {0} يوم.,Mhtheme
-Write a reminder,اكتب تذكير,Mhtheme
-Your day did not load. Refresh the page to try again.,يومك محمّلش. حدّث الصفحة وجرّب تاني.,Mhtheme
 {0} days late,متأخر {0} أيام,Mhtheme
-{0} days late,متأخر {0} يوم,Mhtheme many
-{0} documents,{0} مستند,Mhtheme many
-{0} is past its date,{0} عدّى ميعادهم,Mhtheme
-{0} more items in the table below,{0} صنف كمان في الجدول تحت,Mhtheme
-{0} of it is late. The oldest is {1},{0} منها متأخرة، وأقدمها {1},Mhtheme
 {0} of {1},{0} من {1},Mhtheme
-{0} others,{0} تانيين,Mhtheme
-{0} others,{0} غيرهم,Mhtheme many
-{0} requests,{0} طلبات,Mhtheme
-{0} requests,{0} طلب,Mhtheme many
-{0} still on the way,{0} لسه في الطريق,Mhtheme
-"{0}, worth {1}",{0} بقيمة {1},Mhtheme
-Show how far each item went on forms,إظهار كل صنف وصل لفين في النماذج,
-Show the documents of the area above lists,إظهار مستندات القسم فوق القوائم,
 Customer,عميل,Mhtheme
 Supplier,مورد,Mhtheme
 Warehouse,مخزن,Mhtheme
@@ -223,9 +92,178 @@ Email us,راسلنا,Mhtheme
 This link does not work,الرابط ده مش شغال,Mhtheme
 It may have expired. Ask the company that sent it for a new one.,ممكن يكون انتهى. اطلب رابط جديد من الشركة اللي بعتته.,Mhtheme
 {0} other items,{0} أصناف تانية,Mhtheme
+Welcome back,أهلاً بيك من تاني,Mhtheme
+Still coming,لسه جاي,Mhtheme
+1 day,يوم واحد,Mhtheme
+1 day late,متأخر يوم,Mhtheme
+A purchase shows here from its first document until it is paid.,تظهر كل عملية شراء هنا من أول مستند لها حتى تُدفع.,Mhtheme
+Add bill,سجّل الفاتورة,Mhtheme
+Add price,أدخل السعر,Mhtheme
+All from one supplier,الكل من مورد واحد,Mhtheme
+Also part of:,مرتبط أيضًا بـ:,Mhtheme
+Amount,المبلغ,Mhtheme
+Ask price,اطلب سعر,Mhtheme
+Ask suppliers for a price,اطلب السعر من الموردين,Mhtheme
+Back to open work,ارجع للمشتريات المفتوحة,Mhtheme
+Before tax,قبل الضريبة,Mhtheme
+Bill,الفاتورة,Mhtheme
+Bills and payments,الفواتير والمدفوعات,Mhtheme
+Buying reports,تقارير المشتريات,Mhtheme
+Cheapest,الأرخص,Mhtheme
+"Check the connection, then try again. Nothing was changed.",تأكد من الاتصال ثم حاول مرة أخرى. لم يتغير أي شيء.,Mhtheme
+"Choose it, and its items and quantities are filled in.",اختره، وستُملأ أصنافه وكمياته تلقائيًا.,Mhtheme
+Compare quotations,مقارنة العروض,Mhtheme
+Compare {0},قارن {0},Mhtheme
+Compare {0} quotations,قارن عروض الأسعار ({0}),Mhtheme
+Confirm the receipt,أكّد الاستلام,Mhtheme
+"Create the order first, or record goods that came without one.",أنشئ أمر الشراء أولًا، أو سجّل بضاعة وصلت بدون أمر.,Mhtheme
+Create the purchase order,أنشئ أمر الشراء,Mhtheme
+Create two purchase orders,أنشئ أمري شراء,Mhtheme
+Create {0} purchase orders,أنشئ {0} أوامر شراء,Mhtheme
+Create {0} purchase orders,أنشئ {0} أمر شراء,Mhtheme many
+Direct,مباشر,Mhtheme
+Discount,الخصم,Mhtheme
+ERPNext's own Buying page,صفحة المشتريات الأصلية في ERPNext,Mhtheme
+"Each line is one purchase, from the request to the payment. The button on it is the next step.",كل سطر عملية شراء واحدة، من الطلب حتى الدفع. والزر عليه هو الخطوة التالية.,Mhtheme
+Enter the supplier's price,أدخل سعر المورد,Mhtheme
+"Find a supplier, item or number",ابحث بالمورد أو الصنف أو الرقم,Mhtheme
+Finish,أكمل,Mhtheme
+Finish the draft,أكمل المسودة,Mhtheme
+Goods arrived,البضاعة وصلت,Mhtheme
+Goods without an order,بضاعة بدون أمر شراء,Mhtheme
+How do bills change over time?,كيف تتغير الفواتير مع الوقت؟,Mhtheme
+How do orders change over time?,كيف تتغير أوامر الشراء مع الوقت؟,Mhtheme
+How do receipts change over time?,كيف يتغير الاستلام مع الوقت؟,Mhtheme
+How much do we buy from each supplier?,بكم نشتري من كل مورد؟,Mhtheme
+How much of each item do we use?,كم نستهلك من كل صنف؟,Mhtheme
+"If you know the supplier and the price, start with an order. If you are still looking, start with a request.",إذا كنت تعرف المورد والسعر فابدأ بأمر شراء، وإذا كنت ما زلت تبحث فابدأ بطلب.,Mhtheme
+In two days,بعد يومين,Mhtheme
+In {0} days,بعد {0} أيام,Mhtheme
+In {0} days,بعد {0} يومًا,Mhtheme many
+Is this price right?,هل هذا السعر صحيح؟,Mhtheme
+Items,الأصناف,Mhtheme
+Last price {0},آخر سعر {0},Mhtheme
+Late,متأخر,Mhtheme
+Loading,جارٍ التحميل,Mhtheme
+Month by month,شهرًا بشهر,Mhtheme
+Needed {0},مطلوب {0},Mhtheme
+New order,أمر شراء جديد,Mhtheme
+New request,طلب جديد,Mhtheme
+New: {0},جديد: {0},Mhtheme
+No answer yet,لم يصل رد,Mhtheme
+No item changed its price between its last two orders.,لم يتغير سعر أي صنف بين آخر أمرين له.,Mhtheme
+No open purchases,لا توجد مشتريات مفتوحة,Mhtheme
+No order is waiting for goods,لا يوجد أمر ينتظر بضاعة,Mhtheme
+No order matches.,لا يوجد أمر مطابق.,Mhtheme
+No price,بدون سعر,Mhtheme
+No price yet,بدون سعر بعد,Mhtheme
+No purchase matches.,لا توجد عملية شراء مطابقة.,Mhtheme
+No supplier yet,لم يُحدد المورد,Mhtheme
+On hold,موقوف,Mhtheme
+One more field,حقل واحد إضافي,Mhtheme
+One purchase is late,عملية شراء واحدة متأخرة,Mhtheme
+Open the document,افتح المستند,Mhtheme
+Open work,العمل المفتوح,Mhtheme
+Order,أمر الشراء,Mhtheme
+Pay,ادفع,Mhtheme
+Payment,الدفع,Mhtheme
+Press a price to leave that item out.,اضغط على السعر لاستبعاد الصنف.,Mhtheme
+Prices and suppliers,الأسعار والموردون,Mhtheme
+Prices that changed since the last order,أسعار تغيرت عن آخر أمر,Mhtheme
+Purchases are on time,المشتريات في موعدها,Mhtheme
+Quantity,الكمية,Mhtheme
+Receipt,الاستلام,Mhtheme
+Receive,استلم,Mhtheme
+Receive goods,استلام بضاعة,Mhtheme
+Record the receipt,سجّل الاستلام,Mhtheme
+Record the supplier's bill,سجّل فاتورة المورد,Mhtheme
+Reports,التقارير,Mhtheme
+Request,الطلب,Mhtheme
+Review,راجع,Mhtheme
+Review the draft,راجع المسودة,Mhtheme
+Same as last price,مثل آخر سعر,Mhtheme
+Save draft,احفظ كمسودة,Mhtheme
+Saved as drafts. Nothing goes to the supplier until you submit.,تُحفظ كمسودات، ولا يصل شيء للمورد قبل الاعتماد.,Mhtheme
+See price,راجع السعر,Mhtheme
+See the supplier's price,راجع سعر المورد,Mhtheme
+Show all,اعرض الكل,Mhtheme
+Show only what is needed,اعرض المطلوب فقط,Mhtheme
+Steps of this purchase,خطوات عملية الشراء,Mhtheme
+Still needed,باقي عليك,Mhtheme
+Still to pay,المتبقي للدفع,Mhtheme
+Submit the bill,اعتمد الفاتورة,Mhtheme
+Submit the order,اعتمد أمر الشراء,Mhtheme
+Submit the question,اعتمد طلب السعر,Mhtheme
+Submit the quotation,اعتمد عرض السعر,Mhtheme
+Submit the request,اعتمد الطلب,Mhtheme
+Supplier and items,المورد والأصناف,Mhtheme
+"Supplier, item or order number",المورد أو الصنف أو رقم الأمر,Mhtheme
+Tax,الضريبة,Mhtheme
+The amount is then owed to the supplier.,بعدها يصبح المبلغ مستحقًا للمورد.,Mhtheme
+The cheapest are chosen. Press a price to change it. You can split the items between suppliers.,اخترنا لك الأرخص. اضغط على أي سعر لتغييره، ويمكنك توزيع الأصناف على أكثر من مورد.,Mhtheme
+The order then waits for the goods.,بعدها ينتظر الأمر وصول البضاعة.,Mhtheme
+The quantities go into stock.,تدخل الكميات إلى المخزن.,Mhtheme
+"The quotations expired, or everything is already on an order.","انتهت صلاحية العروض، أو أصبحت كل الأصناف في أوامر شراء.",Mhtheme
+Then it can be compared with the other quotations.,بعدها يمكن مقارنته بالعروض الأخرى.,Mhtheme
+Then you can ask suppliers for a price.,بعدها يمكنك طلب السعر من الموردين.,Mhtheme
+Then you can email it to the suppliers and enter their prices.,بعدها يمكنك إرساله للموردين وإدخال أسعارهم.,Mhtheme
+There is more than this page reads. It shows the {0} oldest of each kind of document. Close the ones that ended long ago to see all.,المستندات المفتوحة أكثر مما تعرضه الصفحة، فهي تعرض أقدم {0} من كل نوع. أغلق ما انتهى منها منذ مدة لترى الباقي.,Mhtheme
+There is nothing to compare now,لا يوجد ما يُقارن الآن,Mhtheme
+This page did not load,لم تُحمّل الصفحة,Mhtheme
+This purchase is finished. Nothing is left to do.,انتهت عملية الشراء، ولا يوجد مطلوب آخر.,Mhtheme
+Tomorrow,غدًا,Mhtheme
+Total,الإجمالي,Mhtheme
+Two days,يومان,Mhtheme
+Two more fields,حقلان إضافيان,Mhtheme
+Two purchases are late,عمليتا شراء متأخرتان,Mhtheme
+Valid until {0},سارٍ حتى {0},Mhtheme
+What did each supplier offer?,ماذا عرض كل مورد؟,Mhtheme
+What did we pay for an item before?,بكم اشترينا الصنف من قبل؟,Mhtheme
+"What do we owe, and since when?",كم علينا، ومنذ متى؟,Mhtheme
+What do you want to know?,ماذا تريد أن تعرف؟,Mhtheme
+What has not arrived or been billed yet?,ما الذي لم يصل أو لم يُفوتر بعد؟,Mhtheme
+What is running out and needs a request?,ما الذي قارب على النفاد ويحتاج طلبًا؟,Mhtheme
+What is the balance of each supplier?,ما رصيد كل مورد؟,Mhtheme
+What was requested and not ordered?,ما الذي طُلب ولم يُشترَ بعد؟,Mhtheme
+When goods arrive,مواعيد وصول البضاعة,Mhtheme
+Where do you start?,من أين تبدأ؟,Mhtheme
+Where is each request now?,أين وصل كل طلب؟,Mhtheme
+Which bills came in this period?,ما الفواتير التي وصلت في هذه الفترة؟,Mhtheme
+Which order do these goods belong to?,لأي أمر شراء هذه البضاعة؟,Mhtheme
+Which price is best for each item?,أي سعر أفضل لكل صنف؟,Mhtheme
+Which supplier answered?,أي مورد أرسل رده؟,Mhtheme
+You can see prices but not create orders.,يمكنك رؤية الأسعار دون إنشاء أوامر شراء.,Mhtheme
+You do not have permission for any buying report.,ليس لديك صلاحية لأي من تقارير المشتريات.,Mhtheme
+"Your choice, before tax",اختيارك قبل الضريبة,Mhtheme
+down {0}%,انخفض {0}%,Mhtheme
+up {0}%,ارتفع {0}%,Mhtheme
+was {0},كان {0},Mhtheme
+{0} days,{0} أيام,Mhtheme
+{0} days,{0} يومًا,Mhtheme many
+{0} draft orders are ready to review.,{0} أوامر شراء جاهزة للمراجعة كمسودات.,Mhtheme
+{0} items are not chosen and stay on the request.,أصناف لم تُختر وستبقى على الطلب: {0},Mhtheme
+{0} more fields,{0} حقول إضافية,Mhtheme
+{0} more fields,{0} حقلًا إضافيًا,Mhtheme many
+{0} of {1} in,وصل {0} من {1},Mhtheme
+{0} ordered,المطلوب {0},Mhtheme
+"{0} ordered, {1} came before",المطلوب {0}، ووصل قبلها {1},Mhtheme
+{0} purchases are late,{0} عمليات شراء متأخرة,Mhtheme
+{0} purchases are late,{0} عملية شراء متأخرة,Mhtheme many
+{0} without a price,بدون سعر: {0},Mhtheme
+{0}% in,وصل {0}%,Mhtheme
+{0}% more,أغلى {0}%,Mhtheme
+Choose a price first.,اختر سعرًا أولًا.,Mhtheme
+Today,اليوم,Mhtheme
+{0} days late,متأخر {0} يومًا,Mhtheme many
+Buying,المشتريات,Mhtheme
+Close,إغلاق,Mhtheme
+Try again,حاول مرة أخرى,Mhtheme
+Show {0} more,اعرض {0} أخرى,Mhtheme
+Use the look of the theme,استخدم شكل الثيم,Mhtheme
 Nos,قطعة,Mhtheme
 Unit,وحدة,Mhtheme
-Welcome back,أهلاً بيك من تاني,Mhtheme
-Find,كل حاجة,Mhtheme
-More than {0} still on the way,أكتر من {0} لسه في الطريق,Mhtheme
-Still coming,لسه جاي,Mhtheme
+One supplier has not answered. Add the price,مورد واحد لم يرد. أدخل سعره,Mhtheme
+Two suppliers have not answered. Add a price,موردان لم يردا. أدخل سعرًا,Mhtheme
+{0} suppliers have not answered. Add a price,{0} موردين لم يردوا. أدخل سعرًا,Mhtheme
+{0} suppliers have not answered. Add a price,{0} موردًا لم يردوا. أدخل سعرًا,Mhtheme many
+This needs an approval. Choose it from Actions at the top.,يحتاج إلى اعتماد. اختره من قائمة الإجراءات بالأعلى.,Mhtheme

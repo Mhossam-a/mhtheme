@@ -7,63 +7,88 @@ const pick = (n, one, two, few, many) => (n === 1 ? one() : n === 2 ? two() : n 
 export const late_by = (n) =>
 	pick(
 		n,
-		() => __("One day late"),
+		() => __("1 day late"),
 		() => __("Two days late"),
 		() => __("{0} days late", [n]),
 		() => __("{0} days late", [n], "many")
 	);
 
-export const requests = (n) =>
+export const in_days = (n) =>
+	n === 0
+		? __("Today")
+		: n === 1
+		? __("Tomorrow")
+		: pick(
+				n,
+				() => "",
+				() => __("In two days"),
+				() => __("In {0} days", [n]),
+				() => __("In {0} days", [n], "many")
+		  );
+
+export const days = (n) =>
 	pick(
 		n,
-		() => __("One request"),
-		() => __("Two requests"),
-		() => __("{0} requests", [n]),
-		() => __("{0} requests", [n], "many")
+		() => __("1 day"),
+		() => __("Two days"),
+		() => __("{0} days", [n]),
+		() => __("{0} days", [n], "many")
 	);
 
-export const documents = (n) =>
+export const late_purchases = (n) =>
 	pick(
 		n,
-		() => __("One document"),
-		() => __("Two documents"),
-		() => __("{0} documents", [n]),
-		() => __("{0} documents", [n], "many")
+		() => __("One purchase is late"),
+		() => __("Two purchases are late"),
+		() => __("{0} purchases are late", [n]),
+		() => __("{0} purchases are late", [n], "many")
 	);
 
-export const others = (n) => n === 2 ? __("Two others") : (n <= 10 ? __("{0} others", [n]) : __("{0} others", [n], "many"));
+export const orders = (n) =>
+	pick(
+		n,
+		() => __("Create the purchase order"),
+		() => __("Create two purchase orders"),
+		() => __("Create {0} purchase orders", [n]),
+		() => __("Create {0} purchase orders", [n], "many")
+	);
 
-// A short name for a station or a document type. "Payment Entry" is not what people call a payment.
-export const short = (name) => __(name);
+export const waiting = (n) =>
+	pick(
+		n,
+		() => __("One supplier has not answered. Add the price"),
+		() => __("Two suppliers have not answered. Add a price"),
+		() => __("{0} suppliers have not answered. Add a price", [n]),
+		() => __("{0} suppliers have not answered. Add a price", [n], "many")
+	);
 
-const LABELS = {
-	sell: () => __("Selling"),
-	buy: () => __("Buying"),
-	stock: () => __("Stock"),
-	people: () => __("People"),
-	money: () => __("Money"),
-};
-export const area_label = (key) => LABELS[key]();
+export const hidden_fields = (n) =>
+	pick(
+		n,
+		() => __("One more field"),
+		() => __("Two more fields"),
+		() => __("{0} more fields", [n]),
+		() => __("{0} more fields", [n], "many")
+	);
 
-// What a button does, named after the document it makes.
-const STEPS = {
-	Quotation: () => __("Make the quotation"),
-	"Sales Order": () => __("Turn into an order"),
-	"Delivery Note": () => __("Prepare the delivery"),
-	"Sales Invoice": () => __("Make the invoice"),
-	"Purchase Order": () => __("Make the order"),
-	"Purchase Receipt": () => __("Record the arrival"),
-	"Purchase Invoice": () => __("Record the bill"),
-	"Bank Reconciliation Tool": () => __("Match with the bank"),
-};
-export function next_label({ doctype, next }) {
-	if (next.doctype === "Stock Entry") return doctype === "Stock Entry" ? __("Record the arrival") : __("Start preparing");
-	if (next.doctype !== "Payment Entry") return STEPS[next.doctype]();
-	return doctype === "Sales Invoice" ? __("Record the payment") : __("Pay the supplier");
+// Days from today to a date, in the calendar of the person reading.
+export const days_to = (date) => frappe.datetime.get_day_diff(date, frappe.datetime.get_today());
+
+export function when(date) {
+	const n = days_to(date);
+	if (n < 0) return late_by(-n);
+	return n <= 14 ? in_days(n) : short_date(date);
 }
 
-// Written out in the language of the user, with the digits ERPNext uses everywhere else.
-export function date_text(utc, format) {
+// Written out in the language of the user, with the digits ERPNext uses everywhere else. The year is
+// there only when it is not this one.
+export function short_date(date, format = { day: "numeric", month: "short" }) {
+	const [y, m, d] = String(date).slice(0, 10).split("-").map(Number);
 	const lang = (frappe.boot.lang || "en").split("-")[0];
-	return new Intl.DateTimeFormat(`${lang}-u-nu-latn-ca-gregory`, { ...format, timeZone: "UTC" }).format(new Date(utc));
+	const other_year = y !== Number(frappe.datetime.get_today().slice(0, 4));
+	return new Intl.DateTimeFormat(`${lang}-u-nu-latn-ca-gregory`, {
+		...format,
+		...(other_year ? { year: "numeric" } : {}),
+		timeZone: "UTC",
+	}).format(new Date(Date.UTC(y, m - 1, d)));
 }

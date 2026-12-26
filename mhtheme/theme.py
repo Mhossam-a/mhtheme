@@ -5,10 +5,12 @@ from frappe import _
 from frappe.utils import cint
 from werkzeug.wrappers import Response
 
-from mhtheme import flow, palette
+from mhtheme import buying, palette
 
-DEFAULT_PREFS = {"density": "", "essentials": [], "pins": [], "off": 0}
+DEFAULT_PREFS = {"density": "", "all_fields": [], "off": 0}
 CACHE_KEY = "mhtheme_stylesheet"
+# The pages follow the sidebar and the dock that came with version 16.
+SUPPORTED = 16
 
 
 def major_version():
@@ -73,16 +75,12 @@ def stylesheet():
 def extend_bootinfo(bootinfo):
 	settings = get_settings()
 	bootinfo.mhtheme = {
-		"enabled": cint(settings.enabled),
+		"enabled": cint(settings.enabled) and major_version() >= SUPPORTED,
 		"version": major_version(),
 		"density": (settings.default_density or "Comfortable").lower(),
-		"open_home": cint(settings.open_home),
-		"show_line": cint(settings.show_line),
-		"show_items": cint(settings.show_items),
-		"show_path": cint(settings.show_document_path),
 		"show_peek": cint(settings.show_quick_look),
 		"prefs": get_prefs(),
-		"areas": flow.areas() if cint(settings.enabled) else [],
+		"buying": bool(cint(settings.enabled) and buying.available()),
 	}
 
 

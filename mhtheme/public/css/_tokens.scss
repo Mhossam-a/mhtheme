@@ -28,21 +28,20 @@ html.mh {
 	--focus-default: 0 0 0 3px var(--mh-brand-line);
 	--focus-outline-default: 2px solid var(--mh-brand);
 
-	// Status colours. Finished work is blue here, because green says nothing the word does not.
+	// Status colours. Orange means late or stopped, the module's colour means open, and ink means done.
 	--bg-red: #ffe4df;
 	--text-on-red: #a32512;
-	--bg-yellow: #ffefc0;
+	--bg-yellow: #fff0c9;
 	--text-on-yellow: #6b4d00;
-	--bg-orange: #ffe6d1;
-	--text-on-orange: #8a3f08;
+	--bg-orange: #fff1e6;
+	--text-on-orange: #a63d00;
 	--bg-blue: #eceef3;
 	--text-on-blue: #3a4152;
-	--bg-green: #e4e9ff;
-	--text-on-green: #1c38c9;
-	--green-500: #1c3fff;
-	--green-600: #1c38c9;
-	--indicator-dot-green: #1c3fff;
-
+	--bg-green: #ececf0;
+	--text-on-green: #2c2c35;
+	--green-500: #2c2c35;
+	--green-600: #17171c;
+	--indicator-dot-green: #2c2c35;
 
 	--mh-row: 50px;
 	--mh-gap: 18px;
@@ -63,8 +62,8 @@ html.mh {
 		--text-on-orange: #ffcda3;
 		--bg-blue: #343842;
 		--text-on-blue: #d5d9e3;
-		--bg-green: #26305f;
-		--text-on-green: #c3ceff;
+		--bg-green: #3a3a44;
+		--text-on-green: #e6e6ec;
 	}
 }
 
@@ -72,8 +71,8 @@ html.mh {
 html.mh, html.mh[data-theme] {
 	--green-avatar-bg: #ffe08a;
 	--green-avatar-color: #5c4200;
-	--dark-green-avatar-bg: #e4e9ff;
-	--dark-green-avatar-color: #1c38c9;
+	--dark-green-avatar-bg: #ececf0;
+	--dark-green-avatar-color: #2c2c35;
 }
 
 html.mh body {
@@ -125,7 +124,7 @@ html.mh {
 	// Version 16 draws its badges from other variables. The height leaves room for Arabic letters.
 	.es-badge { height: 24px; padding-inline: 10px; line-height: 22px; }
 	.es-badge__label { line-height: 22px; }
-	@each $theme, $color in (red: red, green: green, blue: blue, light-blue: blue, cyan: blue, orange: orange, yellow: yellow, amber: yellow) {
+	@each $theme, $color in ("red": "red", "green": "green", "blue": "blue", "light-blue": "blue", "cyan": "blue", "orange": "orange", "yellow": "yellow", "amber": "yellow") {
 		.es-badge[data-theme="#{$theme}"] { --c-fill: var(--bg-#{$color}); --c-fg: var(--text-on-#{$color}); }
 	}
 
@@ -136,52 +135,45 @@ html.mh {
 	a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--mh-brand); outline-offset: 2px; }
 }
 
-.mh-icon {
-	width: 18px;
-	height: 18px;
-	flex: none;
-	fill: none;
-	stroke: currentColor;
-	stroke-width: 1.5;
-	stroke-linecap: round;
-	stroke-linejoin: round;
-}
-
-// Each area has one colour, with a second one it runs into along a ribbon.
-@mixin area($hue, $end, $ink) {
-	--mh-hue: #{$hue};
-	--mh-hue-end: #{$end};
-	--mh-on-hue: #{$ink};
-}
-html, [data-mh-area="sell"], [data-mh-hue="sell"] { @include area(#ee4b34, #ffa468, #14171f); }
-[data-mh-area="buy"], [data-mh-hue="buy"] { @include area(#3454f0, #83a8ff, #fff); }
-[data-mh-area="stock"], [data-mh-hue="stock"] { @include area(#f09a12, #ffd36b, #14171f); }
-[data-mh-area="people"], [data-mh-hue="people"] { @include area(#dd4384, #ffa7bd, #14171f); }
-[data-mh-area="money"], [data-mh-hue="money"] { @include area(#1f86dc, #7cc8f3, #14171f); }
-[data-mh-area="mine"] { @include area(#dd4384, #ffa7bd, #14171f); }
-
+// Each module will have one colour. Buying is the first to have its own. The others stay in ink.
 html.mh {
-	--mh-tint: color-mix(in srgb, var(--mh-hue) 9%, var(--mh-sheet));
-	--mh-silver: #c3c8d2;
-	--mh-silver-light: #dfe2e8;
-	--mh-field: #f6f7f9;
-	--mh-late: #b8301a;
-	--mh-guide: #e2e5ea;
-	&[data-theme="dark"] {
-		--mh-silver: #5b6170;
-		--mh-silver-light: #7d8494;
-		--mh-field: color-mix(in srgb, #fff 3%, var(--mh-sheet));
-		--mh-late: #ff9c88;
-		--mh-guide: var(--mh-line);
-	}
+	--mh-rail: #2b2b33;
+	--mh-rail-press: #1f1f26;
+	--mh-hue: var(--mh-brand);
+	--mh-on-hue: var(--mh-on-brand);
+	--mh-tint: var(--mh-brand-soft);
+	--mh-late: #b84300;
+	--mh-wash: #f5f5f7;
+	&[data-theme="dark"] { --mh-late: #ffa066; --mh-wash: color-mix(in srgb, #fff 5%, var(--mh-sheet)); --mh-rail: #101014; --mh-rail-press: #000; }
 }
-// Blue is too dark to read as a ribbon on a dark page.
-html.mh[data-theme="dark"][data-mh-area="buy"], html.mh[data-theme="dark"] [data-mh-hue="buy"] { @include area(#6f8bff, #a9c0ff, #14171f); }
+html.mh[data-mh-module="buying"], html.mh[data-mh-module="buying"] [data-theme="light"] {
+	--mh-rail: #9b1f58;
+	--mh-rail-press: #7d1546;
+	--mh-brand: #9b1f58;
+	--mh-brand-hover: #7d1546;
+	--mh-brand-press: #690f39;
+	--mh-on-brand: #fff;
+	--mh-brand-ink: #9b1f58;
+	--mh-brand-soft: #fbeef4;
+	--mh-brand-line: #e3b3cb;
+}
+html.mh[data-mh-module="buying"][data-theme="dark"], html.mh[data-mh-module="buying"] [data-theme="dark"] {
+	--mh-rail: #6d1540;
+	--mh-rail-press: #560e31;
+	--mh-brand: #f08db8;
+	--mh-brand-hover: #f7a9ca;
+	--mh-brand-press: #dd749f;
+	--mh-on-brand: #33071d;
+	--mh-brand-ink: #f5a3c6;
+	--mh-brand-soft: #43202f;
+	--mh-brand-line: #7a3f58;
+}
 
-.mh-shape {
-	width: 24px;
-	height: 24px;
+.mh-pic {
+	width: 20px;
+	height: 20px;
 	flex: none;
-	fill: var(--mh-ink);
-	.accent { fill: var(--mh-hue); }
+	fill: currentColor;
+	stroke: none;
+	.a { opacity: 0.36; }
 }

@@ -1,0 +1,365 @@
+// ---- our own pages
+.mh-home {
+	padding: 24px 28px 64px;
+	max-width: 1480px;
+	color: var(--mh-ink);
+	font-size: 14.5px;
+	line-height: 1.55;
+	button { font-family: inherit; }
+	h1 { margin: 0; font: 600 29px/1.3 var(--mh-title); color: var(--mh-ink); text-wrap: balance; }
+	h2 { margin: 0 0 10px; font: 600 18px/1.4 var(--mh-title); color: var(--mh-ink); }
+	p { margin: 0; }
+	.btn { min-height: 38px; padding: 6px 16px; font-size: 14.5px; font-weight: 500; border-radius: 9px; }
+	.btn-default { background: var(--mh-sheet); border: 1px solid var(--mh-line-strong); color: var(--mh-ink); box-shadow: none; &:hover { border-color: var(--mh-ink); } }
+	ul, ol { list-style: none; margin: 0; padding: 0; }
+}
+.mh-head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px 28px;
+	align-items: flex-end;
+	justify-content: space-between;
+	margin-bottom: 20px;
+	p { margin-top: 5px; max-width: 84ch; color: var(--mh-ink-dim); }
+	> div:first-child { flex: 1 1 360px; }
+}
+.mh-start { display: flex; flex-wrap: wrap; gap: 8px; }
+.mh-dim { color: var(--mh-ink-dim); }
+.is-late { color: var(--mh-late) !important; font-weight: 500; }
+.mh-warn { margin-bottom: 16px !important; padding: 10px 14px; border-radius: 9px; background: var(--bg-orange); color: var(--text-on-orange); }
+.mh-code { color: var(--mh-ink-dim); font-size: 12.5px; unicode-bidi: isolate; }
+.mh-crumb {
+	margin-bottom: 8px;
+	font-size: 13.5px;
+	color: var(--mh-ink-dim);
+	button { padding: 0; border: 0; background: none; color: inherit; &:hover { color: var(--mh-brand-ink); text-decoration: underline; } }
+}
+.mh-filter {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	max-width: 380px;
+	margin: 0 0 14px;
+	padding-inline: 12px;
+	border: 1px solid var(--mh-line-strong);
+	border-radius: 9px;
+	color: var(--mh-ink-dim);
+	font-weight: 400;
+	&:focus-within { border-color: var(--mh-brand); box-shadow: 0 0 0 1px var(--mh-brand); }
+	.mh-pic { width: 17px; height: 17px; }
+	input { flex: 1; min-width: 0; height: 38px; border: 0; outline: 0; background: none; color: var(--mh-ink); &::placeholder { color: var(--mh-ink-dim); } }
+}
+.mh-empty { padding: 30px 0 36px; max-width: 62ch; p { color: var(--mh-ink-dim); margin-bottom: 16px !important; } .btn { margin-inline-end: 8px; } }
+
+// ---- one purchase on one line
+.mh-line {
+	display: grid;
+	grid-template-columns: minmax(170px, 1.7fr) minmax(96px, 0.8fr) repeat(6, minmax(88px, 1fr));
+	align-items: center;
+	min-height: 84px;
+	border-bottom: 1px solid var(--mh-line);
+	&:not(.mh-line-head):hover { background: color-mix(in srgb, var(--mh-ink) 2.5%, transparent); }
+	> * { min-width: 0; }
+}
+.mh-line-head {
+	position: sticky;
+	top: 0;
+	z-index: 3;
+	min-height: 0;
+	background: var(--mh-canvas);
+	align-items: end;
+	color: var(--mh-ink-dim);
+	font-size: 13.5px;
+	> span { padding: 9px 4px; }
+	button {
+		height: 100%;
+		padding: 7px 4px 8px;
+		border: 0;
+		border-radius: 8px 8px 0 0;
+		background: none;
+		color: inherit;
+		line-height: 1.4;
+		b { display: block; font-size: 19px; font-weight: 600; color: var(--mh-ink); }
+		&.is-none b { font-weight: 400; color: var(--mh-ink-dim); }
+		&:hover { background: var(--mh-wash); }
+		&[aria-pressed="true"] { color: var(--mh-brand-ink); box-shadow: inset 0 -3px var(--mh-brand); b { color: var(--mh-brand-ink); } }
+	}
+}
+.mh-who {
+	display: block;
+	padding: 9px 4px;
+	padding-inline-end: 12px;
+	border: 0;
+	background: none;
+	text-align: start;
+	color: inherit;
+	> * { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	b { font-weight: 500; font-size: 15.5px; }
+	span { color: var(--mh-ink-dim); font-size: 13.2px; }
+	&:hover b { color: var(--mh-brand-ink); text-decoration: underline; text-underline-offset: 4px; }
+}
+.mh-amount { padding-inline: 4px 10px; font-weight: 500; i { font-style: normal; font-weight: 400; font-size: 13px; color: var(--mh-ink-dim); } }
+
+.mh-step {
+	--mh-under: var(--mh-canvas);
+	position: relative;
+	display: grid;
+	grid-template-rows: 32px minmax(20px, auto);
+	justify-items: center;
+	align-items: center;
+	width: 100%;
+	padding: 6px 0;
+	border: 0;
+	background: none;
+	color: var(--mh-ink-dim);
+	text-align: center;
+	font-size: 12.8px;
+	line-height: 1.45;
+
+	// The line through the steps: ink up to the last one done, and quiet after it. Drawn in two halves.
+	&::before, &::after { content: ""; position: absolute; top: 21px; height: 2px; width: 50%; background: var(--mh-line); }
+	&::before { inset-inline-start: 0; }
+	&::after { inset-inline-end: 0; }
+	&:nth-child(1 of .mh-step)::before { display: none; }
+	&:nth-last-child(1 of .mh-step)::after { display: none; }
+	&.is-done::before, &.is-done::after, &.is-skip::before, &.is-skip::after, &.is-now::before { background: var(--mh-ink); }
+
+	i {
+		position: relative;
+		z-index: 1;
+		display: grid;
+		place-items: center;
+		width: 20px;
+		height: 20px;
+		border-radius: 50%;
+		border: 2px solid var(--mh-line);
+		background: var(--mh-under);
+		.mh-pic { width: 11px; height: 11px; }
+	}
+	&.is-done i { background: var(--mh-ink); border-color: var(--mh-ink); color: var(--mh-sheet); }
+	&.is-now i { border-color: var(--mh-brand); background: var(--mh-brand); box-shadow: 0 0 0 3px var(--mh-under); }
+	&.is-skip i { width: 8px; height: 8px; border: 0; background: var(--mh-ink); }
+	em { font-style: normal; font-size: 13.5px; color: var(--mh-ink); }
+}
+button.mh-step {
+	&:hover i { box-shadow: 0 0 0 4px var(--mh-brand-soft); }
+	&:focus-visible { outline: 2px solid var(--mh-brand); outline-offset: -2px; border-radius: 8px; }
+}
+.mh-do {
+	position: relative;
+	z-index: 1;
+	max-width: 100%;
+	padding: 4px 11px;
+	border-radius: 8px;
+	background: var(--mh-brand-soft);
+	color: var(--mh-brand-ink);
+	box-shadow: 0 0 0 4px var(--mh-under);
+	font-size: 13.5px;
+	font-weight: 500;
+	line-height: 1.55;
+	white-space: nowrap;
+	&.is-late { background: var(--mh-brand); color: var(--mh-on-brand) !important; }
+	&.is-other { background: var(--mh-under); border: 1px dashed var(--mh-brand-line); padding-block: 3px; }
+	button:hover > & { background: var(--mh-brand-hover); color: var(--mh-on-brand); }
+}
+.mh-note { max-width: 100%; overflow-wrap: anywhere; b { font-weight: 500; } }
+.mh-phone { display: none; }
+.mh-more { margin-top: 18px; }
+
+// ---- under the lines
+.mh-two { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; margin-top: 44px; }
+.mh-days {
+	display: grid;
+	grid-template-columns: repeat(6, 1fr);
+	gap: 6px;
+	li { min-height: 92px; padding: 9px; border-radius: 9px; background: var(--mh-wash); font-size: 13px; min-width: 0; }
+	.is-today { background: var(--mh-brand-soft); }
+	b { font-weight: 500; }
+	button { display: block; margin-top: 6px; padding: 0; border: 0; background: none; text-align: start; line-height: 1.4; font-weight: 500; color: var(--mh-brand-ink); overflow-wrap: anywhere; &:hover { text-decoration: underline; } }
+}
+.mh-prices li {
+	display: grid;
+	grid-template-columns: 1fr auto auto;
+	gap: 16px;
+	align-items: center;
+	padding: 9px 0;
+	border-bottom: 1px solid var(--mh-line);
+	button { padding: 0; border: 0; background: none; text-align: start; font-weight: 500; color: inherit; &:hover { color: var(--mh-brand-ink); text-decoration: underline; } }
+	span { font-size: 13px; color: var(--mh-ink-dim); }
+	b { font-weight: 500; text-align: end; }
+	small { display: block; font-size: 12.8px; font-weight: 400; }
+}
+
+// ---- waiting: the shape of the page, and never the figures of another one
+.mh-wait {
+	padding-top: 20px;
+	div { display: grid; grid-template-columns: 1.7fr 0.8fr 6fr; gap: 24px; padding: 26px 4px; border-bottom: 1px solid var(--mh-line); }
+	i { height: 14px; border-radius: 7px; background: linear-gradient(90deg, var(--mh-line-soft) 30%, var(--mh-wash) 50%, var(--mh-line-soft) 70%) 0 / 300% 100%; animation: mh-wait 1.4s linear infinite; }
+}
+@keyframes mh-wait { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .mh-wait i { animation: none; } }
+
+// ---- receiving
+.mh-orders {
+	max-width: 860px;
+	margin-bottom: 20px;
+	button {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		gap: 0 20px;
+		width: 100%;
+		padding: 14px 10px;
+		border: 0;
+		border-bottom: 1px solid var(--mh-line);
+		background: none;
+		color: inherit;
+		text-align: start;
+		&:hover { background: var(--mh-brand-soft); }
+	}
+	b { font-weight: 500; font-size: 16px; }
+	> button > span { color: var(--mh-ink-dim); grid-column: 1; }
+	em { grid-column: 2; grid-row: 1 / 4; align-self: center; font-style: normal; text-align: end; span { display: block; } }
+}
+
+// ---- comparing
+.mh-side-by-side { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 40px; align-items: start; }
+.mh-scroll { overflow-x: auto; }
+.mh-compare {
+	width: 100%;
+	border-collapse: collapse;
+	th, td { padding: 7px 6px; border-bottom: 1px solid var(--mh-line); text-align: start; vertical-align: middle; font-weight: 400; }
+	thead th { vertical-align: bottom; }
+	th:first-child { min-width: 130px; padding-inline-start: 2px; }
+	th:not(:first-child), td { min-width: 138px; }
+	b, thead button { font-weight: 500; }
+	thead button { display: block; padding: 0; border: 0; background: none; color: inherit; text-align: start; &:hover { text-decoration: underline; } }
+	span { display: block; font-size: 12.8px; color: var(--mh-ink-dim); }
+	.is-none { color: var(--mh-ink-dim); padding-inline-start: 18px; }
+	i { font-style: normal; &::before { content: ""; display: inline-block; width: 1px; height: 11px; margin-inline: 5px 7px; background: var(--mh-line-strong); } }
+}
+.mh-offer {
+	display: block;
+	width: 100%;
+	padding: 9px 11px;
+	border: 1px solid var(--mh-line);
+	border-radius: 9px;
+	background: var(--mh-sheet);
+	color: inherit;
+	text-align: start;
+	&:hover { border-color: var(--mh-brand); }
+	&[aria-pressed="true"] { border-color: var(--mh-brand); background: var(--mh-brand-soft); box-shadow: inset 0 0 0 1px var(--mh-brand); }
+}
+.mh-all { padding: 6px 11px; border: 0; background: none; color: inherit; font-weight: 500; text-decoration: underline; text-decoration-color: var(--mh-line-strong); text-underline-offset: 5px; &:hover { color: var(--mh-brand-ink); } + span { padding-inline-start: 11px; } }
+
+// ---- the card beside a form or a comparison
+.mh-card {
+	padding: 18px;
+	border: 1px solid var(--mh-line);
+	border-radius: 14px;
+	background: var(--mh-sheet);
+	color: var(--mh-ink);
+	font-size: 14px;
+	line-height: 1.55;
+	> span { font-size: 13px; color: var(--mh-ink-dim); }
+	> strong { display: block; font: 600 25px/1.35 var(--mh-title); overflow-wrap: anywhere; }
+	dl { margin: 10px 0 0; }
+	dl div { display: flex; justify-content: space-between; gap: 14px; padding: 3px 0; }
+	dt { font-weight: 400; color: var(--mh-ink-dim); }
+	dd { margin: 0; text-align: end; }
+	.btn-primary { width: 100%; min-height: 40px; margin-top: 14px; font-size: 14.5px; font-weight: 500; border-radius: 9px; white-space: normal; }
+	> p { margin: 9px 0 0; font-size: 13px; color: var(--mh-ink-dim); }
+}
+.mh-gaps {
+	margin-top: 14px;
+	padding: 10px 12px;
+	border-radius: 9px;
+	background: var(--bg-orange);
+	color: var(--text-on-orange);
+	span { display: block; font-size: 13px; }
+	button { display: block; padding: 2px 0; border: 0; background: none; color: inherit; font-weight: 500; text-align: start; text-decoration: underline; text-underline-offset: 4px; }
+}
+.mh-back { display: block; width: 100%; margin-top: 8px; padding: 6px; border: 0; background: none; color: var(--mh-ink-dim); text-align: center; font-size: 13.5px; &:hover { color: var(--mh-brand-ink); text-decoration: underline; } }
+
+// ---- a form in buying
+html.mh .mh-form {
+	.layout-side-section { display: block !important; > .mh-card { margin: 14px 14px 10px; } }
+	&:has(.std-form-layout) .form-sidebar .sidebar-section:first-child { border-top: 0; }
+	// Items come right after what the person fills in, whatever is between them in the definition.
+	.mh-folded { display: none !important; }
+	.form-grid .grid-static-col[data-fieldname="qty"], .form-grid .grid-static-col[data-fieldname="rate"] { font-weight: 500; }
+	.form-grid .grid-row > .data-row .grid-static-col:has(.mh-hint) { height: auto; }
+	.form-grid .data-row:has(.mh-hint) { height: auto; min-height: 52px; .grid-static-col, .row-check, .row-index { min-height: 52px; } }
+}
+.mh-hint { display: block; font-size: 12px; font-weight: 400; line-height: 1.45; color: var(--mh-ink-dim); white-space: normal; }
+.mh-unfold {
+	display: block;
+	margin: 6px 15px 26px;
+	padding: 9px 16px;
+	border: 1px solid var(--mh-line-strong);
+	border-radius: 9px;
+	background: var(--mh-sheet);
+	color: var(--mh-ink);
+	font-size: 14px;
+	font-weight: 500;
+	&:hover { border-color: var(--mh-ink); }
+}
+.mh-path { margin: 14px 15px 6px; &:empty { display: none; } .mh-dim { margin: 8px 2px 0; font-size: 13px; } }
+.mh-six {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+	padding: 8px 8px 9px;
+	border-radius: 12px;
+	background: var(--mh-wash);
+	.mh-step { --mh-under: var(--mh-wash); grid-template-rows: 22px 32px minmax(18px, auto); &::before, &::after { top: 43px; } }
+	&.is-small { margin-bottom: 18px; padding-inline: 2px; .mh-step em { font-size: 12px; } .mh-do { padding-inline: 6px; font-size: 12px; } .mh-note { font-size: 11.5px; } }
+}
+
+// ---- reports
+.mh-reports {
+	columns: 2;
+	column-gap: 48px;
+	max-width: 1120px;
+	section { break-inside: avoid; margin-bottom: 30px; }
+	li button { display: block; width: 100%; padding: 10px 2px; border: 0; border-bottom: 1px solid var(--mh-line); background: none; color: inherit; text-align: start; &:hover b { color: var(--mh-brand-ink); text-decoration: underline; text-underline-offset: 4px; } }
+	b { display: block; font-weight: 500; font-size: 15px; }
+	span { font-size: 13px; color: var(--mh-ink-dim); }
+}
+.mh-choices button { display: block; width: 100%; padding: 12px 10px; border: 0; border-bottom: 1px solid var(--mh-line); background: none; color: inherit; text-align: start; font-weight: 500; &:hover { background: var(--mh-brand-soft); } }
+
+// ---- narrower
+@media (max-width: 1180px) {
+	.mh-home { padding-inline: 18px; }
+	.mh-line { grid-template-columns: minmax(140px, 1.4fr) 92px repeat(6, minmax(76px, 1fr)); }
+	.mh-do { padding-inline: 7px; font-size: 12.8px; }
+	.mh-side-by-side { grid-template-columns: minmax(0, 1fr) 250px; gap: 24px; }
+	.mh-two { gap: 28px; }
+}
+@media (max-width: 991px) {
+	.mh-side-by-side, .mh-two { grid-template-columns: minmax(0, 1fr); }
+	html.mh .mh-form .layout-side-section:not(:has(.overlay-sidebar.opened)) { display: none !important; }
+	html.mh .mh-form .mh-card { margin: 0 15px 22px; }
+}
+@media (max-width: 860px) {
+	.mh-home { padding: 16px 16px 90px; h1 { font-size: 24px; } }
+	.mh-reports { columns: 1; }
+	.mh-days { grid-template-columns: repeat(3, 1fr); }
+	.mh-line-head { grid-template-columns: repeat(6, 1fr); > span { display: none; } button { font-size: 12px; padding-inline: 1px; } }
+	.mh-line:not(.mh-line-head) {
+		grid-template-columns: repeat(6, 1fr);
+		padding: 10px 0 14px;
+		.mh-who { grid-column: 1 / 5; padding: 2px 0; }
+		.mh-amount { grid-column: 5 / 7; align-self: start; padding: 4px 0 0; text-align: end; }
+		.mh-step { grid-template-rows: 28px; padding: 2px 0; .mh-note { display: none; } &::before, &::after { top: 15px; } }
+		.mh-do { width: 18px; height: 18px; padding: 0; border-radius: 50%; font-size: 0; background: var(--mh-brand); &.is-other { width: 20px; height: 20px; background: var(--mh-under); border: 2px solid var(--mh-line); } }
+		.mh-phone { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; font-size: 13.5px; .btn { flex: 0 1 60%; min-height: 42px; white-space: normal; } }
+	}
+	.mh-six {
+		padding-inline: 2px;
+		.mh-step em { font-size: 11.5px; }
+		.mh-note { font-size: 11px; }
+		.mh-do { padding-inline: 5px; font-size: 11.5px; }
+		// Two buttons do not fit side by side. The step that waits first keeps its word.
+		.mh-step:not(.is-current) .mh-do { width: 18px; height: 18px; padding: 0; border-radius: 50%; font-size: 0; }
+	}
+}
+@media print { .mh-path, .mh-card, .mh-unfold { display: none; } }
