@@ -3,7 +3,7 @@ html.mh { --mh-comma: ", "; &[dir="rtl"] { --mh-comma: "، "; } }
 .mh-lanes {
 	display: grid;
 	grid-template-columns: repeat(var(--mh-lanes), minmax(0, 1fr));
-	gap: 36px;
+	gap: var(--mh-space-part) var(--mh-space-side);
 	h2 { display: flex; gap: 9px; align-items: baseline; margin: 0; padding-bottom: 8px; border-bottom: 2px solid var(--mh-ink); b { font-weight: 500; color: var(--mh-ink-dim); } }
 	> section > .mh-dim { padding: 14px 0; }
 	li {
@@ -11,7 +11,7 @@ html.mh { --mh-comma: ", "; &[dir="rtl"] { --mh-comma: "، "; } }
 		grid-template-columns: minmax(0, 1fr) auto;
 		align-items: start;
 		gap: 0 12px;
-		padding: 9px 0 10px;
+		padding: 11px 0 12px;
 		border-bottom: 1px solid var(--mh-line);
 	}
 	.mh-who { padding: 0; b { white-space: normal; } }
@@ -21,13 +21,13 @@ html.mh { --mh-comma: ", "; &[dir="rtl"] { --mh-comma: "، "; } }
 button.mh-do { --mh-under: transparent; border: 0; margin-top: 1px; &:hover { background: var(--mh-brand-hover); color: var(--mh-on-brand); } }
 
 // ---- every item against every warehouse
-.mh-shelf-part { margin-top: 44px; }
+.mh-shelf-part { margin-top: var(--mh-space-part); }
 .mh-shelf-head {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 10px 18px;
-	margin-bottom: 8px;
+	margin-bottom: 14px;
 	h2 { margin: 0; }
 	.mh-filter { flex: 0 1 330px; margin: 0; }
 }
@@ -124,8 +124,7 @@ html.mh .mh-form:is([data-page-route="Stock Entry"], [data-page-route="Stock Rec
 	.mh-hint { white-space: nowrap; }
 }
 
-@media (max-width: 1180px) { .mh-lanes { gap: 24px; } }
-@media (max-width: 991px) { .mh-lanes { grid-template-columns: minmax(0, 1fr); gap: 30px; } }
+@media (max-width: 991px) { .mh-lanes { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 860px) {
 	.mh-lanes .mh-do { min-height: 40px; padding-inline: 16px; }
 	.mh-shelf-head .mh-filter { flex: 1 1 100%; max-width: none; }

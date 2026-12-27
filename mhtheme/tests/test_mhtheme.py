@@ -94,3 +94,39 @@ class TestMhtheme(TestCase):
 		settings.enabled = 1
 		settings.save()
 		self.assertNotIn(":root", theme.build_stylesheet())
+
+	def _boot(self, lang="ar", label="Item"):
+		before, frappe.local.lang = frappe.local.lang, lang
+		self.addCleanup(setattr, frappe.local, "lang", before)
+		return frappe._dict(
+			dock={"erpnext": [{"link_to": "Selling", "title": frappe._("Selling")}]},
+			module_sidebars={"Stock": {"label": frappe._("Stock"), "items": [{"label": frappe._(label), "link_to": "Item"}]}},
+		)
+
+	def test_better_names_are_for_languages_that_have_them(self):
+		self.assertEqual(theme.get_terms("en"), {})
+		self.assertEqual(theme.get_terms("../ar"), {})
+		terms = theme.get_terms("ar")
+		self.assertEqual(terms["Payment Entry"], "سند قبض أو صرف")
+		self.assertTrue(all(k and v for k, v in terms.items()))
+
+	def test_better_names_reach_the_sidebar(self):
+		boot = self._boot()
+		theme._better_terms(boot)
+		self.assertEqual(boot.module_sidebars["Stock"]["items"][0]["label"], "الأصناف")
+
+	def test_a_translation_of_the_site_stays(self):
+		self.addCleanup(frappe.clear_cache)
+		frappe.get_doc({"doctype": "Translation", "language": "ar", "source_text": "Warehouse", "translated_text": "المستودع"}).insert()
+		boot = self._boot(label="Warehouse")
+		terms = theme._better_terms(boot)
+		self.assertNotIn("Warehouse", terms)
+		self.assertIn("Payment Entry", terms)
+		self.assertEqual(boot.module_sidebars["Stock"]["items"][0]["label"], "المستودع")
+
+	def test_who_turned_the_theme_off_keeps_the_names_of_erpnext(self):
+		frappe.set_user(NEW_USER)
+		prefs.save(off=1)
+		boot = self._boot()
+		theme.extend_bootinfo(boot)
+		self.assertNotIn("terms", boot.mhtheme)

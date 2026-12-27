@@ -100,7 +100,7 @@ function dress(sidebar) {
 		const $icon = $(a).find(".sidebar-item-icon");
 		if (name && $icon.children().length) $icon.html(picture(name));
 		if (item.link_type !== "DocType" || !START.includes(item.link_to) || !frappe.model.can_create(item.link_to)) return;
-		$(`<button type="button" class="mh-new" aria-label="${esc(__("New: {0}", [window.__(item.label || item.link_to)]))}">${picture("plus")}</button>`)
+		$(`<button type="button" class="mh-new" aria-label="${esc(__("New: {0}", [window.__(item.link_to)]))}">${picture("plus")}</button>`)
 			.on("click", (e) => {
 				e.preventDefault();
 				e.stopPropagation();

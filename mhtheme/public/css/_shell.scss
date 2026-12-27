@@ -91,7 +91,13 @@ html.mh .body-sidebar {
 // ---- page header
 html.mh .page-head { background: var(--mh-canvas); border-bottom-color: var(--mh-line-soft); }
 html.mh .page-head .title-text { font-weight: 600; }
-html.mh #page-mh-home .page-head-content { padding-inline: 28px; }
+// The title stands over the page it names, on the same edge.
+html.mh #page-mh-home .page-head {
+	> .container { padding-inline: 0; }
+	.page-head-content { max-width: 1480px; padding-inline: var(--mh-space-page); }
+	.page-title { padding-inline-start: 0; }
+	.page-actions { padding-inline-end: 0; .menu-more-button { margin-inline-end: 0; } }
+}
 
 // ---- workspaces
 // ERPNext measures its charts outside the page, and in Arabic that lets the page slide away to an empty side.

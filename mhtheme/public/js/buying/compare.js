@@ -26,6 +26,7 @@ export class Compare {
 	}
 
 	async open([source, ...name]) {
+		if (!name.length) return frappe.set_route("mh-home", this.flow.key);
 		Object.assign(this, { source, name: name.join("/") });
 		this.$el.html(skeleton(3));
 		try {

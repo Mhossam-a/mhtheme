@@ -1,8 +1,8 @@
 // ---- what is missing, and what customers wait for
 .mh-under {
-	margin-top: 48px;
+	margin-top: var(--mh-space-part);
 	&:empty { display: none; }
-	h2 { align-items: center; > .mh-do { margin: 0; margin-inline-start: auto; font-family: inherit; } }
+	h2 { align-items: center; > .mh-do { margin: -4px 0; margin-inline-start: auto; font-family: inherit; } }
 	li > .mh-do { align-self: center; grid-row: 1 / span 2; grid-column: 2; }
 }
 .mh-under .mh-note > span:first-child::before { content: none; }
@@ -12,7 +12,7 @@
 .mh-places {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
-	gap: 34px 36px;
+	gap: var(--mh-space-part) var(--mh-space-side);
 	align-items: start;
 	h2 { margin: 0; padding-bottom: 8px; border-bottom: 2px solid var(--mh-ink); }
 	h3 { margin: 18px 0 0; font: 500 14px/1.5 inherit; font-size: 14px; color: var(--mh-ink-dim); }

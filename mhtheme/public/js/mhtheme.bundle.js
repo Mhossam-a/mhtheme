@@ -24,6 +24,8 @@ if (boot.enabled) setup_appearance();
 if (boot.enabled && !prefs.off) {
 	document.documentElement.classList.add("mh");
 	setup_prefs();
+	// Better names for what ERPNext translates badly, before anything is drawn.
+	Object.assign((frappe._messages ||= {}), boot.terms);
 	// Before the desk starts, so its first sidebar is already ours.
 	patch_shell();
 	$(document).on("app_ready", () => {

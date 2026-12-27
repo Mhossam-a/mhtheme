@@ -1,9 +1,10 @@
 // ---- lists with one thing to do on each row, of assets, support and quality
 .mh-hands {
-	margin-bottom: 44px;
+	margin-bottom: var(--mh-space-part);
 	li { display: flex; align-items: center; gap: 12px; .mh-who { flex: 1; min-width: 0; } .mh-who span { white-space: normal; } .mh-do { flex: none; margin: 0; } i { font-style: normal; } }
 }
-.mh-mail + .mh-hands, .mh-gates + .mh-hands { margin-top: 46px; }
+.mh-mail + .mh-hands, .mh-gates + .mh-hands { margin-top: var(--mh-space-part); }
+.mh-hands .mh-who, .mh-owned .mh-who, .mh-gates .mh-who { padding-inline: 0; }
 
 // ---- assets: where everything is
 .mh-where { h2 { margin: 0; } }
@@ -16,7 +17,7 @@
 	button { min-height: 32px; padding: 3px 13px; border: 0; border-radius: 8px; background: none; color: var(--mh-ink-dim); &:hover { color: var(--mh-ink); } &[aria-pressed="true"] { background: var(--mh-sheet); color: var(--mh-brand-ink); font-weight: 500; box-shadow: 0 1px 2px rgb(0 0 0 / 14%); } }
 }
 .mh-owned {
-	margin-top: 20px;
+	margin-top: 22px;
 	h2 { display: flex; align-items: baseline; gap: 7px; font-size: 17px; b { color: var(--mh-ink-dim); font-weight: 500; } small { margin-inline-start: auto; font: 400 13.5px/1.5 var(--mh-text, inherit); color: var(--mh-ink-dim); } }
 	ul { margin: 0; padding: 0; list-style: none; }
 	li { border-bottom: 1px solid var(--mh-line); }
@@ -28,7 +29,6 @@
 	display: grid;
 	grid-template-columns: minmax(270px, 350px) minmax(0, 1fr);
 	border-top: 2px solid var(--mh-ink);
-	max-width: 1240px;
 	> nav { padding-block: 6px 20px; border-inline-end: 1px solid var(--mh-line); .mh-filter { margin: 10px 0; margin-inline-end: 16px; } }
 	nav h2 { margin: 14px 0 6px; font-size: 15px; b { color: var(--mh-ink-dim); font-weight: 500; } }
 	ul, ol { margin: 0; padding: 0; list-style: none; }
@@ -66,14 +66,13 @@
 // ---- quality: goods at the gate, and what fails most
 .mh-gates {
 	display: grid;
-	gap: 32px;
-	max-width: 1040px;
-	h2 { margin: 0; padding-bottom: 8px; border-bottom: 2px solid var(--mh-ink); b { color: var(--mh-ink-dim); font-weight: 500; } }
+	gap: var(--mh-space-part);
+	h2 { display: flex; gap: 9px; align-items: baseline; margin: 0; padding-bottom: 8px; border-bottom: 2px solid var(--mh-ink); b { color: var(--mh-ink-dim); font-weight: 500; } }
 	ul { margin: 0; padding: 0; list-style: none; }
 	li { display: flex; align-items: center; gap: 18px; min-height: 68px; border-bottom: 1px solid var(--mh-line); .mh-who { flex: 1; min-width: 0; } }
 }
 .mh-rates {
-	max-width: 820px;
+	max-width: 860px;
 	h2 { margin: 0; }
 	ul { margin: 12px 0 0; padding: 0; list-style: none; }
 	li { display: grid; grid-template-columns: minmax(150px, 260px) minmax(80px, 1fr) auto; align-items: center; gap: 18px; min-height: 46px; border-bottom: 1px solid var(--mh-line); > span:last-child { font-size: 13.5px; color: var(--mh-ink-dim); } }

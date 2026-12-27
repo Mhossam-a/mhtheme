@@ -1,5 +1,5 @@
 // ---- is there enough: what there is now, and the weeks ahead
-.mh-money { display: grid; grid-template-columns: minmax(220px, 280px) minmax(0, 1fr); gap: 40px; align-items: start; }
+.mh-money { display: grid; grid-template-columns: minmax(220px, 280px) minmax(0, 1fr); gap: var(--mh-space-side); align-items: start; }
 .mh-have {
 	padding: 18px 20px 14px;
 	border-radius: 14px;
@@ -35,8 +35,8 @@
 	grid-template-columns: minmax(0, 1fr) auto auto;
 	align-items: center;
 	gap: 14px;
-	min-height: 60px;
-	padding: 8px 0;
+	min-height: 64px;
+	padding: 10px 0;
 	border-bottom: 1px solid var(--mh-line);
 	> div > * { display: block; }
 	> b { font-weight: 500; }
@@ -46,8 +46,7 @@
 }
 .mh-name { max-width: 100%; padding: 0; border: 0; background: none; color: inherit; font-weight: 500; font-size: 15.5px; text-align: start; &:hover { color: var(--mh-brand-ink); text-decoration: underline; text-underline-offset: 4px; } }
 .mh-drafts {
-	margin-top: 44px;
-	max-width: 860px;
+	margin-top: var(--mh-space-part);
 	li button { display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%; padding: 10px 0; border: 0; border-bottom: 1px solid var(--mh-line); background: none; color: inherit; text-align: start; &:hover b:first-child { color: var(--mh-brand-ink); text-decoration: underline; text-underline-offset: 4px; } }
 	b { font-weight: 500; }
 	button > span > * { display: block; }
@@ -96,7 +95,7 @@ html.mh .mh-form[data-page-route="Journal Entry"] .form-grid {
 	}
 }
 
-@media (max-width: 1180px) { .mh-money { grid-template-columns: 230px minmax(0, 1fr); gap: 26px; } }
+@media (max-width: 1180px) { .mh-money { grid-template-columns: 230px minmax(0, 1fr); } }
 @media (max-width: 991px) { .mh-money { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 860px) {
 	// Weeks go down the page instead of across it, so nothing has to be dragged sideways.

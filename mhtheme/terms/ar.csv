@@ -1,0 +1,1457 @@
+%  Delivered,نسبة المُسلَّم
+% Amount Billed,نسبة المفوتر
+% Billed,نسبة المفوتر
+% Complete Method,طريقة حساب الإنجاز
+% Completed,نسبة الإنجاز
+% Installed,نسبة المركّب
+% Ordered,نسبة المطلوب
+% Picked,نسبة المُجهَّز
+% Process Loss,نسبة فاقد التصنيع
+% Progress,نسبة الإنجاز
+% Received,نسبة المستلم
+% Returned,نسبة المرتجع
+Absent,غائب
+Absent Days,أيام الغياب
+Accepted Qty,الكمية المقبولة
+Accepted Quantity,الكمية المقبولة
+Accepted Warehouse,مخزن المقبول
+Account,الحساب
+Account Balance,رصيد الحساب
+Account Currency (From),عملة الحساب المحوَّل منه
+Account Currency (To),عملة الحساب المحوَّل إليه
+Account Head,حساب الضريبة
+Account Manager,مسؤول الحساب
+Account Paid From,من حساب
+Account Paid To,إلى حساب
+Accounting & Payment,المحاسبة والدفع
+Accounting Entries,القيود المحاسبية
+Accounts and Transaction Details,الحسابات وبيانات العملية
+Accounts Payable,الذمم الدائنة
+Accounts Payable Summary,ملخص الذمم الدائنة
+Accounts Receivable,الذمم المدينة
+Accounts Receivable Summary,ملخص الذمم المدينة
+Accrued Benefits,مزايا مستحقة
+Accrued Earnings Report,تقرير الاستحقاقات
+Accumulated Depreciation,مجمع الإهلاك
+Actions performed,الإجراءات المنفذة
+Activities,الأنشطة
+Activity,النشاط
+Actual End Date,النهاية الفعلية
+Actual End date (via Timesheet),النهاية الفعلية (من سجل الساعات)
+Actual End Date (via Timesheet),النهاية الفعلية (من سجل الساعات)
+Actual Operating Cost,تكلفة التشغيل الفعلية
+Actual Overtime Duration,مدة العمل الإضافي
+Actual Start Date,البداية الفعلية
+Actual Start date (via Timesheet),البداية الفعلية (من سجل الساعات)
+Actual Start Date (via Timesheet),البداية الفعلية (من سجل الساعات)
+Actual Time in hours (via Timesheet),الساعات الفعلية (من سجل الساعات)
+Actual Time in Hours (via Timesheet),الساعات الفعلية (من سجل الساعات)
+Add to Transit,عبر مخزن الطريق
+Additional Asset Cost,تكاليف إضافية على الأصل
+Additional Info,معلومات إضافية
+Additional Information,معلومات إضافية
+Additional Salary,إضافة أو خصم
+Address,العنوان
+Address & Contact,العنوان وجهة الاتصال
+Address & Contacts,العناوين وجهات الاتصال
+Address and Contact,العنوان وجهة الاتصال
+Address and Contacts,العناوين وجهات الاتصال
+Address Line 1,العنوان، السطر 1
+Address Line 2,العنوان، السطر 2
+Adjustment Entry,تسوية
+Advance Amount,مبلغ السلفة
+Advance amount,المبلغ المقدم
+Advance Paid,دفعة مقدمة
+Advances,السلف
+Allocate Advances Automatically (FIFO),توزيع الدفعات المقدمة تلقائيًا (الأقدم أولًا)
+Allocated,الموزع
+Allocated Amount,المبلغ الموزع
+Allocated amount,المبلغ الموزع
+Allocated To,مسند إلى
+Allow Alternative Item,السماح بصنف بديل
+AMC Expiry Date,تاريخ انتهاء عقد الصيانة
+Amended From,معدّل عن
+Amount,المبلغ
+Amount Eligible for Commission,المبلغ الخاضع للعمولة
+Annual Gross Earning,إجمالي الدخل السنوي
+Annual Taxable Amount,الدخل السنوي الخاضع للضريبة
+Apply Additional Discount On,تطبيق الخصم الإضافي على
+Apply Filters,تطبيق
+Apply Putaway Rule,تطبيق قاعدة التخزين
+Appointment Letter,خطاب التعيين
+Appointment Letter Template,نموذج خطاب التعيين
+Appraisal,تقييم أداء
+Appraisal Cycle,دورة التقييم
+Appraisal Overview,نظرة عامة على التقييمات
+Appraisal Template,نموذج التقييم
+Approval,الموافقة
+Approval Status,حالة الموافقة
+Approved,تمت الموافقة
+Approver,مسؤول الموافقة
+Approvers,المسؤولون عن الموافقة
+AR Summary,ملخص الذمم المدينة
+Asset,أصل
+Asset,الأصول,Account
+Asset Activity,حركات الأصول
+Asset Category,فئة الأصل
+Asset Depreciation Ledger,دفتر إهلاك الأصول
+Asset Depreciation Schedule,جدول إهلاك الأصل
+Asset Depreciations and Balances,إهلاكات الأصول وأرصدتها
+Asset Disposal,استبعاد أصل
+Asset Maintenance,صيانة أصل
+Asset Maintenance Log,سجل صيانة أصل
+Asset Maintenance Team,فريق صيانة الأصول
+Asset Movement,نقل أصل
+Asset Name,اسم الأصل
+Asset Owner,مالك الأصل
+Asset Owner Company,الشركة المالكة للأصل
+Asset Quantity,عدد الوحدات
+Asset Received But Not Billed,أصول مستلمة غير مفوترة
+Asset Repair,إصلاح أصل
+Asset Value Adjustment,تسوية قيمة أصل
+Assets,الأصول
+Assign,إسناد
+Assign To,إسناد إلى
+Assigned By,أسندها
+Assigned To,مسند إلى
+Attachments,المرفقات
+Attendance,الحضور
+Attendance Date,تاريخ الحضور
+Attendance Request,طلب تصحيح حضور
+Auto Created (Reorder),أُنشئ تلقائيًا (حد إعادة الطلب)
+Auto re-order,إعادة الطلب تلقائيًا
+Available for Use Date,تاريخ بدء الاستخدام
+Available Leave(s),المتاح
+Available Stock for Packing Items,المخزون المتاح لأصناف التعبئة
+Average Response Time,متوسط زمن الرد
+Backflush Materials from WIP Warehouse,خصم المواد تلقائيًا من مخزن التشغيل
+Backflush Raw Materials From Work-in-Progress Warehouse,خصم المواد تلقائيًا من مخزن التشغيل
+Background,الخلفية
+Balance must be,طبيعة الرصيد
+Balance Sheet,الميزانية العمومية
+Bank,البنك
+Bank / Cash Account,حساب البنك أو الخزينة
+Bank A/C No.,رقم الحساب البنكي
+Bank Account,حساب بنكي
+Bank Clearance Summary,ملخص المقاصة البنكية
+Bank Entry,قيد بنكي
+Bank Reconciliation,التسوية البنكية
+Bank Reconciliation Statement,كشف التسوية البنكية
+Bank Remittance,كشف تحويل الرواتب للبنك
+Barcode,الباركود
+Barcodes,الباركود
+Base,الراتب الأساسي,Salary Structure Assignment
+"Base, Variable & Leave Encashment",الأساسي والمتغير وبدل الإجازات
+Based On,على أساس
+Basic Rate (as per Stock UOM),التكلفة الأساسية للوحدة
+Batch Item Expiry Status,صلاحية الدفعات
+Batch No,رقم الدفعة
+Batch Number Series,سلسلة أرقام الدفعات
+Batch-Wise Balance History,أرصدة الدفعات
+Benefit Application,طلب مزايا
+Benefit Claim,مطالبة مزايا
+Bill of Materials,قائمة المواد
+Billed,مفوتر
+Billed Items To Be Received,أصناف مفوترة لم تُستلم
+Billing,الفوترة
+Billing Address,عنوان الفاتورة
+Billing Address Name,عنوان الفاتورة
+Billing Currency,عملة الفواتير
+Bimonthly,مرتان في الشهر
+Blanket Order,اتفاقية توريد
+Block Supplier,حظر المورد
+BOM,قائمة المواد
+BOM Comparison Tool,مقارنة قوائم المواد
+BOM Info,بيانات قائمة المواد
+BOM No,قائمة المواد
+BOM Operations Time,زمن عمليات قوائم المواد
+BOM Search,البحث في قوائم المواد
+BOM Update Tool,تحديث قوائم المواد
+Branch,الفرع
+Brand,العلامة التجارية
+Breakdown,عطل مفاجئ
+Budget,الموازنة
+Budget Variance Report,تقرير انحرافات الموازنة
+Budgets,الموازنات
+Bundle Items,أصناف الحزمة
+Buying Settings,إعدادات المشتريات
+Calculate Depreciation,احتساب الإهلاك
+Campaign,الحملة
+Cancelled,ملغي
+Capital Work in Progress,مشروعات تحت التنفيذ
+Capitalize Repair Cost,رسملة تكلفة الإصلاح
+Capitalized,مُرسمل
+Cash Entry,قيد نقدي
+Cash/Bank Account,حساب البنك أو الخزينة
+Change Amount,الباقي للعميل
+Chart of Accounts,شجرة الحسابات
+Check Availability in Warehouse,فحص المتاح في مخزن
+Cheque/Reference Date,تاريخ الشيك أو المرجع
+Cheque/Reference No,رقم الشيك أو المرجع
+City,المدينة
+City/Town,المدينة
+Claimed,تمت المطالبة
+Claimed Amount,المبلغ المطالب به
+Clear,مسح
+Clear Filters,مسح التصفية
+Clearance Date,تاريخ المقاصة
+Closed,مغلق
+Closing Date,تاريخ الإغلاق
+Comments,التعليقات
+Commission Rate (%),نسبة العمولة (%)
+Communication,المراسلات
+Company,الشركة
+Company Bank Account,حساب الشركة البنكي
+Company Contact Person,مسؤول الاتصال في الشركة
+Company Email,بريد العمل
+Compensatory Leave Request,طلب إجازة تعويضية
+Complete Work Order Based On,اكتمال أمر العمل حسب
+Completed,مكتمل
+Completed By,أنجزها
+Completed On,تاريخ الإنجاز
+Completed Time,زمن التنفيذ
+Completion By,موعد الإنجاز
+Completion Date,تاريخ الإنجاز
+Completion Status,حالة الإنجاز
+Component,البند,Salary Detail
+Composite Component,مكوّن أصل مركب
+Confirmation Date,تاريخ التثبيت
+Connections,المستندات المرتبطة
+Consider for Tax Withholding,يخضع لضريبة الخصم
+Consider for Tax Withholding ,يخضع لضريبة الخصم
+Consolidated Accounts Payable,الذمم الدائنة الموحدة
+Consolidated Accounts Receivable,الذمم المدينة الموحدة
+Consumed Qty,الكمية المستهلكة
+Consumed Stock Items,قطع الغيار المستهلكة
+Contact,جهة الاتصال
+Contact Email,بريد جهة الاتصال
+Contact Info,بيانات الاتصال
+Contact Mobile No,جوال جهة الاتصال
+Contact Person,الشخص المسؤول
+Content,المحتوى
+Contra Entry,قيد تحويل
+Contribution to Net Total,المساهمة من الصافي
+Conversion Rate,معامل التحويل
+Converted,تحول إلى عميل
+Corrective Action,الإجراء التصحيحي
+Corrective/Preventive,تصحيحي أو وقائي
+Cost Configuration,إعدادات التكلفة
+Cost of Poor Quality Report,تقرير تكلفة ضعف الجودة
+Costing,التكاليف
+Costing and Billing,التكاليف والفوترة
+Costing Dashboard,لوحة التكاليف
+County,المقاطعة
+Create,إنشاء
+Created By,أنشأه
+Created By You,أنشأته أنت
+Created On,تاريخ الإنشاء
+Credit Card Entry,قيد بطاقة ائتمان
+Credit Note Issued,صدر إشعار دائن
+Credit To,حساب الدائن
+CRM,علاقات العملاء
+CTC,التكلفة على الشركة
+Currency ,العملة
+Current,الحالي,Address
+Current Month Income Tax,ضريبة دخل الشهر الحالي
+Current Stock,المخزون الحالي
+Custodian,في عهدة
+Custom Remark,ملاحظة مخصصة
+Customer Acquisition and Loyalty,اكتساب العملاء وولاؤهم
+Customer Contact,جهة اتصال العميل
+Customer Feedback,رأي العميل
+Customer Group,مجموعة العملاء
+Customer Ledger,حساب العميل
+Customer Ledger Summary,ملخص حسابات العملاء
+Customer PO Details,أمر شراء العميل
+Customer Primary Address,العنوان الرئيسي للعميل
+Customer Provided,مورّد من العميل
+Customer's Purchase Order,أمر شراء العميل
+Customer's Purchase Order Date,تاريخ أمر شراء العميل
+Customer's Purchase Order No,رقم أمر شراء العميل
+Customer-wise Item Price,أسعار الأصناف حسب العميل
+Customers Without Any Sales Transactions,عملاء بلا مبيعات
+Daily time to send,وقت الإرسال اليومي
+Daily Timesheet Summary,ملخص الساعات اليومي
+Dashboard,لوحة المؤشرات
+Date,التاريخ
+Date of Joining,تاريخ التعيين
+Dates & Reason,التواريخ والسبب
+Day to Send,يوم الإرسال
+Debit Note Issued,صدر إشعار مدين
+Debit To,حساب المدين
+Deduct Full Tax on Selected Payroll Date,خصم الضريبة كاملة في هذا التاريخ
+Deduct Tax For Unsubmitted Tax Exemption Proof,خصم ضريبة الإعفاءات غير المثبتة
+Deductions,الاستقطاعات
+Deductions before tax calculation,استقطاعات قبل حساب الضريبة
+Default BOM,قائمة المواد الافتراضية
+Default In-Transit Warehouse,مخزن الطريق الافتراضي
+Default Price List,قائمة الأسعار الافتراضية
+Default Purchase Unit of Measure,وحدة الشراء الافتراضية
+Default Sales Unit of Measure,وحدة البيع الافتراضية
+Default Shift,الوردية الافتراضية
+Default Source Warehouse,مخزن الصرف الافتراضي
+Default source Warehouse,مخزن الصرف الافتراضي
+Default Target Warehouse,مخزن الاستلام الافتراضي
+Default Unit of Measure,وحدة القياس الأساسية
+Default Warehouse,المخازن الافتراضية
+Defaults,القيم الافتراضية
+Delayed Item Report,تقرير الأصناف المتأخرة
+Delayed Order Report,تقرير الأوامر المتأخرة
+Delayed Tasks Summary,ملخص المهام المتأخرة
+Delivered,تم التسليم
+Delivered by Supplier (Drop Ship),يسلمه المورد للعميل مباشرة
+Delivered Items To Be Billed,أصناف مُسلَّمة لم تُفوتر
+Delivery Note,سند تسليم
+Delivery Note No,رقم سند التسليم
+Delivery Note Trends,اتجاهات التسليم
+Department,القسم
+Dependencies,المهام السابقة
+Dependent Tasks,تعتمد على مهام
+Depends on Payment Days,حسب الأيام المدفوعة
+Depreciation,الإهلاك
+Depreciation Entry,قيد إهلاك
+Depreciation Posting Date,تاريخ قيد الإهلاك
+Depreciation Schedule,جدول الإهلاك
+Description,الوصف
+Designation,المسمى الوظيفي
+Details,التفاصيل
+Difference (Dr - Cr),الفرق (مدين - دائن)
+Difference Account,حساب فروق المخزون
+Difference Amount,الفرق
+Difference Amount (Company Currency),الفرق (بعملة الشركة)
+Direct Income,إيرادات مباشرة
+Disable,إيقاف
+Disable Rounded Total,بدون تقريب الإجمالي
+Disabled,غير مُفعّل
+Disposal Date,تاريخ الاستبعاد
+Double Declining Balance,القسط المتناقص المضاعف
+Downtime,مدة التوقف
+Downtime Entry,تسجيل توقف
+Draft,مسودة
+Drop Ship,توريد مباشر للعميل
+Due Date,تاريخ الاستحقاق
+Duplicate,نسخ المستند
+Early Exit,انصراف مبكر
+Earnings,الاستحقاقات
+Earnings & Deductions,الاستحقاقات والاستقطاعات
+Edit,تعديل
+Edit Posting Date and Time,تعديل التاريخ والوقت
+Email Address,البريد الإلكتروني
+Email Group,مجموعة بريدية
+Email ID,البريد الإلكتروني
+Email users for progress updates,طلب المتابعة بالبريد
+Emergency Contact Name,جهة الاتصال للطوارئ
+Emergency Phone,هاتف الطوارئ
+Employee,الموظف
+Employee Advance,سلفة موظف
+Employee Advance Account,حساب سلف الموظفين
+Employee Advance Summary,ملخص سلف الموظفين
+Employee Analytics,تحليل الموظفين
+Employee Attendance Tool,تسجيل الحضور الجماعي
+Employee Benefits,مزايا الموظفين
+Employee Birthday,أعياد ميلاد الموظفين
+Employee Checkin,بصمة حضور
+Employee CTC Break-up,تفاصيل تكلفة الموظف
+Employee Detail,بيانات الموظف
+Employee Details,بيانات الموظف
+Employee Exits,إنهاء الخدمات
+Employee Feedback Criteria,معايير تقييم الموظفين
+Employee Grade,الدرجات الوظيفية
+Employee Grievance,شكوى موظف
+Employee Hours Utilization,استغلال ساعات الموظفين
+Employee Hours Utilization Based On Timesheet,استغلال ساعات الموظفين
+Employee Info,بيانات الموظف
+Employee Information,بيانات الموظفين
+Employee Leave Balance,أرصدة الإجازات
+Employee Leave Balance Summary,ملخص أرصدة الإجازات
+Employee Onboarding,تهيئة موظف جديد
+Employee Performance Feedback,ملاحظات الأداء
+Employee Promotion,ترقية موظف
+Employee Referral,ترشيح من موظف
+Employee Separation,إنهاء خدمة موظف
+Employee Skill Map,مهارات الموظفين
+Employee Transfer,نقل موظف
+Employees working on a holiday,العاملون في العطلات
+Employees Working on a Holiday,العاملون في العطلات
+Employer Contributions,مساهمات صاحب العمل
+Employment,بيانات التوظيف
+Employment Type,نوع التوظيف
+Enabled,مُفعّل
+End Date,تاريخ النهاية
+End of Life,تاريخ انتهاء الاستخدام
+Entry Type,نوع القيد
+Error Description,وصف العطل
+Estimated Cost,التكلفة التقديرية
+Exchange Gain Or Loss,فروق العملة
+Exchange Gain/Loss,فروق العملة
+Excise Entry,قيد ضريبة إنتاج
+Exemption Category,فئة الإعفاء
+Exemption Declaration,إقرار الإعفاء
+Exemption Submission Proof,إثبات الإعفاء
+Existing Asset,أصل قائم
+Exit,إنهاء الخدمة,Employee
+Expected End Date,النهاية المتوقعة
+Expected End date,النهاية المتوقعة
+Expected Start Date,البداية المتوقعة
+Expected Start date,البداية المتوقعة
+Expense,المصروفات
+Expense Account,حساب المصروف
+Expense Approver,مسؤول الموافقة على المصروفات
+Expense Claim,طلب مصروفات
+Expense Claim Type,نوع المصروف
+Expense Date,تاريخ المصروف
+Expense Taxes and Charges,ضرائب ورسوم المصروفات
+Expenses,المصروفات
+Expenses & Advances,المصروفات والسلف
+Expired,منتهي
+Expired Leave(s),رصيد منتهي
+Explanation,التوضيح
+Exploded Items,تفصيل المواد
+Failed,فشل
+Failure Date,تاريخ العطل
+Failure Details,تفاصيل الخطأ
+Filter,تصفية
+Filter Employees,تحديد الموظفين
+Filters,عوامل التصفية
+Final BOM,قائمة المواد النهائية
+Finance Book,الدفتر المالي
+Finance Books,الدفاتر المالية
+Finished Good Quantity ,كمية المنتج النهائي
+Finished Goods Warehouse,مخزن المنتجات النهائية
+First email,البريد الأول
+First Responded On,تاريخ الرد الأول
+First Response Due,موعد الرد الأول
+First Response Time,زمن الرد الأول
+First Response Time for Issues,زمن الرد الأول على البلاغات
+First Response Time for Opportunity,زمن الرد الأول على الفرص
+Flexible Benefits,مزايا مرنة
+Follow via Email,إرسال إشعار بالبريد
+For All Stock Asset Accounts,لكل حسابات المخزون
+For Job Card,لبطاقة التشغيل
+For Operation,للعملية
+Fortnightly,كل أسبوعين
+Frequency of Depreciation (Months),دورية الإهلاك (بالأشهر)
+Frequency to collect progress,دورية المتابعة
+From BOM,من قائمة مواد
+From Customer,من العميل
+From Date,من تاريخ
+From time,من الساعة
+Fulfilled,ضمن الاتفاقية
+Fully Completed,مكتمل
+Fully Depreciated,مُهلك بالكامل
+Future Income Tax,ضريبة الدخل القادمة
+Gain Loss Account,حساب فروق العملة
+Gender,النوع
+Get Advances Paid,جلب الدفعات المقدمة
+Get Advances Received,جلب الدفعات المقدمة
+Get Balance,جلب الرصيد
+Get Items,جلب الأصناف
+Get Items From,جلب الأصناف من
+Get Outstanding Invoices,جلب الفواتير المستحقة
+Get Outstanding Orders,جلب الأوامر المستحقة
+Global Defaults,الإعدادات العامة
+Goal,الهدف
+Grade,الدرجة الوظيفية
+Grand Total,الإجمالي النهائي
+Grand Total (Company Currency),الإجمالي النهائي (بعملة الشركة)
+Grant Commission,تُحسب عليه عمولة
+Grievance Type,نوع الشكوى
+Gross Margin,مجمل الربح
+Gross Margin %,نسبة مجمل الربح
+Gross Pay,إجمالي الراتب
+Gross Pay (Company Currency),إجمالي الراتب (بعملة الشركة)
+Gross Profit,مجمل الربح
+Gross Year To Date,الإجمالي منذ بداية السنة
+Gross Year To Date(Company Currency),الإجمالي منذ بداية السنة (بعملة الشركة)
+Group same items,تجميع الأصناف المتشابهة
+Half Day,نصف يوم
+Half Day Date,تاريخ نصف اليوم
+Has Batch No,له رقم دفعة
+Has Certificate ,لها شهادة
+Has Expiry Date,له تاريخ صلاحية
+Has Serial No,له رقم تسلسلي
+Health Insurance,التأمين الصحي
+Health Insurance No,رقم التأمين الصحي
+Health Insurance Provider,شركة التأمين الصحي
+High,عالية
+Hiring Pipeline,مراحل التوظيف
+Hold Invoice,تعليق الفاتورة
+Holiday List Assignment,إسناد قائمة العطلات
+Home,الرئيسية
+Hour Rate,تكلفة الساعة
+Hour Rate (Company Currency),أجر الساعة (بعملة الشركة)
+Hourly,كل ساعة
+HR Setup,الموارد البشرية
+Hrs,الساعات
+IBAN,رقم الآيبان (IBAN)
+Ignore Pricing Rule,تجاهل قواعد التسعير
+In Maintenance,تحت الصيانة
+In Process,أثناء التصنيع
+In Time,وقت الحضور
+In Transit,في الطريق
+In Words,المبلغ كتابةً
+In Words (Company Currency),المبلغ كتابةً (بعملة الشركة)
+Inactive Customers,عملاء توقفوا عن الشراء
+Inactive Sales Items,أصناف راكدة في البيع
+Include Holidays,مع احتساب العطلات
+Include Item In Manufacturing,يدخل في التصنيع
+Include Payment (POS),تحصيل فوري (نقطة بيع)
+Income Account,حساب الإيرادات
+Income from Other Sources,دخل من مصادر أخرى
+Income Tax Breakup,تفاصيل ضريبة الدخل
+Income Tax Computation,حساب ضريبة الدخل
+Income Tax Deducted Till Date,ضريبة الدخل المخصومة حتى الآن
+Income Tax Deductions,استقطاعات ضريبة الدخل
+Income Tax Slab,شريحة ضريبة الدخل
+Incoming,وارد
+Incoterm,شرط التسليم الدولي (Incoterm)
+Increase In Asset Life(Months),الزيادة في عمر الأصل (بالأشهر)
+Indirect Income,إيرادات غير مباشرة
+Industry,القطاع
+Inspected By,الفاحص
+Inspection Required,يتطلب فحصًا
+Inspection Required before Delivery,يُفحص قبل التسليم
+Inspection Required before Purchase,يُفحص عند الشراء
+Inspection Type,نوع الفحص
+Insurance,التأمين
+Insured value,القيمة المؤمَّن عليها
+Inter Company Journal Entry,قيد بين الشركات
+Inter Company Journal Entry Reference,مرجع قيد الشركة الأخرى
+Internal Transfer,تحويل داخلي
+Interview,مقابلة
+Interview Type,نوع المقابلة
+Inventory,المخزون
+Inventory Dimension,بُعد مخزني
+Invoice Portion,النسبة من الفاتورة
+Is Billable,قابل للفوترة
+Is Billing Contact,جهة اتصال الفواتير
+Is Corrective Job Card,بطاقة تصحيحية
+Is customer exempted from sales tax?,العميل معفى من ضريبة المبيعات؟
+Is Default,افتراضي
+Is Fixed Asset,أصل ثابت
+Is Frozen,مُجمّد
+Is Fully Depreciated,مُهلك بالكامل
+Is Group,مجموعة رئيسية
+Is Internal Customer,عميل داخلي
+Is Internal Supplier,مورد داخلي
+Is Milestone,مرحلة رئيسية
+Is Opening,قيد افتتاحي
+Is Opening Entry,قيد افتتاحي
+Is Paid,مدفوع
+Is Primary,أساسي
+Is Primary Contact,جهة الاتصال الرئيسية
+Is Primary Mobile,الجوال الأساسي
+Is Primary Phone,الهاتف الأساسي
+Is Recurring,متكرر
+Is Rejected Warehouse,مخزن مرفوضات
+Is Return,مرتجع
+Is Return (Credit Note),مرتجع (إشعار دائن)
+Is Return (Debit Note),مرتجع (إشعار مدين)
+Is Salary Withheld,الراتب محجوز
+Is Subcontracted,لدى مقاول من الباطن
+Is Subcontracted Item,يُصنّع لدى الغير
+Is System Generated,أنشأه النظام
+Is Tax Applicable,خاضع للضريبة
+Is Template,نموذج
+Is Your Company Address,عنوان شركتك
+Issue,بلاغ
+Issue,تسليم عهدة,Asset Movement
+Issue Analytics,تحليل البلاغات
+Issue Credit Note,إصدار إشعار دائن
+Issue Date,تاريخ البلاغ
+Issue Priority,أولوية البلاغ
+Issue Split From,منفصل عن البلاغ
+Issue Summary,ملخص البلاغات
+Issue Type,نوع البلاغ
+Issued,تم الصرف
+Issued Items Against Work Order,الأصناف المصروفة لأوامر العمل
+Item,الصنف
+Item Alternative,صنف بديل
+Item and Warranty Details,بيانات الصنف والضمان
+Item Attribute,خاصية الصنف
+Item Attributes,خصائص الصنف
+Item Code,كود الصنف
+Item Group,مجموعة الأصناف
+Item Name,اسم الصنف
+Item Price Stock,أسعار الأصناف ومخزونها
+Item Prices,أسعار الأصناف
+Item Serial No,الرقم التسلسلي
+Item Shortage Report,تقرير الأصناف الناقصة
+Item Tax Template,نموذج ضريبة الصنف
+Item to Manufacture,المنتج المطلوب تصنيعه
+Item To Manufacture,المنتج المطلوب تصنيعه
+Item Variant Details,تفاصيل متغيرات الصنف
+Item Variant Settings,إعدادات متغيرات الأصناف
+Item-wise Price List Rate,أسعار الأصناف حسب القائمة
+Item-wise Purchase History,تاريخ مشتريات الأصناف
+Item-wise Purchase Register,سجل المشتريات حسب الصنف
+Item-wise Sales History,تاريخ مبيعات الأصناف
+Item-wise Sales Register,سجل المبيعات حسب الصنف
+Item-wise sales Register,سجل المبيعات حسب الصنف
+Items,الأصناف
+Items To Be Requested,أصناف يلزم طلبها
+Itemwise Recommended Reorder Level,حد إعادة الطلب المقترح لكل صنف
+Job Applicant,متقدم لوظيفة
+Job Card,بطاقة تشغيل
+Job Card Summary,ملخص بطاقات التشغيل
+Job Cards,بطاقات التشغيل
+Job Offer,عرض وظيفي
+Job Offer Term Template,نموذج بنود العرض الوظيفي
+Job Opening,وظيفة شاغرة
+Job Opening Template,نموذج وظيفة شاغرة
+Job Portal,بوابة الوظائف
+Job Requisition,طلب توظيف
+Joining,التعيين
+Journal Entry,قيد يومية
+Journal Entry for Scrap,قيد التكهين
+KRA,مجالات الأداء الرئيسية
+Landed Cost Report,تقرير تكلفة الوصول
+Landed Cost Voucher,سند تكاليف الشراء الإضافية
+Last Completion Date,آخر تنفيذ
+Last Edited By,آخر تعديل بواسطة
+Last Edited By You,آخر تعديل: أنت
+Last Modified On,آخر تعديل
+Last Purchase Rate,آخر سعر شراء
+Last Updated On,آخر تحديث
+Late Entry,حضور متأخر
+Lead,عميل محتمل
+Lead Details,بيانات العملاء المحتملين
+Lead Owner,المسؤول عن العميل
+Lead Owner Efficiency,كفاءة متابعة العملاء المحتملين
+Lead Source,مصدر العميل المحتمل
+Lead Time,مدة التوريد
+Lead Time in days,مدة التوريد (بالأيام)
+Leave Allocation,رصيد إجازة ممنوح
+Leave Application,طلب إجازة
+Leave Approver,مسؤول الموافقة على الإجازات
+Leave Approver Name,اسم مسؤول الموافقة
+Leave Balance,رصيد الإجازات
+Leave Balance Before Application,الرصيد قبل الطلب
+Leave Balance Summary,ملخص أرصدة الإجازات
+Leave Block List,أيام منع الإجازات
+Leave Control Panel,منح الإجازات الجماعي
+Leave Details,تفاصيل الإجازات
+Leave Encashment,صرف بدل إجازات
+Leave Encashment Amount Per Day,بدل يوم الإجازة
+Leave Ledger,دفتر الإجازات
+Leave Period,فترة الإجازات
+Leave Policy,سياسة الإجازات
+Leave Policy Assignment,إسناد سياسة الإجازات
+Leave Type,نوع الإجازة
+Leave Without Pay,إجازة بدون راتب
+Leave(s) Pending Approval,بانتظار الموافقة
+Leaves,الإجازات
+Left,ترك العمل,Employee
+Letter Head,ترويسة الطباعة
+Liability,الالتزامات
+Link Document Type,نوع المستند
+List View,عرض القائمة
+Lost,لم تتم الصفقة
+Lost Quotation,عرض سعر لم يتم
+Lost Quotations,عروض الأسعار التي لم تتم
+Lost Reasons,أسباب الخسارة
+Low,منخفضة
+Loyalty Point Entry,حركة نقاط الولاء
+Maintain Stock,صنف مخزني
+Maintenance,صيانة
+Maintenance Manager Name,اسم مسؤول الصيانة
+Maintenance Required,يحتاج إلى صيانة
+Maintenance Schedule,جدول صيانة
+Maintenance Visit,زيارة صيانة
+Make Difference Entry,إضافة سطر بالفرق
+Manufacture,تصنيع
+Manufactured Qty + Process Loss Qty,الكمية المصنّعة مع الفاقد
+Manufacturing BOM,قائمة مواد التصنيع
+Margin,هامش الربح
+Market Segment,شريحة السوق
+Material Issue,صرف مواد
+Material Receipt,إضافة مواد
+Material Request,طلب مواد
+Material Requests,طلبات المواد
+Material Transfer,نقل بين المخازن
+Material Transferred,تم نقل المواد
+Material Transferred for Manufacture,المواد المنقولة للتصنيع
+Maximum Benefit Amount,الحد الأقصى للمزايا
+Medium,متوسطة
+Message for Supplier,رسالة إلى المورد
+Minimum Order Qty,الحد الأدنى للطلب
+Mobile,الجوال
+Mobile No,رقم الجوال
+Monday,الاثنين
+Month To Date,منذ بداية الشهر
+Month To Date(Company Currency),منذ بداية الشهر (بعملة الشركة)
+Monthly,شهريًا
+Monthly Attendance Sheet,كشف الحضور الشهري
+More Info,معلومات إضافية
+More Information,معلومات إضافية
+Name,الاسم
+Named Place,مكان التسليم
+Naming Series,سلسلة الترقيم
+Net Amount,الصافي
+Net Pay,صافي الراتب
+Net Pay (Company Currency),صافي الراتب (بعملة الشركة)
+Net Pay Info,صافي الراتب
+Net Total,الصافي قبل الضريبة
+Net Total (Company Currency),الصافي قبل الضريبة (بعملة الشركة)
+Next Due Date,الموعد القادم
+No of Visits,عدد الزيارات
+No.,م
+No.,م,Title of the 'row number' column
+Non Conformance,تقرير مشكلة جودة
+Non Taxable Earnings,استحقاقات غير خاضعة للضريبة
+Not Saved,غير محفوظ
+Not Started,لم يبدأ
+Notice (days),فترة الإشعار (بالأيام)
+Notifications,الإشعارات
+Number Of Employees,عدد الموظفين
+Numeric,رقمي
+Objective,الهدف
+On Duty,في مهمة عمل
+On Hold,معلّق
+On hold,معلّق
+On Leave,في إجازة
+Open,مفتوح
+Open Work Orders,أوامر العمل المفتوحة
+Opening Accumulated Depreciation,مجمع الإهلاك الافتتاحي
+Opening Entry,قيد افتتاحي
+Opening Number of Booked Depreciations,عدد أقساط الإهلاك السابقة
+Opening Stock,رصيد مخزون افتتاحي
+Opening Time,وقت الفتح
+Operation,العملية
+Operation Cost,تكلفة العمليات
+Opportunity,فرصة بيع
+Opportunity Owner,المسؤول عن الفرصة
+Opportunity Summary by Sales Stage,ملخص الفرص حسب المرحلة
+Order Status,حالة الأمر
+Order Type,نوع الأمر
+Ordered,تم الطلب
+Organization,المنشأة
+Organization Name,اسم المنشأة
+Organizational Chart,الهيكل التنظيمي
+Out of AMC,خارج عقد الصيانة
+Out of Order,معطّل
+Out of Warranty,خارج الضمان
+Out Time,وقت الانصراف
+Outgoing,صادر
+Output Item,المنتج
+Outstanding,المتبقي
+Outstanding Amount,المبلغ المتبقي
+Over Billing Allowance (%),السماح بزيادة الفوترة (%)
+Over Delivery/Receipt Allowance (%),السماح بزيادة التسليم أو الاستلام (%)
+Overdue,متأخر
+Overdue and Discounted,متأخر ومخصوم
+Overtime,العمل الإضافي
+Overtime Slip,قسيمة عمل إضافي
+Overtime Type,نوع العمل الإضافي
+Overview,نظرة عامة
+Overview Dashboard,نظرة عامة
+Overwrite Salary Structure Amount,استبدال مبلغ هيكل الراتب
+Packed Items,أصناف التعبئة
+Packing Slip,قائمة تعبئة
+Paid Amount (Company Currency),المبلغ المدفوع (بعملة الشركة)
+Parameter,البند
+Parent Account,الحساب الرئيسي
+Parent Item,الصنف الرئيسي
+Parent Warehouse,المخزن الرئيسي
+Partially Billed,مفوتر جزئيًا
+Partially Completed,مكتمل جزئيًا
+Partially Depreciated,مُهلك جزئيًا
+Partially Ordered,مطلوب جزئيًا
+Partially Paid,مدفوع جزئيًا
+Partially Received,مستلم جزئيًا
+Partly Billed,مفوتر جزئيًا
+Partly Claimed and Returned,طولب بجزء ورُد الباقي
+Partly Paid,مدفوع جزئيًا
+Partly Paid and Discounted,مدفوع جزئيًا ومخصوم
+Party,الطرف
+Party Bank Account,الحساب البنكي للطرف
+Party Type,نوع الطرف
+Passed,ناجح
+Pay,صرف,Payment Entry
+Pay To / Recd From,المستفيد أو الدافع
+Payable,ذمم دائنة
+Payable Account,حساب الذمم الدائنة
+Payables,الذمم الدائنة
+Payment Account,حساب الصرف
+Payment Amount,مبلغ الدفعة
+Payment Days,أيام مدفوعة
+Payment Days Calculation Help,شرح حساب الأيام المدفوعة
+Payment Deductions or Loss,خصومات أو خسائر السداد
+Payment Due Date,تاريخ الاستحقاق
+Payment Entry,سند قبض أو صرف
+Payment Period Based On Invoice Date,مدة السداد من تاريخ الفاتورة
+Payment Reconciliation,تسوية المدفوعات
+Payment References,الفواتير المسددة
+Payment Request,طلب دفع
+Payment Schedule,جدول الدفعات
+Payment Term,شرط الدفع
+Payment Terms Template,نموذج شروط الدفع
+Payment Type,نوع السند
+Payroll,الرواتب
+Payroll Cost Center,مركز تكلفة الرواتب
+Payroll Cost Centers,مراكز تكلفة الرواتب
+Payroll Date,تاريخ الراتب
+Payroll Entry,مسير رواتب
+Payroll Frequency,دورية الرواتب
+Payroll Info,بيانات الراتب
+Payroll Payable Account,حساب الرواتب المستحقة
+Payslip,تم إصدار قسيمة الراتب
+Pending,قيد الانتظار
+Pending Amount,المبلغ المتبقي
+Pending qty,الكمية المتبقية
+Pending Review,بانتظار المراجعة
+Performance,الأداء
+Periodicity,الدورية
+Permanently Cancel {0}?,هل تلغي {0} نهائيًا؟
+Permanently Submit {0}?,هل تعتمد {0} نهائيًا؟
+Personal Email,البريد الشخصي
+Phone,الهاتف
+Pick List,قائمة تجهيز
+PIN,الرمز البريدي,Warehouse
+Planned End Date,النهاية المخططة
+Planned Operating Cost,تكلفة التشغيل المخططة
+Planned Start Date,البداية المخططة
+Plant Floor,صالة الإنتاج
+Policy number,رقم الوثيقة
+POS Closing Entry,إغلاق نقطة البيع
+POS Opening Entry,فتح نقطة البيع
+POS Profile,ملف نقطة البيع
+Posting Date,التاريخ
+Posting Time,الوقت
+Preferred Shipping Address,عنوان الشحن المفضل
+Present,حاضر
+Preventive Action,الإجراء الوقائي
+Price List Currency,عملة قائمة الأسعار
+Price List Exchange Rate,سعر صرف قائمة الأسعار
+Print Heading,عنوان الطباعة
+Print Without Amount,طباعة بدون مبالغ
+Priority,الأولوية
+Problem,المشكلة
+Procedure,الإجراء
+Process Loss,فاقد التصنيع
+Process Loss qty,كمية الفاقد
+Process Loss Qty,كمية الفاقد
+Process Owner,المسؤول عن الإجراء
+Procurement Tracker,متابعة المشتريات
+Product Bundle,حزمة أصناف
+Product Bundle Balance,رصيد حزم الأصناف
+Product Bundle Item,صنف ضمن حزمة
+Product Enquiry,استفسار عن منتج
+Production Analytics,تحليل الإنتاج
+Production Item,المنتج
+Profile,الملف الشخصي
+Profit and Loss,الأرباح والخسائر
+Progress,التقدم
+Progress updates,متابعة التقدم
+Project,المشروع
+Project Profitability,ربحية المشاريع
+Project Template,نموذج مشروع
+Project Update,متابعة مشروع
+Project wise Stock Tracking,متابعة المخزون حسب المشروع
+Projects,المشاريع
+Promotional Scheme,عرض ترويجي
+Prospect,عميل مستهدف
+Prospects Engaged But Not Converted,عملاء مستهدفون لم يتحولوا
+Purchase Analytics,تحليل المشتريات
+Purchase Details,بيانات الشراء
+Purchase Invoice,فاتورة مشتريات
+Purchase Invoice Trends,اتجاهات فواتير المشتريات
+Purchase Order,أمر شراء
+Purchase Order Trends,اتجاهات أوامر الشراء
+Purchase Receipt,سند استلام
+Purchase Receipt No,رقم سند الاستلام
+Purchase Receipt Trends,اتجاهات الاستلام
+Purchase Receipt Trends ,اتجاهات الاستلام
+Purchase Register,سجل المشتريات
+Purchase Taxes and Charges,ضرائب ورسوم المشتريات
+Purchase Taxes and Charges Template,نموذج ضرائب المشتريات
+Purpose,الغرض
+Purpose & Amount,الغرض والمبلغ
+Purpose of Travel,غرض السفر
+Purposes,أعمال الزيارة
+Qty to Manufacture,الكمية المطلوب تصنيعها
+Qty To Manufacture,الكمية المطلوب تصنيعها
+Quality,الجودة
+Quality Action,إجراء تصحيحي
+Quality Feedback,ملاحظات الجودة
+Quality Goal,هدف جودة
+Quality Inspection,فحص جودة
+Quality Inspection Required,يتطلب فحص جودة
+Quality Inspection Template,نموذج الفحص
+Quality Meeting,اجتماع جودة
+Quality Procedure,إجراء جودة
+Quantity,الكمية
+Quantity (Output Qty),الكمية الناتجة
+Queued,في الانتظار
+Quick Stock Balance,استعلام سريع عن الرصيد
+Quotation,عرض سعر
+Quotation To,عرض سعر إلى
+Quotation Trends,اتجاهات عروض الأسعار
+Quotations,عروض الأسعار
+Raised By,مقدّم البلاغ
+Raised By (Email),البريد الإلكتروني للمرسل
+Rate,السعر
+Rate Of Materials Based On,تسعير المواد على أساس
+Raw Material Item Code,كود المادة الخام
+Raw Materials,المواد الخام
+Re-order Level,حد إعادة الطلب
+Re-order Qty,كمية إعادة الطلب
+Reading 1,القراءة 1
+Reading Value,القراءة
+Readings,القراءات
+Reason,السبب
+Reason For Putting On Hold,سبب التعليق
+Receipt,استلام
+Receivable,ذمم مدينة
+Receivables,الذمم المدينة
+Receive,قبض,Payment Entry
+Received,تم الاستلام
+Received Amount,المبلغ المستلم
+Received Amount (Company Currency),المبلغ المستلم (بعملة الشركة)
+Received Items To Be Billed,أصناف مستلمة لم تُفوتر
+Recruitment,التوظيف
+Recruitment Analytics,تحليل التوظيف
+Reference,المرجع
+Reference Date,تاريخ المرجع
+Reference Document,المستند المرجعي
+Reference Document Name,رقم المستند المرجعي
+Reference Document Type,نوع المستند المرجعي
+Reference Name,رقم المستند المرجعي
+Reference Number,رقم المرجع
+Reference Type,نوع المستند
+Rejected Warehouse,مخزن المرفوض
+Relation,صلة القرابة
+Release Date,تاريخ رفع التعليق
+Remark,ملاحظة
+Remarks,ملاحظات
+Reorder level based on Warehouse,حد إعادة الطلب لكل مخزن
+Repair Purchase Invoices,فواتير الإصلاح
+Repay Unclaimed Amount from Salary,خصم المتبقي من الراتب
+Replied,تم الرد
+Report Date,تاريخ التقرير
+Reports,التقارير
+Reports to,المدير المباشر
+Repost Accounting Ledger,إعادة ترحيل القيود
+Repost Item Valuation,إعادة احتساب تكلفة المخزون
+Repost Payment Ledger,إعادة ترحيل المدفوعات
+Request for,طلب في مخزن
+Request for Quotation,طلب عروض أسعار
+Request Type,نوع الطلب
+Requested Items To Be Transferred,أصناف مطلوب نقلها
+Requested Items to Order and Receive,أصناف مطلوبة لم تُشترَ أو تُستلم
+Requested Qty,الكمية المطلوبة
+Required By,مطلوب بتاريخ
+Required Date,مطلوب بتاريخ
+Required Qty,الكمية المطلوبة
+Reserve Stock,حجز المخزون
+Reserve Warehouse,مخزن الحجز
+Resignation Letter Date,تاريخ تقديم الاستقالة
+Resolution,الحل
+Resolution By,موعد الحل
+Resolution Due,موعد الحل
+Resolution Time,زمن الحل
+Resolutions,الحلول
+Response By,موعد الرد
+Responsible,المسؤول
+Retain Sample,الاحتفاظ بعينة
+Return,مرتجع
+Return Against,مرتجع من
+Return Against Delivery Note,مرتجع من سند التسليم
+Return Against Purchase Invoice,مرتجع من فاتورة المشتريات
+Return Against Purchase Receipt,مرتجع من سند الاستلام
+Return Issued,صدر مرتجع
+Reversal Of,قيد عكسي لـ
+Review,مراجعة
+Review Date,تاريخ المراجعة
+Reviews,المراجعات
+Root Type,التصنيف الرئيسي
+Roster,جدول الورديات
+Rounded Total,الإجمالي بعد التقريب
+Rounded Total (Company Currency),الإجمالي بعد التقريب (بعملة الشركة)
+Rounding Adjustment,فرق التقريب
+Rounding Adjustment (Company Currency,فرق التقريب (بعملة الشركة)
+Rounding Adjustment (Company Currency),فرق التقريب (بعملة الشركة)
+Routing,مسار التصنيع
+Safety Stock,مخزون الأمان
+Salary Component,بند الراتب
+Salary Component Type,نوع البند
+Salary Mode,طريقة صرف الراتب
+Salary Payments Based On Payment Mode,الرواتب حسب طريقة الصرف
+Salary Payments via ECS,الرواتب عبر البنك
+Salary Register,سجل الرواتب
+Salary Slip,قسيمة راتب
+Salary Slip Based on Timesheet,قسائم الرواتب حسب سجل الساعات
+Salary Slip Timesheet,سجل ساعات القسيمة
+Salary Structure,هيكل الراتب
+Salary Structure Assignment,تحديد راتب موظف
+Salary Withholding,حجز راتب
+Sales Funnel,قمع المبيعات
+Sales Invoice,فاتورة مبيعات
+Sales Invoice Trends,اتجاهات فواتير المبيعات
+Sales Order,أمر بيع
+Sales Order Analysis,تحليل أوامر البيع
+Sales Order Trends,اتجاهات أوامر البيع
+Sales Partner Target Variance Based On Item Group,تحقيق مستهدف الشركاء حسب مجموعة الأصناف
+Sales Partner Target Variance based on Item Group,تحقيق مستهدف الشركاء حسب مجموعة الأصناف
+Sales Partners Commission,عمولات شركاء المبيعات
+Sales Payment Summary,ملخص تحصيل المبيعات
+Sales Person Commission Summary,ملخص عمولات المندوبين
+Sales Person Target Variance Based On Item Group,تحقيق مستهدف المندوبين حسب مجموعة الأصناف
+Sales Person-wise Transaction Summary,ملخص المبيعات حسب المندوب
+Sales Pipeline,مسار المبيعات
+Sales Pipeline Analytics,تحليل مسار المبيعات
+Sales Register,سجل المبيعات
+Sales Taxes and Charges,ضرائب ورسوم المبيعات
+Sales Taxes and Charges Template,نموذج ضرائب المبيعات
+Sanctioned Amount,المبلغ الموافق عليه
+Saved,تم الحفظ
+Scan Barcode,امسح الباركود
+Schedule,الجدول
+Scheduled,مجدول
+Scheduled Date,الموعد المجدول
+Scheduled Time,الوقت المجدول
+Schedules,المواعيد
+Scrap Warehouse,مخزن الخردة
+Scrapped,مُكهَّن
+Search,بحث
+Second email,البريد الثاني
+Select Billing Address,عنوان الفاتورة
+Select Shipping Address,عنوان الشحن
+Select Supplier Address,عنوان المورد
+Selling Settings,إعدادات المبيعات
+Send Email,إرسال بريد
+Serial and Batch Bundle,الأرقام التسلسلية والدفعات
+Serial No,الرقم التسلسلي
+Serial No and Batch Traceability,تتبع الأرقام التسلسلية والدفعات
+Serial No Ledger,حركة الأرقام التسلسلية
+Serial No Service Contract Expiry,انتهاء عقود صيانة الأرقام التسلسلية
+Serial No Status,حالة الأرقام التسلسلية
+Serial No Warranty Expiry,انتهاء ضمان الأرقام التسلسلية
+Serial Number Series,سلسلة الأرقام التسلسلية
+Series,سلسلة الترقيم
+Service Address,عنوان تقديم الخدمة
+Service Received But Not Billed,خدمات مستلمة غير مفوترة
+Set Accepted Warehouse,مخزن الاستلام (لكل الأصناف)
+Set Advances and Allocate (FIFO),توزيع الدفعات المقدمة (الأقدم أولًا)
+Set Default,تعيين كافتراضي
+Set From Warehouse,من مخزن (لكل الأصناف)
+Set rate of sub-assembly item based on BOM,تكلفة الأجزاء المصنّعة من قائمة موادها
+Set Source Warehouse,من مخزن (لكل الأصناف)
+Set Target Warehouse,إلى مخزن (لكل الأصناف)
+Settings,الإعدادات
+Setup,الإعدادات
+Shift,الوردية
+Shift & Attendance,الورديات والحضور
+Shift Assignment,إسناد وردية
+Shift Attendance,حضور الورديات
+Shift Location,موقع الوردية
+Shift Request,طلب وردية
+Shift Request Approver,مسؤول الموافقة على الورديات
+Shift Schedule,جدول الورديات
+Shift Type,نوع الوردية
+Shipping Address Name,عنوان الشحن
+Shipping Rule,قاعدة الشحن
+Shop,متجر,Address
+Skip Delivery Note,بدون سند تسليم
+Skip Material Transfer to WIP,بدون نقل المواد إلى التشغيل
+Skip Material Transfer to WIP Warehouse,بدون نقل المواد إلى مخزن التشغيل
+SMS Settings,إعدادات الرسائل النصية
+Sold,مُباع
+Source Exchange Rate,سعر الصرف (من)
+Source Location,من موقع
+Source Warehouse,من مخزن
+Split From,مُجزّأ من
+Staffing Plan,خطة التوظيف
+Standard Selling Rate,سعر البيع الأساسي
+Standard Tax Exemption Amount,الإعفاء الضريبي الأساسي
+Standard Working Hours,ساعات العمل المعتادة
+Start Date,تاريخ البداية
+State/Province,المحافظة أو المنطقة
+Status for Other Half,حالة النصف الآخر
+Stock,المخزون,Account
+Stock Ageing,أعمار المخزون
+Stock Analytics,تحليل المخزون
+Stock and Account Value Comparison,مقارنة المخزون بالحسابات
+Stock Asset Account,حساب المخزون
+Stock Entries,الحركات المخزنية
+Stock Entry,حركة مخزنية
+Stock Entry (Outward GIT),حركة الخروج الأصلية
+Stock Entry Type,نوع الحركة
+Stock Items,الأصناف المخزنية
+Stock Ledger,دفتر حركة المخزون
+Stock Partially Reserved,المخزون محجوز جزئيًا
+Stock Projected Qty,كمية المخزون المتوقعة
+Stock Qty,الكمية بوحدة التخزين
+Stock Received But Not Billed,مخزون مستلم غير مفوتر
+Stock Reconciliation,جرد وتسوية مخزون
+Stock Reposting Settings,إعدادات إعادة احتساب المخزون
+Stock Reserved,المخزون محجوز
+Stock UOM,وحدة التخزين
+Stopped,متوقف
+Straight Line,القسط الثابت
+Subcontracting,التصنيع لدى الغير
+Subcontracting Order,أمر تصنيع لدى الغير
+Subcontracting Receipt,استلام من مقاول الباطن
+Subject,الموضوع
+Submit,اعتماد
+Submit this document to confirm,اعتمد المستند لتأكيده
+Submitted,معتمد
+Supplied Qty,الكمية المورّدة
+Supplier Delivery Note,رقم إشعار تسليم المورد
+Supplier Invoice Date,تاريخ فاتورة المورد
+Supplier Ledger,حساب المورد
+Supplier Ledger Summary,ملخص حسابات الموردين
+Supplier Quotation,عرض سعر مورد
+Supplier Quotation Comparison,مقارنة عروض الموردين
+Supplier Scorecard,تقييم مورد
+Supplier Scorecard Criteria,معايير تقييم الموردين
+Supplier Scorecard Standing,مستويات تقييم الموردين
+Supplier Scorecard Variable,متغيرات تقييم الموردين
+Supplier Type,نوع المورد
+Supplier Warehouse,مخزن المورد
+Suppliers,الموردون
+Support,الدعم
+Support Hour Distribution,توزيع البلاغات على ساعات اليوم
+Tags,الوسوم
+Target,المستهدف
+Target Exchange Rate,سعر الصرف (إلى)
+Target Location,إلى موقع
+Target Warehouse,إلى مخزن
+Task Completion,حسب المهام المنتهية
+Task Progress,حسب تقدم المهام
+Task Weight,حسب وزن المهام
+Tax & Benefits,الضرائب والمزايا
+Tax Breakup,تفاصيل الضريبة
+Tax Deducted Till Date,الضريبة المخصومة حتى الآن
+Tax Exemption Declaration,إقرار الإعفاء الضريبي
+Tax Rate,نسبة الضريبة
+Tax Template,نموذج ضريبة
+Tax Withholding,ضريبة الخصم
+Tax Withholding Category,فئة ضريبة الخصم
+Tax Withholding Details,تفاصيل ضريبة الخصم
+Tax Withholding Entries,قيود ضريبة الخصم
+Tax Withholding Entry,قيد ضريبة الخصم
+Tax Withholding Group,مجموعة ضريبة الخصم
+Taxable Earnings Till Date,الدخل الخاضع للضريبة حتى الآن
+Taxes & Charges,الضرائب والرسوم
+Taxes and Charges Added,ضرائب ورسوم مضافة
+Taxes and Charges Added (Company Currency),ضرائب ورسوم مضافة (بعملة الشركة)
+Taxes and Charges Deducted,ضرائب ورسوم مخصومة
+Taxes and Charges Deducted (Company Currency),ضرائب ورسوم مخصومة (بعملة الشركة)
+Tenure,مسيرة الموظف
+Terms and Conditions Content,نص الشروط والأحكام
+Terms and Conditions Details,نص الشروط والأحكام
+Terms Template,نموذج الشروط
+Territory,المنطقة
+Territory Target Variance Based On Item Group,تحقيق مستهدف المناطق حسب مجموعة الأصناف
+Territory-wise Sales,المبيعات حسب المنطقة
+Time In Mins,الوقت (بالدقائق)
+Time logs,سجلات الوقت
+Time Sheet List,سجلات الساعات
+Time Sheets,سجل الساعات
+Timesheet,سجل ساعات
+Timesheet Billing Summary,ملخص فوترة الساعات
+Timesheet Details,تفاصيل سجل الساعات
+Title,العنوان
+To Bill,بانتظار الفاتورة
+To Date,إلى تاريخ
+To Deliver,بانتظار التسليم
+To Deliver and Bill,بانتظار التسليم والفاتورة
+To Manufacture,للتصنيع
+To Pay,بانتظار الدفع
+To Receive,بانتظار الاستلام
+To Receive and Bill,بانتظار الاستلام والفاتورة
+To time,إلى الساعة
+Tools,أدوات
+Total,الإجمالي
+Total (Company Currency),الإجمالي (بعملة الشركة)
+Total Additional Costs,إجمالي التكاليف الإضافية
+Total Advance,إجمالي الدفعات المقدمة
+Total Advance Amount,إجمالي السلف
+Total Advance Amount (Company Currency),إجمالي السلف (بعملة الشركة)
+Total Allocated Amount,إجمالي الموزع
+Total Allocated Amount (Company Currency),إجمالي المبلغ المخصص (بعملة الشركة)
+Total Allocated Leave(s),إجمالي الرصيد
+Total Amount Reimbursed,إجمالي ما صُرف للموظف
+Total Asset Cost,إجمالي تكلفة الأصل
+Total Billable Amount,المبلغ القابل للفوترة
+Total Billable amount (via Timesheet),القابل للفوترة (من سجل الساعات)
+Total Billable Amount (via Timesheet),القابل للفوترة (من سجل الساعات)
+Total Billable Hours,الساعات القابلة للفوترة
+Total Billed Amount,إجمالي المفوتر
+Total Billed amount (via Sales Invoice),إجمالي المفوتر (من فواتير المبيعات)
+Total Billing Amount,إجمالي مبلغ الفوترة
+Total Billing Hours,إجمالي الساعات المفوترة
+Total Claimed Amount,إجمالي المبلغ المطالب به
+Total Claimed Amount (Company Currency),إجمالي المبلغ المطالب به (بعملة الشركة)
+Total Commission,إجمالي العمولة
+Total Consumed Material Cost,تكلفة المواد المستهلكة
+Total Cost,إجمالي التكلفة
+Total Cost To Company (CTC),إجمالي التكلفة على الشركة
+Total Costing Amount,إجمالي التكلفة
+Total Costing Amount (via Timesheet),تكلفة الساعات (من سجل الساعات)
+Total Credit,إجمالي الدائن
+Total Debit,إجمالي المدين
+Total Deduction,إجمالي الاستقطاعات
+Total Deduction (Company Currency),إجمالي الاستقطاعات (بعملة الشركة)
+Total Earnings,إجمالي الاستحقاقات
+Total Exchange Gain/Loss,إجمالي فروق العملة
+Total Expense Claim (via Expense Claim),إجمالي المصروفات (من طلبات المصروفات)
+Total Expense Claim (via Expense Claims),إجمالي المصروفات (من طلبات المصروفات)
+Total in words,المبلغ كتابةً
+Total in words (Company Currency),المبلغ كتابةً (بعملة الشركة)
+Total Income Tax,إجمالي ضريبة الدخل
+Total Incoming Value (Receipt),إجمالي القيمة الواردة
+Total Leave Days,عدد أيام الإجازة
+Total Net Weight,إجمالي الوزن الصافي
+Total Number of Depreciations,إجمالي عدد أقساط الإهلاك
+Total Outgoing Value (Consumption),إجمالي القيمة الصادرة
+Total Purchase Cost (via Purchase Invoice),إجمالي المشتريات (من فواتير المشتريات)
+Total Quantity,إجمالي الكمية
+Total Sales amount (via Sales Order),إجمالي المبيعات (من أوامر البيع)
+Total Sanctioned Amount,إجمالي المبلغ الموافق عليه
+Total Sanctioned Amount (Company Currency),إجمالي المبلغ الموافق عليه (بعملة الشركة)
+Total Taxes and Charges,إجمالي الضرائب والرسوم
+Total Taxes and Charges (Company Currency),إجمالي الضرائب والرسوم (بعملة الشركة)
+Total Value Difference (Incoming - Outgoing),فرق القيمة (الوارد - الصادر)
+Totals,الإجماليات
+Training Event,دورة تدريبية
+Training Feedback,تقييم التدريب
+Training Program,برنامج تدريبي
+Training Result,نتائج التدريب
+Transaction Date,التاريخ
+Transfer,نقل
+Transfer and Issue,نقل وتسليم عهدة
+Transfer Material Against,نقل المواد حسب
+Transfer Status,حالة النقل
+Transferred,تم النقل
+Transferred Qty,الكمية المنقولة
+Transit,في الطريق,Warehouse
+Transport Receipt Date,تاريخ بوليصة الشحن
+Transport Receipt No,رقم بوليصة الشحن
+Transporter Info,بيانات الناقل
+Transporter Name,اسم الناقل
+Travel,السفر
+Travel Request,طلب سفر
+Trial Balance for Party,ميزان مراجعة العملاء والموردين
+Type of Payment,نوع السند
+UAE VAT 201,إقرار ضريبة القيمة المضافة (الإمارات)
+Unallocated Amount,المبلغ غير الموزع
+Unclaimed Amount,المبلغ غير المستخدم
+Under AMC,ضمن عقد الصيانة
+Unpaid and Discounted,غير مدفوع ومخصوم
+Unpaid Expense Claim,طلبات مصروفات غير مدفوعة
+Unreconcile Payment,إلغاء تسوية دفعة
+Unscheduled,غير مجدول
+UOM,الوحدة
+UOM Conversion Factor,معاملات تحويل الوحدات
+UOMs,وحدات القياس
+Update Auto Repeat Reference,تحديث مرجع التكرار التلقائي
+Update Outstanding for Self,تحديث المتبقي على هذا المستند
+Update Rate and Availability,تحديث التكلفة والمتاح
+Urgent,عاجلة
+Use Multi-Level BOM,تفكيك قوائم المواد الفرعية
+Used Leave(s),المستخدم
+User,المستخدم
+User Resolution Time,زمن الحل الفعلي
+Users,المستخدمون
+Valid From,سارٍ من
+Valid Till,سارٍ حتى
+Valid Up To,سارٍ حتى
+Validate Attendance,التحقق من الحضور
+Valuation Rate,تكلفة الوحدة
+Value Adjustment Amount,قيمة التسوية
+Variant Of,متفرع من
+Vehicle Date,تاريخ خروج المركبة
+Vehicle Expenses,مصروفات المركبات
+Vehicle Log,سجل مركبة
+Vehicle No,رقم المركبة
+Vehicle Number,رقم المركبة
+Verified By,المراجع
+Voucher-wise Balance,الرصيد حسب السند
+Warehouse,المخزن
+Warehouse Detail,بيانات المخزن
+Warehouse Name,اسم المخزن
+Warehouse Type,نوع المخزن
+Warehouse wise Item Balance Age and Value,أعمار وقيمة الأصناف حسب المخزن
+Warehouse Wise Stock Balance,رصيد المخزون حسب المخزن
+Warranty / AMC Status,حالة الضمان أو عقد الصيانة
+Warranty Claim,مطالبة ضمان
+Warranty Expiry Date,تاريخ انتهاء الضمان
+Weekly,أسبوعيًا
+Weekly time to send,وقت الإرسال الأسبوعي
+Weight,الوزن
+WIP Warehouse,مخزن تحت التشغيل
+With Operations,مع عمليات تصنيع
+Withheld,محجوز
+Work End Date,إلى تاريخ
+Work From Date,من تاريخ
+Work From Home,عمل من المنزل
+Work In Progress,تحت التنفيذ
+Work Order,أمر عمل
+Work Order Consumed Materials,المواد المستهلكة في أوامر العمل
+Work Order Stock Report,توفر مواد أوامر العمل
+Work Order Summary,ملخص أوامر العمل
+Work Orders in Progress,أوامر العمل الجارية
+Work-in-Progress Warehouse,مخزن تحت التشغيل
+Worked On Holiday,عمل في عطلة
+Working,جارٍ العمل
+Working Days,أيام العمل
+Write Off,شطب
+Write Off Account,حساب الشطب
+Write Off Amount,مبلغ الشطب
+Write Off Cost Center,مركز تكلفة الشطب
+Write Off Difference Amount,شطب الفرق
+Write Off Entry,قيد شطب
+Write Off Outstanding Amount,شطب المتبقي
+Writeoff,شطب
+Written Down Value,القسط المتناقص
+Year To Date,منذ بداية السنة
+Year To Date(Company Currency),منذ بداية السنة (بعملة الشركة)
+ID,الرقم
+ID,الرقم,Label of name column in report
+Nos,قطعة
+Upload,رفع
+Download,تنزيل
+Masters,البيانات الأساسية
+Leave Allocations,أرصدة الإجازات
+Leave Setup,إعداد الإجازات
+Holidays,العطلات الرسمية
+Holiday List,تقويم العطلات
+Inward Order Summary,ملخص أوامر التشغيل للغير
+Subcontracting Inward Order,أمر تشغيل للغير
+Raw Materials To Be Received,مواد خام بانتظار الاستلام
+Items To Be Delivered,أصناف بانتظار التسليم
+Skill,المهارة
+Access,الصلاحيات
+Role,الدور
+Role Permissions,صلاحيات الأدوار
+User Permissions,صلاحيات المستخدمين
+Authorization Rule,قاعدة الاعتماد
+Printing,الطباعة
+Email Digest,ملخص البريد الدوري
+Rename Tool,أداة إعادة التسمية
+Communication Medium,وسيلة الاتصال
+Shift Assignments,توزيع الورديات
+Shift Schedule Assignment,إسناد جدول الورديات
+Shift Assignment Tool,أداة توزيع الورديات
+Shift Setup,إعداد الورديات
+Timesheets,سجلات الساعات
+Income Tax,ضريبة الدخل
+Benefit Ledger,سجل المزايا
+Gratuity,مكافأة نهاية الخدمة
+Gratuity Rule,قاعدة مكافأة نهاية الخدمة
+Tax & Exemption Setup,إعداد الضرائب والإعفاءات
+Employee Onboarding Template,نموذج تهيئة الموظف الجديد
+Employee Separation Template,نموذج إنهاء الخدمة
+Grievance,الشكاوى
+Training,التدريب
+Sales Person,مسؤول المبيعات
+Bank Clearance,تواريخ المقاصة البنكية
+Budgeting,الموازنة
+Budget Variance,انحراف الموازنة
+Currency Exchange,أسعار الصرف
+Currency Exchange Settings,إعدادات أسعار الصرف
+Sales Tax Template,نموذج ضريبة المبيعات
+Purchase Tax Template,نموذج ضريبة المشتريات
+yesterday,أمس
+Copy error to clipboard,نسخ نص الخطأ
+Serial & Batch,التسلسل والدفعات
+Meetings & Feedback,اجتماعات وملاحظات
+Item,الأصناف,sidebar
+Warehouse,المخازن,sidebar
+Supplier,الموردون,sidebar
+Customer,العملاء,sidebar
+Employee,الموظفون,sidebar
+Project,المشاريع,sidebar
+Task,المهام,sidebar
+Timesheet,سجلات الساعات,sidebar
+Asset,الأصول,sidebar
+Issue,البلاغات,sidebar
+Material Request,طلبات المواد,sidebar
+Request for Quotation,طلبات عروض الأسعار,sidebar
+Supplier Quotation,عروض أسعار الموردين,sidebar
+Purchase Order,أوامر الشراء,sidebar
+Purchase Receipt,سندات الاستلام,sidebar
+Purchase Invoice,فواتير المشتريات,sidebar
+Quotation,عروض الأسعار,sidebar
+Sales Order,أوامر البيع,sidebar
+Delivery Note,سندات التسليم,sidebar
+Sales Invoice,فواتير المبيعات,sidebar
+Stock Entry,الحركات المخزنية,sidebar
+Stock Reconciliation,الجرد وتسوية المخزون,sidebar
+Payment Entry,سندات القبض والصرف,sidebar
+Journal Entry,القيود اليومية,sidebar
+BOM,قوائم المواد,sidebar
+Production Plan,خطط الإنتاج,sidebar
+Work Order,أوامر العمل,sidebar
+Job Card,بطاقات التشغيل,sidebar
+Payroll Entry,مسيرات الرواتب,sidebar
+Salary Slip,قسائم الرواتب,sidebar
+Salary Structure Assignment,رواتب الموظفين,sidebar
+Additional Salary,الإضافات والخصومات,sidebar
+Salary Withholding,الرواتب المحجوزة,sidebar
+Expense Claim,طلبات المصروفات,sidebar
+Employee Advance,سلف الموظفين,sidebar
+Expense Claim Type,أنواع المصروفات,sidebar
+Travel Request,طلبات السفر,sidebar
+Driver,السائقون,sidebar
+Vehicle,المركبات,sidebar
+Vehicle Log,سجل المركبات,sidebar
+Quality Inspection,فحوص الجودة,sidebar
+Quality Goal,أهداف الجودة,sidebar
+Quality Procedure,إجراءات الجودة,sidebar
+Quality Review,مراجعات الجودة,sidebar
+Quality Action,الإجراءات التصحيحية,sidebar
+Non Conformance,مشكلات الجودة,sidebar
+Warranty Claim,مطالبات الضمان,sidebar
+Maintenance Schedule,جداول الصيانة,sidebar
+Maintenance Visit,زيارات الصيانة,sidebar
+Asset Movement,نقل الأصول,sidebar
+Asset Depreciation Schedule,جداول الإهلاك,sidebar
+Leave Application,طلبات الإجازات,sidebar
+Shift Request,طلبات الورديات,sidebar
+Attendance Request,طلبات تعديل الحضور,sidebar
+Lead,العملاء المحتملون,sidebar
+Opportunity,الفرص,sidebar
+Contract,العقود,sidebar
+Appointment,المواعيد,sidebar
+Actual Qty in Warehouse,الكمية الفعلية في المخزن
+Available Qty at Source Warehouse,الكمية المتاحة في مخزن الصرف
+Available Qty at Target Warehouse,الكمية المتاحة في مخزن الاستلام
+Available Qty at WIP Warehouse,الكمية المتاحة في مخزن تحت التشغيل
+Available Qty at Warehouse,الكمية المتاحة في المخزن
+Customer Warehouse,مخزن العميل
+Customer Warehouse (Optional),مخزن العميل (اختياري)
+Default Scrap Warehouse,مخزن الخردة الافتراضي
+Default Warehouse for Sales Return,المخزن الافتراضي لمرتجع المبيعات
+Delivery Warehouse,مخزن التسليم
+Fetch Items from Warehouse,جلب الأصناف من المخزن
+For Warehouse,للمخزن
+In Transit Warehouse,مخزن البضاعة في الطريق
+Is Group Warehouse,مجموعة مخازن
+Item and Warehouse,الصنف والمخزن
+Last Scanned Warehouse,آخر مخزن تم مسحه
+Raw Material Warehouse,مخزن المواد الخام
+Sample Retention Warehouse,مخزن العينات المحتفظ بها
+Select Target Warehouse,اختيار مخزن الاستلام
+Select Warehouse...,اختيار المخزن...
+Set Delivery Warehouse,مخزن التسليم
+Set Reserve Warehouse,مخزن الحجز
+Set Warehouse,المخزن لكل الأصناف
+Sets 'Accepted Warehouse' in each row of the Items table.,يُطبَّق على كل صف في جدول الأصناف.
+Sets 'Rejected Warehouse' in each row of the Items table.,يُطبَّق على كل صف في جدول الأصناف.
+Sets 'Reserve Warehouse' in each row of the Supplied Items table.,يُطبَّق على كل صف في جدول المواد الموردة.
+Sets 'Source Warehouse' in each row of the items table.,يُطبَّق على كل صف في جدول الأصناف.
+Sets 'Target Warehouse' in each row of the items table.,يُطبَّق على كل صف في جدول الأصناف.
+Sets 'Warehouse' in each row of the Items table.,يُطبَّق على كل صف في جدول الأصناف.
+Show Disabled Warehouses,عرض المخازن المعطلة
+Show Warehouse-wise Stock,عرض المخزون حسب المخزن
+Source Warehouse Address,عنوان مخزن الصرف
+Target Warehouse Address,عنوان مخزن الاستلام
+Sub Assembly Warehouse,مخزن الأجزاء نصف المصنعة
+To Warehouse,إلى مخزن
+To Warehouse (Optional),إلى مخزن (اختياري)
+Use Default Warehouse,استخدام المخزن الافتراضي
+Last Edited By {0},آخر تعديل: {0}
+"System User (login) ID. If set, it will become default for all HR forms.","مستخدم النظام المرتبط بهذا الموظف، ويظهر تلقائيًا في نماذج الموارد البشرية."

@@ -111,7 +111,7 @@ export class AssetsHome {
 			may.plan && [__("Plan its service"), () => this.plan(asset)],
 			[__("Open the document"), () => frappe.set_route("Form", "Asset", asset.name)],
 		].filter(Boolean);
-		$(`<div class="mh-spot"><p>${[esc(asset.place || ""), asset.who ? __("With {0}", [esc(asset.who)]) : __("With nobody"), asset.value ? __("Worth {0}", [money(asset.value, currency)]) : ""].filter(Boolean).join("<br>")}</p><div class="mh-choices"></div></div>`).appendTo(dialog.$body);
+		$(`<div class="mh-spot"><p>${[esc(asset.place || ""), asset.who ? __("With {0}", [esc(asset.who)], "asset") : __("With nobody"), asset.value ? __("Worth {0}", [money(asset.value, currency)]) : ""].filter(Boolean).join("<br>")}</p><div class="mh-choices"></div></div>`).appendTo(dialog.$body);
 		for (const [label, run] of choices) $(`<button type="button">${label}</button>`).on("click", go(run)).appendTo(dialog.$body.find(".mh-choices"));
 		dialog.show();
 	}

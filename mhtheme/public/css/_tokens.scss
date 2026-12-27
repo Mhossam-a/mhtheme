@@ -43,6 +43,14 @@ html.mh {
 	--green-600: #17171c;
 	--indicator-dot-green: #2c2c35;
 
+	// One measure for every page of the theme: under the title, between its parts, and between columns.
+	--mh-space-page: 28px;
+	--mh-space-title: 28px;
+	--mh-space-part: 48px;
+	--mh-space-side: 40px;
+	@media (max-width: 1180px) { --mh-space-page: 20px; --mh-space-side: 28px; --mh-space-part: 40px; }
+	@media (max-width: 860px) { --mh-space-page: 16px; --mh-space-title: 20px; --mh-space-part: 36px; }
+
 	--mh-row: 50px;
 	--mh-gap: 18px;
 	--mh-field-gap: 14px;

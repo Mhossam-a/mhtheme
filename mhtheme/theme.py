@@ -1,4 +1,6 @@
+import csv
 import hashlib
+from pathlib import Path
 
 import frappe
 from frappe import _
@@ -94,8 +96,60 @@ def extend_bootinfo(bootinfo):
 		"expenses": bool(cint(settings.enabled) and pay.claims_available()),
 		"payroll": bool(cint(settings.enabled) and pay.payroll_available()),
 	}
-	if bootinfo.mhtheme["enabled"] and bootinfo.mhtheme["support"]:
-		_show_support(bootinfo)
+	if bootinfo.mhtheme["enabled"]:
+		if bootinfo.mhtheme["support"]:
+			_show_support(bootinfo)
+		if not bootinfo.mhtheme["prefs"].get("off"):
+			bootinfo.mhtheme["terms"] = _better_terms(bootinfo)
+
+
+def _better_terms(bootinfo):
+	"""Names of ERPNext whose own translation is wrong or missing. They change on the screen of whoever uses the
+	theme, never in print or in the data, and a translation that the site wrote itself always stays."""
+	terms = get_terms(frappe.local.lang)
+	if not terms:
+		return {}
+	own = {f"{t.source_text}:{t.context}" if t.context else t.source_text for t in frappe.get_all("Translation", {"language": frappe.local.lang}, ["source_text", "context"], limit=0)}
+	terms = {k: v for k, v in terms.items() if k not in own and k.split(":")[0] not in own}
+	# The names on the rail arrive translated. One that somebody gave themselves is left alone.
+	for entries in (bootinfo.get("dock") or {}).values():
+		for entry in entries:
+			name = entry.get("link_to")
+			if name in terms and entry.get("title") in (name, _(name)):
+				entry["title"] = terms[name]
+	_rename_sidebars(bootinfo, terms)
+	return terms
+
+
+def _rename_sidebars(bootinfo, terms):
+	"""The names in the sidebars arrive translated too. What a site named itself is left alone."""
+	rows = frappe.get_all("Sidebar Item", {"label": ["is", "set"]}, ["label", "parenttype"], distinct=True, limit=0)
+	named = {row.label for row in rows if row.parenttype != "Sidebar"}
+	# A list is named in the plural there, and the same word on a form is one of them.
+	better = {}
+	for row in rows:
+		name = terms.get(f"{row.label}:sidebar") or terms.get(row.label)
+		if name and row.parenttype == "Sidebar":
+			better[_(row.label)] = name
+
+	def rename(items):
+		for item in items or []:
+			if item.get("label") in better and item["label"] not in named:
+				item["label"] = better[item["label"]]
+			rename(item.get("nested_items"))
+
+	for name, sidebar in (bootinfo.get("module_sidebars") or {}).items():
+		if name in terms and sidebar.get("label") in (name, _(name)):
+			sidebar["label"] = terms[name]
+		rename(sidebar.get("items"))
+
+
+def get_terms(lang):
+	path = Path(frappe.get_app_path("mhtheme", "terms", f"{lang}.csv")) if lang and lang.isalpha() else None
+	if not path or not path.exists():
+		return {}
+	with path.open(encoding="utf-8", newline="") as f:
+		return {":".join((row[0], *row[2:])): row[1] for row in csv.reader(f)}
 
 
 def _show_support(bootinfo):

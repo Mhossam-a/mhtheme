@@ -86,14 +86,14 @@
 .mh-turn { display: flex; align-items: center; gap: 6px; strong { min-width: 150px; margin-inline-start: 10px; font-weight: 500; } .mh-pic { width: 17px; height: 17px; } }
 [dir="rtl"] .mh-turn .mh-pic { transform: scaleX(-1); }
 
-.mh-asks { .mh-drafts { margin-top: 0; } &:not(:empty) { margin: 6px 0 36px; } &.mh-two { align-items: start; } }
+.mh-asks { .mh-drafts { margin-top: 0; } &:not(:empty) { margin: 0 0 var(--mh-space-part); } &.mh-two { align-items: start; } }
 .mh-asks li button { min-height: 62px; .mh-do { margin: 0; } > span:first-child { flex: 1; min-width: 0; } }
 
 // ---- what a person has left, and what they asked for
-.mh-mine { margin-bottom: 40px; }
+.mh-mine { margin-bottom: var(--mh-space-part); }
 .mh-home .mh-mine + .mh-two { margin-top: 0; }
 .mh-two .mh-drafts { margin-top: 0; }
-.mh-two > div > .mh-drafts + .mh-drafts { margin-top: 36px; }
+.mh-two > div > .mh-drafts + .mh-drafts { margin-top: var(--mh-space-part); }
 .mh-two > * { min-width: 0; }
 .mh-left {
 	display: grid;
@@ -121,7 +121,7 @@
 .mh-ask-foot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; .btn.btn { min-height: 38px; padding: 6px 18px; font-size: 14.5px; border-radius: 9px; } .mh-quiet { margin-inline-end: auto; padding-inline: 0; background: none; border: 0; color: var(--mh-ink-dim); box-shadow: none; } }
 
 // ---- payroll
-.mh-run { max-width: 760px; margin-bottom: 8px; .mh-step { font-size: 13.5px; } }
+.mh-run { margin-bottom: 0; .mh-step { font-size: 13.5px; } }
 .mh-drafts .mh-rest { justify-content: center; color: var(--mh-brand-ink); }
 .mh-past li { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--mh-line); > button:first-child { border: 0; } > .mh-do { flex: none; border-width: 1px; } > button > span:last-child { text-align: end; } }
 

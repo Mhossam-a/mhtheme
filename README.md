@@ -127,6 +127,10 @@ bench build --app mhtheme
 bench restart
 ```
 
+## المصطلحات العربية
+
+ترجمة ERPNext نفسها فيها أسماء غلط أو ناقصة. الثيم بيصلّحها على الشاشة، زي "سند استلام" و"أمر شراء" و"مسير رواتب". لو عايز اسم مختلف، ضيفه في قايمة Translation في ERPNext، واللي هتكتبه هو اللي هيظهر. الطباعة وأعمدة التقارير بترجمة ERPNext زي ما هي.
+
 ## الرجوع لشكل ERPNext الأصلي
 
 - **لمستخدم واحد:** من نافذة تبديل المظهر (Switch Theme): "ارجع لشكل ERPNext الأصلي".
@@ -141,7 +145,9 @@ bench restart
 - `mhtheme/public/css/_modules.scss` holds the colour of every module.
 - `mhtheme/order_page.py` and `mhtheme/www/order-status.html` are the customer's page and its link.
 - `mhtheme/palette.py` and `mhtheme/theme.py` build the colours of buttons and backgrounds from Mhtheme Settings.
-- Every phrase has the translation context `Mhtheme`, so the theme never changes a word of ERPNext.
+- The theme's own phrases have the translation context `Mhtheme`, in `mhtheme/translations/`.
+- `mhtheme/terms/ar.csv` holds better Arabic names for ERPNext's own words. They are sent only to the screen of people who use the theme. A row in the Translation list of the site always wins, and print formats, report columns and data never change.
+- Spacing comes from the `--mh-space-*` values in `mhtheme/public/css/_tokens.scss`.
 - Tests: `bench --site SITE run-tests --app mhtheme`
 
 Font: Rubik, under the SIL Open Font License, included in `mhtheme/public/fonts`.

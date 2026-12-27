@@ -2,7 +2,7 @@ Quick look,نظرة سريعة,Mhtheme
 Previous,السابق,Mhtheme
 Next,التالي,Mhtheme
 {0} more rows,{0} صفوف أخرى,Mhtheme
-Open,افتح,Mhtheme
+Open,فتح,Mhtheme
 Spacing,المسافات,Mhtheme
 Comfortable,مريح,
 Comfortable,مريح,Mhtheme
@@ -27,9 +27,9 @@ Mhtheme,mhtheme,Mhtheme
 Replaces the scheme. The theme adjusts it where text would be hard to read.,يحل محل مجموعة الألوان. الثيم يعدّل درجته إذا صعبت قراءة النص عليه.,
 Each user can change this for themselves in Switch Theme.,يستطيع كل مستخدم تغييرها لنفسه من نافذة تبديل المظهر.,
 Home,الرئيسية,Mhtheme
-Pay the supplier,ادفع للمورد,Mhtheme
-Use the original ERPNext look,ارجع لشكل ERPNext الأصلي,Mhtheme
-The look of the theme is off. Turn it on from Switch Theme.,شكل الثيم مقفول. شغّله من تبديل المظهر.,Mhtheme
+Pay the supplier,سداد المورد,Mhtheme
+Use the original ERPNext look,الرجوع إلى مظهر ERPNext الأصلي,Mhtheme
+The look of the theme is off. Turn it on from Switch Theme.,مظهر الثيم متوقف. فعّله من نافذة تبديل المظهر.,Mhtheme
 Ink,حبر,
 Ink,حبر,Mhtheme
 Cobalt,كوبالت,
@@ -38,73 +38,73 @@ Cobalt,كوبالت,Mhtheme
 Lead,عميل محتمل,Mhtheme
 Quotation,عرض سعر,Mhtheme
 Sales Order,أمر بيع,Mhtheme
-Delivery Note,تسليم,Mhtheme
-Sales Invoice,فاتورة بيع,Mhtheme
-Payment Entry,تحصيل وسداد,Mhtheme
+Delivery Note,سند تسليم,Mhtheme
+Sales Invoice,فاتورة مبيعات,Mhtheme
+Payment Entry,سند قبض أو صرف,Mhtheme
 Material Request,طلب مواد,Mhtheme
 Purchase Order,أمر شراء,Mhtheme
-Purchase Receipt,استلام,Mhtheme
-Purchase Invoice,فاتورة مورد,Mhtheme
+Purchase Receipt,سند استلام,Mhtheme
+Purchase Invoice,فاتورة مشتريات,Mhtheme
 Item,صنف,Mhtheme
-Stock Entry,تحويل مخزني,Mhtheme
-Stock Reconciliation,جرد,Mhtheme
+Stock Entry,حركة مخزنية,Mhtheme
+Stock Reconciliation,جرد مخزون,Mhtheme
 Employee,موظف,Mhtheme
-Attendance,حضور,Mhtheme
-Timesheet,ساعات العمل,Mhtheme
-Leave Application,إجازة,Mhtheme
-Expense Claim,مصروفات,Mhtheme
-Salary Slip,مرتب,Mhtheme
+Attendance,سجل حضور,Mhtheme
+Timesheet,سجل ساعات,Mhtheme
+Leave Application,طلب إجازة,Mhtheme
+Expense Claim,طلب مصروفات,Mhtheme
+Salary Slip,قسيمة راتب,Mhtheme
 Journal Entry,قيد يومية,Mhtheme
 Bank Account,حساب بنكي,Mhtheme
-"Anyone who has this link can see the items, quantities and dates of order {0}, without signing in. Create it?",أي حد معاه الرابط ده يقدر يشوف أصناف الأمر {0} وكمياته ومواعيده من غير تسجيل دخول. نعمله؟,Mhtheme
-Copy the link,انسخ الرابط,Mhtheme
-Delivered,اتسلّم,Mhtheme
+"Anyone who has this link can see the items, quantities and dates of order {0}, without signing in. Create it?",يستطيع كل من لديه هذا الرابط رؤية أصناف الأمر {0} وكمياته ومواعيده بدون تسجيل دخول. هل تريد إنشاءه؟,Mhtheme
+Copy the link,نسخ الرابط,Mhtheme
+Delivered,تم التسليم,Mhtheme
 Draft,مسودة,Mhtheme
 Follow-up link for the customer,رابط متابعة للعميل,Mhtheme
 Link,الرابط,Mhtheme
-Ordered,اتطلب,Mhtheme
+Ordered,تم الطلب,Mhtheme
 Report,تقرير,Mhtheme
-See what they see,شوفه زي العميل,Mhtheme
-Submit the order first.,اعتمد الأمر الأول.,Mhtheme
+See what they see,معاينة صفحة العميل,Mhtheme
+Submit the order first.,اعتمد الأمر أولًا.,Mhtheme
 Two days late,متأخر يومين,Mhtheme
-Works for {0} days.,الرابط شغال {0} يوم.,Mhtheme
+Works for {0} days.,الرابط صالح لمدة {0} يومًا.,Mhtheme
 {0} days late,متأخر {0} أيام,Mhtheme
 {0} of {1},{0} من {1},Mhtheme
 Customer,عميل,Mhtheme
 Supplier,مورد,Mhtheme
 Warehouse,مخزن,Mhtheme
 Opportunity,فرصة بيع,Mhtheme
-Employee Advance,سلفة,Mhtheme
-Order {0},طلب رقم {0},Mhtheme
-All of your order has arrived,طلبك وصل كله,Mhtheme
-Part of your order has arrived,جزء من طلبك وصل,Mhtheme
-Your order is being prepared,طلبك بيتجهّز,Mhtheme
-Expected on {0},الميعاد {0},Mhtheme
-It was expected on {0}. Contact us for the new date.,كان ميعاده {0}. كلّمنا نقولك الميعاد الجديد.,Mhtheme
-Confirmed,اتأكد,Mhtheme
-Ready,اتجهّز,Mhtheme
-With you,عندك,Mhtheme
-Your items,أصنافك,Mhtheme
+Employee Advance,سلفة موظف,Mhtheme
+Order {0},الطلب رقم {0},Mhtheme
+All of your order has arrived,وصل طلبك بالكامل,Mhtheme
+Part of your order has arrived,وصل جزء من طلبك,Mhtheme
+Your order is being prepared,طلبك قيد التجهيز,Mhtheme
+Expected on {0},الموعد المتوقع {0},Mhtheme
+It was expected on {0}. Contact us for the new date.,كان الموعد المتوقع {0}. تواصل معنا لمعرفة الموعد الجديد.,Mhtheme
+Confirmed,تم الاعتماد,Mhtheme
+Ready,تم التجهيز,Mhtheme
+With you,معك,Mhtheme
+Your items,الأصناف,Mhtheme
 Order total,إجمالي الطلب,Mhtheme
-Left to pay,الباقي عليك,Mhtheme
+Left to pay,المتبقي للسداد,Mhtheme
 Call {0},اتصل بـ {0},Mhtheme
 Email us,راسلنا,Mhtheme
-This link does not work,الرابط ده مش شغال,Mhtheme
-It may have expired. Ask the company that sent it for a new one.,ممكن يكون انتهى. اطلب رابط جديد من الشركة اللي بعتته.,Mhtheme
-{0} other items,{0} أصناف تانية,Mhtheme
-Welcome back,أهلاً بيك من تاني,Mhtheme
-Still coming,لسه جاي,Mhtheme
+This link does not work,هذا الرابط غير صالح,Mhtheme
+It may have expired. Ask the company that sent it for a new one.,ربما انتهت صلاحيته. اطلب رابطًا جديدًا من الشركة.,Mhtheme
+{0} other items,{0} أصناف أخرى,Mhtheme
+Welcome back,مرحبًا بعودتك,Mhtheme
+Still coming,لم يصل بعد,Mhtheme
 1 day,يوم واحد,Mhtheme
 1 day late,متأخر يوم,Mhtheme
-A purchase shows here from its first document until it is paid.,تظهر كل عملية شراء هنا من أول مستند لها حتى تُدفع.,Mhtheme
-Add bill,سجّل الفاتورة,Mhtheme
-Add price,أدخل السعر,Mhtheme
+A purchase shows here from its first document until it is paid.,تظهر كل عملية شراء هنا من أول مستند حتى سدادها.,Mhtheme
+Add bill,تسجيل الفاتورة,Mhtheme
+Add price,إدخال السعر,Mhtheme
 All from one supplier,الكل من مورد واحد,Mhtheme
 Also part of:,مرتبط أيضًا بـ:,Mhtheme
 Amount,المبلغ,Mhtheme
-Ask price,اطلب سعر,Mhtheme
-Ask suppliers for a price,اطلب السعر من الموردين,Mhtheme
-Back to open work,ارجع للشغل المفتوح,Mhtheme
+Ask price,طلب عرض سعر,Mhtheme
+Ask suppliers for a price,طلب عروض أسعار من الموردين,Mhtheme
+Back to open work,العودة إلى العمليات المفتوحة,Mhtheme
 Before tax,قبل الضريبة,Mhtheme
 Bill,الفاتورة,Mhtheme
 Bills and payments,الفواتير والمدفوعات,Mhtheme
@@ -113,29 +113,29 @@ Cheapest,الأرخص,Mhtheme
 "Check the connection, then try again. Nothing was changed.",تأكد من الاتصال ثم حاول مرة أخرى. لم يتغير أي شيء.,Mhtheme
 "Choose it, and its items and quantities are filled in.",اختره، وستُملأ أصنافه وكمياته تلقائيًا.,Mhtheme
 Compare quotations,مقارنة العروض,Mhtheme
-Compare {0},قارن {0},Mhtheme
-Compare {0} quotations,قارن عروض الأسعار ({0}),Mhtheme
-Confirm the receipt,أكّد الاستلام,Mhtheme
+Compare {0},مقارنة {0},Mhtheme
+Compare {0} quotations,مقارنة عروض الأسعار ({0}),Mhtheme
+Confirm the receipt,اعتماد الاستلام,Mhtheme
 "Create the order first, or record goods that came without one.",أنشئ أمر الشراء أولًا، أو سجّل بضاعة وصلت بدون أمر.,Mhtheme
-Create the purchase order,أنشئ أمر الشراء,Mhtheme
-Create two purchase orders,أنشئ أمري شراء,Mhtheme
-Create {0} purchase orders,أنشئ {0} أوامر شراء,Mhtheme
-Create {0} purchase orders,أنشئ {0} أمر شراء,Mhtheme many
-Direct,مباشر,Mhtheme
+Create the purchase order,إنشاء أمر الشراء,Mhtheme
+Create two purchase orders,إنشاء أمري شراء,Mhtheme
+Create {0} purchase orders,إنشاء {0} أوامر شراء,Mhtheme
+Create {0} purchase orders,إنشاء {0} أمر شراء,Mhtheme many
+Direct,غير مطلوب,Mhtheme
 Discount,الخصم,Mhtheme
 "Each line is one purchase, from the request to the payment. The button on it is the next step.",كل سطر عملية شراء واحدة، من الطلب حتى الدفع. والزر عليه هو الخطوة التالية.,Mhtheme
-Enter the supplier's price,أدخل سعر المورد,Mhtheme
+Enter the supplier's price,إدخال سعر المورد,Mhtheme
 "Find a supplier, item or number",ابحث بالمورد أو الصنف أو الرقم,Mhtheme
-Finish,أكمل,Mhtheme
-Finish the draft,أكمل المسودة,Mhtheme
-Goods arrived,البضاعة وصلت,Mhtheme
+Finish,إكمال,Mhtheme
+Finish the draft,إكمال المسودة,Mhtheme
+Goods arrived,وصول بضاعة,Mhtheme
 Goods without an order,بضاعة بدون أمر شراء,Mhtheme
 How do bills change over time?,كيف تتغير الفواتير مع الوقت؟,Mhtheme
 How do orders change over time?,كيف تتغير أوامر الشراء مع الوقت؟,Mhtheme
 How do receipts change over time?,كيف يتغير الاستلام مع الوقت؟,Mhtheme
-How much do we buy from each supplier?,بكم نشتري من كل مورد؟,Mhtheme
-How much of each item do we use?,كم نستهلك من كل صنف؟,Mhtheme
-"If you know the supplier and the price, start with an order. If you are still looking, start with a request.",إذا كنت تعرف المورد والسعر فابدأ بأمر شراء، وإذا كنت ما زلت تبحث فابدأ بطلب.,Mhtheme
+How much do we buy from each supplier?,ما مشتريات كل مورد؟,Mhtheme
+How much of each item do we use?,ما معدل استهلاك كل صنف؟,Mhtheme
+"If you know the supplier and the price, start with an order. If you are still looking, start with a request.",إذا كان المورد والسعر معروفين فابدأ بأمر شراء، وإلا فابدأ بطلب شراء.,Mhtheme
 In two days,بعد يومين,Mhtheme
 In {0} days,بعد {0} أيام,Mhtheme
 In {0} days,بعد {0} يومًا,Mhtheme many
@@ -161,47 +161,47 @@ No supplier yet,لم يُحدد المورد,Mhtheme
 On hold,موقوف,Mhtheme
 One more field,حقل واحد إضافي,Mhtheme
 One purchase is late,عملية شراء واحدة متأخرة,Mhtheme
-Open the document,افتح المستند,Mhtheme
-Open work,العمل المفتوح,Mhtheme
+Open the document,فتح المستند,Mhtheme
+Open work,العمليات المفتوحة,Mhtheme
 Order,أمر الشراء,Mhtheme
-Pay,ادفع,Mhtheme
-Payment,الدفع,Mhtheme
+Pay,سداد,Mhtheme
+Payment,السداد,Mhtheme
 Press a price to leave that item out.,اضغط على السعر لاستبعاد الصنف.,Mhtheme
 Prices and suppliers,الأسعار والموردون,Mhtheme
 Prices that changed since the last order,أسعار تغيرت عن آخر أمر,Mhtheme
 Purchases are on time,المشتريات في موعدها,Mhtheme
 Quantity,الكمية,Mhtheme
 Receipt,الاستلام,Mhtheme
-Receive,استلم,Mhtheme
+Receive,استلام,Mhtheme
 Receive goods,استلام بضاعة,Mhtheme
-Record the receipt,سجّل الاستلام,Mhtheme
-Record the supplier's bill,سجّل فاتورة المورد,Mhtheme
+Record the receipt,تسجيل الاستلام,Mhtheme
+Record the supplier's bill,تسجيل فاتورة المورد,Mhtheme
 Reports,التقارير,Mhtheme
 Request,الطلب,Mhtheme
-Review,راجع,Mhtheme
-Review the draft,راجع المسودة,Mhtheme
+Review,مراجعة,Mhtheme
+Review the draft,مراجعة المسودة,Mhtheme
 Same as last price,مثل آخر سعر,Mhtheme
-Save draft,احفظ كمسودة,Mhtheme
+Save draft,حفظ كمسودة,Mhtheme
 Saved as drafts. Nothing goes to the supplier until you submit.,تُحفظ كمسودات، ولا يصل شيء للمورد قبل الاعتماد.,Mhtheme
-See price,راجع السعر,Mhtheme
-See the supplier's price,راجع سعر المورد,Mhtheme
-Show all,اعرض الكل,Mhtheme
-Show only what is needed,اعرض المطلوب فقط,Mhtheme
+See price,مراجعة السعر,Mhtheme
+See the supplier's price,مراجعة سعر المورد,Mhtheme
+Show all,عرض الكل,Mhtheme
+Show only what is needed,عرض الحقول الأساسية فقط,Mhtheme
 Steps of this purchase,خطوات عملية الشراء,Mhtheme
-Still needed,باقي عليك,Mhtheme
-Still to pay,المتبقي للدفع,Mhtheme
-Submit the bill,اعتمد الفاتورة,Mhtheme
-Submit the order,اعتمد أمر الشراء,Mhtheme
-Submit the question,اعتمد طلب السعر,Mhtheme
-Submit the quotation,اعتمد عرض السعر,Mhtheme
-Submit the request,اعتمد الطلب,Mhtheme
+Still needed,بيانات مطلوبة,Mhtheme
+Still to pay,المتبقي للسداد,Mhtheme
+Submit the bill,اعتماد الفاتورة,Mhtheme
+Submit the order,اعتماد أمر الشراء,Mhtheme
+Submit the question,اعتماد طلب عروض الأسعار,Mhtheme
+Submit the quotation,اعتماد عرض السعر,Mhtheme
+Submit the request,اعتماد الطلب,Mhtheme
 Supplier and items,المورد والأصناف,Mhtheme
 "Supplier, item or order number",المورد أو الصنف أو رقم الأمر,Mhtheme
 Tax,الضريبة,Mhtheme
-The amount is then owed to the supplier.,بعدها يصبح المبلغ مستحقًا للمورد.,Mhtheme
+The amount is then owed to the supplier.,بعدها يُسجَّل المبلغ مستحقًا للمورد.,Mhtheme
 The cheapest are chosen. Press a price to change it. You can split the items between suppliers.,اخترنا لك الأرخص. اضغط على أي سعر لتغييره، ويمكنك توزيع الأصناف على أكثر من مورد.,Mhtheme
 The order then waits for the goods.,بعدها ينتظر الأمر وصول البضاعة.,Mhtheme
-The quantities go into stock.,تدخل الكميات إلى المخزن.,Mhtheme
+The quantities go into stock.,بعدها تُضاف الكميات إلى المخزون.,Mhtheme
 "The quotations expired, or everything is already on an order.",انتهت صلاحية العروض، أو أصبحت كل الأصناف في أوامر شراء.,Mhtheme
 Then it can be compared with the other quotations.,بعدها يمكن مقارنته بالعروض الأخرى.,Mhtheme
 Then you can ask suppliers for a price.,بعدها يمكنك طلب السعر من الموردين.,Mhtheme
@@ -209,28 +209,28 @@ Then you can email it to the suppliers and enter their prices.,بعدها يمك
 There is more than this page reads. It shows the {0} oldest of each kind of document. Close the ones that ended long ago to see all.,المستندات المفتوحة أكثر مما تعرضه الصفحة، فهي تعرض أقدم {0} من كل نوع. أغلق ما انتهى منها منذ مدة لترى الباقي.,Mhtheme
 There is nothing to compare now,لا يوجد ما يُقارن الآن,Mhtheme
 This page did not load,لم تُحمّل الصفحة,Mhtheme
-This purchase is finished. Nothing is left to do.,انتهت عملية الشراء، ولا يوجد مطلوب آخر.,Mhtheme
+This purchase is finished. Nothing is left to do.,اكتملت عملية الشراء.,Mhtheme
 Tomorrow,غدًا,Mhtheme
 Total,الإجمالي,Mhtheme
 Two days,يومان,Mhtheme
 Two more fields,حقلان إضافيان,Mhtheme
 Two purchases are late,عمليتا شراء متأخرتان,Mhtheme
 Valid until {0},سارٍ حتى {0},Mhtheme
-What did each supplier offer?,ماذا عرض كل مورد؟,Mhtheme
-What did we pay for an item before?,بكم اشترينا الصنف من قبل؟,Mhtheme
-"What do we owe, and since when?",كم علينا، ومنذ متى؟,Mhtheme
-What do you want to know?,ماذا تريد أن تعرف؟,Mhtheme
-What has not arrived or been billed yet?,ما الذي لم يصل أو لم يُفوتر بعد؟,Mhtheme
-What is running out and needs a request?,ما الذي قارب على النفاد ويحتاج طلبًا؟,Mhtheme
+What did each supplier offer?,ما عروض كل مورد؟,Mhtheme
+What did we pay for an item before?,ما أسعار الشراء السابقة للصنف؟,Mhtheme
+"What do we owe, and since when?",ما مستحقات الموردين وأعمارها؟,Mhtheme
+What do you want to know?,ما الذي تريد معرفته؟,Mhtheme
+What has not arrived or been billed yet?,ما الأوامر التي لم تُستلم أو لم تُفوتر؟,Mhtheme
+What is running out and needs a request?,ما الأصناف التي يلزم إعادة طلبها؟,Mhtheme
 What is the balance of each supplier?,ما رصيد كل مورد؟,Mhtheme
-What was requested and not ordered?,ما الذي طُلب ولم يُشترَ بعد؟,Mhtheme
+What was requested and not ordered?,ما الطلبات التي لم يصدر لها أمر شراء؟,Mhtheme
 When goods arrive,مواعيد وصول البضاعة,Mhtheme
 Where do you start?,من أين تبدأ؟,Mhtheme
-Where is each request now?,أين وصل كل طلب؟,Mhtheme
-Which bills came in this period?,ما الفواتير التي وصلت في هذه الفترة؟,Mhtheme
-Which order do these goods belong to?,لأي أمر شراء هذه البضاعة؟,Mhtheme
-Which price is best for each item?,أي سعر أفضل لكل صنف؟,Mhtheme
-Which supplier answered?,أي مورد أرسل رده؟,Mhtheme
+Where is each request now?,ما حالة كل طلب؟,Mhtheme
+Which bills came in this period?,ما فواتير المشتريات في هذه الفترة؟,Mhtheme
+Which order do these goods belong to?,إلى أي أمر شراء تتبع هذه البضاعة؟,Mhtheme
+Which price is best for each item?,ما أفضل سعر لكل صنف؟,Mhtheme
+Which supplier answered?,من الموردون الذين أرسلوا عروضهم؟,Mhtheme
 You can see prices but not create orders.,يمكنك رؤية الأسعار دون إنشاء أوامر شراء.,Mhtheme
 "Your choice, before tax",اختيارك قبل الضريبة,Mhtheme
 down {0}%,انخفض {0}%,Mhtheme
@@ -256,15 +256,15 @@ Today,اليوم,Mhtheme
 Buying,المشتريات,Mhtheme
 Close,إغلاق,Mhtheme
 Try again,حاول مرة أخرى,Mhtheme
-Show {0} more,اعرض {0} أخرى,Mhtheme
-Use the look of the theme,استخدم شكل الثيم,Mhtheme
+Show {0} more,عرض البقية ({0}),Mhtheme
+Use the look of the theme,استخدام مظهر الثيم,Mhtheme
 Nos,قطعة,Mhtheme
 Unit,وحدة,Mhtheme
 One supplier has not answered. Add the price,مورد واحد لم يرد. أدخل سعره,Mhtheme
 Two suppliers have not answered. Add a price,موردان لم يردا. أدخل سعرًا,Mhtheme
 {0} suppliers have not answered. Add a price,{0} موردين لم يردوا. أدخل سعرًا,Mhtheme
 {0} suppliers have not answered. Add a price,{0} موردًا لم يردوا. أدخل سعرًا,Mhtheme many
-This needs an approval. Choose it from Actions at the top.,يحتاج إلى اعتماد. اختره من قائمة الإجراءات بالأعلى.,Mhtheme
+This needs an approval. Choose it from Actions at the top.,يحتاج إلى موافقة. اختر الإجراء من قائمة الإجراءات بالأعلى.,Mhtheme
 {0} in stock,المتاح {0},Mhtheme
 {0} of {1} left before,خرج منها {0} من {1},Mhtheme
 {0} of {1} sent,خرج {0} من {1},Mhtheme
@@ -272,84 +272,84 @@ This needs an approval. Choose it from Actions at the top.,يحتاج إلى ا�
 {0} sales are late,{0} عمليات بيع متأخرة,Mhtheme
 One sale is late,عملية بيع واحدة متأخرة,Mhtheme
 Two sales are late,عمليتا بيع متأخرتان,Mhtheme
-Sales are on time,المبيعات ماشية في مواعيدها,Mhtheme
+Sales are on time,المبيعات في موعدها,Mhtheme
 No open sales,لا توجد مبيعات مفتوحة,Mhtheme
 No sale matches.,لا توجد عملية بيع مطابقة.,Mhtheme
 Selling,المبيعات,Mhtheme
 Selling reports,تقارير المبيعات,Mhtheme
 Steps of this sale,خطوات عملية البيع,Mhtheme
-This sale is finished. Nothing is left to do.,عملية البيع انتهت، ولم يبق شيء.,Mhtheme
-Collect,حصّل,Mhtheme
+This sale is finished. Nothing is left to do.,اكتملت عملية البيع.,Mhtheme
+Collect,تحصيل,Mhtheme
 Collection,التحصيل,Mhtheme
-Record the customer's payment,سجّل دفعة العميل,Mhtheme
-Create order,اعمل أمر بيع,Mhtheme
-The customer agreed: create the order,العميل وافق: اعمل أمر البيع,Mhtheme
-Create the invoice,اعمل الفاتورة,Mhtheme
+Record the customer's payment,تسجيل التحصيل,Mhtheme
+Create order,إنشاء أمر بيع,Mhtheme
+The customer agreed: create the order,وافق العميل: إنشاء أمر البيع,Mhtheme
+Create the invoice,إصدار الفاتورة,Mhtheme
 Invoice,الفاتورة,Mhtheme
-Deliver,سلّم,Mhtheme
+Deliver,تسليم,Mhtheme
 Delivery,التسليم,Mhtheme
 Deliver goods,تسليم بضاعة,Mhtheme
-Record the delivery,سجّل التسليم,Mhtheme
-Request goods,اطلب البضاعة,Mhtheme
-Request the missing goods,اطلب البضاعة الناقصة,Mhtheme
-Goods requested,البضاعة مطلوبة,Mhtheme
+Record the delivery,تسجيل التسليم,Mhtheme
+Request goods,طلب البضاعة,Mhtheme
+Request the missing goods,طلب البضاعة الناقصة,Mhtheme
+Goods requested,تم طلب البضاعة,Mhtheme
 In stock,متوفر,Mhtheme
 Partly in stock,متوفر جزء منها,Mhtheme
 Not in stock,غير متوفر,Mhtheme
 Ends today,ينتهي اليوم,Mhtheme
 Credit left,المتبقي من حد الائتمان,Mhtheme
-Customer owes,على العميل,Mhtheme
-Oldest one,أقدم مبلغ,Mhtheme
+Customer owes,المستحق على العميل,Mhtheme
+Oldest one,أقدم مستحق,Mhtheme
 Customer and items,العميل والأصناف,Mhtheme
 No customer yet,لم يُحدد العميل,Mhtheme
 "Find a customer, item or number",ابحث بالعميل أو الصنف أو الرقم,Mhtheme
 "Customer, item or order number",العميل أو الصنف أو رقم الأمر,Mhtheme
-Customers who are late to pay,عملاء متأخرون في الدفع,Mhtheme
-No customer is late.,لا يوجد عميل متأخر.,Mhtheme
-Email it to the customer,ابعته للعميل بالإيميل,Mhtheme
+Customers who are late to pay,عملاء متأخرون في السداد,Mhtheme
+No customer is late.,لا يوجد عملاء متأخرون في السداد.,Mhtheme
+Email it to the customer,إرسال للعميل بالبريد,Mhtheme
 ERPNext's own page,صفحة ERPNext الأصلية,Mhtheme
 "Each line is one sale, from the quotation to the money. The button on it is the next step.",كل سطر عملية بيع واحدة، من عرض السعر حتى التحصيل. والزر عليه هو الخطوة التالية.,Mhtheme
-A sale shows here from its first document until the customer pays.,عملية البيع تظهر هنا من أول مستند حتى يدفع العميل.,Mhtheme
-"If the customer agreed, start with an order. If they are still asking about the price, start with a quotation.",لو العميل وافق، ابدأ بأمر بيع. ولو لسه بيسأل عن السعر، ابدأ بعرض سعر.,Mhtheme
+A sale shows here from its first document until the customer pays.,تظهر كل عملية بيع هنا من أول مستند حتى يسدد العميل.,Mhtheme
+"If the customer agreed, start with an order. If they are still asking about the price, start with a quotation.",إذا وافق العميل فابدأ بأمر بيع، وإذا كان لا يزال يستفسر عن السعر فابدأ بعرض سعر.,Mhtheme
 New quotation,عرض سعر جديد,Mhtheme
 No order is waiting to be delivered,لا يوجد أمر ينتظر التسليم,Mhtheme
-"Create the order first, or record goods that leave without one.",اعمل الأمر أولًا، أو سجّل بضاعة خرجت بدون أمر.,Mhtheme
-Which order is leaving?,أي أمر سيخرج الآن؟,Mhtheme
+"Create the order first, or record goods that leave without one.",أنشئ أمر البيع أولًا، أو سجّل بضاعة خرجت بدون أمر.,Mhtheme
+Which order is leaving?,أي أمر بيع سيتم تسليمه؟,Mhtheme
 When goods leave,مواعيد خروج البضاعة,Mhtheme
-Submit the invoice,اعتمد الفاتورة,Mhtheme
-Confirm the delivery,أكّد التسليم,Mhtheme
-Then you can send it to the customer.,بعدها تقدر تبعته للعميل.,Mhtheme
+Submit the invoice,اعتماد الفاتورة,Mhtheme
+Confirm the delivery,اعتماد التسليم,Mhtheme
+Then you can send it to the customer.,بعدها يمكنك إرساله للعميل.,Mhtheme
 The order then waits to be delivered.,بعدها ينتظر الأمر التسليم.,Mhtheme
-The quantities leave the stock.,الكميات تُخصم من المخزن.,Mhtheme
-The customer then owes this amount.,بعدها يصبح المبلغ على العميل.,Mhtheme
-What is not delivered or invoiced yet?,ما الذي لم يُسلَّم أو لم تصدر فاتورته بعد؟,Mhtheme
-What did we sell and still need to buy?,ما الذي بعناه ونحتاج أن نشتريه؟,Mhtheme
-"Which quotations did we lose, and why?",أي عروض أسعار خسرناها، ولماذا؟,Mhtheme
-Customers and money,العملاء والفلوس,Mhtheme
-"Who owes us, and since when?",مين عليه فلوس لنا، ومن إمتى؟,Mhtheme
-How much does each customer owe in total?,كم إجمالي ما على كل عميل؟,Mhtheme
+The quantities leave the stock.,بعدها تُخصم الكميات من المخزون.,Mhtheme
+The customer then owes this amount.,بعدها يُسجَّل المبلغ مستحقًا على العميل.,Mhtheme
+What is not delivered or invoiced yet?,ما الأوامر التي لم تُسلَّم أو لم تُفوتر؟,Mhtheme
+What did we sell and still need to buy?,ما المباع الذي يحتاج إلى شراء؟,Mhtheme
+"Which quotations did we lose, and why?",ما عروض الأسعار التي لم تتم، ولماذا؟,Mhtheme
+Customers and money,العملاء والتحصيل,Mhtheme
+"Who owes us, and since when?",ما مستحقات العملاء وأعمارها؟,Mhtheme
+How much does each customer owe in total?,ما إجمالي المستحق على كل عميل؟,Mhtheme
 What is the balance of each customer?,ما رصيد كل عميل؟,Mhtheme
-Which payments of an order are due?,أي دفعات من أوامر البيع مستحقة؟,Mhtheme
-What sells,ما الذي يُباع,Mhtheme
-How much do we sell to each customer?,كم نبيع لكل عميل؟,Mhtheme
-What do we earn on each sale?,كم نكسب من كل عملية بيع؟,Mhtheme
-What did we sell of an item before?,ماذا بعنا من صنف معيّن من قبل؟,Mhtheme
-Who stopped buying from us?,مين توقف عن التعامل معنا؟,Mhtheme
-What did each sales person sell?,ماذا باع كل مندوب؟,Mhtheme
+Which payments of an order are due?,ما الدفعات المستحقة من أوامر البيع؟,Mhtheme
+What sells,حركة المبيعات,Mhtheme
+How much do we sell to each customer?,ما مبيعات كل عميل؟,Mhtheme
+What do we earn on each sale?,ما ربح كل عملية بيع؟,Mhtheme
+What did we sell of an item before?,ما المبيعات السابقة لصنف معيّن؟,Mhtheme
+Who stopped buying from us?,من العملاء الذين توقفوا عن الشراء؟,Mhtheme
+What did each sales person sell?,ما مبيعات كل مندوب؟,Mhtheme
 How do quotations change over time?,كيف تتغير عروض الأسعار مع الوقت؟,Mhtheme
 How do invoices change over time?,كيف تتغير الفواتير مع الوقت؟,Mhtheme
-Which invoices went out in this period?,أي فواتير صدرت في هذه الفترة؟,Mhtheme
+Which invoices went out in this period?,ما فواتير المبيعات في هذه الفترة؟,Mhtheme
 You do not have permission for any of these reports.,ليس لديك صلاحية لأي من هذه التقارير.,Mhtheme
 {0} sales are late,{0} عملية بيع متأخرة,Mhtheme many
 Order,أمر البيع,Mhtheme sell
 New order,أمر بيع جديد,Mhtheme sell
-Submit the order,اعتمد أمر البيع,Mhtheme sell
+Submit the order,اعتماد أمر البيع,Mhtheme sell
 Other invoices,فواتير أخرى,Mhtheme
 Not matched to an invoice,غير مربوط بفاتورة,Mhtheme
-Confirm the collection,أكّد التحصيل,Mhtheme
-The amount then comes off what the customer owes.,بعدها يُخصم المبلغ مما على العميل.,Mhtheme
-Confirm the payment,أكّد الدفع,Mhtheme
-The amount then comes off what you owe the supplier.,بعدها يُخصم المبلغ مما عليك للمورد.,Mhtheme
+Confirm the collection,اعتماد التحصيل,Mhtheme
+The amount then comes off what the customer owes.,بعدها يُخصم المبلغ من مستحقات العميل.,Mhtheme
+Confirm the payment,اعتماد السداد,Mhtheme
+The amount then comes off what you owe the supplier.,بعدها يُخصم المبلغ من مستحقات المورد.,Mhtheme
 Goods without an order,بضاعة بدون أمر بيع,Mhtheme sell
 How do orders change over time?,كيف تتغير أوامر البيع مع الوقت؟,Mhtheme sell
 1 item,صنف واحد,Mhtheme
@@ -361,37 +361,37 @@ Two movements are late,حركتان متأخرتان,Mhtheme
 All of them match. There is nothing to correct.,كلها مطابقة، ولا يوجد ما يحتاج تصحيحًا.,Mhtheme
 Arrived,وصلت,Mhtheme
 Ask the stock manager to give you access.,اطلب الصلاحية من مدير المخازن.,Mhtheme
-At what quantity should we order again?,عند أي كمية نطلب من جديد؟,Mhtheme
+At what quantity should we order again?,ما حد إعادة الطلب المناسب؟,Mhtheme
 Change in value,التغير في القيمة,Mhtheme
-Coming in,داخل,Mhtheme
-Confirm,أكّد,Mhtheme
-Confirm that it left,أكّد خروجها,Mhtheme
-Confirm the count,أكّد الجرد,Mhtheme
-Confirm the issue,أكّد الصرف,Mhtheme
-Confirm the move,أكّد النقل,Mhtheme
-Correct the quantity,صحّح الكمية,Mhtheme
+Coming in,وارد,Mhtheme
+Confirm,اعتماد,Mhtheme
+Confirm that it left,تأكيد الخروج,Mhtheme
+Confirm the count,اعتماد الجرد,Mhtheme
+Confirm the issue,اعتماد الصرف,Mhtheme
+Confirm the move,اعتماد النقل,Mhtheme
+Correct the quantity,تصحيح الكمية,Mhtheme
 Count not finished,جرد لم يكتمل,Mhtheme
 Count of {0},جرد {0},Mhtheme
-Count stock,اجرد مخزنًا,Mhtheme
-Count them on the form,اجردها من النموذج,Mhtheme
+Count stock,بدء جرد,Mhtheme
+Count them on the form,الجرد من النموذج,Mhtheme
 Counted {0},آخر جرد {0},Mhtheme
 Does the stock match the accounts?,هل المخزون مطابق للحسابات؟,Mhtheme
-Down to its order level of {0},وصل إلى حد الطلب {0},Mhtheme
+Down to its order level of {0},وصل إلى حد إعادة الطلب {0},Mhtheme
 Empty,فارغ,Mhtheme
 From,من,Mhtheme
 From {0},من {0},Mhtheme
 From {0} to {1},من {0} إلى {1},Mhtheme
 To,إلى,Mhtheme
 To {0},إلى {0},Mhtheme
-Going out,خارج,Mhtheme
+Going out,صادر,Mhtheme
 Goods,بضاعة,Mhtheme
-Goods are on time,البضاعة تتحرك في موعدها,Mhtheme
-"Goods show here once they come in from a purchase. If you already have goods, record them as they are now.",تظهر البضاعة هنا عند استلامها من مشترياتك. وإن كانت عندك بضاعة الآن فسجّلها كما هي.,Mhtheme
+Goods are on time,حركة البضاعة في موعدها,Mhtheme
+"Goods show here once they come in from a purchase. If you already have goods, record them as they are now.",تظهر البضاعة هنا عند استلامها من مشترياتك. وإذا كان لديك مخزون حالي فسجّله كرصيد افتتاحي.,Mhtheme
 How does the stock change over time?,كيف يتغير المخزون مع الوقت؟,Mhtheme
-How much is left after what is promised and coming?,كم يتبقى بعد المحجوز والقادم؟,Mhtheme
-How much is left of each batch?,كم بقي من كل دفعة؟,Mhtheme
-How much is there in total?,كم يوجد في المجموع؟,Mhtheme
-"How much of each item is there, and what is it worth?",كم يوجد من كل صنف، وكم قيمته؟,Mhtheme
+How much is left after what is promised and coming?,ما الرصيد المتوقع بعد المحجوز والوارد؟,Mhtheme
+How much is left of each batch?,ما رصيد كل دفعة؟,Mhtheme
+How much is there in total?,ما إجمالي المخزون؟,Mhtheme
+"How much of each item is there, and what is it worth?",ما رصيد كل صنف وقيمته؟,Mhtheme
 Issue,صرف,Mhtheme
 Issue from {0},صرف من {0},Mhtheme
 "It is not recorded in this warehouse. If it is there, press Enter to add it.",غير مسجّل في هذا المخزن. إن وجدته فاضغط Enter لإضافته.,Mhtheme
@@ -401,34 +401,34 @@ Items that differ,أصناف مختلفة,Mhtheme
 Less than recorded,أقل من المسجّل,Mhtheme
 More than recorded,أكثر من المسجّل,Mhtheme
 Matches,مطابق,Mhtheme
-Move,انقل,Mhtheme
-Move goods,انقل بضاعة,Mhtheme
-Move it to another warehouse,انقله إلى مخزن آخر,Mhtheme
+Move,نقل,Mhtheme
+Move goods,نقل بضاعة,Mhtheme
+Move it to another warehouse,نقله إلى مخزن آخر,Mhtheme
 Movement,الحركة,Mhtheme
-Moving between warehouses,بين المخازن,Mhtheme
+Moving between warehouses,تحويلات بين المخازن,Mhtheme
 Never counted,لم يُجرد من قبل,Mhtheme
 No goods are on their way to you.,لا توجد بضاعة قادمة إليك.,Mhtheme
 No item matches.,لا يوجد صنف مطابق.,Mhtheme
 Not enough in stock,غير كافٍ في المخزن,Mhtheme
-Nothing changes until you confirm the count. Items you leave empty stay as they are.,لا يتغير شيء حتى تؤكد الجرد. والصنف الذي تتركه فارغًا يبقى كما هو.,Mhtheme
+Nothing changes until you confirm the count. Items you leave empty stay as they are.,لا يتغير شيء قبل اعتماد الجرد، والأصناف المتروكة فارغة تبقى كما هي.,Mhtheme
 "Nothing is recorded here. Search for what you find, then press Enter to add it.",لا يوجد شيء مسجّل هنا. ابحث عما تجده ثم اضغط Enter لإضافته.,Mhtheme
 Nothing is recorded in any warehouse yet.,لا يوجد شيء مسجّل في أي مخزن بعد.,Mhtheme
-Nothing is running out.,لا يوجد صنف على وشك النفاد.,Mhtheme
-Nothing is waiting in the warehouse,لا يوجد شيء معلّق في المخازن,Mhtheme
-Nothing is waiting to leave.,لا توجد بضاعة تنتظر الخروج.,Mhtheme
-Nothing is waiting to move.,لا توجد بضاعة تنتظر النقل.,Mhtheme
-Old and expiring,القديم وما تقترب نهايته,Mhtheme
+Nothing is running out.,لا توجد أصناف قاربت على النفاد.,Mhtheme
+Nothing is waiting in the warehouse,لا توجد حركات معلّقة في المخازن,Mhtheme
+Nothing is waiting to leave.,لا توجد بضاعة بانتظار الصرف.,Mhtheme
+Nothing is waiting to move.,لا توجد تحويلات معلّقة.,Mhtheme
+Old and expiring,الراكد ومنتهي الصلاحية,Mhtheme
 On the way,في الطريق,Mhtheme
-Open the item,افتح الصنف,Mhtheme
-Record goods you have,سجّل بضاعتك الحالية,Mhtheme
-Record the arrival,سجّل الوصول,Mhtheme
-Record the move,سجّل النقل,Mhtheme
-Request more,اطلب المزيد,Mhtheme
-Review the differences,راجع الفروق,Mhtheme
-Running out,على وشك النفاد,Mhtheme
-See what happened to it,شاهد حركاته,Mhtheme
-Show more items,اعرض أصنافًا أخرى,Mhtheme
-Start over,ابدأ من جديد,Mhtheme
+Open the item,فتح الصنف,Mhtheme
+Record goods you have,تسجيل رصيد افتتاحي,Mhtheme
+Record the arrival,تسجيل الوصول,Mhtheme
+Record the move,تسجيل النقل,Mhtheme
+Request more,طلب كمية,Mhtheme
+Review the differences,مراجعة الفروق,Mhtheme
+Running out,أوشك على النفاد,Mhtheme
+See what happened to it,عرض حركة الصنف,Mhtheme
+Show more items,عرض أصناف أخرى,Mhtheme
+Start over,البدء من جديد,Mhtheme
 Stock,المخازن,Mhtheme
 Stock count,جرد,Mhtheme
 Stock reports,تقارير المخازن,Mhtheme
@@ -437,153 +437,153 @@ The quantities in the stock become what was counted.,تصبح كميات الم�
 The quantities in the stock change right away.,تتغير كميات المخزن مباشرة.,Mhtheme
 The warehouses are empty,المخازن فارغة,Mhtheme
 This item has batches or serial numbers. Count it on the form.,هذا الصنف له دفعات أو أرقام تسلسلية. اجرده من النموذج.,Mhtheme
-"This warehouse holds {0} more items than one count can take. Confirm this count, then count the rest on the form.",في هذا المخزن {0} صنفًا أكثر مما يتسع له جرد واحد. أكّد هذا الجرد ثم اجرد الباقي من النموذج.,Mhtheme
+"This warehouse holds {0} more items than one count can take. Confirm this count, then count the rest on the form.",يحتوي هذا المخزن على {0} صنفًا أكثر من سعة الجرد الواحد. اعتمد هذا الجرد ثم أكمل الباقي من النموذج.,Mhtheme
 Type what you count in {0},اكتب ما تعدّه في {0},Mhtheme
 Value,القيمة,Mhtheme
-What expires soon?,ما الذي تنتهي صلاحيته قريبًا؟,Mhtheme
-"What happened to an item, movement by movement?",ماذا حدث لصنف معيّن، حركة بحركة؟,Mhtheme
-What has been here for too long?,ما الراكد من وقت طويل؟,Mhtheme
-"What has to come in, go out or move now, and what is in every warehouse.",ما ينتظر الدخول أو الخروج أو النقل الآن، وما يوجد في كل مخزن.,Mhtheme
-What is each warehouse worth?,كم قيمة كل مخزن؟,Mhtheme
-What is where,أين توجد البضاعة,Mhtheme
-What there is,الموجود,Mhtheme
-What to do,المطلوب عمله,Mhtheme
-What was requested and did not move yet?,ما الذي طُلب نقله ولم يتحرك بعد؟,Mhtheme
+What expires soon?,ما الدفعات القريبة من انتهاء الصلاحية؟,Mhtheme
+"What happened to an item, movement by movement?",ما حركة صنف معيّن بالتفصيل؟,Mhtheme
+What has been here for too long?,ما الأصناف الراكدة؟,Mhtheme
+"What has to come in, go out or move now, and what is in every warehouse.",الوارد والصادر والتحويلات المطلوبة الآن، وأرصدة كل المخازن.,Mhtheme
+What is each warehouse worth?,ما قيمة مخزون كل مخزن؟,Mhtheme
+What is where,أرصدة المخازن,Mhtheme
+What there is,الأرصدة,Mhtheme
+What to do,الإجراءات المطلوبة,Mhtheme
+What was requested and did not move yet?,ما الطلبات التي لم تُنقل بعد؟,Mhtheme
 Where did a serial number go?,أين ذهب رقم تسلسلي معيّن؟,Mhtheme
-Which goods left late?,أي بضاعة خرجت متأخرة؟,Mhtheme
-Which item is it?,أي صنف منها؟,Mhtheme
-Which items are short?,أي أصناف ناقصة؟,Mhtheme
-Which warehouse are you counting?,أي مخزن ستجرد؟,Mhtheme
+Which goods left late?,ما البضاعة التي سُلّمت متأخرة؟,Mhtheme
+Which item is it?,ما الصنف المطلوب؟,Mhtheme
+Which items are short?,ما الأصناف الناقصة؟,Mhtheme
+Which warehouse are you counting?,ما المخزن المطلوب جرده؟,Mhtheme
 You do not have permission to count stock,ليست لديك صلاحية الجرد,Mhtheme
 in {0},في {0},Mhtheme
-{0} coming,{0} قادم,Mhtheme
-{0} promised,{0} محجوز,Mhtheme
+{0} coming,وارد {0},Mhtheme
+{0} promised,محجوز {0},Mhtheme
 {0} in other warehouses,{0} في مخازن أخرى,Mhtheme
 {0} differ from what is recorded,{0} تختلف عن المسجّل,Mhtheme
 {0} extra,زيادة {0},Mhtheme
-{0} missing,ناقص {0},Mhtheme
+{0} missing,عجز {0},Mhtheme
 {0} items have batches or serial numbers and are not in this list.,{0} من الأصناف لها دفعات أو أرقام تسلسلية، وليست في هذه القائمة.,Mhtheme
 {0} of {1} counted,تم عدّ {0} من {1},Mhtheme
 {0} of {1} moved,نُقل {0} من {1},Mhtheme
 {0}% moved,نُقل {0}%,Mhtheme
 {0} recorded,المسجّل {0},Mhtheme
-{0} short of what is promised,ينقص {0} عن المحجوز,Mhtheme
+{0} short of what is promised,عجز {0} عن المحجوز,Mhtheme
 {0} items,{0} صنفًا,Mhtheme many
 {0} movements are late,{0} حركة متأخرة,Mhtheme many
 Total,المجموع,Mhtheme stock
-Confirm the receipt,أكّد الإضافة,Mhtheme stock
+Confirm the receipt,اعتماد الإضافة,Mhtheme stock
 Check the quantities and try again.,راجع الكميات ثم حاول مرة أخرى.,Mhtheme
 The goods then wait to be moved in Stock.,تنتظر البضاعة بعدها النقل من شاشة المخازن.,Mhtheme
-A customer paid us,عميل دفع لنا,Mhtheme
+A customer paid us,تحصيل من عميل,Mhtheme
 Accounting reports,تقارير الحسابات,Mhtheme
 Accounts,الحسابات,Mhtheme
 "Add your company in Setup, then come back here.",أضف شركتك من الإعدادات، ثم ارجع إلى هنا.,Mhtheme
-"An empty journal entry, for people who know both sides.",قيد يومية فارغ، لمن يعرف طرفي القيد.,Mhtheme
+"An empty journal entry, for people who know both sides.",قيد يومية فارغ لمن يعرف طرفي القيد.,Mhtheme
 Balance after it: {0},الرصيد بعدها: {0},Mhtheme
 Balance {0},الرصيد {0},Mhtheme
-"Choose the customer, then the invoices.",اختر العميل، ثم الفواتير.,Mhtheme
-"Choose the supplier, then the invoices.",اختر المورد، ثم الفواتير.,Mhtheme
-Comes in,يدخل,Mhtheme
-Confirm the entry,أكّد القيد,Mhtheme
-Confirm the transfer,أكّد التحويل,Mhtheme
+"Choose the customer, then the invoices.",اختر العميل ثم الفواتير المسددة.,Mhtheme
+"Choose the supplier, then the invoices.",اختر المورد ثم الفواتير المطلوب سدادها.,Mhtheme
+Comes in,المقبوضات المتوقعة,Mhtheme
+Confirm the entry,اعتماد القيد,Mhtheme
+Confirm the transfer,اعتماد التحويل,Mhtheme
 Continue,متابعة,Mhtheme
-"Counted from the invoices that are recorded, on the days they are due.",محسوبة من الفواتير المسجلة، في مواعيد استحقاقها.,Mhtheme
-"Counted without what customers are late with, because nobody knows when it comes.",بدون حساب ما تأخر عند العملاء، لأن موعد وصوله غير معروف.,Mhtheme
-Credit is short of debit by,الدائن أقل من المدين بـ,Mhtheme
+"Counted from the invoices that are recorded, on the days they are due.",محسوب من الفواتير المسجلة حسب تواريخ استحقاقها.,Mhtheme
+"Counted without what customers are late with, because nobody knows when it comes.",لا يشمل متأخرات العملاء، لأن موعد تحصيلها غير مؤكد.,Mhtheme
+Credit is short of debit by,الدائن أقل من المدين بمقدار,Mhtheme
 Customers and suppliers,العملاء والموردون,Mhtheme
 Date,التاريخ,Mhtheme
-Debit is short of credit by,المدين أقل من الدائن بـ,Mhtheme
-Did we make a profit or a loss?,هل ربحنا أم خسرنا؟,Mhtheme
-Did we spend more than planned?,هل صرفنا أكثر من المخطط؟,Mhtheme
-Do our books match the bank?,هل دفاترنا مطابقة للبنك؟,Mhtheme
-Nobody owes us now.,لا أحد عليه شيء لنا الآن.,Mhtheme
-"From the cash box to the bank, or from one bank to another.",من الخزنة إلى البنك، أو من بنك إلى بنك.,Mhtheme
-Goes down,ينقص,Mhtheme
-Goes out,يخرج,Mhtheme
-Goes up,يزيد,Mhtheme
-How the company is doing,وضع الشركة,Mhtheme
-In cash and in the bank,في الخزنة والبنك,Mhtheme
+Debit is short of credit by,المدين أقل من الدائن بمقدار,Mhtheme
+Did we make a profit or a loss?,ما صافي الربح أو الخسارة؟,Mhtheme
+Did we spend more than planned?,هل تجاوزنا الموازنة؟,Mhtheme
+Do our books match the bank?,هل الدفاتر مطابقة لكشف البنك؟,Mhtheme
+Nobody owes us now.,لا توجد مستحقات لدى العملاء.,Mhtheme
+"From the cash box to the bank, or from one bank to another.",من الخزينة إلى البنك، أو بين حسابين بنكيين.,Mhtheme
+Goes down,نقص,Mhtheme
+Goes out,المدفوعات المتوقعة,Mhtheme
+Goes up,زيادة,Mhtheme
+How the company is doing,الوضع المالي للشركة,Mhtheme
+In cash and in the bank,الرصيد في الخزينة والبنك,Mhtheme
 Invoices and tax,الفواتير والضرائب,Mhtheme
 Journal entry,قيد يومية,Mhtheme
 Later,بعد ذلك,Mhtheme
-Money runs short in the week of {0},الفلوس لا تكفي في أسبوع {0},Mhtheme
-More went out of cash and bank than came in. A receipt or a transfer is probably not recorded.,خرج من الخزنة والبنك أكثر مما دخل. غالبًا هناك مبلغ مقبوض أو تحويل لم يُسجَّل.,Mhtheme
+Money runs short in the week of {0},عجز متوقع في السيولة خلال أسبوع {0},Mhtheme
+More went out of cash and bank than came in. A receipt or a transfer is probably not recorded.,المصروف من الخزينة والبنك أكبر من المقبوض. غالبًا هناك سند قبض أو تحويل لم يُسجَّل.,Mhtheme
 No company yet,لا توجد شركة بعد,Mhtheme
-Not counted until it is collected,لا يُحسب حتى يتم تحصيله,Mhtheme
+Not counted until it is collected,لا يُحتسب قبل تحصيله,Mhtheme
 Not finished,لم يكتمل,Mhtheme
 Note,ملاحظة,Mhtheme
-Nothing is left to pay.,لا يوجد شيء مستحق للدفع.,Mhtheme
+Nothing is left to pay.,لا توجد مستحقات للدفع.,Mhtheme
 Nothing is recorded yet,لا يوجد شيء مسجل بعد,Mhtheme
 One invoice,فاتورة واحدة,Mhtheme
-Paid from,دُفع من,Mhtheme
-Paid on its own,تُدفع وحدها,Mhtheme
-Record money,سجّل حركة مالية,Mhtheme
-"Record what you have in cash and in the bank, and this page starts to answer.",سجّل ما لديك في الخزنة والبنك، وتبدأ هذه الصفحة في الإجابة.,Mhtheme
-"Rent, fuel, fees or anything without a purchase invoice.",إيجار أو وقود أو رسوم، أو أي شيء بدون فاتورة شراء.,Mhtheme
-Something else,شيء آخر,Mhtheme
-The balance of the account changes right away.,يتغير رصيد الحساب فورًا.,Mhtheme
-The balances of these accounts change right away.,تتغير أرصدة هذه الحسابات فورًا.,Mhtheme
-The books,الدفاتر,Mhtheme
-The books show less than no money,رصيد الخزنة والبنك بالسالب,Mhtheme
-The money covers the next four weeks,الفلوس تكفي الأسابيع الأربعة القادمة,Mhtheme
-The money then shows in the other account.,يظهر المبلغ بعدها في الحساب الآخر.,Mhtheme
-The weeks ahead,الأسابيع القادمة,Mhtheme
-They owe us,لنا عند العملاء,Mhtheme
+Paid from,مدفوع من حساب,Mhtheme
+Paid on its own,تُسدد منفردة,Mhtheme
+Record money,تسجيل عملية مالية,Mhtheme
+"Record what you have in cash and in the bank, and this page starts to answer.",سجّل أرصدتك الافتتاحية في الخزينة والبنك لتبدأ الصفحة في عرض الوضع المالي.,Mhtheme
+"Rent, fuel, fees or anything without a purchase invoice.",إيجار أو وقود أو رسوم أو أي مصروف بدون فاتورة مشتريات.,Mhtheme
+Something else,قيد آخر,Mhtheme
+The balance of the account changes right away.,يتحدث رصيد الحساب فورًا.,Mhtheme
+The balances of these accounts change right away.,تتحدث أرصدة هذه الحسابات فورًا.,Mhtheme
+The books,الدفاتر المحاسبية,Mhtheme
+The books show less than no money,رصيد الخزينة والبنك بالسالب,Mhtheme
+The money covers the next four weeks,السيولة تغطي التزامات الأسابيع الأربعة القادمة,Mhtheme
+The money then shows in the other account.,بعدها يظهر المبلغ في الحساب الآخر.,Mhtheme
+The weeks ahead,التدفق النقدي المتوقع,Mhtheme
+They owe us,مستحقات لدى العملاء,Mhtheme
 This week,هذا الأسبوع,Mhtheme
 Two invoices,فاتورتان,Mhtheme
-Undo it with an opposite entry,ألغِ أثره بقيد عكسي,Mhtheme
-We moved money between our accounts,نقلنا مبلغًا بين حساباتنا,Mhtheme
-We owe them,علينا,Mhtheme
-We paid an expense,دفعنا مصروفًا,Mhtheme
-We pay a supplier,ندفع لمورد,Mhtheme
-What did we deliver and not invoice?,ما الذي سلمناه ولم نصدر فاتورته؟,Mhtheme
-What did we receive without an invoice?,ما الذي استلمناه بدون فاتورة؟,Mhtheme
-"What do we own, and what do we owe?",ماذا نملك، وماذا علينا؟,Mhtheme
-"What happened on an account, entry by entry?",ما الذي حدث على حساب، قيدًا بقيد؟,Mhtheme
-What happened?,ما الذي حدث؟,Mhtheme
-What is late to suppliers is more than the money there is,المتأخر للموردين أكثر من الفلوس الموجودة,Mhtheme
-What is left,المتبقي,Mhtheme
-What is left after costs?,ما المتبقي بعد التكاليف؟,Mhtheme
-What is the balance of every account?,ما رصيد كل حساب؟,Mhtheme
-What is the balance of everyone we deal with?,ما رصيد كل من نتعامل معه؟,Mhtheme
-What was it for?,على أي بند؟,Mhtheme
-"Where did the money come from, and where did it go?",من أين جاءت الفلوس، وأين ذهبت؟,Mhtheme
-Which accounts?,من أي حساب إلى أي حساب؟,Mhtheme
-Which expense?,أي مصروف؟,Mhtheme
-Which invoices did {0} pay?,أي فواتير سددها {0}؟,Mhtheme
-Which invoices of {0} do we pay?,أي فواتير ندفعها إلى {0}؟,Mhtheme
-Which project or cost center earns more?,أي مشروع أو مركز تكلفة يربح أكثر؟,Mhtheme
-"Which purchase invoices came in, and with what tax?",ما فواتير الشراء التي وصلت، وبأي ضريبة؟,Mhtheme
-"Which sales invoices went out, and with what tax?",ما فواتير البيع التي صدرت، وبأي ضريبة؟,Mhtheme
-Who paid?,من الذي دفع؟,Mhtheme
-"Whom do we owe, and when is it due?",لمن علينا فلوس، ومتى تستحق؟,Mhtheme
-Whom do we pay?,لمن ندفع؟,Mhtheme
-You do not have permission to record money.,ليست لديك صلاحية تسجيل حركات مالية.,Mhtheme
-You get a draft to review. Nothing is recorded until you confirm it.,ستظهر لك مسودة لتراجعها. لا يُسجَّل شيء قبل أن تؤكدها.,Mhtheme
-{0} bank lines are not matched yet,حركات بنك لم تتم مطابقتها: {0},Mhtheme
+Undo it with an opposite entry,عكس القيد,Mhtheme
+We moved money between our accounts,تحويل بين حسابات الشركة,Mhtheme
+We owe them,مستحقات للموردين,Mhtheme
+We paid an expense,تسجيل مصروف,Mhtheme
+We pay a supplier,سداد لمورد,Mhtheme
+What did we deliver and not invoice?,ما البضاعة المسلّمة التي لم تصدر فاتورتها؟,Mhtheme
+What did we receive without an invoice?,ما البضاعة المستلمة بدون فاتورة؟,Mhtheme
+"What do we own, and what do we owe?",ما أصول الشركة والتزاماتها؟,Mhtheme
+"What happened on an account, entry by entry?",ما حركة الحساب بالتفصيل؟,Mhtheme
+What happened?,ما نوع العملية؟,Mhtheme
+What is late to suppliers is more than the money there is,متأخرات الموردين تتجاوز السيولة المتاحة,Mhtheme
+What is left,الرصيد المتوقع,Mhtheme
+What is left after costs?,ما مجمل الربح بعد التكاليف؟,Mhtheme
+What is the balance of every account?,ما أرصدة الحسابات؟,Mhtheme
+What is the balance of everyone we deal with?,ما أرصدة العملاء والموردين؟,Mhtheme
+What was it for?,بند المصروف,Mhtheme
+"Where did the money come from, and where did it go?",ما مصادر النقدية وأوجه استخدامها؟,Mhtheme
+Which accounts?,من أي حساب وإلى أي حساب؟,Mhtheme
+Which expense?,ما بند المصروف؟,Mhtheme
+Which invoices did {0} pay?,ما الفواتير التي سددها {0}؟,Mhtheme
+Which invoices of {0} do we pay?,ما فواتير {0} المطلوب سدادها؟,Mhtheme
+Which project or cost center earns more?,أي مشروع أو مركز تكلفة أعلى ربحية؟,Mhtheme
+"Which purchase invoices came in, and with what tax?",ما فواتير المشتريات وضرائبها؟,Mhtheme
+"Which sales invoices went out, and with what tax?",ما فواتير المبيعات وضرائبها؟,Mhtheme
+Who paid?,من العميل؟,Mhtheme
+"Whom do we owe, and when is it due?",ما مستحقات الموردين ومواعيدها؟,Mhtheme
+Whom do we pay?,من المورد؟,Mhtheme
+You do not have permission to record money.,ليست لديك صلاحية تسجيل العمليات المالية.,Mhtheme
+You get a draft to review. Nothing is recorded until you confirm it.,ستظهر مسودة لمراجعتها، ولا يُسجَّل شيء قبل اعتمادها.,Mhtheme
+{0} bank lines are not matched yet,حركات بنكية بانتظار المطابقة: {0},Mhtheme
 {0} has no open invoices.,لا توجد فواتير مفتوحة لـ {0}.,Mhtheme
 {0} invoices,{0} فواتير,Mhtheme
 {0} more in the reports,في التقارير أيضًا: {0},Mhtheme
-{0} paid and not matched,مدفوع ولم يُربط بفاتورة: {0},Mhtheme
-{0} was paid before and is not matched to an invoice.,دُفع من قبل {0} ولم يُربط بفاتورة.,Mhtheme
+{0} paid and not matched,دفعات غير مربوطة بفواتير: {0},Mhtheme
+{0} was paid before and is not matched to an invoice.,توجد دفعة سابقة بقيمة {0} غير مربوطة بفاتورة.,Mhtheme
 Choose at least one invoice.,اختر فاتورة واحدة على الأقل.,Mhtheme
-Invoices in another currency are paid one at a time.,الفواتير بعملة أخرى تُدفع كل واحدة وحدها.,Mhtheme
-These invoices cannot be paid together. Pay {0} on its own.,لا يمكن دفع هذه الفواتير معًا. ادفع {0} وحدها.,Mhtheme
-Choose a cash or bank account.,اختر حساب خزنة أو بنك.,Mhtheme
+Invoices in another currency are paid one at a time.,الفواتير بعملة أخرى تُسدد كل واحدة على حدة.,Mhtheme
+These invoices cannot be paid together. Pay {0} on its own.,لا يمكن سداد هذه الفواتير معًا. سدّد {0} منفردة.,Mhtheme
+Choose a cash or bank account.,اختر حساب خزينة أو بنك.,Mhtheme
 Choose an account of {0}.,اختر حسابًا من حسابات {0}.,Mhtheme
 Record this one as a journal entry.,سجّل هذه الحركة بقيد يومية.,Mhtheme
 Choose two different accounts and an amount.,اختر حسابين مختلفين ومبلغًا.,Mhtheme
 {0} invoices,{0} فاتورة,Mhtheme many
-The money does not cover this week,الفلوس لا تكفي هذا الأسبوع,Mhtheme
-{0} more is needed for the four weeks.,مطلوب {0} إضافية لتغطية الأسابيع الأربعة.,Mhtheme
-There is only one cash or bank account.,يوجد حساب خزنة أو بنك واحد فقط.,Mhtheme
-No cash or bank account yet,لا يوجد حساب خزنة أو بنك بعد,Mhtheme
-"Add one in the chart of accounts, with the type Cash or Bank.",أضف حسابًا في الشجرة المحاسبية، نوعه نقد أو بنك.,Mhtheme
-"Nothing is due, in or out. Invoices show here in the week they are due.",لا يوجد شيء مستحق، لنا أو علينا. تظهر الفواتير هنا في أسبوع استحقاقها.,Mhtheme
-A claim shows here until its employee has the money back.,تبقى المطالبة هنا حتى يستلم الموظف ماله.,Mhtheme
+The money does not cover this week,السيولة لا تغطي التزامات هذا الأسبوع,Mhtheme
+{0} more is needed for the four weeks.,العجز المتوقع خلال الأسابيع الأربعة: {0}.,Mhtheme
+There is only one cash or bank account.,يوجد حساب خزينة أو بنك واحد فقط.,Mhtheme
+No cash or bank account yet,لا يوجد حساب خزينة أو بنك بعد,Mhtheme
+"Add one in the chart of accounts, with the type Cash or Bank.",أضف حسابًا في شجرة الحسابات من نوع نقد أو بنك.,Mhtheme
+"Nothing is due, in or out. Invoices show here in the week they are due.",لا توجد مستحقات لنا أو علينا. تظهر الفواتير هنا في أسبوع استحقاقها.,Mhtheme
+A claim shows here until its employee has the money back.,يبقى طلب المصروفات هنا حتى يُصرف للموظف.,Mhtheme
 Absent,غائب,Mhtheme
-Add an employee,أضف موظفًا,Mhtheme
-Add or deduct an amount,أضف مبلغًا أو اخصمه,Mhtheme
+Add an employee,إضافة موظف,Mhtheme
+Add or deduct an amount,إضافة أو خصم مبلغ,Mhtheme
 "Add the first one, and their leave, attendance and salary start from here.",أضف أول موظف، ومن هنا تبدأ إجازاته وحضوره وراتبه.,Mhtheme
 Add your employees first.,أضف الموظفين أولًا.,Mhtheme
 Advance,سلفة,Mhtheme
@@ -593,8 +593,8 @@ Agreed,تمت الموافقة,Mhtheme
 Agreed. {0} can see it now.,تمت الموافقة، وظهرت لدى {0}.,Mhtheme
 Also away then,غائبون في الوقت نفسه,Mhtheme
 Answer,الرد,Mhtheme
-Ask for an advance,اطلب سلفة,Mhtheme
-Ask for leave,اطلب إجازة,Mhtheme
+Ask for an advance,طلب سلفة,Mhtheme
+Ask for leave,طلب إجازة,Mhtheme
 "Ask someone in HR to choose your user in your employee file. Your leave, claims and salary then show here.",اطلب من الموارد البشرية اختيار مستخدمك في ملفك الوظيفي، وستظهر هنا إجازاتك ومصروفاتك وراتبك.,Mhtheme
 "Asked, no answer yet",طلب لم يُرد عليه بعد,Mhtheme
 Attached files,ملفات مرفقة,Mhtheme
@@ -606,25 +606,25 @@ Balance left after it,الرصيد الباقي بعدها,Mhtheme
 Balance now,الرصيد الآن,Mhtheme
 Base salary,الراتب الأساسي,Mhtheme
 Being made now,قيد الإنشاء الآن,Mhtheme
-Check before the slips are made,راجع قبل إعداد القسائم,Mhtheme
-Claim expenses,اطلب مصروفات,Mhtheme
+Check before the slips are made,مراجعة قبل إعداد القسائم,Mhtheme
+Claim expenses,طلب مصروفات,Mhtheme
 Coming this month,قادم هذا الشهر,Mhtheme
-Confirm the amount,أكّد المبلغ,Mhtheme
-Confirm the attendance,أكّد الحضور,Mhtheme
-Confirm the overtime slips,أكّد قسائم الوقت الإضافي,Mhtheme
-Confirm the salary,أكّد الراتب,Mhtheme
-Confirm the salary slips,أكّد قسائم الرواتب,Mhtheme
-Confirm the slip,أكّد القسيمة,Mhtheme
-Confirm them,تأكيد القسائم,Mhtheme
+Confirm the amount,اعتماد المبلغ,Mhtheme
+Confirm the attendance,اعتماد الحضور,Mhtheme
+Confirm the overtime slips,اعتماد قسائم العمل الإضافي,Mhtheme
+Confirm the salary,اعتماد الراتب,Mhtheme
+Confirm the salary slips,اعتماد قسائم الرواتب,Mhtheme
+Confirm the slip,اعتماد القسيمة,Mhtheme
+Confirm them,اعتماد القسائم,Mhtheme
 Contract ends,ينتهي العقد,Mhtheme
-Correct attendance,صحّح الحضور,Mhtheme
+Correct attendance,تصحيح الحضور,Mhtheme
 Day,اليوم,Mhtheme
 Day off,يوم راحة,Mhtheme
-Did someone pay from their own pocket? Make a claim. Do they need money first? Ask for an advance.,هل دفع أحد من ماله؟ أنشئ مطالبة. هل يحتاج المال أولًا؟ اطلب سلفة.,Mhtheme
+Did someone pay from their own pocket? Make a claim. Do they need money first? Ask for an advance.,إذا دفع الموظف من ماله الخاص فأنشئ طلب مصروفات، وإذا احتاج المبلغ مقدمًا فاطلب سلفة.,Mhtheme
 Each month,كل شهر,Mhtheme
 Each year,كل سنة,Mhtheme
 Earlier,السابق,Mhtheme
-Earned,المستحق,Mhtheme
+Earned,الاستحقاقات,Mhtheme
 Employee and expenses,الموظف والمصروفات,Mhtheme
 Everyone is here today,الجميع حاضرون اليوم,Mhtheme
 Expense reports,تقارير المصروفات,Mhtheme
@@ -633,33 +633,33 @@ Find a person,ابحث عن موظف,Mhtheme
 "Find an employee, an expense or a number",ابحث عن موظف أو مصروف أو رقم,Mhtheme
 First day at work,أول يوم عمل,Mhtheme
 For what,مقابل ماذا,Mhtheme
-Get the employees,أحضر الموظفين,Mhtheme
+Get the employees,جلب الموظفين,Mhtheme
 Half a day,نصف يوم,Mhtheme
-"Has no salary, so gets no slip",بلا راتب محدد، فلن تصدر له قسيمة,Mhtheme
+"Has no salary, so gets no slip",بدون راتب محدد، ولن تصدر له قسيمة,Mhtheme
 Hours,الساعات,Mhtheme
 How is the tax of each one worked out?,كيف حُسبت ضريبة كل موظف؟,Mhtheme
 How long,المدة,Mhtheme
 How many are we in each department?,كم موظفًا في كل قسم؟,Mhtheme
 How many days does each one have left?,كم يومًا بقي لكل موظف؟,Mhtheme
-"How much goes by bank, and how much in cash?",كم يُدفع عبر البنك وكم نقدًا؟,Mhtheme
+"How much goes by bank, and how much in cash?",كم يُصرف عبر البنك وكم نقدًا؟,Mhtheme
 How much of each kind of leave is left?,كم بقي من كل نوع إجازة؟,Mhtheme
-How much tax did we take off?,كم خصمنا من الضرائب؟,Mhtheme
-I am here,سجّل وصولي,Mhtheme
-I am leaving,سجّل خروجي,Mhtheme
+How much tax did we take off?,ما إجمالي الضريبة المستقطعة؟,Mhtheme
+I am here,تسجيل الحضور,Mhtheme
+I am leaving,تسجيل الانصراف,Mhtheme
 It says what a salary is made of. One can serve many employees.,يحدد مكونات الراتب، ويكفي واحد لموظفين كثيرين.,Mhtheme
 It then goes into the slip of that month.,يدخل المبلغ بعدها في قسيمة ذلك الشهر.,Mhtheme
 Last day at work,آخر يوم عمل,Mhtheme
 Leave,الإجازات,Mhtheme
 Leave reports,تقارير الإجازات,Mhtheme
-Leave requests without an answer: {0},طلبات إجازة بلا رد: {0},Mhtheme
+Leave requests without an answer: {0},طلبات إجازة بدون رد: {0},Mhtheme
 Leave type,نوع الإجازة,Mhtheme
 Look,عرض,Mhtheme
-Look at the request,اعرض الطلب,Mhtheme
-Make one,أنشئ واحدًا,Mhtheme
-Make the overtime slips,أعدّ قسائم الوقت الإضافي,Mhtheme
-Make the salary slips,أعدّ قسائم الرواتب,Mhtheme
+Look at the request,عرض الطلب,Mhtheme
+Make one,إنشاء,Mhtheme
+Make the overtime slips,إعداد قسائم العمل الإضافي,Mhtheme
+Make the salary slips,إعداد قسائم الرواتب,Mhtheme
 Make the slips,إعداد القسائم,Mhtheme
-Mark the rest present,سجّل الباقين حاضرين,Mhtheme
+Mark the rest present,تسجيل الباقين حاضرين,Mhtheme
 Mark these people present today?,هل تسجّل هؤلاء حاضرين اليوم؟,Mhtheme
 More people work here than fit on this page. Find the others by name.,عدد الموظفين أكبر من هذه الصفحة. ابحث عن الباقين بالاسم.,Mhtheme
 My leave,إجازاتي,Mhtheme
@@ -667,36 +667,36 @@ My page,صفحتي,Mhtheme
 My salary,راتبي,Mhtheme
 New leave,إجازة جديدة,Mhtheme
 Next holidays,العطلات القادمة,Mhtheme
-No claim matches.,لا توجد مطالبة مطابقة.,Mhtheme
-No employee yet,بلا موظف بعد,Mhtheme
+No claim matches.,لا يوجد طلب مطابق.,Mhtheme
+No employee yet,بدون موظف بعد,Mhtheme
 No employees yet,لا يوجد موظفون بعد,Mhtheme
 No leave balance yet. Someone in HR has to give it first.,لا يوجد رصيد إجازات بعد. تحدده الموارد البشرية أولًا.,Mhtheme
-No open claims,لا توجد مطالبات مفتوحة,Mhtheme
+No open claims,لا توجد طلبات مصروفات مفتوحة,Mhtheme
 No request waits for you,لا توجد طلبات تنتظر ردك,Mhtheme
 Nobody,لا أحد,Mhtheme
 Nobody is found.,لم نجد أحدًا بهذا الاسم.,Mhtheme
 Nobody is on leave today.,لا أحد في إجازة اليوم.,Mhtheme
-Not accounted for yet,لم تُقدَّم به مصروفات بعد,Mhtheme
+Not accounted for yet,لم تتم تسويتها بعد,Mhtheme
 Nothing is left to do here.,لم يبق شيء هنا.,Mhtheme
 Nothing is missing.,لا ينقص شيء.,Mhtheme
-Nothing yet. A leave or a claim shows here until it is answered.,لا شيء بعد. تظهر هنا كل إجازة أو مطالبة تطلبها، وإلى أين وصلت.,Mhtheme
+Nothing yet. A leave or a claim shows here until it is answered.,لا توجد طلبات. تظهر هنا طلبات الإجازات والمصروفات وحالتها.,Mhtheme
 Older advances still open,سلف أقدم لم تُغلق,Mhtheme
 On leave,في إجازة,Mhtheme
 One draft slip for each employee. Nothing is paid yet.,مسودة قسيمة لكل موظف، ولا يُدفع شيء بعد.,Mhtheme
 One person is away today,موظف واحد غائب اليوم,Mhtheme
 One person is not marked today,موظف واحد لم يُسجَّل حضوره اليوم,Mhtheme
 One request waits for your answer,طلب واحد ينتظر ردك,Mhtheme
-Open the employee's file,افتح ملف الموظف,Mhtheme
+Open the employee's file,فتح ملف الموظف,Mhtheme
 Paid,دُفع,Mhtheme
-Paid back,رُدّ له,Mhtheme
+Paid back,تم رده للموظف,Mhtheme
 Paid days,الأيام المدفوعة,Mhtheme
 Partly paid,دُفع جزء منه,Mhtheme
-Pay the employee,ادفع للموظف,Mhtheme
-Pay the salaries,ادفع الرواتب,Mhtheme
-Pay the salaries that were held,ادفع الرواتب الموقوفة,Mhtheme
-Payment to the employee,الدفع للموظف,Mhtheme
+Pay the employee,الصرف للموظف,Mhtheme
+Pay the salaries,صرف الرواتب,Mhtheme
+Pay the salaries that were held,صرف الرواتب المحجوزة,Mhtheme
+Payment to the employee,الصرف للموظف,Mhtheme
 Payroll,الرواتب,Mhtheme
-Payroll of,رواتب,Mhtheme
+Payroll of,مسير رواتب,Mhtheme
 Payroll reports,تقارير الرواتب,Mhtheme
 People,الموظفون,Mhtheme
 Present,حاضر,Mhtheme
@@ -708,81 +708,81 @@ Refuse,رفض,Mhtheme
 Refused,مرفوض,Mhtheme
 Refused. {0} can see it now.,تم الرفض، وظهر لدى {0}.,Mhtheme
 Reports about people,تقارير الموظفين,Mhtheme
-Set salary,حدّد الراتب,Mhtheme
+Set salary,تحديد الراتب,Mhtheme
 Shift change,تغيير وردية,Mhtheme
-Slips confirmed,القسائم المؤكدة,Mhtheme
+Slips confirmed,القسائم المعتمدة,Mhtheme
 Something is wrong? Ask for a correction.,هل يوجد خطأ؟ اطلب تصحيحًا.,Mhtheme
-Start the payroll of {0},ابدأ رواتب {0},Mhtheme
+Start the payroll of {0},بدء مسير رواتب {0},Mhtheme
 Starts on,يبدأ في,Mhtheme
-Steps of this claim,خطوات هذه المطالبة,Mhtheme
-Steps of this payroll,خطوات هذه الرواتب,Mhtheme
+Steps of this claim,خطوات طلب المصروفات,Mhtheme
+Steps of this payroll,خطوات مسير الرواتب,Mhtheme
 Stopped by an error,توقفت بسبب خطأ,Mhtheme
 Taken from the advance,مخصوم من السلفة,Mhtheme
-Taken off,الخصومات,Mhtheme
-The amount then comes off what the company owes the employee.,يُخصم المبلغ بعدها مما على الشركة للموظف.,Mhtheme
+Taken off,الاستقطاعات,Mhtheme
+The amount then comes off what the company owes the employee.,بعدها يُخصم المبلغ من مستحقات الموظف.,Mhtheme
 The day then shows as marked.,يظهر اليوم بعدها مسجّلًا.,Mhtheme
 The employee can then see it.,يستطيع الموظف رؤيتها بعدها.,Mhtheme
 The employees,الموظفون,Mhtheme
-The months you pay are kept here.,تبقى هنا الشهور التي تدفعها.,Mhtheme
+The months you pay are kept here.,يُحفظ هنا سجل الرواتب الشهرية.,Mhtheme
 The next payroll uses it.,تُحسب به الرواتب القادمة.,Mhtheme
 The next two weeks,الأسبوعان القادمان,Mhtheme
-The payroll of {0} has not started,لم تبدأ رواتب {0} بعد,Mhtheme
-The payroll of {0} is finished,اكتملت رواتب {0},Mhtheme
-The salaries of {0} are not paid yet,لم تُدفع رواتب {0} بعد,Mhtheme
+The payroll of {0} has not started,لم يبدأ مسير رواتب {0} بعد,Mhtheme
+The payroll of {0} is finished,اكتمل صرف رواتب {0},Mhtheme
+The salaries of {0} are not paid yet,لم تُصرف رواتب {0} بعد,Mhtheme
 The slips are being made. This page updates by itself.,يجري إعداد القسائم، وتتحدث الصفحة تلقائيًا.,Mhtheme
 The slips of {0} are not ready,قسائم {0} ليست جاهزة,Mhtheme
-The slips of {0} wait for you to confirm them,قسائم {0} تنتظر تأكيدك,Mhtheme
+The slips of {0} wait for you to confirm them,قسائم {0} بانتظار اعتمادك,Mhtheme
 There are no employees yet.,لا يوجد موظفون بعد.,Mhtheme
 There is no salary structure,لا يوجد هيكل راتب,Mhtheme
-This payroll is finished.,اكتملت هذه الرواتب.,Mhtheme
-To answer: {0}. To pay: {1}.,تنتظر الرد: {0}، تنتظر الدفع: {1},Mhtheme
-To be paid,سيُدفع,Mhtheme
+This payroll is finished.,اكتمل مسير الرواتب.,Mhtheme
+To answer: {0}. To pay: {1}.,بانتظار الرد: {0}، وبانتظار الصرف: {1},Mhtheme
+To be paid,المستحق صرفه,Mhtheme
 Today is a day off,اليوم يوم راحة,Mhtheme
 Today is a day off.,اليوم يوم راحة.,Mhtheme
 Today is marked for everyone,سُجّل حضور الجميع اليوم,Mhtheme
 Two people are away today,موظفان غائبان اليوم,Mhtheme
 Two people are not marked today,موظفان لم يُسجَّل حضورهما اليوم,Mhtheme
 Two requests wait for your answer,طلبان ينتظران ردك,Mhtheme
-Unpaid leave changes the salary,الإجازة بلا راتب تغيّر القسيمة,Mhtheme
+Unpaid leave changes the salary,الإجازة بدون راتب تُخصم من القسيمة,Mhtheme
 Waiting for an answer,ينتظر الرد,Mhtheme
 Waiting for an answer.,ينتظر الرد.,Mhtheme
 Waiting for your answer,تنتظر ردك,Mhtheme
 Waiting for {0} to answer.,ينتظر رد {0}.,Mhtheme
 What I asked for,طلباتي,Mhtheme
-"What did each one get, line by line?",كم تقاضى كل موظف، بندًا بندًا؟,Mhtheme
+"What did each one get, line by line?",ما تفاصيل راتب كل موظف؟,Mhtheme
 What does each car cost us?,كم تكلفنا كل سيارة؟,Mhtheme
 What does each one cost in a year?,كم يكلف كل موظف في السنة؟,Mhtheme
 What does the bank need to pay the salaries?,ماذا يحتاج البنك لتحويل الرواتب؟,Mhtheme
-"What employees paid for the company, and advances they asked for.",ما دفعه الموظفون عن الشركة، والسلف التي طلبوها.,Mhtheme
+"What employees paid for the company, and advances they asked for.",المصروفات التي دفعها الموظفون عن الشركة، والسلف التي طلبوها.,Mhtheme
 When,متى,Mhtheme
 "When was leave given, and when was it taken?",متى مُنحت الإجازات ومتى أُخذت؟,Mhtheme
 Where do the working hours go?,أين تذهب ساعات العمل؟,Mhtheme
-Which claims are not paid yet?,أي مطالبات لم تُدفع بعد؟,Mhtheme
+Which claims are not paid yet?,ما طلبات المصروفات التي لم تُصرف؟,Mhtheme
 Who came late or left early?,من تأخر أو انصرف مبكرًا؟,Mhtheme
-"Who left, and what is still open with them?",من غادر، وما الذي لم يُغلق معه؟,Mhtheme
+"Who left, and what is still open with them?",من غادر، وما الذي لم تتم تسويته معه؟,Mhtheme
 "Who took an advance, and what is left of it?",من أخذ سلفة، وكم بقي منها؟,Mhtheme
 Who was here on each day of the month?,من كان حاضرًا في كل يوم من الشهر؟,Mhtheme
 Who worked on a day off?,من عمل في يوم راحة؟,Mhtheme
 "Who works here, and how do I reach them?",من يعمل هنا، وكيف أتواصل معه؟,Mhtheme
 Whose birthday is this month?,من عيد ميلاده هذا الشهر؟,Mhtheme
 Works from home,يعمل من المنزل,Mhtheme
-You came in at {0}.,سُجّل وصولك الساعة {0}.,Mhtheme
-You left at {0}.,سُجّل خروجك الساعة {0}.,Mhtheme
+You came in at {0}.,سُجّل حضورك الساعة {0}.,Mhtheme
+You left at {0}.,سُجّل انصرافك الساعة {0}.,Mhtheme
 Your attendance this month,حضورك هذا الشهر,Mhtheme
 "Your leave, your requests and your salary.",إجازاتك وطلباتك وراتبك في مكان واحد.,Mhtheme
-Your salary slips show here after they are confirmed.,تظهر قسائم راتبك هنا بعد تأكيدها.,Mhtheme
+Your salary slips show here after they are confirmed.,تظهر قسائم راتبك هنا بعد اعتمادها.,Mhtheme
 Your user is not linked to an employee,مستخدمك غير مرتبط بموظف,Mhtheme
 came late,تأخر,Mhtheme
 left early,انصرف مبكرًا,Mhtheme
 left of {0},باقٍ من {0},Mhtheme
-not agreed yet,بلا موافقة بعد,Mhtheme
+not agreed yet,بدون موافقة بعد,Mhtheme
 {0} asked for,مطلوب {0},Mhtheme
 {0} employees,عدد الموظفين {0},Mhtheme
 {0} of {1} employees have a salary set.,حُدد الراتب لـ {0} من {1} موظفين.,Mhtheme
 {0} people are away today,{0} موظفين غائبون اليوم,Mhtheme
 {0} people are not marked today,{0} موظفين لم يُسجَّل حضورهم اليوم,Mhtheme
 {0} requests wait for your answer,{0} طلبات تنتظر ردك,Mhtheme
-{0} to be paid,سيُدفع {0},Mhtheme
+{0} to be paid,المستحق صرفه {0},Mhtheme
 {0} to {1},من {0} إلى {1},Mhtheme
 This request changed since you opened it. Look at it again.,تغيّر هذا الطلب بعد أن فتحته. راجعه مرة أخرى.,Mhtheme
 {0} people are away today,{0} موظفًا غائبون اليوم,Mhtheme many
@@ -790,33 +790,33 @@ This request changed since you opened it. Look at it again.,تغيّر هذا ا
 {0} requests wait for your answer,{0} طلبًا ينتظر ردك,Mhtheme many
 Employees,الموظفون,Mhtheme
 Leave,إجازة,Mhtheme one
-Pay,الدفع,Mhtheme salaries
+Pay,الصرف,Mhtheme salaries
 The account for unpaid salaries is not ready,حساب الرواتب المستحقة غير جاهز,Mhtheme
 "Choose the account that holds salaries until they are paid, in the company's settings.",اختر في إعدادات الشركة الحساب الذي تُقيَّد عليه الرواتب حتى دفعها.,Mhtheme
 Set the type of {0} to Payable.,اجعل نوع الحساب {0} دائنًا (Payable).,Mhtheme
-Open it,افتحه,Mhtheme
+Open it,فتح,Mhtheme
 For the next payroll,للرواتب القادمة,Mhtheme
 Leave of your team,إجازات فريقك,Mhtheme
 Your leave,إجازاتك,Mhtheme
-Send the request,أرسل الطلب,Mhtheme
+Send the request,إرسال الطلب,Mhtheme
 1 material missing,مادة واحدة ناقصة,Mhtheme
 Two materials missing,مادتان ناقصتان,Mhtheme
 {0} materials missing,{0} مواد ناقصة,Mhtheme
 {0} materials missing,{0} مادة ناقصة,Mhtheme many
-Add output,سجّل الناتج,Mhtheme
+Add output,تسجيل الإنتاج,Mhtheme
 After the work,بعد العمل,Mhtheme
 Before the work,قبل العمل,Mhtheme
-Confirm the bill of materials,أكّد قائمة المواد,Mhtheme
-Confirm the job,أكّد العملية,Mhtheme
-Confirm the work order,أكّد أمر العمل,Mhtheme
-Cost of one,تكلفة الواحدة,Mhtheme
+Confirm the bill of materials,اعتماد قائمة المواد,Mhtheme
+Confirm the job,اعتماد العملية,Mhtheme
+Confirm the work order,اعتماد أمر العمل,Mhtheme
+Cost of one,تكلفة الوحدة,Mhtheme
 Cost of the materials,تكلفة المواد,Mhtheme
-Cost of the work,تكلفة العمل,Mhtheme
+Cost of the work,تكلفة التشغيل,Mhtheme
 Did we use more than planned?,هل استهلكنا أكثر من المخطط؟,Mhtheme
-Done,انتهت,Mhtheme
-"Done, not confirmed yet",انتهت ولم تؤكَّد بعد,Mhtheme
+Done,تمت,Mhtheme
+"Done, not confirmed yet",انتهت وبانتظار الاعتماد,Mhtheme
 "Each place, what is done there now, and what comes next.",كل محطة، وما يجري فيها الآن، وما يأتي بعده.,Mhtheme
-End the job,أنهِ العملية,Mhtheme
+End the job,إنهاء العملية,Mhtheme
 Find a name,ابحث عن اسم,Mhtheme
 "Find a product, a customer or a number",ابحث عن منتج أو عميل أو رقم,Mhtheme
 "First say what your product is made of. That is its bill of materials, and work orders are made from it.",حدّد أولًا مما يتكوّن منتجك. هذه هي قائمة مواده، ومنها تُنشأ أوامر العمل.,Mhtheme
@@ -825,37 +825,37 @@ For stock,للمخزن,Mhtheme
 For {0},لأمر {0},Mhtheme
 For {0} of {1},تكفي {0} من {1},Mhtheme
 For {0} work orders,لعدد {0} من أوامر العمل,Mhtheme
-Go on,تابع,Mhtheme
-Good,السليم,Mhtheme
+Go on,متابعة,Mhtheme
+Good,الكمية السليمة,Mhtheme
 How does production change over time?,كيف يتغيّر الإنتاج مع الوقت؟,Mhtheme
-How far is each work order?,أين وصل كل أمر عمل؟,Mhtheme
-How long should each operation take?,كم يجب أن تستغرق كل عملية؟,Mhtheme
-How many can we make from what is in stock?,كم يمكننا أن نصنع مما في المخزن؟,Mhtheme
-How many were made?,كم صُنع؟,Mhtheme
-How much was spoiled?,كم تلف؟,Mhtheme
+How far is each work order?,ما حالة كل أمر عمل؟,Mhtheme
+How long should each operation take?,ما الزمن المعياري لكل عملية؟,Mhtheme
+How many can we make from what is in stock?,كم وحدة يمكن تصنيعها من المخزون الحالي؟,Mhtheme
+How many were made?,ما الكمية المنتجة؟,Mhtheme
+How much was spoiled?,ما كمية التالف؟,Mhtheme
 In the workshop,في الورشة,Mhtheme
 Its jobs then show in the workshop.,بعدها تظهر عملياته في الورشة.,Mhtheme
 Job,العملية,Mhtheme
 Jobs,العمليات,Mhtheme
 Jobs come from work orders whose bill of materials has operations.,تأتي العمليات من أوامر العمل التي تحتوي قائمة موادها على عمليات.,Mhtheme
 Jobs of {0}.,عمليات {0}.,Mhtheme
-Made so far,صُنع حتى الآن,Mhtheme
-Make a work order,أنشئ أمر عمل,Mhtheme
+Made so far,المنتَج حتى الآن,Mhtheme
+Make a work order,إنشاء أمر عمل,Mhtheme
 "Make a work order for what you need, and it shows here until it is finished.",أنشئ أمر عمل لما تحتاجه، وسيبقى ظاهرًا هنا حتى ينتهي.,Mhtheme
-Make {0},اصنع {0},Mhtheme
+Make {0},تصنيع {0},Mhtheme
 Materials,المواد,Mhtheme
-Materials for how many?,مواد لكم قطعة؟,Mhtheme
+Materials for how many?,المواد المطلوبة لأي كمية؟,Mhtheme
 Materials that are missing,مواد ناقصة,Mhtheme
-Move the materials to the workshop,انقل المواد إلى الورشة,Mhtheme
+Move the materials to the workshop,نقل المواد إلى الورشة,Mhtheme
 Needed by,مطلوب قبل,Mhtheme
 New bill of materials,قائمة مواد جديدة,Mhtheme
 New work order,أمر عمل جديد,Mhtheme
 No job can start yet,لا يمكن بدء أي عملية بعد,Mhtheme
 No job is running,لا توجد عملية جارية,Mhtheme
 No open work orders,لا توجد أوامر عمل مفتوحة,Mhtheme
-No product yet,بلا منتج بعد,Mhtheme
+No product yet,بدون منتج بعد,Mhtheme
 No work order matches.,لا يوجد أمر عمل مطابق.,Mhtheme
-Nothing is being made,لا شيء قيد التصنيع,Mhtheme
+Nothing is being made,لا يوجد إنتاج جارٍ,Mhtheme
 One job is running,عملية واحدة جارية,Mhtheme
 Two jobs are running,عمليتان جاريتان,Mhtheme
 {0} jobs are running,{0} عمليات جارية,Mhtheme
@@ -869,30 +869,30 @@ Two work orders are late,أمرا عمل متأخران,Mhtheme
 {0} work orders are late,{0} أوامر عمل متأخرة,Mhtheme
 {0} work orders are late,{0} أمر عمل متأخر,Mhtheme many
 Only for a draft,لمسودة فقط,Mhtheme
-Open it in the workshop,افتحها في الورشة,Mhtheme
-Open the job,افتح العملية,Mhtheme
-Open the jobs in the workshop,افتح العمليات في الورشة,Mhtheme
-Open the work order,افتح أمر العمل,Mhtheme
+Open it in the workshop,فتحها في الورشة,Mhtheme
+Open the job,فتح العملية,Mhtheme
+Open the jobs in the workshop,فتح العمليات في الورشة,Mhtheme
+Open the work order,فتح أمر العمل,Mhtheme
 Operations,العمليات,Mhtheme
-"Ordered by customers, not being made",طلبها العملاء ولا تُصنع بعد,Mhtheme
-Output,الناتج,Mhtheme
+"Ordered by customers, not being made",مطلوب من العملاء ولم يبدأ تصنيعه,Mhtheme
+Output,الإنتاج,Mhtheme
 Pause,إيقاف مؤقت,Mhtheme
 Paused,متوقفة مؤقتًا,Mhtheme
 Place,المحطة,Mhtheme
-Prepare the move,جهّز النقل,Mhtheme
-Prepare the record,جهّز التسجيل,Mhtheme
+Prepare the move,إعداد النقل,Mhtheme
+Prepare the record,إعداد التسجيل,Mhtheme
 Product,المنتج,Mhtheme
 Production,الإنتاج,Mhtheme
 Production is on time,الإنتاج في موعده,Mhtheme
 Production reports,تقارير الإنتاج,Mhtheme
 Quantity it makes,الكمية الناتجة,Mhtheme
-Record what was made,سجّل ما صُنع,Mhtheme
-Request it,اطلبها,Mhtheme
-Request them all,اطلبها كلها,Mhtheme
+Record what was made,تسجيل الكمية المنتجة,Mhtheme
+Request it,طلبها,Mhtheme
+Request them all,طلب كل النواقص,Mhtheme
 Requested or on the way,مطلوبة أو في الطريق,Mhtheme
-Show all jobs,اعرض كل العمليات,Mhtheme
+Show all jobs,عرض كل العمليات,Mhtheme
 Spoiled,التالف,Mhtheme
-Start,ابدأ,Mhtheme
+Start,بدء,Mhtheme
 Starts,يبدأ,Mhtheme
 Steps of this work order,خطوات أمر العمل,Mhtheme
 The next job of the order can then start.,بعدها يمكن أن تبدأ العملية التالية.,Mhtheme
@@ -905,10 +905,10 @@ Time,الوقت,Mhtheme
 Up to {0},حتى {0},Mhtheme
 Waits for its materials,تنتظر موادها,Mhtheme
 Waits for: {0},تنتظر: {0},Mhtheme
-"What does each open order need, and is it there?",ماذا يحتاج كل أمر مفتوح، وهل هو متوفر؟,Mhtheme
-"What is a product made of, down to the last part?",مما يتكوّن المنتج، حتى أصغر جزء؟,Mhtheme
+"What does each open order need, and is it there?",ما المواد المطلوبة لكل أمر، وهل هي متوفرة؟,Mhtheme
+"What is a product made of, down to the last part?",ما مكونات المنتج بالتفصيل؟,Mhtheme
 "What passed the inspection, and what did not?",ما الذي اجتاز الفحص وما الذي لم يجتزه؟,Mhtheme
-What was done at each place?,ماذا أُنجز في كل محطة؟,Mhtheme
+What was done at each place?,ما إنتاج كل محطة؟,Mhtheme
 "Where each work order is, and what holds it.",أين وصل كل أمر عمل، وما الذي يعطّله.,Mhtheme
 "Which machines stopped, and why?",أي الآلات توقفت، ولماذا؟,Mhtheme
 Which materials were used?,ما المواد التي استُخدمت؟,Mhtheme
@@ -917,13 +917,13 @@ Who does this job?,من ينفّذ هذه العملية؟,Mhtheme
 With each job,مع كل عملية,Mhtheme
 Work order,أمر العمل,Mhtheme
 "Work orders can use it then. To change it later, ERPNext makes a new version.",بعدها يمكن استخدامها في أوامر العمل. ولتغييرها لاحقًا ينشئ ERPNext نسخة جديدة.,Mhtheme
-Work orders show here from the start until the last piece is made.,تظهر أوامر العمل هنا من بدايتها حتى صنع آخر قطعة.,Mhtheme
+Work orders show here from the start until the last piece is made.,تظهر أوامر العمل هنا من بدايتها حتى اكتمال الإنتاج.,Mhtheme
 Workshop,الورشة,Mhtheme
-{0} being made,{0} قيد التصنيع,Mhtheme
+{0} being made,قيد التصنيع: {0},Mhtheme
 {0} minutes,{0} دقيقة,Mhtheme
 {0} of {1} done,انتهى {0} من {1},Mhtheme
 {0} of {1} jobs,{0} من {1} عمليات,Mhtheme
-{0} of {1} made,صُنع {0} من {1},Mhtheme
+{0} of {1} made,تم إنتاج {0} من {1},Mhtheme
 {0} on the way,{0} في الطريق,Mhtheme
 {0} sales orders,{0} من أوامر البيع,Mhtheme
 One project is late,مشروع واحد متأخر,Mhtheme
@@ -942,21 +942,21 @@ A day has 24 hours only.,اليوم 24 ساعة فقط.,Mhtheme
 "A project is a goal with an end date, and the tasks that lead to it.",المشروع هدف له موعد نهاية، ومهام توصل إليه.,Mhtheme
 Add,إضافة,Mhtheme
 Add work,إضافة عمل,Mhtheme
-After this the hours cannot be changed here. Confirm them?,بعد التأكيد لا يمكن تغيير الساعات من هنا. هل تؤكدها؟,Mhtheme
+After this the hours cannot be changed here. Confirm them?,لا يمكن تعديل الساعات من هنا بعد الاعتماد. هل تعتمدها؟,Mhtheme
 After: {0},بعد: {0},Mhtheme
 Choose a project or a kind of work. Next week it is already here.,اختر مشروعًا أو نوع عمل. ستجده جاهزًا هنا في الأسبوع القادم.,Mhtheme
 "Choose one of your tasks, or anything else you did. Next week it is already here.",اختر إحدى مهامك أو أي عمل آخر قمت به. ستجده جاهزًا هنا في الأسبوع القادم.,Mhtheme
-Confirm the hours,تأكيد الساعات,Mhtheme
-Confirm the week,تأكيد الأسبوع,Mhtheme
-Confirmed: {0},مؤكد: {0},Mhtheme
+Confirm the hours,اعتماد الساعات,Mhtheme
+Confirm the week,اعتماد الأسبوع,Mhtheme
+Confirmed: {0},المعتمد: {0},Mhtheme
 Cost,التكلفة,Mhtheme
 Dates and settings,المواعيد والإعدادات,Mhtheme
 Done: {0},تم: {0},Mhtheme
 End,النهاية,Mhtheme
 Ends {0},ينتهي {0},Mhtheme
-Finished,انتهى,Mhtheme
-Given to nobody,بلا مسؤول,Mhtheme
-Hours and money,الساعات والمال,Mhtheme
+Finished,مكتمل,Mhtheme
+Given to nobody,بدون مسؤول,Mhtheme
+Hours and money,الساعات والتكاليف,Mhtheme
 Hours planned,الساعات المخططة,Mhtheme
 Hours worked,الساعات الفعلية,Mhtheme
 "How far is each project, and how many tasks are late?",إلى أين وصل كل مشروع، وكم مهمة متأخرة؟,Mhtheme
@@ -969,13 +969,13 @@ My hours,ساعاتي,Mhtheme
 Name the project and its end date. The tasks can come later.,اكتب اسم المشروع وموعد نهايته. المهام يمكن إضافتها لاحقًا.,Mhtheme
 New project,مشروع جديد,Mhtheme
 New task,مهمة جديدة,Mhtheme
-No dates yet,بلا مواعيد بعد,Mhtheme
-No end date,بلا موعد نهاية,Mhtheme
+No dates yet,بدون مواعيد بعد,Mhtheme
+No end date,بدون موعد نهاية,Mhtheme
 No open projects,لا توجد مشاريع مفتوحة,Mhtheme
 No tasks yet,لا مهام بعد,Mhtheme
 No tasks yet. Write the first step.,لا مهام بعد. اكتب الخطوة الأولى.,Mhtheme
 Not saved yet,لم يُحفظ بعد,Mhtheme
-Nothing is written yet.,لم تُكتب ساعات بعد.,Mhtheme
+Nothing is written yet.,لم تُسجَّل ساعات بعد.,Mhtheme
 On another timesheet,في سجل ساعات آخر,Mhtheme
 Open it again,إعادة فتح المهمة,Mhtheme
 Open the plan,فتح الخطة,Mhtheme
@@ -987,30 +987,30 @@ Project reports,تقارير المشاريع,Mhtheme
 Projects,المشاريع,Mhtheme
 Projects are on time,المشاريع في موعدها,Mhtheme
 Save,حفظ,Mhtheme
-Saved. Confirm it when the week is over.,تم الحفظ. أكّده عند نهاية الأسبوع.,Mhtheme
-Saved. Whoever is in charge confirms it.,تم الحفظ. المسؤول هو من يؤكده.,Mhtheme
+Saved. Confirm it when the week is over.,تم الحفظ. اعتمده في نهاية الأسبوع.,Mhtheme
+Saved. Whoever is in charge confirms it.,تم الحفظ، والاعتماد من صلاحية المسؤول.,Mhtheme
 Task,المهمة,Mhtheme
 Tasks that are given to you show here.,المهام المسندة إليك تظهر هنا.,Mhtheme
-The customer pays,على حساب العميل,Mhtheme
-The customer pays for,على حساب العميل,Mhtheme
-The customer pays for these hours,هذه الساعات على حساب العميل,Mhtheme
+The customer pays,يُفوتر للعميل,Mhtheme
+The customer pays for,يُفوتر للعميل,Mhtheme
+The customer pays for these hours,هذه الساعات تُفوتر للعميل,Mhtheme
 The filled part of each line is the work that is done. It should reach today.,الجزء الممتلئ من كل شريط هو ما أُنجز، والمفترض أن يصل إلى خط اليوم.,Mhtheme
 The hours are then counted on their tasks and projects.,بعدها تُحسب الساعات على مهامها ومشاريعها.,Mhtheme
 The hours you typed are not saved. Leave them?,الساعات التي كتبتها لم تُحفظ. هل تتركها؟,Mhtheme
 The work,العمل,Mhtheme
 There are more open projects than this page shows. Close the ones that ended.,المشاريع المفتوحة أكثر مما تعرضه هذه الصفحة. أغلق ما انتهى منها.,Mhtheme
 This project has more tasks than this page shows.,مهام هذا المشروع أكثر مما تعرضه هذه الصفحة.,Mhtheme
-To invoice,للفوترة,Mhtheme
+To invoice,قابل للفوترة,Mhtheme
 "Type a task, then press Enter",اكتب مهمة ثم اضغط Enter,Mhtheme
 Week after,الأسبوع التالي,Mhtheme
 Week before,الأسبوع السابق,Mhtheme
 What did you work on?,على ماذا عملت؟,Mhtheme
 Which goods went into each project?,ما البضائع التي صُرفت لكل مشروع؟,Mhtheme
 Which hours can we invoice?,ما الساعات التي يمكن فوترتها؟,Mhtheme
-Which projects make money?,أي المشاريع مربحة؟,Mhtheme
+Which projects make money?,ما ربحية كل مشروع؟,Mhtheme
 "Which tasks ended late, and by how much?",أي المهام انتهت متأخرة، وبكم يوم؟,Mhtheme
 Who worked on what each day?,من عمل على ماذا كل يوم؟,Mhtheme
-Without a project,بلا مشروع,Mhtheme
+Without a project,بدون مشروع,Mhtheme
 Work,العمل,Mhtheme
 Work done,المنجز,Mhtheme
 "Write hours like 2, 1.5 or 1:30.",اكتب الساعات هكذا: 2 أو 1.5 أو 1:30.,Mhtheme
@@ -1019,7 +1019,7 @@ You have no open tasks,لا مهام مفتوحة لديك,Mhtheme
 Your hours this week,ساعاتك هذا الأسبوع,Mhtheme
 "Your hours, {0} to {1}",ساعاتك من {0} إلى {1},Mhtheme
 Your tasks,مهامك,Mhtheme
-no plan,بلا تخطيط,Mhtheme
+no plan,بدون تخطيط,Mhtheme
 of {0} planned,من {0} مخططة,Mhtheme
 {0} hours,{0} ساعات,Mhtheme
 {0} hours,{0} ساعة,Mhtheme many
@@ -1046,26 +1046,26 @@ Being worked on,قيد العمل,Mhtheme
 Broken since,معطّل منذ,Mhtheme
 Broken,معطّل,Mhtheme
 By kind,حسب النوع,Mhtheme
-By person,حسب الشخص,Mhtheme
+By person,حسب العهدة,Mhtheme
 By place,حسب المكان,Mhtheme
 Can stay empty.,يمكن تركه فارغًا.,Mhtheme
-Confirm it,تأكيد,Mhtheme
-Confirm the asset,تأكيد الأصل,Mhtheme
-Confirm the inspection,تأكيد الفحص,Mhtheme
-Confirm the plan,تأكيد الخطة,Mhtheme
-Confirm the repair,تأكيد الإصلاح,Mhtheme
-Confirm the service,تأكيد الصيانة,Mhtheme
-Confirm the visit,تأكيد الزيارة,Mhtheme
+Confirm it,اعتماد,Mhtheme
+Confirm the asset,اعتماد الأصل,Mhtheme
+Confirm the inspection,اعتماد الفحص,Mhtheme
+Confirm the plan,اعتماد الخطة,Mhtheme
+Confirm the repair,اعتماد الإصلاح,Mhtheme
+Confirm the service,اعتماد الصيانة,Mhtheme
+Confirm the visit,اعتماد الزيارة,Mhtheme
 Depreciation,الإهلاك,Mhtheme
-Did not pass,لم ينجح,Mhtheme
+Did not pass,لم تجتز الفحص,Mhtheme
 Do issues grow or shrink over time?,هل تزيد البلاغات أم تقل مع الوقت؟,Mhtheme
 Do we reach our quality goals?,هل نحقق أهداف الجودة؟,Mhtheme
-"Draft, not confirmed yet",مسودة لم تؤكد بعد,Mhtheme
-Due for service,موعد صيانتها قريب,Mhtheme
+"Draft, not confirmed yet",مسودة لم تُعتمد بعد,Mhtheme
+Due for service,صيانات مستحقة,Mhtheme
 Due,الموعد,Mhtheme
-Empty when nobody has it.,اتركه فارغًا إن لم يكن مع أحد.,Mhtheme
+Empty when nobody has it.,اتركه فارغًا إذا لم يكن في عهدة أحد.,Mhtheme
 Ends,ينتهي,Mhtheme
-Every customer has an answer,كل العملاء تلقوا ردًا,Mhtheme
+Every customer has an answer,تم الرد على كل العملاء,Mhtheme
 Everything works,كل شيء يعمل,Mhtheme
 Find a customer or an issue,ابحث عن عميل أو بلاغ,Mhtheme
 "Find a thing, a person or a place",ابحث عن أصل أو شخص أو مكان,Mhtheme
@@ -1077,27 +1077,27 @@ Has an answer,لها حل مكتوب,Mhtheme
 How did the value of each kind change?,كيف تغيرت قيمة كل نوع؟,Mhtheme
 How long do customers wait for a first answer?,كم ينتظر العملاء أول رد؟,Mhtheme
 "How many issues are open, and with whom?",كم بلاغًا مفتوحًا، ومع من؟,Mhtheme
-I take it,سأتولاه,Mhtheme
+I take it,إسناد إليّ,Mhtheme
 In charge,المسؤول,Mhtheme
 Inspect,افحص,Mhtheme
 Inspection,الفحص,Mhtheme
 Inspections,الفحوصات,Mhtheme
 Insurance ends {0},ينتهي التأمين {0},Mhtheme
 Issues,البلاغات,Mhtheme
-It is solved,تم الحل,Mhtheme
-Its depreciation is then posted on time.,بعدها يُسجَّل إهلاكه في مواعيده.,Mhtheme
-Its depreciation was not posted,لم يُسجَّل إهلاكه,Mhtheme
+It is solved,إغلاق كمحلول,Mhtheme
+Its depreciation is then posted on time.,بعدها تُسجَّل قيود الإهلاك في مواعيدها.,Mhtheme
+Its depreciation was not posted,تعذّر تسجيل قيد الإهلاك,Mhtheme
 Its visits then show on the support page.,بعدها تظهر زياراتها في صفحة الدعم.,Mhtheme
 Made here,من إنتاجنا,Mhtheme
-Move it or hand it over,نقله أو تسليمه لموظف,Mhtheme
+Move it or hand it over,نقل الأصل أو تسليمه عهدة,Mhtheme
 New inspection,فحص جديد,Mhtheme
 New issue,بلاغ جديد,Mhtheme
 New warranty claim,مطالبة ضمان جديدة,Mhtheme
-Next one,التالي,Mhtheme
+Next one,الموعد القادم,Mhtheme
 No assets yet,لا توجد أصول بعد,Mhtheme
 No open issues,لا توجد بلاغات مفتوحة,Mhtheme
-No place,بلا مكان,Mhtheme
-No text,بلا نص,Mhtheme
+No place,بدون مكان,Mhtheme
+No text,بدون نص,Mhtheme
 Not checked yet,لم يُفحص بعد,Mhtheme
 Nothing matches.,لا توجد نتائج.,Mhtheme
 Nothing to repair or service,لا شيء يحتاج إلى إصلاح أو صيانة,Mhtheme
@@ -1127,11 +1127,11 @@ Two things,أصلان,Mhtheme
 {0} things,{0} أصول,Mhtheme
 {0} things,{0} أصلًا,Mhtheme many
 Open issues,البلاغات المفتوحة,Mhtheme
-Open its repair,فتح طلب إصلاحه,Mhtheme
+Open its repair,فتح طلب الإصلاح,Mhtheme
 Open problems,مشكلات مفتوحة,Mhtheme
 Past its time,تجاوز موعده,Mhtheme
-Plan its service,جدولة صيانته,Mhtheme
-"Press anything to move it, hand it over or report a fault.",اضغط على أي أصل لنقله أو تسليمه أو الإبلاغ عن عطل.,Mhtheme
+Plan its service,جدولة الصيانة,Mhtheme
+"Press anything to move it, hand it over or report a fault.",اضغط على أي أصل لنقله أو تسليمه عهدة أو الإبلاغ عن عطل.,Mhtheme
 Price,السعر,Mhtheme
 Problem,المشكلة,Mhtheme
 Problems you reported,مشكلات أبلغت عنها,Mhtheme
@@ -1145,7 +1145,7 @@ Report a fault,الإبلاغ عن عطل,Mhtheme
 Report a problem,الإبلاغ عن مشكلة,Mhtheme
 "Report what went wrong, and whoever is in charge of quality sees it.",أبلغ عما حدث، وسيراه المسؤول عن الجودة.,Mhtheme
 Review: {0},مراجعة: {0},Mhtheme
-Service is late,صيانته متأخرة,Mhtheme
+Service is late,صيانة متأخرة,Mhtheme
 Service,الصيانة,Mhtheme
 Services,الصيانات,Mhtheme
 Should be: {0},المطلوب: {0},Mhtheme
@@ -1161,13 +1161,13 @@ Targets,المستهدفات,Mhtheme
 The asset is then back in use.,بعدها يعود الأصل إلى الخدمة.,Mhtheme
 The claim or the plan it belongs to is then updated.,بعدها تُحدَّث المطالبة أو الخطة التابعة لها.,Mhtheme
 The goods can then be received or sent.,بعدها يمكن استلام البضاعة أو تسليمها.,Mhtheme
-The goods did not pass. Their document says so when someone confirms it.,البضاعة لم تنجح في الفحص. سيظهر ذلك عند تأكيد مستندها.,Mhtheme
+The goods did not pass. Their document says so when someone confirms it.,لم تجتز البضاعة الفحص، وسيظهر ذلك عند اعتماد مستندها.,Mhtheme
 The next one is on {0}.,الصيانة التالية {0}.,Mhtheme
 The next one is then planned.,بعدها تُجدول الصيانة التالية.,Mhtheme
 The open issues below wait for the customers.,البلاغات المفتوحة بالأسفل تنتظر رد العملاء.,Mhtheme
 The place and the person then change on the asset.,بعدها يتغير المكان والشخص في الأصل.,Mhtheme
 There are more assets than this page shows.,الأصول أكثر مما تعرضه هذه الصفحة.,Mhtheme
-These goods wait at the door until someone checks them.,هذه البضاعة متوقفة حتى يفحصها أحد.,Mhtheme
+These goods wait at the door until someone checks them.,هذه البضاعة بانتظار الفحص قبل استلامها أو تسليمها.,Mhtheme
 To check,للمراجعة,Mhtheme
 To move,للنقل,Mhtheme
 Under warranty,ضمن الضمان,Mhtheme
@@ -1183,32 +1183,36 @@ Warranty claims,مطالبات الضمان,Mhtheme
 Warranty,الضمان,Mhtheme
 "What customers claim under warranty, the oldest first.",ما يطالب به العملاء ضمن الضمان، والأقدم أولًا.,Mhtheme
 What customers write or call about shows here until it is solved.,ما يكتبه العملاء أو يتصلون بشأنه يظهر هنا حتى يُحل.,Mhtheme
-"What do we own, and what is it worth?",ماذا نملك، وكم قيمته؟,Mhtheme
-What fails most,الأكثر فشلًا في الفحص,Mhtheme
-What happened to each asset?,ماذا حدث لكل أصل؟,Mhtheme
-What was agreed,ما تم الاتفاق عليه,Mhtheme
+"What do we own, and what is it worth?",ما أصول الشركة وقيمتها؟,Mhtheme
+What fails most,الأصناف الأكثر رفضًا,Mhtheme
+What happened to each asset?,ما حركات كل أصل؟,Mhtheme
+What was agreed,إجراءات متفق عليها,Mhtheme
 What was done,ما الذي تم,Mhtheme
-What was posted for each asset?,ماذا سُجِّل لكل أصل؟,Mhtheme
+What was posted for each asset?,ما قيود إهلاك كل أصل؟,Mhtheme
 "What was serviced, and what is next?",ما الذي تمت صيانته، وما التالي؟,Mhtheme
-What we own,ما نملكه,Mhtheme
-"When it is fixed, change the status and confirm.",عند إصلاحه، غيّر الحالة ثم أكّد.,Mhtheme
+What we own,سجل الأصول,Mhtheme
+"When it is fixed, change the status and confirm.",عند إصلاحه، غيّر الحالة ثم اعتمد المستند.,Mhtheme
 Where does it go?,إلى أين ينتقل؟,Mhtheme
-Where everything is,أين كل شيء,Mhtheme
-Who has it,مع من,Mhtheme
+Where everything is,توزيع الأصول,Mhtheme
+Who has it,في عهدة,Mhtheme
 "Who waits longest comes first, after what is urgent or late.",الأطول انتظارًا أولًا، بعد العاجل والمتأخر.,Mhtheme
 "With attachments, see the document",مع مرفقات، راجع المستند,Mhtheme
-With nobody,ليس مع أحد,Mhtheme
+With nobody,بدون عهدة,Mhtheme
 With {0},مع {0},Mhtheme
-Without a kind,بلا نوع,Mhtheme
-Worth now,القيمة الآن,Mhtheme
-Worth {0},قيمته {0},Mhtheme
+Without a kind,بدون نوع,Mhtheme
+Worth now,القيمة الدفترية,Mhtheme
+Worth {0},القيمة الدفترية {0},Mhtheme
 "Write down what a customer asks for. With an email account in ERPNext, their mails come here by themselves.",سجّل ما يطلبه العميل. وإذا كان في ERPNext حساب بريد، تصل رسائل العملاء هنا تلقائيًا.,Mhtheme
 You have no open problems,لا مشكلات مفتوحة لديك,Mhtheme
 "You may not see receipts and deliveries, so goods that wait for an inspection cannot be listed here.",لا تملك صلاحية رؤية الاستلام والتسليم، لذلك لا يمكن عرض البضاعة التي تنتظر الفحص هنا.,Mhtheme
-{0} of {1} failed,فشل {0} من {1},Mhtheme
+{0} of {1} failed,رُفض {0} من {1},Mhtheme
 {0} was serviced today.,تمت صيانة {0} اليوم.,Mhtheme
-{0}% of {1} inspections passed in the last three months.,نجح {0}% من {1} فحصًا في آخر ثلاثة أشهر.,Mhtheme
+{0}% of {1} inspections passed in the last three months.,نسبة اجتياز الفحص {0}% من {1} فحصًا خلال آخر ثلاثة أشهر.,Mhtheme
 Not solved yet,لم يُحل بعد,Mhtheme
 Customer issue,بلاغ عميل,Mhtheme
 Checked for,المستند,Mhtheme
 Location,المكان,Mhtheme
+With {0},في عهدة {0},Mhtheme asset
+Sign In,تسجيل الدخول
+Welcome! Please sign in to continue.,سجّل دخولك للمتابعة
+Forgot password?,نسيت كلمة السر؟
