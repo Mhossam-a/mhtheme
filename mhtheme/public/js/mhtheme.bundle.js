@@ -16,6 +16,10 @@ import { setup_quick_look } from "./quick_look";
 import { setup_appearance } from "./appearance";
 import { Home } from "./flow/home";
 import { any_flow } from "./flow/registry";
+import { setup_charts } from "./charts";
+import { setup_reports } from "./reports";
+import { setup_slides } from "./slides";
+import { use_better_terms } from "./terms";
 import { Today } from "./today";
 import { remember_opened } from "./today/recent";
 
@@ -27,14 +31,17 @@ if (boot.enabled && !prefs.off) {
 	document.documentElement.classList.add("mh");
 	setup_prefs();
 	// Better names for what ERPNext translates badly, before anything is drawn.
-	Object.assign((frappe._messages ||= {}), boot.terms);
+	use_better_terms();
 	// Before the desk starts, so its first sidebar is already ours.
 	patch_shell();
+	setup_reports();
+	setup_charts();
 	$(document).on("app_ready", () => {
 		setup_modules();
 		setup_quick_look();
 		setup_customer_link();
 		remember_opened();
+		setup_slides();
 		if (any_flow()) setup_forms();
 	});
 }

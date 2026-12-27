@@ -1456,3 +1456,12 @@ Use Default Warehouse,استخدام المخزن الافتراضي
 Last Edited By {0},آخر تعديل: {0}
 "System User (login) ID. If set, it will become default for all HR forms.","مستخدم النظام المرتبط بهذا الموظف، ويظهر تلقائيًا في نماذج الموارد البشرية."
 Delivery Note Item,الأصناف
+This is a background report,هذا التقرير يُجهَّز في الخلفية
+Set the filters and generate a new one.,اضبط الفلاتر ثم اطلب نسخة جديدة منه.
+Net Change in Other Balance Sheet Accounts,صافي التغير في حسابات الميزانية الأخرى
+Selling Amount,قيمة المبيعات
+Amount to Bill,المطلوب فوترته
+Billed Amount,المفوتر
+Voucher Subtype,نوع السند الفرعي
+Produce Qty,كمية الإنتاج
+Total Liability,إجمالي الالتزامات

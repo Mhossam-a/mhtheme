@@ -1265,3 +1265,30 @@ Return to {0},مرتجع إلى {0},Mhtheme
 Return from {0},مرتجع من {0},Mhtheme
 one of them late,منها واحدة متأخرة,Mhtheme
 two of them late,منها اثنتان متأخرتان,Mhtheme
+One row,صف واحد,Mhtheme
+Two rows,صفان,Mhtheme
+{0} rows,{0} صفوف,Mhtheme
+{0} rows,{0} صفًا,Mhtheme many
+Show fewer columns,عرض أعمدة أقل,Mhtheme
+Show one hidden column,إظهار عمود مخفي,Mhtheme
+Show two hidden columns,إظهار عمودين مخفيين,Mhtheme
+Show {0} hidden columns,إظهار {0} أعمدة مخفية,Mhtheme
+Show {0} hidden columns,إظهار {0} عمودًا مخفيًا,Mhtheme many
+How the rows are shown,طريقة عرض الصفوف,Mhtheme
+List,قائمة,Mhtheme
+Table,جدول,Mhtheme
+Fewer filters,فلاتر أقل,Mhtheme
+More filters ({0}),المزيد من الفلاتر ({0}),Mhtheme
+This month,هذا الشهر,Mhtheme
+Last month,الشهر الماضي,Mhtheme
+This quarter,هذا الربع,Mhtheme
+This year,هذا العام,Mhtheme
+Last year,العام الماضي,Mhtheme
+Period,الفترة,Mhtheme
+From and to dates,من تاريخ إلى تاريخ,Mhtheme
+Search in these rows,ابحث في هذه الصفوف,Mhtheme
+No row has this word.,لا يوجد صف بهذه الكلمة.,Mhtheme
+Show more ({0} left),عرض المزيد (بقي {0}),Mhtheme
+All,الكل,Mhtheme
+Debit,مدين,Mhtheme
+Credit,دائن,Mhtheme

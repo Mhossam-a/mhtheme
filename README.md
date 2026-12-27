@@ -115,6 +115,21 @@ ERPNext بيخفي قسم الدعم من الشريط الجانبي. الثي�
 | **تحتها** | اللي ما نجحش وليه، والمشاكل المفتوحة، واللي اتفقتوا عليه، وأكتر أصناف بتفشل. |
 | **الموظف** | يبلّغ عن مشكلة ويتابع اللي بلّغ عنه بس. |
 
+## التقارير
+
+كل تقارير ERPNext بتشتغل زي ما هي، والحساب كله من ERPNext. الثيم بيغيّر طريقة العرض بس:
+
+- **الفلاتر:** كل فلتر عليه اسمه، والمهم بس ظاهر، والباقي تحت "المزيد من الفلاتر". وفيه اختيار سريع للفترة: هذا الشهر، الشهر الماضي، هذا الربع، هذا العام.
+- **الأرقام المهمة فوق:** ملخص التقرير أو إجمالياته، وجنبها الرسم.
+- **الجدول:** كل عمود على قد اللي فيه، والأعمدة الفارغة أو المكررة مخفية وبترجع بضغطة، والعملة مكتوبة مرة واحدة فوق العمود، والصفر شرطة.
+- **الموبايل:** قايمة بدل الجدول، والضغط على أي صف بيفتح كل تفاصيله. الجدول موجود برضو.
+
+ملف Excel والطباعة بيطلعوا بكل الأعمدة زي ERPNext.
+
+## الحاجات اللي بتتحرك بالعرض
+
+التبويبات واللوحات والجداول والتقويم كلها بقت بنفس الطريقة: الطرف بيبهت لو فيه باقي، وسهم على كل ناحية للماوس، وأسهم الكيبورد شغالة، وعلى الموبايل بالسحب.
+
 ## المرتجعات
 
 من فاتورة أو سند تسليم أو سند استلام معتمد: زرار "تسجيل مرتجع" أو "إنشاء إشعار دائن/مدين". الفورم بيقول هيحصل إيه للمخزون وللمستحق، والمسودات بتظهر في صفحة المخازن أو الحسابات.
@@ -145,7 +160,7 @@ bench restart
 
 ## المصطلحات العربية
 
-ترجمة ERPNext نفسها فيها أسماء غلط أو ناقصة. الثيم بيصلّحها على الشاشة، زي "سند استلام" و"أمر شراء" و"مسير رواتب". لو عايز اسم مختلف، ضيفه في قايمة Translation في ERPNext، واللي هتكتبه هو اللي هيظهر. الطباعة وأعمدة التقارير بترجمة ERPNext زي ما هي.
+ترجمة ERPNext نفسها فيها أسماء غلط أو ناقصة. الثيم بيصلّحها على الشاشة، زي "سند استلام" و"أمر شراء" و"مسير رواتب". لو عايز اسم مختلف، ضيفه في قايمة Translation في ERPNext، واللي هتكتبه هو اللي هيظهر. أسماء الأعمدة في التقارير بتتصلّح على الشاشة برضو، أما الطباعة وملف Excel فبترجمة ERPNext زي ما هي.
 
 ## الرجوع لشكل ERPNext الأصلي
 
@@ -159,12 +174,15 @@ bench restart
 - `mhtheme/public/js/flow/` draws the pages and forms of every module. The folders next to it (`buying/`, `assets/` and so on) describe one module each.
 - `mhtheme/public/js/today/` is the first page. `waits.js` turns the board of each module into rows, and `mhtheme/today.py` reads assignments and approvals.
 - `mhtheme/public/js/flow/returns.js` says what a return does, for the four documents that can be one.
+- `mhtheme/public/js/reports/` changes how a report looks. `index.js` wraps ERPNext's own report class, and ERPNext still runs, prints and exports it. `direction.js` corrects its table in Arabic.
+- `mhtheme/public/js/slides.js` gives everything that scrolls sideways the same edges, arrows and keys.
+- `mhtheme/public/js/charts.js` lets the colours of the theme into the charts of ERPNext.
 - `mhtheme/public/js/modules.js` decides which module a page belongs to and how each module opens.
 - `mhtheme/public/css/_modules.scss` holds the colour of every module.
 - `mhtheme/order_page.py` and `mhtheme/www/order-status.html` are the customer's page and its link.
 - `mhtheme/palette.py` and `mhtheme/theme.py` build the colours of buttons and backgrounds from Mhtheme Settings.
 - The theme's own phrases have the translation context `Mhtheme`, in `mhtheme/translations/`.
-- `mhtheme/terms/ar.csv` holds better Arabic names for ERPNext's own words. They are sent only to the screen of people who use the theme. A row in the Translation list of the site always wins, and print formats, report columns and data never change.
+- `mhtheme/terms/ar.csv` holds better Arabic names for ERPNext's own words. They are sent only to the screen of people who use the theme. A row in the Translation list of the site always wins, and print formats, exported files and data never change. `mhtheme/public/js/terms.js` does the same for words that reach the page already translated, such as the heads of a report.
 - Spacing comes from the `--mh-space-*` values in `mhtheme/public/css/_tokens.scss`.
 - Tests: `bench --site SITE run-tests --app mhtheme`
 

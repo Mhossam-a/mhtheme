@@ -1,0 +1,62 @@
+// One thin bar for everything that scrolls, in the colour of the module.
+html.mh {
+	scrollbar-color: color-mix(in srgb, var(--mh-ink) 28%, transparent) transparent;
+	* { scrollbar-color: inherit; }
+	.mh-slide { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--mh-brand) 55%, transparent) transparent; overscroll-behavior-x: contain; }
+	.mh-slide:focus-visible { outline: 2px solid var(--mh-brand); outline-offset: 2px; }
+	// A strip of buttons shows its edge, so it needs no bar.
+	.form-tabs.mh-slide, .kn-column-chips.mh-slide, .mh-day-new .mh-slide { scrollbar-width: none; }
+}
+
+// Where there is more, the edge fades. The first columns of a table and the names of a calendar stay in
+// place, so only the far side fades there.
+.mh-slide[data-slides]:not(.dt-scrollable) {
+	--before: 0px;
+	--after: 0px;
+	--to: to right;
+	&[data-before] { --before: 28px; }
+	&[data-after] { --after: 28px; }
+	mask-image: linear-gradient(var(--to), transparent, #000 var(--before), #000 calc(100% - var(--after)), transparent);
+	[dir="rtl"] & { --to: to left; }
+}
+.mh-cal-scroll.mh-slide[data-slides] { --before: 0px !important; }
+.mh-day-new .mh-slide, .form-tabs.mh-slide { scroll-snap-type: x proximity; scroll-padding-inline: var(--mh-space-page); > * { scroll-snap-align: start; } }
+
+.mh-arrows {
+	position: relative;
+	z-index: 4;
+	height: 0;
+	&[hidden] { display: none; }
+	button {
+		position: absolute;
+		top: calc(var(--mh-slide-height, 80px) / 2 - 17px);
+		display: grid;
+		place-items: center;
+		width: 34px;
+		height: 34px;
+		border: 1px solid var(--mh-line);
+		border-radius: 50%;
+		background: var(--mh-sheet);
+		color: var(--mh-brand-ink);
+		box-shadow: 0 2px 8px rgb(0 0 0 / 12%);
+		.mh-pic { width: 16px; height: 16px; }
+		&:hover { background: var(--mh-brand); color: var(--mh-on-brand); }
+		&:disabled { visibility: hidden; }
+		&:first-child { inset-inline-start: -6px; }
+		&:last-child { inset-inline-end: -6px; }
+	}
+	[dir="rtl"] & button:first-child, [dir="ltr"] & button:last-child { .mh-pic { transform: scaleX(-1); } }
+	// The tabs of a form stand in a row of their own, so the arrows lie over that row.
+	&.is-tabs { position: absolute; top: 0; inset-inline: 0; button { width: 30px; height: 30px; margin-top: 2px; &:first-child, &:last-child { inset-inline-start: 2px; } &:last-child { inset-inline: auto 2px; } } }
+	&.is-calendar button:first-child { inset-inline-start: 200px; }
+	// Fingers slide. Arrows would only cover what they want to touch.
+	@media (hover: none) { display: none; }
+}
+
+// Sliders for a value, such as the zoom of a print
+html.mh input[type="range"] {
+	accent-color: var(--mh-brand);
+	height: 28px;
+	cursor: pointer;
+	&:focus-visible { outline: 2px solid var(--mh-brand); outline-offset: 2px; border-radius: 6px; }
+}

@@ -74,8 +74,6 @@ html.mh .filter-section .btn, html.mh .page-form .form-control, html.mh .page-fo
 	border-radius: 8px;
 }
 html.mh .page-form { background: transparent; border: 0; }
-html.mh .datatable .dt-cell--header { background: var(--mh-panel); }
-html.mh .datatable .dt-row:hover .dt-cell { background: var(--mh-brand-soft); }
 html.mh .kanban .kanban-column { background: var(--mh-panel); border-radius: 12px; }
 html.mh .kanban .kanban-card { border: 0; }
 .list-row-container:hover .mh-look, .list-row-container:focus-within .mh-look, .mh-looking .mh-look { display: grid; }
