@@ -3,13 +3,14 @@
 import { boot, esc } from "./core";
 import { doctype_picture, module_picture, picture } from "./icons";
 import { __ } from "./text";
-import { first_flow, flow_of_doctype, flow_of_key, flow_of_module, start_page } from "./flow/registry";
+import { flow_of_doctype, flow_of_key, flow_of_module, home_module, start_page } from "./flow/registry";
 
 // Documents people start themselves. The others are made from the one before them.
-const START = ["Material Request", "Purchase Order", "Purchase Receipt", "Supplier", "Item", "Quotation", "Sales Order", "Delivery Note", "Sales Invoice", "Customer", "Stock Entry", "Stock Reconciliation", "Payment Entry", "Journal Entry", "Work Order", "BOM", "Project", "Task", "Timesheet", "Asset", "Issue", "Warranty Claim", "Quality Inspection", "Non Conformance",
+export const START = ["Material Request", "Purchase Order", "Purchase Receipt", "Supplier", "Item", "Quotation", "Sales Order", "Delivery Note", "Sales Invoice", "Customer", "Stock Entry", "Stock Reconciliation", "Payment Entry", "Journal Entry", "Work Order", "BOM", "Project", "Task", "Timesheet", "Asset", "Issue", "Warranty Claim", "Quality Inspection", "Non Conformance",
 	"Employee", "Leave Application", "Attendance Request", "Expense Claim", "Employee Advance", "Payroll Entry", "Additional Salary", "Salary Structure Assignment"];
 
 export function patch_shell() {
+	patch_start();
 	patch_sidebar();
 	patch_dock();
 	patch_status();
@@ -45,8 +46,17 @@ export function setup_modules() {
 	follow();
 }
 
-export const module_of_page = (route = frappe.get_route()) => 
-	route?.[0] === "mh-home" ? (route[1] ? flow_of_key(route[1]) : first_flow())?.module : null;
+export const module_of_page = (route = frappe.get_route()) => (route?.[0] === "mh-home" ? flow_of_key(route[1])?.module : null);
+const is_today = () => frappe.get_route()?.[0] === "mh-today";
+
+// The desk opens on the work of the day. ERPNext's page of apps keeps its own address, /desk/desktop.
+function patch_start() {
+	frappe.re_route[""] = "mh-today";
+	const { all_apps_item } = frappe.ui.SidebarHeader.prototype;
+	frappe.ui.SidebarHeader.prototype.all_apps_item = function () {
+		return { ...all_apps_item.call(this), href: "/desk/desktop" };
+	};
+}
 
 function patch_sidebar() {
 	const Sidebar = frappe.ui.Sidebar;
@@ -61,6 +71,11 @@ function patch_sidebar() {
 		const home = ["Form", "List"].includes(route?.[0]) && flow_of_doctype(route[1])?.module;
 		const lost = shell && home && !this.shell_can_show(shell, route, { listed_only: true });
 		return lost && this.shell_can_show(home, route) ? home : shell;
+	};
+	const { default_shell } = Sidebar.prototype;
+	Sidebar.prototype.default_shell = function () {
+		const shell = default_shell.call(this);
+		return (frappe.boot.module_sidebars?.[shell]?.app === "frappe" && home_module()) || shell;
 	};
 	const open_landing = Sidebar.prototype.open_landing;
 	Sidebar.prototype.open_landing = function (module, options) {
@@ -86,7 +101,7 @@ function patch_sidebar() {
 
 // In a module with pages of its own, each document has its picture and, where people start one, a button for a new one.
 function dress(sidebar) {
-	document.documentElement.setAttribute("data-mh-module", frappe.scrub(sidebar.current_module || ""));
+	if (!is_today()) document.documentElement.setAttribute("data-mh-module", frappe.scrub(sidebar.current_module || ""));
 	if (!flow_of_module(sidebar.current_module)) return;
 	const items = (list) => list.flatMap((i) => [i, ...items(i.nested_items || [])]);
 	const by_path = {};
@@ -129,5 +144,9 @@ function patch_dock() {
 }
 
 function follow() {
-	document.documentElement.setAttribute("data-mh-module", frappe.scrub(frappe.app?.sidebar?.current_module || ""));
+	const today = is_today();
+	document.documentElement.classList.toggle("mh-on-today", today);
+	document.documentElement.setAttribute("data-mh-module", today ? "" : frappe.scrub(frappe.app?.sidebar?.current_module || ""));
+	// On a phone the first tab is this page.
+	if (today) setTimeout(() => $('frappe-mobile-nav-item[to="/desk"]').attr("active", ""));
 }

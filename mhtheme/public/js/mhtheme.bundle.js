@@ -15,9 +15,11 @@ import { setup_customer_link } from "./customer_link";
 import { setup_quick_look } from "./quick_look";
 import { setup_appearance } from "./appearance";
 import { Home } from "./flow/home";
-import { first_flow } from "./flow/registry";
+import { any_flow } from "./flow/registry";
+import { Today } from "./today";
+import { remember_opened } from "./today/recent";
 
-Object.assign(mhtheme, { Home });
+Object.assign(mhtheme, { Home, Today });
 
 if (boot.enabled) setup_appearance();
 
@@ -32,6 +34,7 @@ if (boot.enabled && !prefs.off) {
 		setup_modules();
 		setup_quick_look();
 		setup_customer_link();
-		if (first_flow()) setup_forms();
+		remember_opened();
+		if (any_flow()) setup_forms();
 	});
 }

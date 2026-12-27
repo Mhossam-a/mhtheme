@@ -7,6 +7,7 @@ import { __ } from "../text";
 import { flow_of_form, flow_of_module } from "./registry";
 import { fetch_lines, on_step, steps_box, verb } from "./line";
 import { act } from "./actions";
+import { against, return_of, start_return } from "./returns";
 
 const own = (frm) => {
 	const flow = flow_of_form(frm);
@@ -209,26 +210,29 @@ function main_button(frm) {
 	// What is never confirmed needs no button while there is nothing to save.
 	if (!frm.meta.is_submittable && !frm.is_new() && !frm.is_dirty()) return "";
 	const save = own(frm).answered && frm.is_new() ? __("Send the request") : frm.meta.is_submittable ? __("Save draft") : __("Save");
-	const label = current_status === "Submit" ? own(frm).submit(frm) : current_status === "Save" ? save : null;
+	const label = current_status === "Submit" ? (return_of(frm) || own(frm)).submit(frm) : current_status === "Save" ? save : null;
 	return label ? `<button type="button" class="btn btn-primary" data-main>${label}</button>` : "";
 }
 
 // The figure on top of the card, and the rows under it.
 function of_items(frm) {
 	const { doc } = frm;
+	const back = return_of(frm);
+	const sign = back ? -1 : 1;
 	const items = (doc.items || []).filter((r) => r.item_code || r.item_name);
-	const total = flt(doc.rounded_total) || flt(doc.grand_total);
+	const total = sign * (flt(doc.rounded_total) || flt(doc.grand_total));
 	const has_money = "grand_total" in doc || own(frm).money;
 	const rows = [];
 	const units = new Set(items.map((r) => r.uom));
 	rows.push([__("Items"), number(items.length)]);
-	if (units.size === 1 && [...units][0]) rows.push([__("Quantity"), `${number(items.reduce((s, r) => s + flt(r.qty), 0))} ${esc(__([...units][0]))}`]);
-	if (flt(doc.total_taxes_and_charges)) rows.push([__("Before tax"), money(doc.net_total, doc.currency)], [__("Tax"), money(doc.total_taxes_and_charges, doc.currency)]);
-	if (flt(doc.discount_amount)) rows.push([__("Discount"), money(doc.discount_amount, doc.currency)]);
-	if (doc.docstatus === 1 && flt(doc.outstanding_amount)) rows.push([__("Still to pay"), money(doc.outstanding_amount, doc.party_account_currency || doc.currency)]);
+	if (units.size === 1 && [...units][0]) rows.push([__("Quantity"), `${number(sign * items.reduce((s, r) => s + flt(r.qty), 0))} ${esc(__([...units][0]))}`]);
+	if (flt(doc.total_taxes_and_charges)) rows.push([__("Before tax"), money(sign * doc.net_total, doc.currency)], [__("Tax"), money(sign * doc.total_taxes_and_charges, doc.currency)]);
+	if (flt(doc.discount_amount)) rows.push([__("Discount"), money(sign * doc.discount_amount, doc.currency)]);
+	if (doc.docstatus === 1 && flt(doc.outstanding_amount)) rows.push([back ? __("Not settled yet") : __("Still to pay"), money(sign * doc.outstanding_amount, doc.party_account_currency || doc.currency)]);
 	rows.push(...(own(frm).more?.(frm) || []));
+	if (back) rows.push(...against(frm));
 	if (!has_money) return [rows[0], rows.slice(1)];
-	return [[__("Total"), money(total, doc.currency)], rows];
+	return [[back ? back.total() : __("Total"), money(total, doc.currency)], rows];
 }
 
 function card(frm) {
@@ -250,7 +254,7 @@ function card(frm) {
 		if (!button && frm.mh_approve) foot += `<p>${__("This needs an approval. Choose it from Actions at the top.")}</p>`;
 		const status = !button && own(frm).status?.(frm);
 		if (status) foot += `<p>${status}</p>`;
-		foot += button + (!gaps.length && !frm.is_dirty() && button && own(frm).after ? `<p>${own(frm).after(frm)}</p>` : "");
+		foot += button + (!gaps.length && !frm.is_dirty() && button && (return_of(frm) || own(frm)).after ? `<p>${(return_of(frm) || own(frm)).after(frm)}</p>` : "");
 	} else if (doc.docstatus === 1 && frm.mh_line) {
 		const step = next_step(frm);
 		const words = step && verb(step);
@@ -259,7 +263,7 @@ function card(frm) {
 			: step ? "" : `<p>${flow_of_form(frm).finished()}</p>`;
 		if (own(frm).status) foot += `<p>${own(frm).status(frm)}</p>`;
 	}
-	frm.mh_side = (!frm.is_new() && own(frm).side?.(frm)) || [];
+	frm.mh_side = frm.is_new() ? [] : [...(own(frm).side?.(frm) || []), ...start_return(frm)];
 	foot += frm.mh_side.map((s, i) => `<button type="button" class="btn ${s.main ? "btn-primary" : "btn-default"}" data-side="${i}">${s.label}</button>`).join("");
 	// Submitting without an answer is refused, so while there is one to give, the answer is the only way on.
 	$(frm.wrapper).toggleClass("mh-answers", !!own(frm).answered && doc.docstatus === 0 && frm.mh_side.length > 0);
@@ -320,7 +324,8 @@ function more(lines) {
 // The module says what to ask (`facts.key`, `facts.ask`) and what to write under a cell (`facts.hints`).
 async function facts(frm) {
 	const { facts } = own(frm);
-	if (!facts) return;
+	// What was ordered, left or last paid says nothing about goods that go back.
+	if (!facts || frm.doc.is_return) return;
 	if (frm.doc.docstatus !== 0) return hint_all(frm);
 	const key = facts.key(frm);
 	if (!key || key === frm.mh_facts_key) return hint_all(frm);

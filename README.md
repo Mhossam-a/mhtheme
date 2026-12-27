@@ -4,6 +4,18 @@
 
 **الموديولات الجاهزة:** المشتريات، والمبيعات، والمخازن، والحسابات، والموارد البشرية والمرتبات، والتصنيع، والمشاريع، والأصول، والدعم، والجودة. أي قسم تاني بيفتح صفحات ERPNext الأصلية بشكل الثيم.
 
+## الصفحة الأولى: اليوم
+
+بعد الدخول، كل مستخدم بيشوف شغله هو من كل الأقسام اللي صلاحياته تسمح بيها.
+
+| الجزء | بيعمل إيه |
+|---|---|
+| **المستني منك** | المتأخر، والمستحق خلال أسبوع، والمسودات، والموافقات، واللي اتسند إليك. كل سطر عليه زرار الخطوة اللي بعده. |
+| **إنشاء جديد، وآخر ما فتحته** | أكتر المستندات استخدامًا، وآخر 6 مستندات فتحتهم على نفس المتصفح. |
+| **كل الأقسام** | كل قسم وقوايمه، وعلامة + للإنشاء على طول. |
+
+صفحة تطبيقات ERPNext الأصلية موجودة من قايمة النقط فوق، أو على `/desk/desktop`.
+
 ## المشتريات
 
 كل عملية شراء سطر واحد من ست خطوات: الطلب، عرض السعر، أمر الشراء، الاستلام، الفاتورة، الدفع. الزرار اللي على السطر هو الخطوة الجاية.
@@ -103,6 +115,10 @@ ERPNext بيخفي قسم الدعم من الشريط الجانبي. الثي�
 | **تحتها** | اللي ما نجحش وليه، والمشاكل المفتوحة، واللي اتفقتوا عليه، وأكتر أصناف بتفشل. |
 | **الموظف** | يبلّغ عن مشكلة ويتابع اللي بلّغ عنه بس. |
 
+## المرتجعات
+
+من فاتورة أو سند تسليم أو سند استلام معتمد: زرار "تسجيل مرتجع" أو "إنشاء إشعار دائن/مدين". الفورم بيقول هيحصل إيه للمخزون وللمستحق، والمسودات بتظهر في صفحة المخازن أو الحسابات.
+
 ## الألوان
 
 كل قسم له لون واحد ثابت، فتعرف إنت فين من أول نظرة: المشتريات توتي، المبيعات أزرق، المخازن برونزي، الحسابات بنفسجي، الموارد البشرية أحمر غامق، الأصول طوبي، الدعم والجودة درجتين من النيلي. واللون المميز للمتأخر بس.
@@ -141,6 +157,8 @@ bench restart
 
 - `mhtheme/buying.py`, `mhtheme/selling.py`, `mhtheme/assets.py` and the like read one module each, with the pieces in `mhtheme/lines.py`.
 - `mhtheme/public/js/flow/` draws the pages and forms of every module. The folders next to it (`buying/`, `assets/` and so on) describe one module each.
+- `mhtheme/public/js/today/` is the first page. `waits.js` turns the board of each module into rows, and `mhtheme/today.py` reads assignments and approvals.
+- `mhtheme/public/js/flow/returns.js` says what a return does, for the four documents that can be one.
 - `mhtheme/public/js/modules.js` decides which module a page belongs to and how each module opens.
 - `mhtheme/public/css/_modules.scss` holds the colour of every module.
 - `mhtheme/order_page.py` and `mhtheme/www/order-status.html` are the customer's page and its link.

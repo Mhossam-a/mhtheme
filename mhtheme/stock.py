@@ -9,7 +9,7 @@ from collections import defaultdict
 
 import frappe
 from frappe import _
-from frappe.utils import cint, flt, getdate, nowdate
+from frappe.utils import cint, flt, getdate, nowdate, strip_html
 
 from mhtheme import buying, selling
 from mhtheme.lines import (
@@ -180,6 +180,16 @@ def _moving(own, places):
 		rows = counted.get(c.name, [])
 		action = act_open("Stock Reconciliation", c.name, "finish") if can("Stock Reconciliation", "write") else None
 		out.append(line("Stock Reconciliation", c, rows, step_now("draft", action=action), c.posting_date, kind="count", **way(rows, "warehouse", None)))
+	# Goods that customers send back, and goods that go back to a supplier.
+	for doctype, party, place in (("Delivery Note", "customer_name", (None, "warehouse")), ("Purchase Receipt", "supplier_name", ("warehouse", None))):
+		if not can(doctype):
+			continue
+		backs = read_list(doctype, {**own, "docstatus": 0, "is_return": 1}, ["posting_date", party], order_by="posting_date asc")
+		back = by_key(read_rows(f"{doctype} Item", doctype, [b.name for b in backs], ["item_code", "item_name", "qty", "uom", "warehouse"]), "parent")
+		for b in backs:
+			rows = back.get(b.name, [])
+			step = step_now("draft", action=act_open(doctype, b.name, "finish") if can(doctype, "write") else None)
+			out.append(line(doctype, b, rows, step, b.posting_date, kind="return", party_name=strip_html(b.get(party) or ""), **way(rows, *place)))
 	return out
 
 

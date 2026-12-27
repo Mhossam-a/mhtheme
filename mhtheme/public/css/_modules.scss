@@ -34,31 +34,40 @@ html.mh {
 	&[data-theme="dark"] { --mh-late: #ffa066; --mh-wash: color-mix(in srgb, #fff 5%, var(--mh-sheet)); --mh-rail: #101014; --mh-rail-press: #000; }
 }
 
+// On the page of a module everything has its colour. On the start page each part has the colour of its own module.
+@mixin hue($color) {
+	--mh-brand: #{$color};
+	--mh-brand-hover: color-mix(in srgb, #000 18%, #{$color});
+	--mh-brand-press: color-mix(in srgb, #000 32%, #{$color});
+	--mh-on-brand: #fff;
+	--mh-brand-ink: #{$color};
+	--mh-brand-soft: color-mix(in srgb, #{$color} 8%, #fff);
+	--mh-brand-line: color-mix(in srgb, #{$color} 34%, #fff);
+}
+@mixin hue-dark($color) {
+	--mh-brand: color-mix(in oklab, #fff 52%, #{$color});
+	--mh-brand-hover: color-mix(in oklab, #fff 62%, #{$color});
+	--mh-brand-press: color-mix(in oklab, #fff 44%, #{$color});
+	--mh-on-brand: color-mix(in srgb, #000 72%, #{$color});
+	--mh-brand-ink: color-mix(in oklab, #fff 60%, #{$color});
+	--mh-brand-soft: color-mix(in srgb, #{$color} 34%, var(--mh-sheet));
+	--mh-brand-line: color-mix(in srgb, #{$color} 60%, #888);
+}
 @each $module, $color in $modules {
 	html.mh[data-mh-module="#{$module}"], html.mh[data-mh-module="#{$module}"] [data-theme="light"] {
+		@include hue($color);
 		--mh-rail: #{$color};
 		--mh-rail-press: color-mix(in srgb, #000 20%, #{$color});
-		--mh-brand: #{$color};
-		--mh-brand-hover: color-mix(in srgb, #000 18%, #{$color});
-		--mh-brand-press: color-mix(in srgb, #000 32%, #{$color});
-		--mh-on-brand: #fff;
-		--mh-brand-ink: #{$color};
-		--mh-brand-soft: color-mix(in srgb, #{$color} 8%, #fff);
-		--mh-brand-line: color-mix(in srgb, #{$color} 34%, #fff);
 		--mh-wash: color-mix(in srgb, #{$color} 3.5%, #f8f8fa);
 	}
 	html.mh[data-mh-module="#{$module}"][data-theme="dark"], html.mh[data-mh-module="#{$module}"] [data-theme="dark"] {
+		@include hue-dark($color);
 		--mh-rail: color-mix(in srgb, #000 32%, #{$color});
 		--mh-rail-press: color-mix(in srgb, #000 48%, #{$color});
-		--mh-brand: color-mix(in oklab, #fff 52%, #{$color});
-		--mh-brand-hover: color-mix(in oklab, #fff 62%, #{$color});
-		--mh-brand-press: color-mix(in oklab, #fff 44%, #{$color});
-		--mh-on-brand: color-mix(in srgb, #000 72%, #{$color});
-		--mh-brand-ink: color-mix(in oklab, #fff 60%, #{$color});
-		--mh-brand-soft: color-mix(in srgb, #{$color} 34%, var(--mh-sheet));
-		--mh-brand-line: color-mix(in srgb, #{$color} 60%, #888);
 		--mh-wash: color-mix(in srgb, #fff 5%, var(--mh-sheet));
 	}
+	html.mh [data-mh-part="#{$module}"] { @include hue($color); }
+	html.mh[data-theme="dark"] [data-mh-part="#{$module}"] { @include hue-dark($color); }
 }
 // Beside bronze, orange would not stand out.
 html.mh[data-mh-module="stock"] { --mh-late: #c0211a; &[data-theme="dark"] { --mh-late: #ff9b8c; } }

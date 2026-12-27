@@ -210,6 +210,7 @@ export class StockHome {
 
 // Orders are known by who they are with. Movements are known by where they go.
 function name_of(line) {
+	if (line.kind === "return") return line.source ? __("Return to {0}", [esc(line.party_name)]) : __("Return from {0}", [esc(line.party_name)]);
 	if (line.who) return esc(line.who);
 	const from = esc(line.source || "");
 	const to = esc(line.target || "");

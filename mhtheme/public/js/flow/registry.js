@@ -20,8 +20,16 @@ export const flow_of_doctype = (doctype) => flows.find((f) => doctype in f.docty
 // A payment belongs to selling or to buying by who it is from or to. Any other payment is one of accounts.
 export const flow_of_form = (frm) =>
 	frm.doctype === "Payment Entry" ? flows.find((f) => f.on && f.party_type && f.party_type === frm.doc.party_type) || flow_of_doctype(frm.doctype) : flow_of_doctype(frm.doctype);
-export const first_flow = () => flows.find((f) => f.on);
+export const any_flow = () => flows.some((f) => f.on);
 export const start_page = (doctype) => {
 	const flow = flows.find((f) => f.on && f.starts?.[doctype]);
 	return flow && ["mh-home", flow.key, flow.starts[doctype]];
 };
+
+// Where someone starts whose first module is only one of the framework: in the app that has most of their work.
+export function home_module() {
+	const mine = flows.filter((f) => f.on && frappe.boot.module_sidebars?.[f.module]);
+	const app = (f) => frappe.boot.module_sidebars[f.module].app;
+	const share = (f) => mine.filter((m) => app(m) === app(f)).length;
+	return [...mine].sort((a, b) => share(b) - share(a))[0]?.module;
+}

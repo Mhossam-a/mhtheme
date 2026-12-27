@@ -1,5 +1,5 @@
 import { __ } from "../text";
-import { first_flow, flow_of_key } from "./registry";
+import { flow_of_key } from "./registry";
 
 // The address says what is open: mh-home/buy, mh-home/buy/receive, mh-home/sell/reports.
 export class Home {
@@ -15,11 +15,10 @@ export class Home {
 
 	show() {
 		const [, module, name = "", ...rest] = frappe.get_route();
-		const flow = module ? flow_of_key(module) : first_flow();
-		if (!flow) return frappe.set_route("");
-		if (!module) {
+		const flow = flow_of_key(module);
+		if (!flow) {
 			frappe.route_flags.replace_route = true;
-			return frappe.set_route("mh-home", flow.key);
+			return frappe.set_route("mh-today");
 		}
 		const key = name in flow.views ? name : "";
 		const place = [flow.key, key, ...rest].join("/");

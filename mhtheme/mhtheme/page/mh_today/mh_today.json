@@ -1,0 +1,15 @@
+{
+ "creation": "2026-12-27 09:00:00",
+ "doctype": "Page",
+ "icon": "",
+ "modified": "2026-12-27 09:00:00",
+ "modified_by": "Administrator",
+ "module": "Mhtheme",
+ "name": "mh-today",
+ "owner": "Administrator",
+ "page_name": "mh-today",
+ "roles": [],
+ "standard": "Yes",
+ "title": "Today",
+ "system_page": 1
+}

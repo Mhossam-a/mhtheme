@@ -882,7 +882,7 @@ Place,المحطة,Mhtheme
 Prepare the move,إعداد النقل,Mhtheme
 Prepare the record,إعداد التسجيل,Mhtheme
 Product,المنتج,Mhtheme
-Production,الإنتاج,Mhtheme
+Manufacturing,التصنيع,Mhtheme
 Production is on time,الإنتاج في موعده,Mhtheme
 Production reports,تقارير الإنتاج,Mhtheme
 Quantity it makes,الكمية الناتجة,Mhtheme
@@ -1216,3 +1216,52 @@ With {0},في عهدة {0},Mhtheme asset
 Sign In,تسجيل الدخول
 Welcome! Please sign in to continue.,سجّل دخولك للمتابعة
 Forgot password?,نسيت كلمة السر؟
+All sections,كل الأقسام,Mhtheme
+Assigned to you,مُسند إليك,Mhtheme
+Bank transactions to match: {0},حركات بنكية بانتظار المطابقة: {0},Mhtheme
+Create new,إنشاء جديد,Mhtheme
+ERPNext's apps page,صفحة تطبيقات ERPNext,Mhtheme
+"Find a document, a list or a report",ابحث عن مستند أو قائمة أو تقرير,Mhtheme
+For you,خاص بك,Mhtheme
+"Good evening, {0}",مساء الخير، {0},Mhtheme
+"Good morning, {0}",صباح الخير، {0},Mhtheme
+Match,مطابقة,Mhtheme
+More sections,أقسام أخرى,Mhtheme
+Nothing waits for you now.,لا توجد مهام بانتظارك الآن.,Mhtheme
+Nothing waits in:,لا مهام بانتظارك في:,Mhtheme
+One thing waits for you,مهمة واحدة بانتظارك,Mhtheme
+Opened last,آخر ما فتحته,Mhtheme
+Payroll of {0},مسير رواتب {0},Mhtheme
+Reading what waits for you…,جارٍ جمع ما ينتظرك…,Mhtheme
+These did not load: {0}.,تعذّر تحميل: {0}.,Mhtheme
+Two things wait for you,مهمتان بانتظارك,Mhtheme
+"Work shows here when it is late, due this week or left as a draft.",يظهر هنا كل عمل متأخر أو مستحق خلال أسبوع أو محفوظ كمسودة.,Mhtheme
+You are up to date,كل أعمالك منجزة,Mhtheme
+{0} more in {1},عرض {0} أخرى في {1},Mhtheme
+{0} of them late,منها {0} متأخرة,Mhtheme
+{0} things wait for you,{0} مهام بانتظارك,Mhtheme
+{0} things wait for you,{0} مهمة بانتظارك,Mhtheme many
+"For {0}",منذ {0},Mhtheme time
+From {0},اعتبارًا من {0},Mhtheme date
+Assigned by {0},أسنده إليك {0},Mhtheme
+Credit to the customer,رصيد لصالح العميل,Mhtheme
+Submit the credit note,اعتماد الإشعار الدائن,Mhtheme
+"The customer then owes less, and the goods are back in stock.",بعدها ينخفض المستحق على العميل وتعود البضاعة إلى المخزون.,Mhtheme
+The customer then owes less by this amount.,بعدها ينخفض المستحق على العميل بهذا المبلغ.,Mhtheme
+Create a credit note,إنشاء إشعار دائن,Mhtheme
+Returned by the customer,مرتجع من العميل,Mhtheme
+Confirm the return,اعتماد المرتجع,Mhtheme
+The quantities are added back to the stock.,بعدها تُضاف الكميات إلى المخزون.,Mhtheme
+Record a return,تسجيل مرتجع,Mhtheme
+Debit to the supplier,خصم على المورد,Mhtheme
+Submit the debit note,اعتماد الإشعار المدين,Mhtheme
+"We then owe the supplier less, and the goods leave the stock.",بعدها ينخفض المستحق للمورد وتُخصم البضاعة من المخزون.,Mhtheme
+We then owe the supplier less by this amount.,بعدها ينخفض المستحق للمورد بهذا المبلغ.,Mhtheme
+Create a debit note,إنشاء إشعار مدين,Mhtheme
+Returned to the supplier,مرتجع إلى المورد,Mhtheme
+Against,مقابل,Mhtheme
+Not settled yet,غير مسوّى,Mhtheme
+Return to {0},مرتجع إلى {0},Mhtheme
+Return from {0},مرتجع من {0},Mhtheme
+one of them late,منها واحدة متأخرة,Mhtheme
+two of them late,منها اثنتان متأخرتان,Mhtheme

@@ -93,6 +93,7 @@ def extend_bootinfo(bootinfo):
 		"quality": bool(cint(settings.enabled) and quality.available()),
 		"people": bool(cint(settings.enabled) and people.available()),
 		"attendance": bool(cint(settings.enabled) and people.available() and people.can("Attendance")),
+		"me": bool(cint(settings.enabled) and people.available() and people.own_employee()),
 		"expenses": bool(cint(settings.enabled) and pay.claims_available()),
 		"payroll": bool(cint(settings.enabled) and pay.payroll_available()),
 	}

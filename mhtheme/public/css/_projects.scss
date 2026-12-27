@@ -63,7 +63,7 @@
 	margin: 0 0 var(--mh-space-title);
 	dt { font-weight: 400; color: var(--mh-ink-dim); font-size: 13.5px; }
 	dd { margin: 0; font: 600 22px/1.4 var(--mh-title); b { font-weight: 600; } }
-	small { font-size: 13.2px; color: var(--mh-ink-dim); }
+	small { display: block; font: 400 13.2px/1.5 var(--font-stack); color: var(--mh-ink-dim); }
 }
 
 // ---- a week of hours

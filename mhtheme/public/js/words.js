@@ -238,6 +238,24 @@ export const hidden_fields = (n) =>
 		() => __("{0} more fields", [n], "many")
 	);
 
+export const waiting_work = (n) =>
+	pick(
+		n,
+		() => __("One thing waits for you"),
+		() => __("Two things wait for you"),
+		() => __("{0} things wait for you", [n]),
+		() => __("{0} things wait for you", [n], "many")
+	);
+
+export const late_of_them = (n) =>
+	pick(
+		n,
+		() => __("one of them late"),
+		() => __("two of them late"),
+		() => __("{0} of them late", [n]),
+		() => __("{0} of them late", [n])
+	);
+
 export const waiting_requests = (n) =>
 	pick(
 		n,

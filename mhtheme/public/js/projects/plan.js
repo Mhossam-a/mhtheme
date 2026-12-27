@@ -69,7 +69,7 @@ export class Plan {
 			<header class="mh-head"><div><h1>${esc(p.what)}</h1><p>${[p.customer && esc(p.customer), p.held && __("On hold")].filter(Boolean).join(comma())}</p></div><div class="mh-start">
 			${may.Timesheet ? `<button type="button" class="btn btn-default" data-hours>${__("Write my hours")}</button>` : ""}
 			<button type="button" class="btn btn-default" data-form>${may.write ? __("Dates and settings") : __("Open the document")}</button></div></header>
-			<dl class="mh-facts">${facts.map(([k, v, s]) => `<div><dt>${k}</dt><dd>${v}</dd><small>${s}</small></div>`).join("")}</dl>
+			<dl class="mh-facts">${facts.map(([k, v, s]) => `<div><dt>${k}</dt><dd>${v}<small>${s}</small></dd></div>`).join("")}</dl>
 			${over ? `<div class="mh-over"><p>${__("All the tasks are done.")}</p><button type="button" class="btn btn-primary" data-finish>${__("Finish the project")}</button></div>` : ""}
 			${capped ? `<p class="mh-warn">${__("This project has more tasks than this page shows.")}</p>` : ""}
 			${rows.length ? timeline(rows, today) : `<p class="mh-dim mh-none">${__("No tasks yet. Write the first step.")}</p>`}${add}`);

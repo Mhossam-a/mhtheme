@@ -85,7 +85,7 @@ add_flow({
 	api: "mhtheme.making",
 	lines: "mhtheme.making.lines",
 	on: !!boot.making,
-	title: () => __("Production"),
+	title: () => __("Manufacturing"),
 	steps: ["plan", "materials", "work", "output"],
 	step_name: (step) => ({ plan: __("Work order"), materials: __("Materials"), work: __("Jobs"), output: __("Output") }[step]),
 	path_label: () => __("Steps of this work order"),

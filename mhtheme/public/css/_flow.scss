@@ -375,3 +375,12 @@ html[dir="rtl"] .mh-hint { text-align: start; }
 	}
 }
 @media print { .mh-path, .mh-card, .mh-unfold { display: none; } }
+
+// A finger needs more room than the words take. The room is there without moving what is around it.
+@media (pointer: coarse), (max-width: 860px) {
+	.mh-crumb button, .mh-day h2 button, .mh-name, .mh-lanes .mh-who, .mh-link, .mh-tick, .mh-rest, .mh-bar, .mh-shelf th button { position: relative; &::after { content: ""; position: absolute; inset: -9px -4px; } }
+	.mh-lanes .mh-who { min-height: 40px; }
+	.mh-bar::after { inset: -6px 0; }
+}
+// ERPNext's grey for the page sizes under a list is too light on dark.
+html.mh[data-theme="dark"] .es-pill[data-state="inactive"] { color: var(--mh-ink-dim); }

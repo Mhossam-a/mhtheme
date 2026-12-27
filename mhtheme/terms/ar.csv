@@ -1455,3 +1455,4 @@ To Warehouse (Optional),إلى مخزن (اختياري)
 Use Default Warehouse,استخدام المخزن الافتراضي
 Last Edited By {0},آخر تعديل: {0}
 "System User (login) ID. If set, it will become default for all HR forms.","مستخدم النظام المرتبط بهذا الموظف، ويظهر تلقائيًا في نماذج الموارد البشرية."
+Delivery Note Item,الأصناف
