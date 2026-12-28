@@ -161,6 +161,17 @@ ERPNext بيخفي قسم الدعم من الشريط الجانبي. الثي�
 - في القيد اليومي الحقول دي مكانها السطور، فمركز التكلفة عمود في الجدول، والمشروع والفرع بيظهروا على الشاشة العريضة أو لما يتكتب فيهم. اللي اختار أعمدته بنفسه بتفضل زي ما هي.
 - تقدر تقفلها من إعدادات الثيم.
 
+## فاتورة المورد جنب الفورم
+
+في فاتورة المشتريات زرار **فاتورة المورد**: بيفتح صورة الفاتورة أو الـ PDF جنب الحقول، فتقراها وتسجلها من نفس الشاشة. نفس الزرار باسم **المستند الأصلي** في سند الاستلام وعرض سعر المورد وطلب المصروفات وسند القبض والصرف والقيد اليومي وأمر البيع وصيانة الأصل، وفي أي مستند تاني من أقسام الثيم عليه صورة أو PDF.
+
+- ضيف الملف بالسحب أو اللصق أو الاختيار، حتى قبل ما تحفظ المستند. بيترفق لوحده مع أول حفظ، ولو الرفع فشل بيقولك السبب وتقدر تعيد المحاولة. الملف اللي لسه مش محفوظ بيضيع لو قفلت الصفحة، زي باقي بيانات المستند الجديد.
+- الصورة بتتكبر (الأزرار أو `Ctrl` مع عجلة الماوس أو ضغطتين)، وتتلف، وتتحرك بالماوس. وعرض اللوحة بيتغير من حافتها.
+- إجمالي المستند مكتوب تحت الورقة، تقارنه بإجمالي الفاتورة.
+- لو سبت اللوحة مفتوحة، بتفتح لوحدها مع المستند اللي بعده من نفس النوع.
+- على الموبايل بتظهر فوق الحقول، والزرار بيسمح بتصوير الفاتورة على طول.
+- الثيم مش بيقرا الصورة ولا بيملا الحقول منها. الرفع والصلاحيات بتوع ERPNext زي ما هم، والملف بيبقى خاص (Private).
+
 ## صفحة تسجيل الدخول
 
 - جنب خانات الدخول لوحة من ألوان أقسام موقعك ورسوماتها. لو غيرت لون قسم من الإعدادات بيتغير فيها كمان.
@@ -250,6 +261,7 @@ bench restart
 - `mhtheme/public/js/tabs/` holds the tabs: `places.js` turns a route into a tab, `store.js` keeps the open ones, `index.js` moves between them, closes and draws them. ERPNext keeps documents that are not saved in memory (`locals`), and the tabs rely on that. `mhtheme/public/js/motion.js` holds the movement.
 - `mhtheme/modules.py` holds the colour of every module and the fields that always show, with what the site chose instead. `mhtheme/public/js/settings.js` draws them on the page of Mhtheme Settings, and `mhtheme/public/js/flow/kept.js` keeps those fields on the first page of a document.
 - `mhtheme/public/js/flow/essentials.js` moves the date and the accounting dimensions (`modules.dimensions()`) to the top of a document. The fields stay ERPNext's own, a hidden marker keeps their old place, and `grids.js` adds the same dimensions to the lines of a Journal Entry.
+- `mhtheme/public/js/flow/original.js` builds on the attachment preview of Frappe 16. Files for a document that is not saved wait in memory by its name, and the `rename` event of the first save uploads them through `upload_file`. Where Frappe has no preview (15), it does nothing.
 - `mhtheme/login_art.py` builds the picture beside the sign-in form from the module colours and the drawings in `icons.js`.
 - `mhtheme/order_page.py` and `mhtheme/www/order-status.html` are the customer's page and its link.
 - `mhtheme/palette.py` and `mhtheme/theme.py` build the colours of buttons and backgrounds from Mhtheme Settings.

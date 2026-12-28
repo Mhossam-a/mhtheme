@@ -1363,3 +1363,24 @@ Open the menu,فتح القائمة,Mhtheme
 Send Link,إرسال الرابط,
 Back to sign in,العودة إلى تسجيل الدخول,
 Use strong passwords.,استخدم كلمة مرور قوية.,
+Supplier's bill,فاتورة المورد,Mhtheme
+Original document,المستند الأصلي,Mhtheme
+Add the supplier's bill,أضف فاتورة المورد,Mhtheme
+Add the original document,أضف المستند الأصلي,Mhtheme
+Take a picture or choose a file.,التقط صورة أو اختر ملفًا.,Mhtheme
+"Drop a picture or a PDF here, paste it, or press to choose a file.",اسحب صورة أو ملف PDF إلى هنا، أو الصقه، أو اضغط لاختيار ملف.,Mhtheme
+It is attached when you save.,سيُرفق الملف عند حفظ المستند.,Mhtheme
+Previous file,الملف السابق,Mhtheme
+Next file,الملف التالي,Mhtheme
+The file is not attached yet.,لم يُرفق الملف بعد.,Mhtheme
+Remove,إزالة,Mhtheme
+Add another file,إضافة ملف آخر,Mhtheme
+Total in the document,الإجمالي في المستند,Mhtheme
+Zoom out,تصغير,Mhtheme
+Zoom in,تكبير,Mhtheme
+Fit the width,ملاءمة العرض,Mhtheme
+Rotate,تدوير,Mhtheme
+{0} is not a picture or a PDF.,{0} ليس صورة أو ملف PDF.,Mhtheme
+{0} is larger than {1} MB.,حجم {0} أكبر من {1} ميجابايت.,Mhtheme
+This document cannot take more files.,لا يمكن إضافة ملفات أخرى إلى هذا المستند.,Mhtheme
+{0} is attached.,تم إرفاق {0}.,Mhtheme

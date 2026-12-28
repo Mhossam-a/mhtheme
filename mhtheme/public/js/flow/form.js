@@ -56,8 +56,10 @@ export function setup_forms() {
 	const { focus_on_first_input } = frappe.ui.form.Form.prototype;
 	frappe.ui.form.Form.prototype.focus_on_first_input = function (...args) {
 		this.mh_path?.hide();
+		this.mh_paper?.hide();
 		focus_on_first_input.apply(this, args);
 		this.mh_path?.show();
+		this.mh_paper?.css("display", "");
 	};
 	// A field that ERPNext points at must be visible, whatever was folded.
 	const Form = frappe.ui.form.Form;

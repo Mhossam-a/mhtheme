@@ -13,6 +13,7 @@ import "./quality";
 import { setup_grids } from "./grids";
 import { setup_groups } from "./groups";
 import { setup_forms } from "./flow/form";
+import { setup_original } from "./flow/original";
 import { open_remark } from "./flow/kept";
 import { setup_settings } from "./settings";
 import { setup_customer_link } from "./customer_link";
@@ -52,7 +53,10 @@ if (boot.enabled && !prefs.off) {
 		setup_customer_link();
 		remember_opened();
 		setup_slides();
-		if (any_flow()) setup_forms();
+		if (any_flow()) {
+			setup_forms();
+			setup_original();
+		}
 		setup_grids();
 		setup_lists();
 		// After the forms, so a document moves in as it was arranged.
