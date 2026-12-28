@@ -2,9 +2,10 @@
 .mh-panel {
 	position: fixed;
 	z-index: 1035;
-	inset-block: 12px;
+	inset-block-start: 12px;
+	max-height: calc(100vh - 24px);
 	inset-inline-end: 12px;
-	width: min(440px, calc(100vw - 24px));
+	width: min(460px, calc(100vw - 24px));
 	display: flex;
 	flex-direction: column;
 	border-radius: 14px;
@@ -19,15 +20,16 @@
 	align-items: center;
 	gap: 2px;
 	padding: 10px 12px;
-	span { flex: 1; }
-	button {
+	> span { flex: 1; }
+	.btn { height: 32px; padding-inline: 18px; margin-inline-end: 6px; }
+	button:not(.btn) {
 		display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 8px; background: none; color: var(--mh-ink-mid);
 		&:hover { background: var(--mh-brand-soft); color: var(--mh-brand-ink); }
 	}
 }
 .mh-panel-body {
 	overflow-y: auto;
-	padding: 4px 22px 0;
+	padding: 4px 22px 22px;
 	flex: 1;
 	display: flex;
 	flex-direction: column;
@@ -47,7 +49,20 @@
 	th, td { padding: 8px 0; padding-inline-end: 10px; text-align: start; }
 	td { border-bottom: 1px solid var(--mh-line-soft); }
 	.num { text-align: end; padding-inline-end: 0; padding-inline-start: 10px; white-space: nowrap; }
+	> :last-child { margin-bottom: 0; }
+	.mh-entry {
+		td { vertical-align: top; }
+		td:first-child { overflow-wrap: anywhere; color: var(--mh-ink); }
+		small { display: block; font-size: var(--mh-t-xs); color: var(--mh-ink-dim); }
+		tfoot th, tfoot td { border-bottom: 0; font-weight: 600; color: var(--mh-ink); }
+		tfoot tr:first-child > * { border-top: 1px solid var(--mh-line); }
+		.is-late > * { color: var(--text-on-red); }
+	}
 	.mh-more { color: var(--mh-ink-dim); }
-	footer { position: sticky; bottom: 0; margin-top: auto; padding: 14px 0 18px; background: var(--mh-sheet); .btn { width: 100%; height: 38px; font-size: var(--mh-t-base); } }
 }
 [data-theme="dark"] .mh-panel { box-shadow: 0 0 0 1px var(--mh-brand-line), var(--mh-shadow-lift); }
+
+// With room for both, the page moves aside, so nothing hides behind the panel.
+@media (min-width: 1500px) {
+	html.mh-beside .main-section .page-container { width: auto; margin-inline-end: 472px; }
+}

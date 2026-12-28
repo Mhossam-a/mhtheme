@@ -26,12 +26,6 @@ export async function save_prefs(changes) {
 	return frappe.xcall("mhtheme.prefs.save", args);
 }
 
-export function status_pill(doc, doctype) {
-	const indicator = frappe.get_indicator(doc, doctype);
-	if (!indicator) return "";
-	return `<span class="indicator-pill no-indicator-dot ${esc(indicator[1])}">${esc(window.__(indicator[0]))}</span>`;
-}
-
 // Opens a new document in the sidebar the person is already in.
 export const new_doc = (doctype) => frappe.new_doc(doctype);
 

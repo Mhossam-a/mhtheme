@@ -4,6 +4,7 @@ from pathlib import Path
 
 import frappe
 from frappe import _
+from frappe.translate import get_all_translations
 from frappe.utils import cint
 from werkzeug.wrappers import Response
 
@@ -12,6 +13,11 @@ from mhtheme import __version__, accounts, assets, buying, making, modules, pale
 DEFAULT_PREFS = {"density": "", "all_fields": [], "off": 0, "tabs": "", "motion": ""}
 # With the version, so an update never shows the colours that an older one left in the cache.
 CACHE_KEY = f"mhtheme_stylesheet:{__version__}"
+STATUSES = {
+	"Draft", "Submitted", "Cancelled", "Completed", "Closed", "On Hold", "Overdue", "Paid", "Unpaid", "Partly Paid", "Partially Paid", "Return",
+	"To Bill", "To Deliver", "To Deliver and Bill", "To Receive", "To Receive and Bill", "To Pay", "Ordered", "Partially Ordered",
+	"Partially Received", "Received", "Expired", "Lost", "Open", "Pending", "Stopped", "In Progress",
+}  # fmt: skip
 # The pages follow the sidebar and the dock that came with version 16.
 SUPPORTED = 16
 
@@ -119,6 +125,12 @@ def _better_terms(bootinfo):
 		return {}
 	own = {f"{t.source_text}:{t.context}" if t.context else t.source_text for t in frappe.get_all("Translation", {"language": frappe.local.lang}, ["source_text", "context"], limit=0)}
 	terms = {k: v for k, v in terms.items() if k not in own and k.split(":")[0] not in own}
+	# ERPNext translates a status once for each document, and not always with the same word: a draft of a stock
+	# entry was a "project". The same status reads the same everywhere.
+	for key in get_all_translations(frappe.local.lang):
+		word, _colon, context = key.partition(":")
+		if context and word in STATUSES and word in terms and context != "Mhtheme" and key not in own:
+			terms.setdefault(key, terms[word])
 	# The names on the rail arrive translated. One that somebody gave themselves is left alone.
 	for entries in (bootinfo.get("dock") or {}).values():
 		for entry in entries:

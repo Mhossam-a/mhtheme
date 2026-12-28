@@ -1,0 +1,71 @@
+// What a status looks like. Each meaning has its own colour and its own mark, so nobody has to tell two
+// colours apart to know which one it is. js/status.js decides the meaning.
+html.mh {
+	--mh-st-on-grey: #4b5162;
+	--mh-st-green: #dfe9ff;  --mh-st-on-green: #173f9e;
+	--mh-st-blue: #e4f3fb;   --mh-st-on-blue: #0f5876;
+	--mh-st-yellow: #fff2cc; --mh-st-on-yellow: #6b4d00;
+	--mh-st-orange: #ffe9cf; --mh-st-on-orange: #8a4300;
+	--mh-st-red: #ffdfd9;    --mh-st-on-red: #a32512;
+	--mh-st-pink: #f6eaee;   --mh-st-on-pink: #86465a;
+	--mh-st-gray: #ececf0;   --mh-st-on-gray: #55555f;
+
+	&[data-theme="dark"] {
+		--mh-st-on-grey: #c5cad6;
+		--mh-st-green: #1f3770;  --mh-st-on-green: #cfdeff;
+		--mh-st-blue: #17404f;   --mh-st-on-blue: #bfe6f6;
+		--mh-st-yellow: #4a3a0b; --mh-st-on-yellow: #ffe08a;
+		--mh-st-orange: #573511; --mh-st-on-orange: #ffd0a0;
+		--mh-st-red: #5e271c;    --mh-st-on-red: #ffc4b8;
+		--mh-st-pink: #46303a;   --mh-st-on-pink: #eec4d2;
+		--mh-st-gray: #35353d;   --mh-st-on-gray: #cfcfd8;
+	}
+}
+
+$marks: (
+	"grey": '<circle cx="6" cy="6" r="4.2" fill="none" stroke="%23000" stroke-width="1.6" stroke-dasharray="2.2 1.5"/>',
+	"green": '<path d="M1.8 6.4 4.7 9.3 10.3 3.2" fill="none" stroke="%23000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+	"blue": '<circle cx="6" cy="6" r="4.4" fill="none" stroke="%23000" stroke-width="1.5"/><circle cx="6" cy="6" r="1.9"/>',
+	"yellow": '<circle cx="6" cy="6" r="4.4" fill="none" stroke="%23000" stroke-width="1.5"/><path d="M6 1.6a4.4 4.4 0 0 1 0 8.8z"/>',
+	"orange": '<circle cx="6" cy="6" r="4.4" fill="none" stroke="%23000" stroke-width="1.5"/><path d="M6 3.6V6.2L7.7 7.2" fill="none" stroke="%23000" stroke-width="1.5" stroke-linecap="round"/>',
+	"red": '<path d="M6 1.8v4.8M6 9.7v.1" fill="none" stroke="%23000" stroke-width="2.3" stroke-linecap="round"/>',
+	"pink": '<path d="M2.8 2.8l6.4 6.4M9.2 2.8 2.8 9.2" fill="none" stroke="%23000" stroke-width="1.9" stroke-linecap="round"/>',
+	"gray": '<path d="M2.4 6h7.2" fill="none" stroke="%23000" stroke-width="2" stroke-linecap="round"/>',
+);
+
+// A list draws other choices as badges too, such as a priority. Only a status gets a mark.
+html.mh {
+	.es-badge.page-indicator-pill, .es-badge.mh-status,
+	.list-row-col[data-fieldname="status_field"] .es-badge, .list-row-col[data-fieldname="workflow_state"] .es-badge, .list-row .level-item.visible-xs .es-badge {
+		gap: 6px;
+		padding-inline: 9px 11px;
+		&::before {
+			content: "";
+			flex: none;
+			width: 12px;
+			height: 12px;
+			background: currentColor;
+			mask: var(--mh-mark) center / contain no-repeat;
+		}
+		&, &:not([data-theme]) { --c-fill: var(--mh-st-gray); --c-fg: var(--mh-st-on-gray); --mh-mark: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12">#{map-get($marks, "gray")}</svg>'); }
+		@each $name, $mark in $marks {
+			&[data-theme="#{$name}"] { --c-fill: var(--mh-st-#{$name}); --c-fg: var(--mh-st-on-#{$name}); --mh-mark: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12">#{$mark}</svg>'); }
+		}
+		// The fill of a draft is close to a row under the pointer.
+		&[data-theme="grey"] { --c-fill: var(--mh-sheet); box-shadow: inset 0 0 0 1px var(--mh-line); }
+		// ERPNext changes the name of this one on the way.
+		&[data-theme="amber"] { --c-fill: var(--mh-st-orange); --c-fg: var(--mh-st-on-orange); --mh-mark: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12">#{map-get($marks, "orange")}</svg>'); }
+	}
+	// On a phone ERPNext draws a dot beside the title. The mark says more in the same place.
+	.page-indicator-pill .indicator-doc-html { display: none; }
+
+	// A cancelled document counts for nothing, and the row says so before the status is read.
+	.list-row:has(> .level-left [data-fieldname="status_field"] .es-badge[data-theme="pink"]) {
+		.list-subject a, .list-row-col:not([data-fieldname="status_field"]) { color: var(--mh-ink-dim); }
+		.list-subject a { font-weight: 400; }
+		.list-row-col:is([data-fieldname*="total"], [data-fieldname*="amount"]) { text-decoration: line-through; }
+	}
+}
+
+.mh-card .mh-stage-now { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 4px 0 14px; padding-top: 12px; border-top: 1px solid var(--mh-line-soft); > span:first-child { color: var(--mh-ink-dim); } }
+html.mh[data-theme="dark"] .page-form ::placeholder { color: var(--mh-ink-dim); }

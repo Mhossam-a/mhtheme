@@ -26,6 +26,7 @@ import { setup_slides } from "./slides";
 import { use_better_terms } from "./terms";
 import { Today } from "./today";
 import { remember_opened } from "./today/recent";
+import { setup_lists } from "./lists";
 import { setup_motion } from "./motion";
 import { setup_tabs } from "./tabs";
 
@@ -53,6 +54,7 @@ if (boot.enabled && !prefs.off) {
 		setup_slides();
 		if (any_flow()) setup_forms();
 		setup_grids();
+		setup_lists();
 		// After the forms, so a document moves in as it was arranged.
 		setup_motion();
 		setup_tabs();

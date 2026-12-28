@@ -1,12 +1,14 @@
-import { boot, esc, money, status_pill } from "./core";
+import { boot, esc, money } from "./core";
 import { picture as icon } from "./icons";
 import { fetch_lines, on_step, steps_box } from "./flow/line";
+import { status_pill } from "./status";
 import { __ } from "./text";
 
 // Always filled in, and rarely what someone opens a quick look for.
 const NOISE = /currency|conversion_rate|exchange_rate|price_list|naming_series|grand_total|rounded_total/;
 const SKIP = ["Section Break", "Column Break", "Tab Break", "HTML", "Button", "Fold", "Heading", "Image", "Password", "Table MultiSelect", "Code", "JSON", "Geolocation", "Signature"];
-let $panel, list, position, request = 0;
+const MOST = 20;
+let $panel, list, position, shown, request = 0;
 
 export function setup_quick_look() {
 	if (!boot.show_peek || frappe.is_mobile()) return;
@@ -75,6 +77,7 @@ function close() {
 	request++;
 	$panel.remove();
 	$panel = null;
+	document.documentElement.classList.remove("mh-beside");
 	$(".mh-looking").removeClass("mh-looking");
 }
 
@@ -86,13 +89,16 @@ async function show(doctype, name) {
 				<button type="button" data-do="up" aria-label="${__("Previous")}">${icon("up")}</button>
 				<button type="button" data-do="down" aria-label="${__("Next")}">${icon("down")}</button>
 				<span></span>
+				<button type="button" class="btn btn-primary btn-sm" data-do="open">${__("Open")}</button>
 				<button type="button" data-do="close" aria-label="${__("Close")}">${icon("close")}</button>
 			</div><div class="mh-panel-body"></div></aside>`)
 			.on("click", "[data-do]", (e) => {
-				({ up: () => move(-1), down: () => move(1), close })[e.currentTarget.dataset.do]();
+				({ up: () => move(-1), down: () => move(1), open: () => frappe.set_route("Form", ...shown), close })[e.currentTarget.dataset.do]();
 			})
 			.appendTo(document.body);
+		document.documentElement.classList.add("mh-beside");
 	}
+	shown = [doctype, name];
 	await new Promise((resolve) => frappe.model.with_doctype(doctype, resolve));
 	let doc, lines;
 	try {
@@ -111,6 +117,9 @@ async function show(doctype, name) {
 function draw(doctype, doc, line) {
 	const meta = frappe.get_meta(doctype);
 	const title = doc[meta.title_field] || doc.name;
+	const entry = doctype === "Journal Entry";
+	const total = entry ? money(doc.total_debit, books(doc)) : doc.grand_total ? money(doc.grand_total, doc.currency) : "";
+	const kept = boot.kept?.[doctype] || [];
 	const fields = meta.fields.filter(
 		(df) =>
 			!SKIP.includes(df.fieldtype) &&
@@ -118,27 +127,27 @@ function draw(doctype, doc, line) {
 			!df.hidden &&
 			df.fieldname !== meta.title_field &&
 			!NOISE.test(df.fieldname) &&
-			(df.in_list_view || df.reqd || df.bold || df.in_standard_filter) &&
+			// The pill beside the number says it already.
+			df.fieldname !== "status" &&
+			!(entry && /^total_/.test(df.fieldname)) &&
+			(kept.includes(df.fieldname) || df.in_list_view || df.reqd || df.bold || df.in_standard_filter) &&
 			has(doc[df.fieldname]) &&
 			frappe.perm.has_perm(doctype, df.permlevel || 0, "read")
 	);
 	const table = meta.fields.find((df) => df.fieldtype === "Table" && doc[df.fieldname]?.length && !df.hidden);
 
 	const $body = $panel.find(".mh-panel-body").empty();
-	$body.append(`<header><h2>${esc(title)}</h2>
+	$body.append(`<header><h2 dir="auto">${esc(title)}</h2>
 		<p><bdi>${esc(doc.name)}</bdi>${status_pill(doc, doctype)}</p>
-		${doc.grand_total ? `<strong class="mh-panel-total">${esc(money(doc.grand_total, doc.currency))}</strong>` : ""}</header>`);
+		${total ? `<strong class="mh-panel-total">${esc(total)}</strong>` : ""}</header>`);
 	if (line) $(steps_box(line, true)).on("click", "[data-step]", (e) => on_step(line, e.currentTarget.dataset.step)).appendTo($body);
 	$body.append(
 		`<dl>${fields
 			.slice(0, 12)
-			.map((df) => `<div><dt>${esc(window.__(df.label, null, doctype))}</dt><dd>${show_value(df, doc)}</dd></div>`)
+			.map((df) => `<div><dt>${esc(window.__(df.label, null, doctype))}</dt><dd dir="auto">${show_value(df, doc)}</dd></div>`)
 			.join("")}</dl>`
 	);
-	if (table) $body.append(draw_table(table, doc));
-	$(`<footer><button type="button" class="btn btn-primary btn-sm">${__("Open")}</button></footer>`)
-		.on("click", "button", () => frappe.set_route("Form", doctype, doc.name))
-		.appendTo($body);
+	if (table) $body.append(entry ? draw_entry(doc) : draw_table(table, doc));
 }
 
 const has = (value) => value !== null && value !== undefined && value !== "" && value !== 0;
@@ -150,6 +159,28 @@ function show_value(df, doc) {
 	if (typeof value !== "string") return frappe.format(value, df, { inline: true }, doc);
 	if (["Date", "Datetime", "Time", "Duration"].includes(df.fieldtype)) return frappe.format(value, df, { inline: true }, doc);
 	return esc(df.fieldtype === "Select" ? window.__(value) : value);
+}
+
+const books = (doc) => locals[":Company"]?.[doc.company]?.default_currency || frappe.boot.sysdefaults.currency;
+
+// An entry is read by its two sides, so both are always there, with their sums. The amounts are in the
+// currency of the books, because only those add up when an account has another one.
+function draw_entry(doc) {
+	const rows = doc.accounts;
+	const amount = (value) => (flt(value) ? esc(format_number(value, null, 2)) : "");
+	const sum = (side) => rows.reduce((all, r) => all + flt(r[side]), 0);
+	const gap = flt(sum("debit") - sum("credit"), 2);
+	// A cost centre only tells the lines apart when there is more than one.
+	const centres = new Set(rows.map((r) => r.cost_center)).size > 1;
+	const about = (r) => {
+		const text = r.party || r.reference_name || (centres && r.cost_center);
+		return text ? `<small><bdi>${esc(text)}</bdi></small>` : "";
+	};
+	return `<table class="mh-entry"><thead><tr><th>${__("Account")}</th><th class="num">${__("Debit")}</th><th class="num">${__("Credit")}</th></tr></thead>
+		<tbody>${rows.slice(0, MOST).map((r) => `<tr><td><bdi>${esc(r.account)}</bdi>${about(r)}</td><td class="num">${amount(r.debit)}</td><td class="num">${amount(r.credit)}</td></tr>`).join("")}</tbody>
+		<tfoot><tr><th>${__("Total")}</th><td class="num">${amount(sum("debit"))}</td><td class="num">${amount(sum("credit"))}</td></tr>
+		${gap ? `<tr class="is-late"><th colspan="2">${__("Difference")}</th><td class="num">${amount(Math.abs(gap))}</td></tr>` : ""}</tfoot></table>
+		${rows.length > MOST ? `<p class="mh-more">${__("{0} more rows", [rows.length - MOST])}</p>` : ""}`;
 }
 
 function draw_table(df, doc) {
@@ -164,6 +195,6 @@ function draw_table(df, doc) {
 	const cell = (c, row) =>
 		c.fieldname === "item_code" && row.item_name ? esc(row.item_name) : has(row[c.fieldname]) ? show_value(c, row) : "";
 	return `<table><thead><tr>${shown.map((c) => `<th class="${number(c) ? "num" : ""}">${esc(window.__(c.label, null, df.options))}</th>`).join("")}</tr></thead>
-		<tbody>${rows.slice(0, 8).map((r) => `<tr>${shown.map((c) => `<td class="${number(c) ? "num" : ""}">${cell(c, r)}</td>`).join("")}</tr>`).join("")}</tbody></table>
-		${rows.length > 8 ? `<p class="mh-more">${__("{0} more rows", [rows.length - 8])}</p>` : ""}`;
+		<tbody>${rows.slice(0, MOST).map((r) => `<tr>${shown.map((c) => `<td class="${number(c) ? "num" : ""}">${cell(c, r)}</td>`).join("")}</tr>`).join("")}</tbody></table>
+		${rows.length > MOST ? `<p class="mh-more">${__("{0} more rows", [rows.length - MOST])}</p>` : ""}`;
 }

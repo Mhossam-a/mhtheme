@@ -135,6 +135,25 @@ ERPNext بيخفي قسم الدعم من الشريط الجانبي. الثي�
 - **فاتورة المبيعات مع تحديث المخزون** بتخصم الكمية وقت الاعتماد من غير سند تسليم، ولو الكمية مش كفاية ERPNext بيرفضها.
 - **الـ Workflow:** بطاقة المستند بتقول الحالة الحالية وفيها خطوة الاعتماد اللي من حقك، وهي نفس اللي في قائمة الإجراءات. الزراير السريعة في صفحات الثيم (تأكيد ساعات الأسبوع، أمر الشغل، صيانة الأصل، الطلبات) بتقف لو المستند له دورة اعتماد.
 
+## ألوان الحالات
+
+كل حالة ليها لون واحد وعلامة واحدة في كل القوائم والمستندات والعرض السريع:
+
+| الحالة | اللون | العلامة |
+|---|---|---|
+| مسودة | أبيض بإطار | دايرة منقطة |
+| معتمد، مكتمل، مدفوع | أزرق | صح |
+| تحت التنفيذ | سماوي | دايرة ونقطة |
+| بانتظار حاجة (دفع، تسليم، موافقة) | برتقالي | ساعة |
+| مكتمل جزئيًا | أصفر | نص دايرة |
+| متأخر أو مرفوض | أحمر | علامة تعجب |
+| ملغي | وردي هادي، والمبلغ مشطوب | إكس |
+| مغلق أو منتهي | رمادي | شرطة |
+
+مراحل الـ Workflow بتاخد نفس الألوان: أول مرحلة مسودة، والمرحلة اللي بتعتمد المستند أزرق، والرفض أحمر، واللي بينهم برتقالي. والمراحل اللي في النص بتمشي على الـ Style لو اخترته ليها في ERPNext.
+
+في قائمة القيود، الحالة بتقول معتمد أو مسودة أو ملغي، ونوع القيد مكتوب تحت العنوان لو مش قيد عادي. والعرض السريع للقيد فيه المدين والدائن والإجمالي، ولو فيه فرق بيظهر.
+
 ## القائمة الجانبية
 
 مجموعة واحدة بس مفتوحة في الوقت الواحد: بتاعة الصفحة اللي إنت فيها، أو آخر واحدة فتحتها.
@@ -223,6 +242,8 @@ bench restart
 - Tests: `bench --site SITE run-tests --app mhtheme`
 
 Rules of ERPNext: a document is submitted only through `confirm()` in `lines.py`, which refuses when its doctype has an active workflow. Call `check_approval()` before any other change that starts outside the form. `tests/test_rules.py` fails when code goes around this. Do not save a Workflow in a test: it adds a column, and the database then commits the test data.
+
+`js/status.js` gives every status one of eight meanings, and `css/_status.scss` draws them. The colour names stay the ones ERPNext uses, so `green` there means "done" and is drawn blue. `STATUSES` in `theme.py` lists the statuses that read the same on every document.
 
 Text sizes are the `--mh-t-*` variables in `css/_tokens.scss`. `js/grids.js` lets the columns of a child table share the width when all of them fit, and `js/groups.js` keeps one group of the sidebar open.
 

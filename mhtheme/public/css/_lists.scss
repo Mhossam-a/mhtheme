@@ -28,10 +28,13 @@ html.mh .frappe-list {
 	@media (min-width: 992px) {
 		--list-right-width: 132px;
 		.list-row-col { margin-inline-end: 12px; }
-		.list-row-col[data-fieldname="status_field"] { flex-grow: 1.6; min-width: 126px !important; }
-		.list-row-col[data-fieldname="name"] { flex-grow: 1.65; }
-		.list-row-col[data-fieldname="name"] { min-width: 150px !important; }
-		.list-row-col[data-fieldname$="_date"], .list-row-col[data-fieldname="valid_till"] { min-width: 88px !important; }
+		// The name takes the room that is left. What has a known length gets that length.
+		.list-row-col.list-subject { flex-grow: 2.6; max-width: 620px; }
+		.list-row-col[data-fieldname="status_field"] { flex: 0.15 1 160px; min-width: 126px !important; }
+		.list-row-col[data-fieldname="name"] { flex: 0.15 1 160px; min-width: 150px !important; }
+		.list-row-col[data-fieldname$="_date"], .list-row-col[data-fieldname="valid_till"] { flex: 0.4 1 96px; min-width: 88px !important; }
+		.list-row-col[data-fieldname="company"] { min-width: 130px !important; }
+		.list-row-col[data-fieldname="total_debit"] { flex: 0.3 1 130px; min-width: 110px !important; }
 		.list-row-col[data-fieldname^="per_"] { flex: 0 1 52px !important; }
 		.list-row-col[data-fieldname$="_total"] { flex: 0 1 118px !important; }
 	}
@@ -47,6 +50,9 @@ html.mh .frappe-list {
 		.list-row > .level-right { flex: 0 0 auto; max-width: 42%; min-width: 0; }
 		.level-item.visible-xs { max-width: 100%; min-width: 0; .es-badge { max-width: 100%; } }
 	}
+	.list-subject:has(.mh-two) { align-items: center; }
+	.mh-two { display: block; align-self: center; margin: 0; line-height: 1.45; > a { display: block; } }
+	.mh-kind { display: block; overflow: hidden; text-overflow: ellipsis; font-size: var(--mh-t-xs); font-weight: 400; color: var(--mh-ink-dim); }
 	.list-subject .level-item.bold, .list-subject a { font-weight: 500; }
 	.list-row-col:not(.list-subject) { font-size: var(--mh-t-xs); }
 	.progress { height: 5px; background: var(--mh-line); }

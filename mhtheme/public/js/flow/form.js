@@ -3,6 +3,7 @@
 // own. Fields are only shown or folded, never moved, renamed or changed.
 import { boot, esc, money, number, prefs, save_prefs } from "../core";
 import { hidden_fields } from "../words";
+import { status_pill } from "../status";
 import { __ } from "../text";
 import { rise } from "../motion";
 import { flow_of_form, flow_of_module } from "./registry";
@@ -241,7 +242,7 @@ function main_button(frm) {
 function approval(frm) {
 	const state = frm.states?.state_fieldname && frm.doc[frm.states.state_fieldname];
 	const buttons = frm.mh_approve.map((name, i) => `<button type="button" class="btn ${frm.mh_approve.length === 1 ? "btn-primary" : "btn-default"}" data-approve="${i}">${esc(name)}</button>`);
-	return `${state ? `<p>${__("In approval. It is now: {0}.", [`<b>${esc(window.__(state))}</b>`])}</p>` : ""}${buttons.join("") || `<p>${__("The next step is for someone else.")}</p>`}`;
+	return `${state ? `<div class="mh-stage-now"><span>${__("Approval")}</span>${status_pill(frm.doc, frm.doctype, true)}</div>` : ""}${buttons.join("") || `<p>${__("The next step is for someone else.")}</p>`}`;
 }
 
 // The figure on top of the card, and the rows under it.

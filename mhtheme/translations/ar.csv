@@ -1350,5 +1350,7 @@ Insufficient Stock,الكمية في المخزن غير كافية,
 {0} units of {1} needed in {2} to complete this transaction.,ينقص {0} من {1} في {2} لإتمام هذه العملية.,
 {0} units of {1} needed in {2} on {3} {4} to complete this transaction.,ينقص {0} من {1} في {2} بتاريخ {3} {4} لإتمام هذه العملية.,
 {0} units of {1} needed in {2} on {3} {4} for {5} to complete this transaction.,ينقص {0} من {1} في {2} بتاريخ {3} {4} لإتمام {5}.,
-In approval. It is now: {0}.,المستند في دورة الاعتماد. حالته الآن: {0}.,Mhtheme
+Approval,دورة الاعتماد,Mhtheme
 The next step is for someone else.,الخطوة التالية عند شخص آخر.,Mhtheme
+Account,الحساب,Mhtheme
+Difference,الفرق,Mhtheme

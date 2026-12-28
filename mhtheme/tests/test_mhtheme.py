@@ -154,6 +154,13 @@ class TestMhtheme(TestCase):
 		self.assertIn("Payment Entry", terms)
 		self.assertEqual(boot.module_sidebars["Stock"]["items"][0]["label"], "المستودع")
 
+	def test_a_status_reads_the_same_on_every_document(self):
+		terms = theme._better_terms(self._boot())
+		for word in ("Draft", "Submitted", "Cancelled", "Completed"):
+			said = {v for k, v in terms.items() if k == word or k.startswith(f"{word}:") and k != f"{word}:Mhtheme"}
+			self.assertEqual(said, {terms[word]}, word)
+		self.assertIn("Draft:Stock Entry", terms)
+
 	def test_who_turned_the_theme_off_keeps_the_names_of_erpnext(self):
 		frappe.set_user(NEW_USER)
 		prefs.save(off=1)

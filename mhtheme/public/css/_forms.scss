@@ -92,6 +92,8 @@ html.mh .form-grid {
 	.grid-static-col.grid-static-col { min-width: 0; }
 	// An amount or a date with its end cut off is worse than none.
 	.grid-static-col[data-fieldtype="Currency"] { min-width: 114px; }
+	// A long amount moves its currency to a second line. Cut, it would read as a smaller amount.
+	.data-row:not(.editable-row) .grid-static-col[data-fieldtype="Currency"] .static-area, .data-row:not(.editable-row) .grid-static-col[data-fieldtype="Currency"] .static-area > div { white-space: normal !important; overflow-wrap: anywhere; }
 	.grid-static-col[data-fieldtype="Date"] { min-width: 98px; }
 	.grid-static-col[data-fieldtype="Datetime"] { min-width: 154px; }
 	// Names are what people read in a row, so they get a second line instead of a cut. A cut in the middle of an

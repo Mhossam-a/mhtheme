@@ -2,6 +2,7 @@
 // Those in flow/registry.js have pages of their own. The others open as ERPNext ships them.
 import { boot, esc } from "./core";
 import { doctype_picture, icon_picture, module_picture, picture } from "./icons";
+import { setup_status } from "./status";
 import { __ } from "./text";
 import { flow_of_doctype, flow_of_key, flow_of_module, home_module, start_page } from "./flow/registry";
 
@@ -13,7 +14,7 @@ export function patch_shell() {
 	patch_start();
 	patch_sidebar();
 	patch_dock();
-	patch_status();
+	setup_status();
 	patch_alerts();
 }
 
@@ -29,15 +30,6 @@ function patch_alerts() {
 		const out = show_alert.call(this, message, ...rest);
 		if (typeof text === "string") seen[text] = { at: Date.now(), out };
 		return out;
-	};
-}
-
-// ERPNext paints a draft red, the same as what is overdue. A draft is only not finished.
-function patch_status() {
-	const { get_indicator } = frappe;
-	frappe.get_indicator = function (doc, ...args) {
-		const found = get_indicator.call(this, doc, ...args);
-		return found?.[1] === "red" && found[2] === "docstatus,=,0" ? [found[0], "gray", found[2]] : found;
 	};
 }
 
