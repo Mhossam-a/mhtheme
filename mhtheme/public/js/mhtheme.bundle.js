@@ -24,6 +24,8 @@ import { setup_slides } from "./slides";
 import { use_better_terms } from "./terms";
 import { Today } from "./today";
 import { remember_opened } from "./today/recent";
+import { setup_motion } from "./motion";
+import { setup_tabs } from "./tabs";
 
 Object.assign(mhtheme, { Home, Today });
 
@@ -47,5 +49,8 @@ if (boot.enabled && !prefs.off) {
 		remember_opened();
 		setup_slides();
 		if (any_flow()) setup_forms();
+		// After the forms, so a document moves in as it was arranged.
+		setup_motion();
+		setup_tabs();
 	});
 }

@@ -1,0 +1,14 @@
+// Light movement on what a person does. What moves when a page opens is in js/motion.js.
+@media (prefers-reduced-motion: no-preference) {
+	html.mh[data-mh-motion="on"] {
+		.list-row-container, .list-row-container .level-right, .mh-tab, .mh-tab-close, .mh-tabs-menu button, .body-sidebar .standard-sidebar-item { transition: background-color 130ms ease-out, color 130ms ease-out, opacity 130ms ease-out; }
+		.btn, .es-button, .mh-new, .mh-look, .mh-unfold, .mh-tabs-all { transition: background-color 130ms ease-out, color 130ms ease-out, transform 110ms ease-out; &:active:not(:disabled) { transform: scale(0.97); } }
+		.mh-tab.is-current::before { animation: mh-line-in 200ms ease-out; }
+		.mh-tabs-menu { animation: mh-menu-in 130ms ease-out; }
+		.mh-panel { animation: mh-panel-slide 200ms cubic-bezier(0.2, 0.7, 0.3, 1); }
+		&[dir="rtl"] .mh-panel { --from: -24px; }
+	}
+}
+@keyframes mh-line-in { from { transform: scaleX(0.3); opacity: 0; } }
+@keyframes mh-menu-in { from { opacity: 0; transform: translateY(-5px); } }
+@keyframes mh-panel-slide { from { opacity: 0; transform: translateX(var(--from, 24px)); } }

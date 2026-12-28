@@ -3,6 +3,7 @@ import json
 import frappe
 
 from mhtheme import buying, modules, order_page, palette, prefs, theme
+from mhtheme.patches import turn_on_tabs
 
 try:
 	from frappe.tests import IntegrationTestCase as TestCase
@@ -159,3 +160,20 @@ class TestMhtheme(TestCase):
 		boot = self._boot()
 		theme.extend_bootinfo(boot)
 		self.assertNotIn("terms", boot.mhtheme)
+
+	def test_tabs_and_motion_follow_the_site_until_a_person_chooses(self):
+		frappe.db.set_single_value("Mhtheme Settings", {"show_tabs": 0, "use_motion": 1})
+		frappe.clear_document_cache("Mhtheme Settings")
+		boot = self._boot()
+		theme.extend_bootinfo(boot)
+		self.assertEqual((boot.mhtheme["tabs"], boot.mhtheme["motion"]), (0, 1))
+		self.assertEqual((boot.mhtheme["prefs"]["tabs"], boot.mhtheme["prefs"]["motion"]), ("", ""))
+		self.assertEqual(prefs.save(tabs="on")["tabs"], "on")
+		self.assertEqual(prefs.save(motion="off")["tabs"], "on")
+		self.assertEqual(prefs.save(tabs="<b>")["tabs"], "")
+
+	def test_a_site_that_updates_starts_with_tabs(self):
+		frappe.db.set_single_value("Mhtheme Settings", {"show_tabs": 0, "use_motion": 0})
+		turn_on_tabs.execute()
+		self.assertTrue(frappe.db.get_single_value("Mhtheme Settings", "show_tabs"))
+		self.assertTrue(frappe.db.get_single_value("Mhtheme Settings", "use_motion"))

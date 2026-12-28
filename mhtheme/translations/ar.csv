@@ -1318,3 +1318,25 @@ Remove {0},إزالة {0},Mhtheme
 Back to the original list,استعادة القائمة الأصلية,Mhtheme
 Theme settings,إعدادات الثيم,Mhtheme
 "Write the color of a module as six digits, for example #1746A2.",اكتب لون القسم من ستة أرقام أو حروف، مثل ‎#1746A2.,Mhtheme
+Open pages,الصفحات المفتوحة,Mhtheme
+All open pages,كل الصفحات المفتوحة,Mhtheme
+Save the changes before closing?,حفظ التغييرات قبل الإغلاق؟,Mhtheme
+Save and close,حفظ وإغلاق,Mhtheme
+Close without saving,إغلاق بدون حفظ,Mhtheme
+{0} has changes that are not saved. Closing without saving loses them.,في {0} تغييرات غير محفوظة، والإغلاق بدون حفظ يفقدها.,Mhtheme
+"One page stays open, because its changes are not saved.",بقيت صفحة واحدة مفتوحة لأن تغييراتها غير محفوظة.,Mhtheme
+"{0} pages stay open, because their changes are not saved.",عدد الصفحات التي بقيت مفتوحة لأن تغييراتها غير محفوظة: {0}.,Mhtheme
+Pin,تثبيت,Mhtheme
+Unpin,إلغاء التثبيت,Mhtheme
+Open in a new window,فتح في نافذة جديدة,Mhtheme
+Close the others,إغلاق الباقي,Mhtheme
+Close all,إغلاق الكل,Mhtheme
+Not saved,غير محفوظ,Mhtheme
+Close {0},إغلاق {0},Mhtheme
+Tabs for the open pages,تابات للصفحات المفتوحة,Mhtheme
+Light motion,حركة خفيفة,Mhtheme
+Moving between pages,التنقل بين الصفحات,Mhtheme Settings
+Tabs for the open pages,تابات للصفحات المفتوحة,Mhtheme Settings
+Light motion,حركة خفيفة,Mhtheme Settings
+Every page that is opened stays in a tab at the top. Each user can turn the tabs off in Switch Theme.,كل صفحة تُفتح تبقى في تاب أعلى الشاشة. يستطيع كل مستخدم إيقاف التابات من نافذة تبديل المظهر.,Mhtheme Settings
+Lists and documents move a little when they open. Each user can turn this off in Switch Theme.,تتحرك القوائم والمستندات حركة بسيطة عند فتحها. يستطيع كل مستخدم إيقافها من نافذة تبديل المظهر.,Mhtheme Settings

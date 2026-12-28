@@ -1,7 +1,9 @@
 import { prefs, density, apply_density, save_prefs } from "./core";
+import { apply_motion, motion } from "./motion";
+import { apply_tabs, tabs_on } from "./tabs";
 import { __ } from "./text";
 
-// Adds two choices next to light and dark, in the dialog people already use for the look of the desk.
+// Adds the choices of each person next to light and dark, in the dialog people already use for the look of the desk.
 // The off switch is here even when the theme is off, so there is always a way back.
 export function setup_appearance() {
 	const Switcher = frappe.ui.ThemeSwitcher;
@@ -9,7 +11,10 @@ export function setup_appearance() {
 	const setup_dialog = Switcher.prototype.setup_dialog;
 	Switcher.prototype.setup_dialog = function () {
 		setup_dialog.call(this);
-		if (!prefs.off) spacing().appendTo(this.dialog.$body);
+		if (!prefs.off) {
+			spacing().appendTo(this.dialog.$body);
+			extras().appendTo(this.dialog.$body);
+		}
 		look().appendTo(this.dialog.$body);
 		if (frappe.model.can_write("Mhtheme Settings")) settings(this.dialog).appendTo(this.dialog.$body.find(".mh-look-switch"));
 	};
@@ -47,6 +52,18 @@ function spacing() {
 		(e) => {
 			save_prefs({ density: e.target.value });
 			apply_density();
+		}
+	);
+}
+
+function extras() {
+	const option = (name, on, label) => `<label><input type="checkbox" name="${name}" ${on ? "checked" : ""}>${label}</label>`;
+	return $(`<fieldset class="mh-density">${frappe.is_mobile() ? "" : option("tabs", tabs_on(), __("Tabs for the open pages"))}${option("motion", motion(), __("Light motion"))}</fieldset>`).on(
+		"change",
+		"input",
+		({ target }) => {
+			save_prefs({ [target.name]: target.checked ? "on" : "off" });
+			target.name === "tabs" ? apply_tabs() : apply_motion();
 		}
 	);
 }

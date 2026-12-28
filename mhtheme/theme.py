@@ -9,7 +9,7 @@ from werkzeug.wrappers import Response
 
 from mhtheme import __version__, accounts, assets, buying, making, modules, palette, pay, people, projects, quality, selling, stock, support
 
-DEFAULT_PREFS = {"density": "", "all_fields": [], "off": 0}
+DEFAULT_PREFS = {"density": "", "all_fields": [], "off": 0, "tabs": "", "motion": ""}
 # With the version, so an update never shows the colours that an older one left in the cache.
 CACHE_KEY = f"mhtheme_stylesheet:{__version__}"
 # The pages follow the sidebar and the dock that came with version 16.
@@ -82,6 +82,8 @@ def extend_bootinfo(bootinfo):
 		"enabled": cint(settings.enabled) and major_version() >= SUPPORTED,
 		"version": major_version(),
 		"density": (settings.default_density or "Comfortable").lower(),
+		"tabs": cint(settings.show_tabs),
+		"motion": cint(settings.use_motion),
 		"show_peek": cint(settings.show_quick_look),
 		"start": (settings.start_page or "Today").lower(),
 		"all_fields": settings.default_view == "All fields",

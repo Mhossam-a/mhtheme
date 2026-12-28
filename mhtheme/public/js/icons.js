@@ -38,6 +38,8 @@ const PICTURES = {
 	days: '<path class="a" d="M3 5h18v16H3z"/><path d="M3 5h18v5H3zM7 2h2.4v5H7zm7.6 0H17v5h-2.4zM7 13h4v4H7z"/>',
 	back: '<path d="M15.4 4.6 17 6.2 11.2 12l5.8 5.8-1.6 1.6L8 12z"/>',
 	forward: '<path d="M8.6 4.6 7 6.2 12.8 12 7 17.8l1.6 1.6L16 12z"/>',
+	list: '<path class="a" d="M3 4h18v16H3z"/><path d="M6 7.4h2.4v2.2H6zm4.4 0H18v2.2h-7.6zM6 11h2.4v2.2H6zm4.4 0H18v2.2h-7.6zM6 14.6h2.4v2.2H6zm4.4 0H18v2.2h-7.6z"/>',
+	page: '<path class="a" d="M5 2h9l5 5v15H5z"/><path d="M14 2v5h5zM8 11h8v2H8zm0 4h6v2H8z"/>',
 	settings: '<path class="a" d="M3 5h18v3H3zm0 6h18v3H3zm0 6h18v3H3z"/><path d="M7 3h3v7H7zm7 6h3v7h-3zm-6 6h3v7H8z"/>',
 };
 

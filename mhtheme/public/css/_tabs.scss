@@ -1,0 +1,169 @@
+// ---- tabs for the pages that are open
+.mh-tabs, .mh-tabs-menu { display: none; }
+@media (max-width: 767px) { .mh-stage { display: contents; } }
+
+@media (min-width: 768px) {
+	.mh-stage {
+		--mh-tabs-height: 0px;
+		flex: 1 1 0;
+		min-width: 0;
+		height: 100vh;
+		height: 100dvh;
+		display: flex;
+		flex-direction: column;
+		.main-section { flex: 1 1 0; min-height: 0; height: auto; }
+	}
+	html.mh[data-mh-tabs="on"]:not(.mh-no-tabs) .mh-stage {
+		--mh-tabs-height: 42px;
+		.mh-tabs { display: flex; }
+		// ERPNext measures these from the top of the window.
+		.report-view .layout-main-section,
+		.layout-side-section.print-preview-sidebar,
+		.layout-main > .attachment-preview { height: calc(100vh - var(--page-head-height) - var(--mh-tabs-height)); }
+		// ERPNext writes this height on the frame itself.
+		.preview-beta-wrapper iframe { height: calc(100vh - var(--page-head-height) - var(--mh-tabs-height)) !important; }
+		.gantt-modern { height: calc(100vh - 240px - var(--mh-tabs-height)); }
+		.map-view-container { height: calc(100vh - 284px - var(--mh-tabs-height)); }
+		.datatable .dt-scrollable { height: calc(100vh - 240px - var(--mh-tabs-height)); }
+		.mh-report .datatable .dt-scrollable { height: var(--mh-table-height, calc(100vh - 240px - var(--mh-tabs-height))); }
+	}
+	html.mh[data-mh-tabs="on"]:not(.mh-no-tabs) body[data-route^="Form"] .mh-stage .layout-side-section { height: calc(100vh - var(--page-head-height) - var(--mh-tabs-height)); }
+	.mh-tabs-menu { display: block; }
+}
+
+.mh-tabs {
+	flex: none;
+	align-items: flex-end;
+	gap: 4px;
+	height: var(--mh-tabs-height);
+	padding: 6px 10px 0;
+	background: var(--mh-wash, var(--mh-panel));
+	border-bottom: 1px solid var(--mh-line);
+
+	ul {
+		flex: 1;
+		min-width: 0;
+		display: flex;
+		gap: 2px;
+		margin: 0 0 -1px;
+		padding: 0;
+		list-style: none;
+		overflow: auto hidden;
+		scrollbar-width: none;
+		overscroll-behavior-x: contain;
+	}
+}
+.mh-tab {
+	position: relative;
+	flex: 0 1 auto;
+	display: flex;
+	align-items: center;
+	min-width: 112px;
+	max-width: 240px;
+	height: 36px;
+	border: 1px solid transparent;
+	border-bottom: 0;
+	border-radius: 9px 9px 0 0;
+	color: var(--mh-ink-mid);
+	&.is-fixed, &.is-pinned { flex-shrink: 0; min-width: 0; }
+
+	a {
+		flex: 1;
+		min-width: 0;
+		height: 100%;
+		display: flex;
+		align-items: center;
+		gap: 7px;
+		padding-inline: 11px;
+		color: inherit;
+		font-size: 13px;
+		text-decoration: none;
+		cursor: pointer;
+		&:focus-visible { outline-offset: -3px; border-radius: 8px; }
+	}
+	&.is-current:not(.is-fixed, .is-pinned) a { padding-inline-end: 4px; }
+	.mh-pic { width: 16px; height: 16px; color: var(--mh-brand-ink); }
+	span:not(.sr-only) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.9; }
+	small { flex: none; font-size: 11.5px; color: var(--mh-ink-dim); }
+
+	&:hover { background: color-mix(in srgb, var(--mh-ink) 6%, transparent); color: var(--mh-ink); }
+	&.is-current {
+		flex-shrink: 0;
+		background: var(--mh-canvas);
+		border-color: var(--mh-line);
+		color: var(--mh-ink);
+		font-weight: 500;
+		&::before { content: ""; position: absolute; inset-inline: 9px; top: -1px; height: 2px; border-radius: 0 0 2px 2px; background: var(--mh-brand); }
+	}
+	&.is-held { z-index: 1; background: var(--mh-sheet); box-shadow: 0 0 0 1px var(--mh-line), 0 4px 12px rgb(0 0 0 / 14%); a { cursor: grabbing; } }
+	&.is-going { overflow: hidden; pointer-events: none; }
+}
+.mh-tab-close {
+	// Over the end of the name until the tab is the open one, so a short tab still shows its whole name.
+	position: absolute;
+	inset-inline-end: 6px;
+	.is-current & { position: static; flex: none; margin-inline-end: 6px; }
+	display: grid;
+	place-items: center;
+	width: 22px;
+	height: 22px;
+	padding: 0;
+	border: 0;
+	border-radius: 6px;
+	background: color-mix(in srgb, var(--mh-ink) 9%, var(--mh-sheet));
+	color: var(--mh-ink-mid);
+	opacity: 0;
+	.is-current & { background: none; }
+	.mh-tab & .mh-pic { width: 10px; height: 10px; color: inherit; }
+	.mh-tab:hover &, .is-current &, &:focus-visible { opacity: 1; }
+	&:hover { background: var(--mh-line); color: var(--mh-ink); }
+	@media (hover: none) { opacity: 1; }
+}
+.mh-tab-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--mh-brand-ink); }
+.mh-tabs-all {
+	flex: none;
+	align-self: center;
+	display: grid;
+	place-items: center;
+	width: 30px;
+	height: 28px;
+	margin-bottom: 4px;
+	border: 0;
+	border-radius: 7px;
+	background: none;
+	color: var(--mh-ink-mid);
+	.mh-pic { width: 14px; height: 14px; }
+	&:hover { background: color-mix(in srgb, var(--mh-ink) 8%, transparent); color: var(--mh-ink); }
+}
+.mh-tabs-menu {
+	position: fixed;
+	z-index: 1040;
+	width: 260px;
+	max-height: calc(100vh - 60px);
+	overflow-y: auto;
+	padding: 6px;
+	border-radius: 11px;
+	background: var(--mh-sheet);
+	box-shadow: 0 0 0 1px var(--mh-line), var(--mh-shadow-lift);
+	button {
+		display: flex;
+		align-items: center;
+		gap: 9px;
+		width: 100%;
+		min-height: 34px;
+		padding: 4px 10px;
+		border: 0;
+		border-radius: 7px;
+		background: none;
+		color: var(--mh-ink);
+		font-size: 13px;
+		text-align: start;
+		&:hover, &:focus-visible { background: color-mix(in srgb, var(--mh-ink) 7%, transparent); outline-offset: -2px; }
+		&.is-current { font-weight: 600; }
+		.mh-pic { width: 16px; height: 16px; color: var(--mh-brand-ink); }
+		span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.9; }
+		small { color: var(--mh-ink-dim); }
+	}
+	hr { margin: 5px 8px; border: 0; border-top: 1px solid var(--mh-line); }
+}
+.mh-tabs-ask { margin: 4px 0 0; line-height: 1.9; }

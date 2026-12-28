@@ -4,6 +4,7 @@
 import { boot, esc, money, number, prefs, save_prefs } from "../core";
 import { hidden_fields } from "../words";
 import { __ } from "../text";
+import { rise } from "../motion";
 import { flow_of_form, flow_of_module } from "./registry";
 import { fetch_lines, on_step, steps_box, verb } from "./line";
 import { act } from "./actions";
@@ -88,8 +89,10 @@ function prepare(frm) {
 		const all = prefs.all_fields.includes(frm.doctype)
 			? prefs.all_fields.filter((d) => d !== frm.doctype)
 			: [...prefs.all_fields, frm.doctype];
+		const before = [...frm.$wrapper[0].querySelectorAll(".mh-folded")];
 		save_prefs({ all_fields: all });
 		fold(frm);
+		rise(before.filter((el) => !el.classList.contains("mh-folded")), { step: 12 });
 	});
 	// The button of the card is the one in the header, which ERPNext may change a moment later.
 	const { toolbar } = frm;

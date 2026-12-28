@@ -115,6 +115,18 @@ ERPNext بيخفي قسم الدعم من الشريط الجانبي. الثي�
 | **تحتها** | اللي ما نجحش وليه، والمشاكل المفتوحة، واللي اتفقتوا عليه، وأكتر أصناف بتفشل. |
 | **الموظف** | يبلّغ عن مشكلة ويتابع اللي بلّغ عنه بس. |
 
+## التابات والحركة
+
+كل صفحة تفتحها (قائمة، مستند، تقرير، أو صفحة قسم) بتفضل في تاب فوق، ولما ترجع لها بتلاقيها زي ما سبتها: نفس الفلاتر، ونفس المكان في القائمة، والكلام اللي كتبته ولسه محفظتوش.
+
+- **نقطة على التاب** معناها إن فيه تغيير لسه متحفظش. لو قفلت التاب، الثيم بيسألك: تحفظ، ولا تقفل من غير حفظ.
+- **قفل:** علامة × أو زرار الماوس اللي في النص. **ترتيب:** اسحب التاب. **تنقل بالكيبورد:** ‏Alt + Page Up / Page Down.
+- **كليك يمين** على التاب: تثبيت، وفتح في نافذة جديدة، وإغلاق الباقي أو الكل. اللي متحفظش بيفضل مفتوح.
+- السهم اللي في آخر الشريط بيعرض كل المفتوح. أكتر حاجة 15 تاب، وبعدها أقدم تاب متحفظ بيتقفل لوحده.
+- التابات بترجع بعد ما تعمل تحديث للصفحة، لكن المستند الجديد اللي متحفظش بيضيع مع التحديث، والمتصفح بيحذرك قبلها. على الموبايل مفيش تابات.
+
+القوائم والمستندات بتتحرك حركة بسيطة لما تتفتح. التابات والحركة يتقفلوا للموقع كله من إعدادات mhtheme، أو لكل مستخدم من نافذة تبديل المظهر. واللي جهازه متظبط على تقليل الحركة مش هيشوفها.
+
 ## إعدادات الثيم
 
 من **إعدادات mhtheme** (أو من نافذة تبديل المظهر، زر "إعدادات الثيم") لمدير النظام:
@@ -189,6 +201,7 @@ bench restart
 - `mhtheme/public/js/slides.js` gives everything that scrolls sideways the same edges, arrows and keys.
 - `mhtheme/public/js/charts.js` lets the colours of the theme into the charts of ERPNext.
 - `mhtheme/public/js/modules.js` decides which module a page belongs to and how each module opens.
+- `mhtheme/public/js/tabs/` holds the tabs: `places.js` turns a route into a tab, `store.js` keeps the open ones, `index.js` moves between them, closes and draws them. ERPNext keeps documents that are not saved in memory (`locals`), and the tabs rely on that. `mhtheme/public/js/motion.js` holds the movement.
 - `mhtheme/modules.py` holds the colour of every module and the fields that always show, with what the site chose instead. `mhtheme/public/js/settings.js` draws them on the page of Mhtheme Settings, and `mhtheme/public/js/flow/kept.js` keeps those fields on the first page of a document.
 - `mhtheme/order_page.py` and `mhtheme/www/order-status.html` are the customer's page and its link.
 - `mhtheme/palette.py` and `mhtheme/theme.py` build the colours of buttons and backgrounds from Mhtheme Settings.
