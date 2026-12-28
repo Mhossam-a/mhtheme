@@ -2,7 +2,7 @@ import json
 
 import frappe
 
-from mhtheme import buying, order_page, palette, prefs, theme
+from mhtheme import buying, modules, order_page, palette, prefs, theme
 
 try:
 	from frappe.tests import IntegrationTestCase as TestCase
@@ -51,6 +51,35 @@ class TestMhtheme(TestCase):
 		settings = frappe.get_doc("Mhtheme Settings")
 		settings.custom_brand_color = "red;}"
 		self.assertRaises(frappe.ValidationError, settings.save)
+
+	def test_a_module_takes_the_color_of_the_site(self):
+		settings = frappe.get_doc("Mhtheme Settings")
+		settings.module_colors = json.dumps({"selling": "#0B6B8A", "people": "#FFE27A", "stock": modules.COLORS["stock"]})
+		settings.save()
+		css = theme.build_stylesheet()
+		self.assertIn('html.mh[data-mh-module="selling"],', css)
+		self.assertIn("--mh-rail:#0B6B8A", css)
+		# White words are read on it, so a light colour becomes a darker one. The same colour as ours is not a choice.
+		self.assertNotIn("#FFE27A", css)
+		self.assertGreaterEqual(palette.contrast(modules.colors(settings)["people"], "#FFFFFF"), 4.5)
+		self.assertNotIn("stock", modules.read(settings.module_colors))
+
+	def test_a_module_color_cannot_leave_the_stylesheet(self):
+		for bad in ({"selling": "red;}"}, {"nothing": "#112233"}):
+			settings = frappe.get_doc("Mhtheme Settings")
+			settings.module_colors = json.dumps(bad)
+			self.assertRaises(frappe.ValidationError, settings.save)
+
+	def test_remarks_always_show_until_the_site_says_otherwise(self):
+		settings = frappe.get_doc("Mhtheme Settings")
+		settings.kept_fields = ""
+		for doctype, fields in modules.kept_fields(settings).items():
+			if frappe.db.exists("DocType", doctype):
+				for field in fields:
+					self.assertTrue(frappe.get_meta(doctype).has_field(field), f"{doctype}: {field}")
+		settings.kept_fields = json.dumps({"Sales Invoice": ["po_no", "po_no", "no_such_field"], "No Such Document": ["x"]})
+		settings.save()
+		self.assertEqual(modules.kept_fields(settings), {"Sales Invoice": ["po_no"]})
 
 	def test_preferences_belong_to_one_user(self):
 		frappe.set_user(NEW_USER)

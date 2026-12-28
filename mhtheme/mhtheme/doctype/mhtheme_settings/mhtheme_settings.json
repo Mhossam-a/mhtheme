@@ -5,18 +5,29 @@
  "engine": "InnoDB",
  "field_order": [
   "enabled",
-  "colors_section",
-  "scheme",
-  "custom_brand_color",
-  "column_break_1",
-  "logo",
-  "work_section",
-  "show_quick_look",
+  "column_break_0",
+  "start_page",
+  "modules_section",
+  "module_colors_view",
+  "module_colors",
+  "documents_section",
+  "default_view",
   "column_break_2",
   "default_density",
+  "column_break_3",
+  "show_quick_look",
+  "kept_section",
+  "kept_fields_view",
+  "kept_fields",
+  "colors_section",
+  "scheme",
+  "column_break_1",
+  "custom_brand_color",
   "login_section",
   "login_title",
-  "login_text"
+  "login_text",
+  "column_break_4",
+  "logo"
  ],
  "fields": [
   {
@@ -26,43 +37,45 @@
    "default": "1"
   },
   {
-   "fieldname": "colors_section",
-   "fieldtype": "Section Break",
-   "label": "Colors and logo"
-  },
-  {
-   "fieldname": "scheme",
-   "fieldtype": "Select",
-   "label": "Color scheme",
-   "options": "Ink\nCobalt",
-   "default": "Ink",
-   "description": "Ink uses black buttons, Cobalt uses blue ones."
-  },
-  {
-   "fieldname": "custom_brand_color",
-   "fieldtype": "Color",
-   "label": "Your brand color",
-   "description": "Replaces the scheme. The theme adjusts it where text would be hard to read."
-  },
-  {
-   "fieldname": "column_break_1",
+   "fieldname": "column_break_0",
    "fieldtype": "Column Break"
   },
   {
-   "fieldname": "logo",
-   "fieldtype": "Attach Image",
-   "label": "Login page logo"
+   "fieldname": "start_page",
+   "fieldtype": "Select",
+   "label": "The desk opens on",
+   "options": "Today\nERPNext",
+   "default": "Today",
+   "description": "Today is the page with each person's work of the day."
   },
   {
-   "fieldname": "work_section",
+   "fieldname": "modules_section",
    "fieldtype": "Section Break",
-   "label": "Working screens"
+   "label": "Color of each module"
   },
   {
-   "fieldname": "show_quick_look",
-   "fieldtype": "Check",
-   "label": "Show quick look in lists",
-   "default": "1"
+   "fieldname": "module_colors_view",
+   "fieldtype": "HTML"
+  },
+  {
+   "fieldname": "module_colors",
+   "fieldtype": "Code",
+   "label": "Module colors",
+   "hidden": 1,
+   "options": "JSON"
+  },
+  {
+   "fieldname": "documents_section",
+   "fieldtype": "Section Break",
+   "label": "Documents"
+  },
+  {
+   "fieldname": "default_view",
+   "fieldtype": "Select",
+   "label": "Documents open with",
+   "options": "Essential fields\nAll fields",
+   "default": "Essential fields",
+   "description": "Each user can still show or hide the rest with the button under the fields."
   },
   {
    "fieldname": "column_break_2",
@@ -71,10 +84,59 @@
   {
    "fieldname": "default_density",
    "fieldtype": "Select",
-   "label": "Default spacing",
+   "label": "Spacing",
    "options": "Comfortable\nCompact",
    "default": "Comfortable",
    "description": "Each user can change this for themselves in Switch Theme."
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "show_quick_look",
+   "fieldtype": "Check",
+   "label": "Show quick look in lists",
+   "default": "1"
+  },
+  {
+   "fieldname": "kept_section",
+   "fieldtype": "Section Break",
+   "label": "Fields that always show"
+  },
+  {
+   "fieldname": "kept_fields_view",
+   "fieldtype": "HTML"
+  },
+  {
+   "fieldname": "kept_fields",
+   "fieldtype": "Code",
+   "label": "Kept fields",
+   "hidden": 1,
+   "options": "JSON"
+  },
+  {
+   "fieldname": "colors_section",
+   "fieldtype": "Section Break",
+   "label": "Outside the modules"
+  },
+  {
+   "fieldname": "scheme",
+   "fieldtype": "Select",
+   "label": "Buttons",
+   "options": "Ink\nCobalt",
+   "default": "Ink",
+   "description": "Ink uses black buttons, Cobalt uses blue ones."
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "custom_brand_color",
+   "fieldtype": "Color",
+   "label": "Your brand color",
+   "description": "Replaces the scheme. The theme adjusts it where text would be hard to read."
   },
   {
    "fieldname": "login_section",
@@ -90,11 +152,20 @@
    "fieldname": "login_text",
    "fieldtype": "Data",
    "label": "Supporting line"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "logo",
+   "fieldtype": "Attach Image",
+   "label": "Login page logo"
   }
  ],
  "issingle": 1,
  "links": [],
- "modified": "2026-12-26 14:00:00.000000",
+ "modified": "2026-12-28 09:00:00.000000",
  "modified_by": "Administrator",
  "module": "Mhtheme",
  "name": "Mhtheme Settings",

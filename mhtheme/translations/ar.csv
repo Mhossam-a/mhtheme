@@ -1292,3 +1292,29 @@ Show more ({0} left),عرض المزيد (بقي {0}),Mhtheme
 All,الكل,Mhtheme
 Debit,مدين,Mhtheme
 Credit,دائن,Mhtheme
+Create,إنشاء,Mhtheme
+The desk opens on,الصفحة الأولى للنظام,Mhtheme Settings
+Today is the page with each person's work of the day.,صفحة اليوم تعرض أعمال كل مستخدم المطلوبة اليوم.,Mhtheme Settings
+Today,اليوم,Mhtheme Settings
+Color of each module,لون كل قسم,Mhtheme Settings
+Documents,المستندات,Mhtheme Settings
+Documents open with,تُفتح المستندات على,Mhtheme Settings
+Essential fields,الحقول الأساسية,Mhtheme Settings
+All fields,كل الحقول,Mhtheme Settings
+Each user can still show or hide the rest with the button under the fields.,يستطيع كل مستخدم إظهار بقية الحقول أو إخفاءها بالزر أسفل الحقول.,Mhtheme Settings
+Spacing,المسافات,Mhtheme Settings
+Fields that always show,حقول تظهر دائمًا,Mhtheme Settings
+Outside the modules,خارج الأقسام,Mhtheme Settings
+Buttons,الأزرار,Mhtheme Settings
+Human resources,الموارد البشرية,Mhtheme
+Color of {0},لون {0},Mhtheme
+Original color,اللون الأصلي,Mhtheme
+"Press a module to change its color. One that is too light is made darker, so the words on it stay easy to read.",اضغط على أي قسم لتغيير لونه. إذا كان اللون فاتحًا جدًا يعتمد الثيم درجة أغمق منه لتبقى الكتابة عليه واضحة.,Mhtheme
+"Documents open with the essential fields only. The fields here are always among them, even when they are empty.",تُفتح المستندات على الحقول الأساسية فقط. الحقول المذكورة هنا تظهر معها دائمًا، حتى لو كانت فارغة.,Mhtheme
+Add a field,إضافة حقل,Mhtheme
+Add a field to {0},إضافة حقل إلى {0},Mhtheme
+Add a document,إضافة مستند,Mhtheme
+Remove {0},إزالة {0},Mhtheme
+Back to the original list,استعادة القائمة الأصلية,Mhtheme
+Theme settings,إعدادات الثيم,Mhtheme
+"Write the color of a module as six digits, for example #1746A2.",اكتب لون القسم من ستة أرقام أو حروف، مثل ‎#1746A2.,Mhtheme

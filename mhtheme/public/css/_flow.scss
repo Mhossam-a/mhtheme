@@ -316,15 +316,31 @@ html[dir="rtl"] .mh-hint { text-align: start; }
 	font-weight: 500;
 	&:hover { border-color: var(--mh-ink); }
 }
-.mh-path { margin: 16px 30px 6px; &:empty { display: none; } .mh-dim { margin: 8px 2px 0; font-size: 13px; } }
+// The steps of the work above a form: one thin line that starts where the fields start, and two rows of words.
+.mh-path { max-width: var(--mh-form-width); margin: 14px 30px 8px; &:empty { display: none; } .mh-dim { margin: 6px 0 0; font-size: 13px; } }
 .mh-steps {
 	display: grid;
-	grid-template-columns: repeat(var(--mh-steps), minmax(0, 1fr));
-	padding: 8px 8px 9px;
-	border-radius: 12px;
-	background: var(--mh-wash);
-	.mh-step { --mh-under: var(--mh-wash); grid-template-rows: 22px 32px minmax(18px, auto); &::before, &::after { top: 43px; } }
-	&.is-small { margin-bottom: 18px; padding-inline: 2px; .mh-step em { font-size: 12px; } .mh-do { padding-inline: 6px; font-size: 12px; } .mh-note { font-size: 11.5px; } }
+	grid-template-columns: repeat(calc(var(--mh-steps) - 1), minmax(0, 1fr)) minmax(0, max(12%, 92px));
+	.mh-step {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		justify-content: flex-start;
+		padding: 0;
+		padding-inline-end: 12px;
+		text-align: start;
+		font-size: 12.8px;
+		&::before, &:nth-child(1 of .mh-step)::before { display: block; top: 7px; inset-inline-start: 0; width: 100%; }
+		&::after, &:nth-last-child(1 of .mh-step)::before { display: none; }
+		&.is-now::before { background: var(--mh-line); }
+		i { width: 16px; height: 16px; margin-bottom: 5px; box-shadow: 0 0 0 4px var(--mh-under); .mh-pic { width: 9px; height: 9px; } }
+		&.is-skip i { width: 8px; height: 8px; margin: 4px 4px 9px; }
+		&.is-now em { font-weight: 600; }
+		.mh-do { padding: 0 8px; border-radius: 6px; font-size: 12.8px; line-height: 21px; box-shadow: none; &.is-other { padding-block: 0; line-height: 19px; } }
+		.mh-note { display: block; > span { display: inline; margin-inline-start: 8px; } }
+	}
+	.mh-called { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-height: 22px; }
+	&.is-small { margin-bottom: 18px; .mh-step { padding-inline-end: 6px; font-size: 11.5px; } em { font-size: 12.5px; } .mh-do { font-size: 12px; } }
 }
 
 // ---- reports
@@ -365,13 +381,10 @@ html[dir="rtl"] .mh-hint { text-align: start; }
 		.mh-do { width: 18px; height: 18px; padding: 0; border-radius: 50%; font-size: 0; background: var(--mh-brand); &.is-other { width: 20px; height: 20px; background: var(--mh-under); border: 2px solid var(--mh-line); } }
 		.mh-phone { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; font-size: 13.5px; .btn { flex: 0 1 60%; min-height: 42px; white-space: normal; } }
 	}
+	// Five names fill the width of a phone. The step is still pressed, and its button is in the card.
 	.mh-steps {
-		padding-inline: 2px;
-		.mh-step em { font-size: 11.5px; }
-		.mh-note { font-size: 11px; }
-		.mh-do { padding-inline: 5px; font-size: 11.5px; }
-		// Two buttons do not fit side by side. The step that waits first keeps its word.
-		.mh-step:not(.is-current) .mh-do { width: 18px; height: 18px; padding: 0; border-radius: 50%; font-size: 0; }
+		grid-template-columns: repeat(var(--mh-steps), minmax(0, 1fr));
+		.mh-step { padding-inline-end: 6px; em { font-size: 12px; } .mh-note { font-size: 11.5px; > span { display: block; margin: 0; } } .mh-do { display: none; } }
 	}
 }
 @media print { .mh-path, .mh-card, .mh-unfold { display: none; } }

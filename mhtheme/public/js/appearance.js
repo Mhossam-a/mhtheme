@@ -11,6 +11,7 @@ export function setup_appearance() {
 		setup_dialog.call(this);
 		if (!prefs.off) spacing().appendTo(this.dialog.$body);
 		look().appendTo(this.dialog.$body);
+		if (frappe.model.can_write("Mhtheme Settings")) settings(this.dialog).appendTo(this.dialog.$body.find(".mh-look-switch"));
 	};
 }
 
@@ -24,6 +25,15 @@ function look() {
 	return $(`<div class="mh-look-switch" style="margin: 12px 0"><button type="button" class="btn btn-default btn-sm">${
 		prefs.off ? __("Use the look of the theme") : __("Use the original ERPNext look")
 	}</button></div>`).on("click", "button", () => use_theme(!!prefs.off));
+}
+
+function settings(dialog) {
+	return $(`<button type="button" class="btn btn-default btn-sm" data-settings>${__("Theme settings")}</button>`).on("click", (e) => {
+		e.stopPropagation();
+		dialog.hide();
+		$(".modal.show").modal("hide");
+		frappe.set_route("Form", "Mhtheme Settings");
+	});
 }
 
 function spacing() {

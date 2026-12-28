@@ -7,10 +7,11 @@ from frappe import _
 from frappe.utils import cint
 from werkzeug.wrappers import Response
 
-from mhtheme import accounts, assets, buying, making, palette, pay, people, projects, quality, selling, stock, support
+from mhtheme import __version__, accounts, assets, buying, making, modules, palette, pay, people, projects, quality, selling, stock, support
 
 DEFAULT_PREFS = {"density": "", "all_fields": [], "off": 0}
-CACHE_KEY = "mhtheme_stylesheet"
+# With the version, so an update never shows the colours that an older one left in the cache.
+CACHE_KEY = f"mhtheme_stylesheet:{__version__}"
 # The pages follow the sidebar and the dock that came with version 16.
 SUPPORTED = 16
 
@@ -58,6 +59,7 @@ def build_stylesheet():
 		[
 			block(f'html.mh,html.mh [data-theme="light"],{login_page}', {**colors["light"], **login}),
 			block('html.mh[data-theme="dark"],html.mh [data-theme="dark"]', colors["dark"]),
+			modules.stylesheet(settings),
 		]
 	)
 
@@ -81,6 +83,9 @@ def extend_bootinfo(bootinfo):
 		"version": major_version(),
 		"density": (settings.default_density or "Comfortable").lower(),
 		"show_peek": cint(settings.show_quick_look),
+		"start": (settings.start_page or "Today").lower(),
+		"all_fields": settings.default_view == "All fields",
+		"kept": modules.kept_fields(settings),
 		"prefs": get_prefs(),
 		"buying": bool(cint(settings.enabled) and buying.available()),
 		"selling": bool(cint(settings.enabled) and selling.available()),

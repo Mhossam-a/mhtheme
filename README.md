@@ -115,6 +115,17 @@ ERPNext بيخفي قسم الدعم من الشريط الجانبي. الثي�
 | **تحتها** | اللي ما نجحش وليه، والمشاكل المفتوحة، واللي اتفقتوا عليه، وأكتر أصناف بتفشل. |
 | **الموظف** | يبلّغ عن مشكلة ويتابع اللي بلّغ عنه بس. |
 
+## إعدادات الثيم
+
+من **إعدادات mhtheme** (أو من نافذة تبديل المظهر، زر "إعدادات الثيم") لمدير النظام:
+
+- **لون كل قسم:** اضغط على القسم واختار لونه. اللون الفاتح قوي بيتغمّق لوحده عشان الكتابة عليه تفضل واضحة.
+- **حقول تظهر دائمًا:** الحقول اللي تفضل ظاهرة في كل مستند حتى لو فاضية. الملاحظات ظاهرة من الأول في القيد اليومي وفاتورة المبيعات وفاتورة المشتريات والحركة المخزنية وطلب المصروفات، حتى لو ERPNext حاططها في تاب تاني.
+- **فتح المستندات:** على الحقول الأساسية أو على كل الحقول، والمسافات، والنظرة السريعة.
+- **الصفحة الأولى للنظام**، وصفحة الدخول، ولون الأزرار خارج الأقسام.
+
+في القيد اليومي، ERPNext بيكتب الملاحظة لوحده إلا لو "Custom Remark" متعلّم عليها. لما تكتب ملاحظة، الثيم بيعلّم عليها عشان كلامك ميتغيرش.
+
 ## التقارير
 
 كل تقارير ERPNext بتشتغل زي ما هي، والحساب كله من ERPNext. الثيم بيغيّر طريقة العرض بس:
@@ -178,7 +189,7 @@ bench restart
 - `mhtheme/public/js/slides.js` gives everything that scrolls sideways the same edges, arrows and keys.
 - `mhtheme/public/js/charts.js` lets the colours of the theme into the charts of ERPNext.
 - `mhtheme/public/js/modules.js` decides which module a page belongs to and how each module opens.
-- `mhtheme/public/css/_modules.scss` holds the colour of every module.
+- `mhtheme/modules.py` holds the colour of every module and the fields that always show, with what the site chose instead. `mhtheme/public/js/settings.js` draws them on the page of Mhtheme Settings, and `mhtheme/public/js/flow/kept.js` keeps those fields on the first page of a document.
 - `mhtheme/order_page.py` and `mhtheme/www/order-status.html` are the customer's page and its link.
 - `mhtheme/palette.py` and `mhtheme/theme.py` build the colours of buttons and backgrounds from Mhtheme Settings.
 - The theme's own phrases have the translation context `Mhtheme`, in `mhtheme/translations/`.

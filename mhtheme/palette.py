@@ -86,6 +86,11 @@ def _until_readable(lightness, chroma, hue, against, target, step):
 	return color, lightness
 
 
+def readable(color):
+	"""The colour itself, or a darker one of the same hue when white words on it would be hard to read."""
+	return color if contrast(color, WHITE) >= 5.2 else _until_readable(*hex_to_oklch(color), WHITE, 5.2, -0.01)[0]
+
+
 def build(scheme=DEFAULT_SCHEME, custom_brand=None, major=16):
 	"""Returns {"light": {...}, "dark": {...}} of CSS variables."""
 	base = custom_brand if is_hex(custom_brand) else SCHEMES.get(scheme) or SCHEMES[DEFAULT_SCHEME]

@@ -20,6 +20,7 @@ export const flow_of_doctype = (doctype) => flows.find((f) => doctype in f.docty
 // A payment belongs to selling or to buying by who it is from or to. Any other payment is one of accounts.
 export const flow_of_form = (frm) =>
 	frm.doctype === "Payment Entry" ? flows.find((f) => f.on && f.party_type && f.party_type === frm.doc.party_type) || flow_of_doctype(frm.doctype) : flow_of_doctype(frm.doctype);
+export const all_doctypes = () => [...new Set(flows.filter((f) => f.on).flatMap((f) => Object.keys(f.doctypes)))];
 export const any_flow = () => flows.some((f) => f.on);
 export const start_page = (doctype) => {
 	const flow = flows.find((f) => f.on && f.starts?.[doctype]);

@@ -51,7 +51,7 @@ const is_today = () => frappe.get_route()?.[0] === "mh-today";
 
 // The desk opens on the work of the day. ERPNext's page of apps keeps its own address, /desk/desktop.
 function patch_start() {
-	frappe.re_route[""] = "mh-today";
+	if (boot.start !== "erpnext") frappe.re_route[""] = "mh-today";
 	const { all_apps_item } = frappe.ui.SidebarHeader.prototype;
 	frappe.ui.SidebarHeader.prototype.all_apps_item = function () {
 		return { ...all_apps_item.call(this), href: "/desk/desktop" };

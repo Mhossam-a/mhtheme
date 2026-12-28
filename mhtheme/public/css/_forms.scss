@@ -6,7 +6,7 @@ html.mh .std-form-layout {
 		border-bottom: 1px solid var(--mh-line);
 		display: flex;
 		align-items: center;
-		padding-inline-start: 8px;
+		padding-inline-start: 15px;
 		.nav-link { background: transparent; }
 		.nav-link.active { color: var(--mh-brand-ink); font-weight: 600; border-bottom: 2px solid var(--mh-hue); }
 	}
@@ -21,12 +21,41 @@ html.mh .std-form-layout {
 		> .section-body { width: calc(100% + 30px); margin: 0 -15px !important; }
 		> .section-head { margin: 0 !important; padding-inline: 0; }
 	}
-	.form-dashboard-section, .form-section:not(.mh-folded, .empty-section, .hide-control) ~ .form-section { border-top: 1px solid var(--mh-line-soft); }
+	// A line starts a section that has a name. Without a name the space is enough.
+	.form-dashboard-section, .form-section:not(.mh-folded, .empty-section, .hide-control) ~ .form-section:has(> .section-head) { border-top: 1px solid var(--mh-line-soft); }
 	.form-tabs-list + .form-tab-content .tab-pane { padding-top: 0; }
 	.section-head { font-family: var(--mh-title); font-weight: 600; font-size: 15px; }
 }
 
-html.mh body:not(.full-width) .std-form-layout .form-section.card-section { max-width: calc(var(--page-max-width) - 30px); }
+// The steps, the fields, the tables and the comments of a document share one start and one width.
+html.mh { --mh-form-width: 1180px; }
+html.mh body:not(.full-width) .std-form-layout {
+	.form-section.card-section, .form-dashboard-section { max-width: var(--mh-form-width); > .section-body, > .section-head { max-width: none; } }
+}
+html.mh .std-form-layout .form-message-container { max-width: var(--mh-form-width); margin: 0 30px 6px; .form-message { border-radius: 8px; } }
+html.mh .form-footer { max-width: 900px; margin-inline: 15px; }
+
+// Without a name, a section goes on where the one before it ended.
+html.mh .std-form-layout .form-section.card-section:not(:has(> .section-head)) { padding-block: 0 4px; }
+
+// A section that is closed is one row, not an empty block.
+html.mh .std-form-layout .form-section.card-section:has(> .section-head.collapsed) { padding-block: 0; > .section-head { padding-block: 12px; } }
+
+// ERPNext fills its columns one after the other, so one holds five fields and the next holds one. On the
+// first page of a document the fields run in even rows, in the same order.
+html.mh .mh-form .std-form-layout .tab-pane:first-child .section-body:has(> .form-column) {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+	gap: 0 30px;
+	width: 100%;
+	margin: 0 !important;
+	align-items: start;
+	> .form-column, > .form-column > form { display: contents; }
+	.frappe-control { max-width: none; min-width: 0; }
+	.frappe-control:is([data-fieldtype="Table"], [data-fieldtype="HTML"], [data-fieldtype="Text Editor"], [data-fieldtype="Text"], [data-fieldtype="Code"]), .form-column-label, .column-label { grid-column: 1 / -1; }
+	.frappe-control[data-fieldtype="Check"] { align-self: end; }
+	> .mh-folded, > .hide-control { display: none !important; }
+}
 
 html.mh .frappe-control:not([data-fieldtype="Table"]) {
 	margin-bottom: var(--mh-field-gap);
@@ -42,7 +71,7 @@ html.mh .std-form-layout {
 		&:hover { border-color: var(--mh-ink-dim); }
 		&:focus { border-color: var(--mh-brand); box-shadow: 0 0 0 3px var(--mh-brand-soft); }
 	}
-	.like-disabled-input { background: transparent; padding-inline: 0; border-bottom: 1px solid var(--mh-line); border-radius: 0; color: var(--mh-ink); }
+	.like-disabled-input { background: transparent; padding-inline: 0; border: 0; border-radius: 0; color: var(--mh-ink); }
 	.has-error .form-control { border-color: #c23b52; }
 }
 html.mh .form-grid {
@@ -77,6 +106,8 @@ html.mh .form-grid {
 	.grid-footer .btn { background: var(--mh-brand-soft); color: var(--mh-brand-ink); }
 }
 html.mh .form-sidebar, html.mh .form-footer { background: transparent; }
+// The card and what ERPNext keeps under it have the same edges.
+html.mh .mh-form .layout-side-section { flex: 0 0 316px; width: 316px; max-width: 316px; @media (max-width: 1280px) { flex-basis: 276px; width: 276px; } .form-sidebar { width: 100%; max-width: none; } }
 
 // Frappe puts the whole form on one white card. The lines replace it.
 html.mh [data-page-route^="Form"] .layout-main-section.frappe-card,

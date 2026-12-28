@@ -11,6 +11,8 @@ import "./assets";
 import "./support";
 import "./quality";
 import { setup_forms } from "./flow/form";
+import { open_remark } from "./flow/kept";
+import { setup_settings } from "./settings";
 import { setup_customer_link } from "./customer_link";
 import { setup_quick_look } from "./quick_look";
 import { setup_appearance } from "./appearance";
@@ -25,6 +27,7 @@ import { remember_opened } from "./today/recent";
 
 Object.assign(mhtheme, { Home, Today });
 
+setup_settings();
 if (boot.enabled) setup_appearance();
 
 if (boot.enabled && !prefs.off) {
@@ -36,6 +39,7 @@ if (boot.enabled && !prefs.off) {
 	patch_shell();
 	setup_reports();
 	setup_charts();
+	open_remark();
 	$(document).on("app_ready", () => {
 		setup_modules();
 		setup_quick_look();

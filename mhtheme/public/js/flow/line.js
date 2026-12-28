@@ -15,12 +15,12 @@ const VERBS = {
 	pay: () => [__("Pay"), __("Pay the supplier")],
 	ask: () => [__("Ask price"), __("Ask suppliers for a price")],
 	price: () => [__("Add price"), __("Enter the supplier's price")],
-	order: () => [__("Order"), __("Create the purchase order")],
+	order: () => [__("Create"), __("Create the purchase order")],
 	review: () => [__("Review"), __("Review the draft")],
 	agree: () => [__("Create order"), __("The customer agreed: create the order")],
 	deliver: () => [__("Deliver"), __("Record the delivery")],
 	stock: () => [__("Request goods"), __("Request the missing goods")],
-	invoice: () => [__("Invoice"), __("Create the invoice")],
+	invoice: () => [__("Create"), __("Create the invoice")],
 	collect: () => [__("Collect"), __("Record the customer's payment")],
 	move: () => [__("Move"), __("Record the move")],
 	arrive: () => [__("Arrived"), __("Record the arrival")],
@@ -87,21 +87,21 @@ function step_html(line, key, named) {
 	// It can still be delivered from another place, but it is not what we suggest.
 	const no_goods = (step.action?.kind === "deliver" && ["asked", "none"].includes(step.stock)) || (step.action?.kind === "start_making" && step.lacks);
 	const name = flow_of_line(line).step_name(key);
-	const head = named ? `<em>${name}</em>` : "";
 	const foot = `<span class="mh-note">${note(line, key)}</span>`;
 	const classes = `mh-step is-${step.state}${line.current === key ? " is-current" : ""}`;
+	const mark = `<i>${step.state === "done" ? picture("tick") : ""}</i>`;
+	// Alone, a step is its mark. Above a form it has a name too, and its button stands beside the name.
+	const inside = (press) => (named ? `${mark}<span class="mh-called"><em>${name}</em>${press}</span>${foot}` : `${press || mark}${foot}`);
 	// A step that is not reached yet can still be possible, like ordering without a quotation.
 	if (words && (step.state === "now" || step.state === "later")) {
 		const quiet = step.state === "later" || no_goods ? " is-other" : step.late ? " is-late" : "";
-		return `<button type="button" class="${classes}" data-step="${key}" title="${esc(words[1])}">${head}
-			<span class="mh-do${quiet}">${esc(words[0])}</span>${foot}</button>`;
+		return `<button type="button" class="${classes}" data-step="${key}" title="${esc(words[1])}">
+			${inside(`<span class="mh-do${quiet}">${esc(words[0])}</span>`)}</button>`;
 	}
-	const mark = step.state === "done" ? picture("tick") : "";
 	const docs = step.docs || [];
-	const inside = `${head}<i>${mark}</i>${foot}`;
-	if (!docs.length) return `<div class="${classes}">${inside}</div>`;
+	if (!docs.length) return `<div class="${classes}">${inside("")}</div>`;
 	return `<button type="button" class="${classes}" data-step="${key}" title="${esc(docs.map((d) => d.name).join(", "))}"
-		aria-label="${esc(`${name}: ${docs[0].name}`)}">${inside}</button>`;
+		aria-label="${esc(`${name}: ${docs[0].name}`)}">${inside("")}</button>`;
 }
 
 export const steps_html = (line, named) => flow_of_line(line).steps.map((key) => step_html(line, key, named)).join("");

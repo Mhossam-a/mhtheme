@@ -1,12 +1,13 @@
 // The forms of a module, arranged around the task: the items first, the rest one press away, and a
 // card at the side that says how much, what is missing and what comes next. The form stays ERPNext's
 // own. Fields are only shown or folded, never moved, renamed or changed.
-import { esc, money, number, prefs, save_prefs } from "../core";
+import { boot, esc, money, number, prefs, save_prefs } from "../core";
 import { hidden_fields } from "../words";
 import { __ } from "../text";
 import { flow_of_form, flow_of_module } from "./registry";
 import { fetch_lines, on_step, steps_box, verb } from "./line";
 import { act } from "./actions";
+import { is_kept, keep, reach, release } from "./kept";
 import { against, return_of, start_return } from "./returns";
 
 const own = (frm) => {
@@ -47,6 +48,7 @@ export function setup_forms() {
 	const Form = frappe.ui.form.Form;
 	const scroll_to_field = Form.prototype.scroll_to_field;
 	Form.prototype.scroll_to_field = function (fieldname, ...rest) {
+		if (reach(this, fieldname)) return true;
 		if (this.mh_opened && flow_of_form(this)) {
 			this.mh_opened.add(fieldname);
 			fold(this);
@@ -60,6 +62,7 @@ export function setup_forms() {
 function plain(frm) {
 	if (!frm.mh_opened) return;
 	$(frm.wrapper).removeClass("mh-form mh-answers").find(".mh-folded").removeClass("mh-folded");
+	release(frm);
 	frm.mh_card.detach();
 	frm.mh_more.detach();
 	frm.mh_path.empty();
@@ -157,7 +160,7 @@ function needed(frm, field) {
 	const df = field.df;
 	// The tax template fills this table. Without one, an empty table is only in the way.
 	if (df.fieldname === "taxes") return value_of(frm, df) || frm.mh_opened.has("taxes");
-	if (own(frm).task.includes(df.fieldname) || own(frm).shows?.(frm).includes(df.fieldname) || frm.mh_opened.has(df.fieldname)) return true;
+	if (is_kept(frm, df.fieldname) || own(frm).task.includes(df.fieldname) || own(frm).shows?.(frm).includes(df.fieldname) || frm.mh_opened.has(df.fieldname)) return true;
 	if (missing(frm, df) || field.$wrapper.hasClass("has-error")) return true;
 	if (df.fieldname === "company") return many_companies();
 	// A bill or an invoice without a receipt or a delivery can also move the goods, and that is a choice.
@@ -172,7 +175,9 @@ function fold(frm) {
 	const $pane = tab ? frm.fields_dict[tab].$wrapper.closest(".tab-pane") : $(frm.layout.wrapper).find(".tab-pane").first();
 	const $scope = $pane.length ? $pane : $(frm.layout.wrapper).find(".form-page");
 	$scope.find(".mh-folded").removeClass("mh-folded");
-	const all = prefs.all_fields.includes(frm.doctype);
+	keep(frm, $scope, own(frm).table || own(frm).task);
+	// The site chooses how a document opens, and each person can turn that around for a kind of document.
+	const all = prefs.all_fields.includes(frm.doctype) !== !!boot.all_fields;
 	let hidden = 0;
 	for (const field of frm.fields) {
 		if (!field.$wrapper || LAYOUT.includes(field.df.fieldtype) || !$scope[0]?.contains(field.$wrapper[0])) continue;

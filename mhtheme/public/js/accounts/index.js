@@ -15,7 +15,7 @@ const GROWS = ["Asset", "Expense"];
 
 const journal_entry = {
 	table: "accounts",
-	task: ["voucher_type", "posting_date", "accounts", "user_remark"],
+	task: ["voucher_type", "posting_date", "accounts"],
 	shows: (frm) => {
 		const { doc } = frm;
 		return [
@@ -30,7 +30,6 @@ const journal_entry = {
 	rows(frm) {
 		const left = gap(frm);
 		const out = [[__("Accounts"), rows_of(frm).length]];
-		if (frm.doc.user_remark) out.push([__("Note"), esc(frm.doc.user_remark)]);
 		if (left) out.push([left > 0 ? __("Credit is short of debit by") : __("Debit is short of credit by"), money(Math.abs(left), currency_of(frm)), true]);
 		return out;
 	},
