@@ -91,15 +91,27 @@ function patch_sidebar() {
 	};
 }
 
-// In a module with pages of its own, each document has its picture and, where people start one, a button for a new one.
+// The colour of the page. A module of another app has the colour of the rail it stands in when that rail has
+// one, as with an app that adds to Frappe HR, and otherwise one of its own that never changes.
+function mark(module = "") {
+	const { app } = frappe.boot.module_sidebars?.[module] || {};
+	let name = frappe.scrub(module || "");
+	if (app && !["erpnext", "hrms", "frappe"].includes(app)) {
+		const beside = frappe.app?.sidebar?.dock?.app?.app_name === "hrms" || frappe.boot.dock?.hrms?.some((d) => d.link_to === module);
+		name = beside ? "hr_setup" : `other_${[...module].reduce((n, c) => n + c.charCodeAt(0), 0) % 4}`;
+	}
+	document.documentElement.setAttribute("data-mh-module", name);
+}
+
+// Each document has its picture and, where people start one, a button for a new one.
 function dress(sidebar) {
-	if (!is_today()) document.documentElement.setAttribute("data-mh-module", frappe.scrub(sidebar.current_module || ""));
-	if (!flow_of_module(sidebar.current_module)) return;
+	if (!is_today()) mark(sidebar.current_module);
 	const items = (list) => list.flatMap((i) => [i, ...items(i.nested_items || [])]);
 	const by_path = {};
 	for (const item of items(sidebar.sidebar_items || frappe.boot.module_sidebars[sidebar.current_module]?.items || [])) {
 		if (item.type === "Link") by_path[frappe.ui.sidebar_item.get_route(item, false, sidebar.current_module)] ||= item;
 	}
+	for (const el of sidebar.$sidebar[0].querySelectorAll(".sidebar-item-label")) el.classList.toggle("mh-long", el.scrollWidth > el.clientWidth + 1);
 	sidebar.$items_container.find(".sidebar-item-icon[item-icon]").each((i, icon) => {
 		const name = icon_picture(icon.getAttribute("item-icon"));
 		if (name && icon.children.length) $(icon).html(picture(name));
@@ -142,7 +154,7 @@ function patch_dock() {
 function follow() {
 	const today = is_today();
 	document.documentElement.classList.toggle("mh-on-today", today);
-	document.documentElement.setAttribute("data-mh-module", today ? "" : frappe.scrub(frappe.app?.sidebar?.current_module || ""));
+	mark(today ? "" : frappe.app?.sidebar?.current_module);
 	// On a phone the first tab is this page.
 	if (today) setTimeout(() => $('frappe-mobile-nav-item[to="/desk"]').attr("active", ""));
 }

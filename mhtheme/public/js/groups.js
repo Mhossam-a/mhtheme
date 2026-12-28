@@ -1,6 +1,5 @@
 // The groups of the side menu (reports, setup, …). With all of them open the menu is longer than the screen
 // and the page you are on is lost in it, so one is open at a time: the one of this page, or the one just opened.
-import { flow_of_module } from "./flow/registry";
 import { EASE, moves } from "./motion";
 
 export function setup_groups() {
@@ -49,9 +48,9 @@ let making = false;
 
 const groups = (sidebar) => (sidebar?.items || []).filter((g) => g.$nested_items && g.$drop_icon);
 
-// The narrow menu shows only pictures and has no groups to open. Another app's menu stays as that app made it.
+// The narrow menu shows only pictures and has no groups to open.
 function close_others(sidebar, open) {
-	if (!sidebar?.sidebar_expanded || !flow_of_module(sidebar.current_module)) return;
+	if (!sidebar?.sidebar_expanded) return;
 	for (const group of groups(sidebar)) if (group !== open && !group.collapsed) group.close();
 }
 

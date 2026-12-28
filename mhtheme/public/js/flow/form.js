@@ -10,6 +10,7 @@ import { flow_of_form, flow_of_module } from "./registry";
 import { fetch_lines, on_step, steps_box, verb } from "./line";
 import { act } from "./actions";
 import { is_kept, keep, reach, release, say_empty } from "./kept";
+import { gather, is_essential } from "./essentials";
 import { against, return_of, start_return } from "./returns";
 
 const own = (frm) => {
@@ -179,7 +180,7 @@ function needed(frm, field) {
 	const df = field.df;
 	// The tax template fills this table. Without one, an empty table is only in the way.
 	if (df.fieldname === "taxes") return value_of(frm, df) || frm.mh_opened.has("taxes");
-	if (is_kept(frm, df.fieldname) || own(frm).task.includes(df.fieldname) || own(frm).shows?.(frm).includes(df.fieldname) || frm.mh_opened.has(df.fieldname)) return true;
+	if (is_kept(frm, df.fieldname) || is_essential(frm, df.fieldname) || own(frm).task.includes(df.fieldname) || own(frm).shows?.(frm).includes(df.fieldname) || frm.mh_opened.has(df.fieldname)) return true;
 	if (missing(frm, df) || field.$wrapper.hasClass("has-error")) return true;
 	if (df.fieldname === "company") return many_companies();
 	// A bill or an invoice without a receipt or a delivery can also move the goods, and that is a choice.
@@ -193,7 +194,8 @@ function fold(frm) {
 	const { tab } = own(frm);
 	const $pane = tab ? frm.fields_dict[tab].$wrapper.closest(".tab-pane") : $(frm.layout.wrapper).find(".tab-pane").first();
 	const $scope = $pane.length ? $pane : $(frm.layout.wrapper).find(".form-page");
-	$scope.find(".mh-folded").removeClass("mh-folded");
+	$(frm.layout.wrapper).find(".mh-folded").removeClass("mh-folded");
+	gather(frm, $scope);
 	keep(frm, $scope, own(frm).table || own(frm).task);
 	say_empty(frm);
 	// The site chooses how a document opens, and each person can turn that around for a kind of document.
@@ -215,6 +217,10 @@ function fold(frm) {
 			const controls = [...section.querySelectorAll(".frappe-control[data-fieldname]")];
 			if (controls.length && !controls.some(shown)) section.classList.add("mh-folded");
 		});
+	}
+	// A section or a column whose fields now stand at the top has nothing left to say.
+	for (const el of frm.layout.wrapper[0].querySelectorAll(".form-column:has(.mh-place), .form-section:has(.mh-place)")) {
+		if (!el.querySelector(".frappe-control[data-fieldname]:not(.hide-control)")) el.classList.add("mh-folded");
 	}
 	frm.mh_more
 		.toggle(all || hidden > 0)

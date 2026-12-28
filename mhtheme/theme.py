@@ -8,7 +8,7 @@ from frappe.translate import get_all_translations
 from frappe.utils import cint
 from werkzeug.wrappers import Response
 
-from mhtheme import __version__, accounts, assets, buying, making, modules, palette, pay, people, projects, quality, selling, stock, support
+from mhtheme import __version__, accounts, assets, buying, login_art, making, modules, palette, pay, people, projects, quality, selling, stock, support
 
 DEFAULT_PREFS = {"density": "", "all_fields": [], "off": 0, "tabs": "", "motion": ""}
 # With the version, so an update never shows the colours that an older one left in the cache.
@@ -56,14 +56,16 @@ def build_stylesheet():
 
 	login = {
 		"--mh-login-title": f'"{_css_text(settings.login_title or _("Welcome back", lang=get_system_language(), context="Mhtheme"))}"',
-		"--mh-login-text": f'"{_css_text(settings.login_text)}"',
+		"--mh-login-text": f'"{_css_text(settings.login_text or _("Sales, purchases, stock and accounts in one place.", lang=get_system_language(), context="Mhtheme"))}"',
+		"--mh-login-art": login_art.picture(modules.colors(settings)),
 	}
 	# The `mh` class is only there while the theme is on for this user, so turning it off gives back
 	# the original look. The login page has no user yet.
 	login_page = 'body[data-path="login"],body[data-path="update-password"]'
 	return "\n".join(
 		[
-			block(f'html.mh,html.mh [data-theme="light"],{login_page}', {**colors["light"], **login}),
+			block(f'html.mh,html.mh [data-theme="light"],{login_page}', colors["light"]),
+			block(login_page, login),
 			block('html.mh[data-theme="dark"],html.mh [data-theme="dark"]', colors["dark"]),
 			modules.stylesheet(settings),
 		]
@@ -94,6 +96,7 @@ def extend_bootinfo(bootinfo):
 		"start": (settings.start_page or "Today").lower(),
 		"all_fields": settings.default_view == "All fields",
 		"kept": modules.kept_fields(settings),
+		"dimensions": modules.dimensions() if cint(settings.show_dimensions) else [],
 		"prefs": get_prefs(),
 		"buying": bool(cint(settings.enabled) and buying.available()),
 		"selling": bool(cint(settings.enabled) and selling.available()),

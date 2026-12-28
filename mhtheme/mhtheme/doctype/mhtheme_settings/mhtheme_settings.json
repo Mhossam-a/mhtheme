@@ -21,6 +21,7 @@
   "column_break_3",
   "show_quick_look",
   "kept_section",
+  "show_dimensions",
   "kept_fields_view",
   "kept_fields",
   "colors_section",
@@ -131,6 +132,13 @@
    "fieldname": "kept_section",
    "fieldtype": "Section Break",
    "label": "Fields that always show"
+  },
+  {
+   "fieldname": "show_dimensions",
+   "fieldtype": "Check",
+   "label": "Cost center, project and the site's own accounting dimensions on every document",
+   "default": "1",
+   "description": "They come first, beside the date, wherever ERPNext has them. A dimension you add in ERPNext, such as Branch, shows by itself."
   },
   {
    "fieldname": "kept_fields_view",

@@ -8,7 +8,7 @@ export const is_kept = (frm, fieldname) => !!boot.kept?.[frm.doctype]?.includes(
 
 export function keep(frm, $scope, near) {
 	const names = boot.kept?.[frm.doctype] || [];
-	const away = names.map((n) => frm.fields_dict[n]).filter((f) => f?.$wrapper && !$scope[0]?.contains(f.$wrapper[0]));
+	const away = names.map((n) => frm.fields_dict[n]).filter((f) => f?.$wrapper && !f.mh_place && !$scope[0]?.contains(f.$wrapper[0]));
 	if (!away.length) return;
 	if (!frm.mh_kept) {
 		frm.mh_kept = $('<div class="mh-kept"></div>');
@@ -17,7 +17,7 @@ export function keep(frm, $scope, near) {
 		else frm.mh_kept.appendTo($scope);
 	}
 	for (const field of away) {
-		field.mh_place = $('<span hidden></span>').insertBefore(field.$wrapper);
+		field.mh_place = $('<span class="mh-place" hidden></span>').insertBefore(field.$wrapper);
 		frm.mh_kept.append(field.$wrapper);
 	}
 }
@@ -43,7 +43,7 @@ export function release(frm) {
 export function reach(frm, fieldname) {
 	const field = frm.fields_dict[fieldname];
 	if (!field?.mh_place) return false;
-	const pane = frm.mh_kept.closest(".tab-pane")[0];
+	const pane = field.$wrapper.closest(".tab-pane")[0];
 	frm.layout.tabs?.find((tab) => tab.wrapper?.[0] === pane)?.set_active();
 	frappe.utils.scroll_to(field.$wrapper, true, 200, $(".main-section"), null, true);
 	field.set_focus?.();

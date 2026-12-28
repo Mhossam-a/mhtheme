@@ -130,7 +130,7 @@ function draw(doctype, doc, line) {
 			// The pill beside the number says it already.
 			df.fieldname !== "status" &&
 			!(entry && /^total_/.test(df.fieldname)) &&
-			(kept.includes(df.fieldname) || df.in_list_view || df.reqd || df.bold || df.in_standard_filter) &&
+			(kept.includes(df.fieldname) || boot.dimensions?.includes(df.fieldname) || df.fieldname === "posting_date" || df.in_list_view || df.reqd || df.bold || df.in_standard_filter) &&
 			has(doc[df.fieldname]) &&
 			frappe.perm.has_perm(doctype, df.permlevel || 0, "read")
 	);
@@ -173,8 +173,8 @@ function draw_entry(doc) {
 	// A cost centre only tells the lines apart when there is more than one.
 	const centres = new Set(rows.map((r) => r.cost_center)).size > 1;
 	const about = (r) => {
-		const text = r.party || r.reference_name || (centres && r.cost_center);
-		return text ? `<small><bdi>${esc(text)}</bdi></small>` : "";
+		const said = [r.party || r.reference_name, centres && r.cost_center, r.project, r.branch].filter(Boolean);
+		return said.map((text) => `<small><bdi>${esc(text)}</bdi></small>`).join("");
 	};
 	return `<table class="mh-entry"><thead><tr><th>${__("Account")}</th><th class="num">${__("Debit")}</th><th class="num">${__("Credit")}</th></tr></thead>
 		<tbody>${rows.slice(0, MOST).map((r) => `<tr><td><bdi>${esc(r.account)}</bdi>${about(r)}</td><td class="num">${amount(r.debit)}</td><td class="num">${amount(r.credit)}</td></tr>`).join("")}</tbody>

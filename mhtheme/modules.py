@@ -25,6 +25,9 @@ COLORS = {
 # Frappe HR is nine modules, and people know it as one.
 PARTS = {"people": ["hr_setup", "recruitment", "tenure", "performance", "leaves", "shift_&_attendance", "expenses", "payroll", "tax_&_benefits"]}
 
+# Modules that other apps bring. Each keeps the same one of these, so it is never mistaken for a module of ERPNext.
+OTHERS = {"other_0": "#0b5a73", "other_1": "#6b3a2c", "other_2": "#4d4a80", "other_3": "#7b2e4a"}
+
 # ERPNext keeps the remarks on another tab, and people write them on every one of these.
 KEPT = {
 	"Journal Entry": ["remark"],
@@ -51,6 +54,12 @@ def colors(settings):
 
 def kept_fields(settings):
 	return read(settings.kept_fields) if settings.kept_fields else KEPT
+
+
+def dimensions():
+	"""The fields by which this site splits its accounts: the two of ERPNext, and those the site added itself."""
+	own = frappe.get_all("Accounting Dimension", {"disabled": 0}, pluck="fieldname", order_by="creation") if frappe.db.table_exists("Accounting Dimension") else []
+	return list(dict.fromkeys(["cost_center", "project", *filter(None, own)]))
 
 
 def check(settings):
@@ -97,7 +106,7 @@ def stylesheet(settings):
 		}
 
 	rules = []
-	for key, color in colors(settings).items():
+	for key, color in {**colors(settings), **OTHERS}.items():
 		for name in PARTS.get(key, [key]):
 			page = f'html.mh[data-mh-module="{name}"]'
 			part = f'[data-mh-part="{name}"]'

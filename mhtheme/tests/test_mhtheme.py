@@ -2,7 +2,7 @@ import json
 
 import frappe
 
-from mhtheme import buying, modules, order_page, palette, prefs, theme
+from mhtheme import buying, login_art, modules, order_page, palette, prefs, theme
 from mhtheme.patches import turn_on_tabs
 
 try:
@@ -64,6 +64,21 @@ class TestMhtheme(TestCase):
 		self.assertNotIn("#FFE27A", css)
 		self.assertGreaterEqual(palette.contrast(modules.colors(settings)["people"], "#FFFFFF"), 4.5)
 		self.assertNotIn("stock", modules.read(settings.module_colors))
+
+	def test_the_accounts_are_split_by_the_dimensions_of_the_site(self):
+		names = modules.dimensions()
+		self.assertEqual(names[:2], ["cost_center", "project"])
+		off = frappe.get_all("Accounting Dimension", {"disabled": 1}, pluck="fieldname")
+		self.assertFalse(set(off) & set(names))
+
+	def test_the_sign_in_page_shows_every_module_in_its_color(self):
+		colors = modules.colors(frappe.get_doc("Mhtheme Settings"))
+		art = login_art.picture(colors)
+		for _x, _y, _w, _h, module, name in login_art.TILES:
+			self.assertIn(colors[module].replace("#", "%23"), art)
+			self.assertIn(name, login_art.drawings())
+		# It stands inside url("...") in the stylesheet.
+		self.assertEqual(art.count('"'), 2)
 
 	def test_a_module_color_cannot_leave_the_stylesheet(self):
 		for bad in ({"selling": "red;}"}, {"nothing": "#112233"}):

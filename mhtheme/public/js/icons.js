@@ -3,6 +3,7 @@ const PICTURES = {
 	plus: '<path d="M10.8 4h2.4v6.8H20v2.4h-6.8V20h-2.4v-6.8H4v-2.4h6.8z"/>',
 	tick: '<path d="M9.4 18.6 3 12.2l2.4-2.4 4 4L18.6 4.6 21 7z"/>',
 	find: '<path d="M10.5 3a7.5 7.5 0 0 1 6 12l4.6 4.6-1.6 1.6-4.6-4.6A7.5 7.5 0 1 1 10.5 3zm0 2.2a5.3 5.3 0 1 0 0 10.6 5.3 5.3 0 0 0 0-10.6z"/>',
+	panel: '<path class="a" d="M3 4h18v16H3z"/><path d="M3 4h7v16H3z"/>',
 	home: '<path class="a" d="M3 5h18v14H3z"/><path d="M5 8h4v3H5zm6 0h8v2h-8zM5 13h4v3H5zm6 0h8v2h-8z"/>',
 	req: '<path class="a" d="M5 4h14v17H5z"/><path d="M9 2h6v4H9zM8 10h8v2H8zm0 4h5v2H8z"/>',
 	rfq: '<path class="a" d="M2 5h20v14H2z"/><path d="M2 5h20v3l-10 6L2 8z"/>',

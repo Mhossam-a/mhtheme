@@ -154,7 +154,22 @@ ERPNext بيخفي قسم الدعم من الشريط الجانبي. الثي�
 
 في قائمة القيود، الحالة بتقول معتمد أو مسودة أو ملغي، ونوع القيد مكتوب تحت العنوان لو مش قيد عادي. والعرض السريع للقيد فيه المدين والدائن والإجمالي، ولو فيه فرق بيظهر.
 
+## التاريخ ومركز التكلفة والمشروع والفرع
+
+- الحقول دي بتظهر دايمًا فوق في أول المستند، جنب العميل أو المورد، حتى لو ERPNext حاططها في قسم مقفول أو تاب تاني. هي نفس حقول ERPNext، اللي اتغير مكانها على الشاشة بس.
+- أي بُعد محاسبي تضيفه من ERPNext (Accounting Dimension) زي الفرع بيظهر لوحده.
+- في القيد اليومي الحقول دي مكانها السطور، فمركز التكلفة عمود في الجدول، والمشروع والفرع بيظهروا على الشاشة العريضة أو لما يتكتب فيهم. اللي اختار أعمدته بنفسه بتفضل زي ما هي.
+- تقدر تقفلها من إعدادات الثيم.
+
+## صفحة تسجيل الدخول
+
+- جنب خانات الدخول لوحة من ألوان أقسام موقعك ورسوماتها. لو غيرت لون قسم من الإعدادات بيتغير فيها كمان.
+- العنوان والسطر اللي تحته واللوجو من إعدادات الثيم.
+
 ## القائمة الجانبية
+
+الزرار اللي في أول شريط التابات بيقفل القائمة وبيفتحها من نفس المكان، أو `Ctrl+/`. الثيم بيفتكر اختيارك.
+
 
 مجموعة واحدة بس مفتوحة في الوقت الواحد: بتاعة الصفحة اللي إنت فيها، أو آخر واحدة فتحتها.
 
@@ -234,6 +249,8 @@ bench restart
 - `mhtheme/public/js/modules.js` decides which module a page belongs to and how each module opens.
 - `mhtheme/public/js/tabs/` holds the tabs: `places.js` turns a route into a tab, `store.js` keeps the open ones, `index.js` moves between them, closes and draws them. ERPNext keeps documents that are not saved in memory (`locals`), and the tabs rely on that. `mhtheme/public/js/motion.js` holds the movement.
 - `mhtheme/modules.py` holds the colour of every module and the fields that always show, with what the site chose instead. `mhtheme/public/js/settings.js` draws them on the page of Mhtheme Settings, and `mhtheme/public/js/flow/kept.js` keeps those fields on the first page of a document.
+- `mhtheme/public/js/flow/essentials.js` moves the date and the accounting dimensions (`modules.dimensions()`) to the top of a document. The fields stay ERPNext's own, a hidden marker keeps their old place, and `grids.js` adds the same dimensions to the lines of a Journal Entry.
+- `mhtheme/login_art.py` builds the picture beside the sign-in form from the module colours and the drawings in `icons.js`.
 - `mhtheme/order_page.py` and `mhtheme/www/order-status.html` are the customer's page and its link.
 - `mhtheme/palette.py` and `mhtheme/theme.py` build the colours of buttons and backgrounds from Mhtheme Settings.
 - The theme's own phrases have the translation context `Mhtheme`, in `mhtheme/translations/`.

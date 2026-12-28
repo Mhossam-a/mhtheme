@@ -1,5 +1,5 @@
 // The start page: the work of the day in the colours of its modules, then the way to everything else.
-.mh-day { max-width: 1320px; @media (min-width: 1600px) { max-width: 1760px; } }
+.mh-day { max-width: 1320px; @media (min-width: 1600px) { max-width: none; } }
 // No module is open here, so none is marked on the rail.
 html.mh.mh-on-today .dock { --dock-ink-active: var(--dock-ink); .dock-items .dock-item.active { background: none; &:hover { background: var(--mh-rail-press); } .dock-item-label { font-weight: 400; } } }
 

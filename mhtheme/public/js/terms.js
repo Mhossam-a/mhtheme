@@ -18,6 +18,21 @@ export function use_better_terms() {
 		if (known.get(theirs)?.some(([listed]) => word === `${listed}s`)) plural.add(theirs);
 	}
 	Object.assign(words, boot.terms);
+	translate_steps();
+}
+
+// The first steps of a module reach the page in the words the server had for them, or in English.
+function translate_steps() {
+	const { onboarding } = frappe.widget?.widget_factory || {};
+	const set_title = onboarding?.prototype.set_title;
+	if (!set_title) return;
+	onboarding.prototype.set_title = function (...args) {
+		if (this.title) this.title = better(this.title);
+		for (const step of this.steps || []) {
+			for (const part of ["title", "description", "action_label"]) if (step[part]) step[part] = better(step[part].trim());
+		}
+		return set_title.apply(this, args);
+	};
 }
 
 // ERPNext calls both "Amount" and "Quantity" the same in Arabic. What kind of number it is decides.

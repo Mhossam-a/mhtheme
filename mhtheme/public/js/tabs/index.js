@@ -23,10 +23,12 @@ export function setup_tabs() {
 	// The bar stands over the part that scrolls, not in it, so everything that sticks to the top of a page
 	// stays where ERPNext put it.
 	const $stage = $('<div class="mh-stage"></div>').insertBefore(main);
-	$bar = $(`<nav class="mh-tabs" aria-label="${__("Open pages")}"><ul></ul>
+	$bar = $(`<nav class="mh-tabs" aria-label="${__("Open pages")}">
+		<button type="button" class="mh-menu-toggle" aria-controls="mh-side-menu">${picture("panel")}</button><ul></ul>
 		<button type="button" class="mh-tabs-all" aria-haspopup="menu" aria-label="${__("All open pages")}" title="${__("All open pages")}">${picture("down")}</button></nav>`);
 	$stage.append($bar, main);
 	$list = $bar.find("ul");
+	setup_menu_button($bar.find(".mh-menu-toggle"));
 	read();
 	listen();
 	setup_order($list[0], (order) => {
@@ -36,6 +38,22 @@ export function setup_tabs() {
 	});
 	follow();
 	arrange();
+}
+
+// Opens and closes the side menu, and stands in the same place either way. ERPNext has this on the edge of the
+// menu, where it only shows under the pointer.
+function setup_menu_button($button) {
+	const sidebar = () => frappe.app?.sidebar;
+	const show = () => {
+		const { wrapper, sidebar_expanded: open } = sidebar() || {};
+		const words = open ? __("Close the menu") : __("Open the menu");
+		$button
+			.toggle(!!wrapper?.length && wrapper[0].style.display !== "none")
+			.attr({ "aria-expanded": String(!!open), "aria-label": words, title: `${words} (Ctrl+/)` });
+	};
+	$button.on("click", () => sidebar()?.toggle_width());
+	$(document).on("sidebar-expand page-change", () => setTimeout(show));
+	show();
 }
 
 function listen() {

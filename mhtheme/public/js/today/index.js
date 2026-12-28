@@ -133,7 +133,7 @@ export class Today {
 	}
 
 	columns() {
-		return WIDE.matches ? 3 : 2;
+		return WIDE.matches ? (window.innerWidth >= 2300 ? 4 : 3) : 2;
 	}
 
 	name(source) {

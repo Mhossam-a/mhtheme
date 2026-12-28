@@ -1454,7 +1454,7 @@ To Warehouse,إلى مخزن
 To Warehouse (Optional),إلى مخزن (اختياري)
 Use Default Warehouse,استخدام المخزن الافتراضي
 Last Edited By {0},آخر تعديل: {0}
-"System User (login) ID. If set, it will become default for all HR forms.","مستخدم النظام المرتبط بهذا الموظف، ويظهر تلقائيًا في نماذج الموارد البشرية."
+"System User (login) ID. If set, it will become default for all HR forms.",مستخدم النظام المرتبط بهذا الموظف، ويظهر تلقائيًا في نماذج الموارد البشرية.
 Delivery Note Item,الأصناف
 This is a background report,هذا التقرير يُجهَّز في الخلفية
 Set the filters and generate a new one.,اضبط الفلاتر ثم اطلب نسخة جديدة منه.
@@ -1465,3 +1465,315 @@ Billed Amount,المفوتر
 Voucher Subtype,نوع السند الفرعي
 Produce Qty,كمية الإنتاج
 Total Liability,إجمالي الالتزامات
+Benefit Claims,مطالبات المزايا
+Leave Applications by Type,طلبات الإجازة حسب النوع
+Notifications By Type,الإشعارات حسب النوع
+Email Activity,نشاط البريد
+Webpage Views,مشاهدات الموقع
+Timesheet Activity Breakup,توزيع أنشطة سجلات الوقت
+Claims by Type,المطالبات حسب النوع
+Hiring vs Attrition Count,التعيينات مقابل المغادرين
+Employees by Age,الموظفون حسب العمر
+Department wise Expense Claims,مطالبات المصروفات حسب القسم
+Employee Advance Status,حالة سلف الموظفين
+Employees by Type,الموظفون حسب نوع التوظيف
+Employees by Branch,الموظفون حسب الفرع
+Employees by Grade,الموظفون حسب الدرجة
+Job Applicants by Country,المتقدمون حسب الدولة
+Shift Assignment Breakup,توزيع الورديات
+Department wise Timesheet Hours,ساعات العمل حسب القسم
+Expense Claims,مطالبات المصروفات
+Y-O-Y Promotions,الترقيات سنويًا
+Training Type,أنواع التدريب
+Y-O-Y Transfers,التنقلات سنويًا
+Interview Status,حالة المقابلات
+Job Applicant Source,مصادر المتقدمين
+Job Application Frequency,معدل طلبات التوظيف
+Job Offer Status,حالة عروض العمل
+Job Applicant Pipeline,مراحل المتقدمين
+Oldest Items,أقدم الأصناف
+Warehouse wise Stock Value,قيمة المخزون حسب المخزن
+Designation Wise Salary(Last Month),الرواتب حسب المسمى الوظيفي (الشهر الماضي)
+Department Wise Salary(Last Month),الرواتب حسب القسم (الشهر الماضي)
+Outgoing Salary,الرواتب المدفوعة
+Department Wise Openings,الوظائف الشاغرة حسب القسم
+Designation Wise Openings,الوظائف الشاغرة حسب المسمى الوظيفي
+Designation Wise Employee Count,عدد الموظفين حسب المسمى الوظيفي
+Department Wise Employee Count,عدد الموظفين حسب القسم
+Attendance Count,أعداد الحضور
+Job Application Status,حالة طلبات التوظيف
+Gender Diversity Ratio,توزيع الموظفين حسب الجنس
+Item Shortage Summary,ملخص نواقص الأصناف
+Delivery Trends,اتجاهات التسليم
+Top Suppliers,أهم الموردين
+Material Request Analysis,تحليل طلبات المواد
+Item-wise Annual Sales,المبيعات السنوية حسب الصنف
+Territory Wise Sales,المبيعات حسب المنطقة
+Territory Wise Opportunity Count,عدد الفرص حسب المنطقة
+Opportunities via Campaigns,الفرص الواردة من الحملات
+Opportunity Trends,اتجاهات الفرص
+Accounts Payable Ageing,أعمار الذمم الدائنة
+Accounts Receivable Ageing,أعمار الذمم المدينة
+Incoming Bills (Purchase Invoice),فواتير المشتريات الواردة
+Location-wise Asset Value,قيمة الأصول حسب الموقع
+Get to know Frappe HR,تعرّف على الموارد البشرية
+Goals In Progress,أهداف قيد التنفيذ
+Appraisals (This Year),التقييمات (هذا العام)
+Ongoing Appraisal Cycles,دورات تقييم جارية
+Benefit Claims (This Month),مطالبات المزايا (هذا الشهر)
+Tax Exemption Proofs (This Year),مستندات الإعفاء الضريبي (هذا العام)
+Failed Scheduled Jobs,المهام المجدولة المتعثرة
+Holidays in this month,عطلات هذا الشهر
+Active RQ Worker,معالجات الخلفية النشطة
+Scheduled Jobs,المهام المجدولة
+Number of Employees on Leave (Today),الموظفون في إجازة (اليوم)
+Number of Employees on Leave (This Month),الموظفون في إجازة (هذا الشهر)
+Sales Orders Count,عدد أوامر البيع
+Average Sales Order Value,متوسط قيمة أمر البيع
+Active Subcontracted Items,أصناف قيد التصنيع لدى الغير
+Subcontracting Outward Order Count,عدد أوامر التصنيع الصادرة
+Subcontracting Inward Order Count,عدد أوامر التصنيع الواردة
+Average Order Values,متوسط قيمة الأوامر
+Purchase Orders Count,عدد أوامر الشراء
+Manufactured Items Value,قيمة الأصناف المصنعة
+Total Website Users,مستخدمو الموقع
+Total System Users,مستخدمو النظام
+Employees Relieving (This Quarter),الموظفون المغادرون (هذا الربع)
+Employees Joining (This Quarter),الموظفون الملتحقون (هذا الربع)
+Rejected Claims (This Month),مطالبات مرفوضة (هذا الشهر)
+Approved Claims (This Month),مطالبات معتمدة (هذا الشهر)
+Expense Claims (This Month),مطالبات المصروفات (هذا الشهر)
+Time to Fill,مدة شغل الوظيفة
+Job Offer Acceptance Rate,نسبة قبول عروض العمل
+Applicant-to-Hire Percentage,نسبة التعيين من المتقدمين
+Early Exit (This Month),انصراف مبكر (هذا الشهر)
+Late Entry (This Month),حضور متأخر (هذا الشهر)
+Total Absent (This Month),إجمالي الغياب (هذا الشهر)
+Total Present (This Month),إجمالي الحضور (هذا الشهر)
+Trainings (This Month),التدريبات (هذا الشهر)
+Trainings (This Week),التدريبات (هذا الأسبوع)
+Transfers (This Month),التنقلات (هذا الشهر)
+Promotions (This Month),الترقيات (هذا الشهر)
+Separations (This Month),إنهاء الخدمة (هذا الشهر)
+Onboardings (This Month),التحاق الموظفين (هذا الشهر)
+Job Offers (This Month),عروض العمل (هذا الشهر)
+Interviews (This Week),المقابلات (هذا الأسبوع)
+New Hires (This Month),المعينون الجدد (هذا الشهر)
+Exits (This Month),المغادرون (هذا الشهر)
+Rejected Job Applicants,المتقدمون المرفوضون
+Accepted Job Applicants,المتقدمون المقبولون
+Job Openings,الوظائف الشاغرة
+Total Salary Structure,هياكل الرواتب
+Total Outgoing Salary(Last month),إجمالي الرواتب المدفوعة (الشهر الماضي)
+Total Incentive Given(Last month),إجمالي الحوافز (الشهر الماضي)
+Total Declaration Submitted,الإقرارات المقدمة
+Total Applicants (This Month),إجمالي المتقدمين (هذا الشهر)
+Total Applicants (This month),إجمالي المتقدمين (هذا الشهر)
+Employee Exits (This Year),المغادرون (هذا العام)
+New Hires (This Year),المعينون الجدد (هذا العام)
+Active Employees,الموظفون الحاليون
+Total Employees,إجمالي الموظفين
+New Opportunity (Last 1 Month),فرص جديدة (آخر شهر)
+Create KRA,إنشاء مجال أداء
+Create Goal,إنشاء هدف
+Add Employee,إضافة موظف
+Create Appraisal,إنشاء تقييم
+Schedule Interview,تحديد مقابلة
+Create Job Offer,إنشاء عرض عمل
+Mark Attendance,تسجيل الحضور
+Create Leave Type,إنشاء نوع إجازة
+Create Shift Type,إنشاء وردية
+Open Unpaid Claims,فتح المطالبات غير المدفوعة
+Create Job Opening,إنشاء وظيفة شاغرة
+Create Holiday List,إنشاء قائمة عطلات
+Create Leave Policy,إنشاء سياسة إجازات
+Create Expense Claim,إنشاء مطالبة مصروفات
+Create Gratuity Rule,إنشاء قاعدة مكافأة نهاية الخدمة
+Add Job Applicant,إضافة متقدم
+Create Payroll Entry,إنشاء مسير رواتب
+Open Salary Register,فتح سجل الرواتب
+Create Payroll Period,إنشاء فترة رواتب
+Create Training Event,إنشاء فعالية تدريب
+Create Travel Request,إنشاء طلب سفر
+Create Appraisal Cycle,إنشاء دورة تقييم
+Create Income Tax Slab,إنشاء شريحة ضريبة دخل
+Create Employee Advance,إنشاء سلفة موظف
+Add Checkin,إضافة تسجيل دخول
+Allocate Leave,تخصيص رصيد إجازة
+Create Salary Component,إنشاء مكون راتب
+Create Salary Structure,إنشاء هيكل راتب
+Assign Shift,تعيين وردية
+Create Training Program,إنشاء برنامج تدريب
+Open Appraisal Overview,فتح نظرة عامة على التقييم
+Open Employee Analytics,فتح تحليلات الموظفين
+Create Additional Salary,إنشاء راتب إضافي
+Apply for Leave,تقديم طلب إجازة
+Create Appointment Letter,إنشاء خطاب تعيين
+Create Appraisal Template,إنشاء قالب تقييم
+Create Attendance Request,إنشاء طلب حضور
+Open Unpaid Expense Claim,فتح مطالبات المصروفات غير المدفوعة
+Open Leaves,فتح الإجازات
+Open Tenure,فتح مسيرة الموظف
+Start Onboarding,بدء إجراءات الالتحاق
+Start Separation,بدء إجراءات إنهاء الخدمة
+Open Recruitment Analytics,فتح تحليلات التوظيف
+Open Payroll,فتح الرواتب
+Open Employee Leave Balance,فتح أرصدة الإجازات
+Open Income Tax Computation,فتح احتساب ضريبة الدخل
+Open Expenses,فتح المصروفات
+Open Monthly Attendance Sheet,فتح كشف الحضور الشهري
+Open Performance,فتح الأداء
+Open Recruitment,فتح التوظيف
+Assign Salary Structure,تعيين هيكل راتب
+Create Benefit Application,إنشاء طلب مزايا
+Create Template,إنشاء قالب
+Open Tax & Benefits,فتح الضرائب والمزايا
+Give Feedback,إضافة ملاحظات الأداء
+Open Shift & Attendance,فتح الورديات والحضور
+Create Declaration,إنشاء إقرار
+Submit Proof,تقديم المستندات
+Add User,إضافة مستخدم
+"Every salary slip in a period, component by component.",كل قسائم الرواتب في الفترة، بندًا بندًا.
+"Each employee's goal, feedback and self appraisal scores in a cycle.",درجات الأهداف والملاحظات والتقييم الذاتي لكل موظف في الدورة.
+"Employees by branch, department, designation or grade.",الموظفون حسب الفرع أو القسم أو المسمى الوظيفي أو الدرجة.
+Approved claims that have not been paid back yet.,مطالبات معتمدة لم تُصرف بعد.
+"Set your holidays and leave types, give leave and approve a request.",حدد العطلات وأنواع الإجازات، وخصص الأرصدة واعتمد الطلبات.
+Track the joining tasks for a new hire and the exit tasks when someone leaves.,تابع مهام التحاق الموظف الجديد ومهام إنهاء الخدمة عند المغادرة.
+"Openings, applicants and offers for each designation in a staffing plan.",الشواغر والمتقدمون والعروض لكل مسمى وظيفي في خطة التوظيف.
+"Build a salary structure, assign it and run payroll.",أنشئ هيكل الراتب وعيّنه للموظفين ثم شغّل مسير الرواتب.
+How much of each leave type every employee has left.,الرصيد المتبقي لكل موظف من كل نوع إجازة.
+"Taxable income, exemptions and tax for each employee in a payroll period.",الدخل الخاضع والإعفاءات والضريبة لكل موظف في فترة الرواتب.
+Approve an expense claim and pay the employee back.,اعتمد مطالبة المصروفات واصرف المبلغ للموظف.
+Each employee's attendance for every day of the month.,حضور كل موظف في كل يوم من الشهر.
+Set up what employees are measured on and run an appraisal cycle.,حدد معايير تقييم الموظفين ثم ابدأ دورة التقييم.
+"Open a job, add an applicant and make them an offer.",افتح وظيفة وأضف متقدمًا وقدّم له عرض عمل.
+"Set the payroll period and tax slabs, and record what employees declare.",حدد فترة الرواتب وشرائح الضريبة وسجّل إقرارات الموظفين.
+"Define a shift, put an employee on it and mark their attendance.",أنشئ وردية وعيّن الموظف عليها وسجّل حضوره.
+Add a key result area,إضافة مجال أداء رئيسي
+Set a goal,تحديد هدف
+Add your employees,أضف موظفيك
+Appraise an employee,تقييم موظف
+Schedule an interview,تحديد موعد مقابلة
+Make an offer,تقديم عرض عمل
+Mark attendance,تسجيل الحضور
+Add a leave type,إضافة نوع إجازة
+Define a shift,إنشاء وردية
+Pay the employee back,صرف المبلغ للموظف
+Open a job,فتح وظيفة شاغرة
+Set your holidays,تحديد العطلات
+Bundle leave types into a policy,جمع أنواع الإجازات في سياسة
+Approve an expense claim,اعتماد مطالبة مصروفات
+Set up a gratuity rule,إعداد قاعدة مكافأة نهاية الخدمة
+Add an applicant,إضافة متقدم
+Run payroll,تشغيل مسير الرواتب
+Review the salary register,مراجعة سجل الرواتب
+Set your payroll period,تحديد فترة الرواتب
+Schedule a training,تحديد موعد تدريب
+Plan a work trip,التخطيط لرحلة عمل
+Start an appraisal cycle,بدء دورة تقييم
+Add income tax slabs,إضافة شرائح ضريبة الدخل
+Give an employee an advance,صرف سلفة لموظف
+Record a check-in,تسجيل دخول موظف
+Give an employee leave,تخصيص رصيد إجازة لموظف
+Add a salary component,إضافة مكون راتب
+Build a salary structure,إنشاء هيكل راتب
+Assign a shift,تعيين وردية لموظف
+Plan a training program,إعداد برنامج تدريب
+Compare scores across a cycle,مقارنة درجات الدورة
+Look at your workforce,نظرة على القوى العاملة
+Pay a one-off amount,صرف مبلغ لمرة واحدة
+Approve a leave request,اعتماد طلب إجازة
+Send an appointment letter,إرسال خطاب تعيين
+Build an appraisal template,إنشاء قالب تقييم
+Request attendance,طلب احتساب حضور
+See what is still owed,مراجعة المبالغ المستحقة
+Manage time off,إدارة الإجازات
+Welcome and see off employees,التحاق الموظفين وإنهاء خدمتهم
+Onboard a new hire,استقبال موظف جديد
+Handle an exit,إنهاء خدمة موظف
+Track hiring against your plan,متابعة التوظيف مقابل الخطة
+Run your first payroll,تشغيل أول مسير رواتب
+Check leave balances,مراجعة أرصدة الإجازات
+Check each employee's tax,مراجعة ضريبة كل موظف
+Settle employee expenses,تسوية مصروفات الموظفين
+Check the month's attendance,مراجعة حضور الشهر
+Review performance,مراجعة الأداء
+Hire your first employee,تعيين أول موظف
+Assign it to an employee,تعيينه لموظف
+Choose flexible benefits,اختيار المزايا المرنة
+Write an onboarding checklist,إعداد قائمة مهام الالتحاق
+Deduct the right tax,احتساب الضريبة الصحيحة
+Give feedback,إضافة ملاحظات الأداء
+Track attendance and shifts,متابعة الحضور والورديات
+Declare tax exemptions,الإقرار بالإعفاءات الضريبية
+Submit proof of exemptions,تقديم مستندات الإعفاء
+Invite your team,ادعُ فريقك
+Sales Invoiced,المبيعات المفوترة
+Payments Received,المقبوضات
+Purchases to Bill,مشتريات بانتظار الفوترة
+Payments Made,المدفوعات
+Purchases to Receive,مشتريات بانتظار الاستلام
+Orders to Bill,أوامر بانتظار الفوترة
+Purchases Billed,المشتريات المفوترة
+Orders to Deliver,أوامر بانتظار التسليم
+Overdue Sales Invoices,فواتير مبيعات متأخرة
+Open ToDos,المهام المفتوحة
+New Journal Entry,قيد يومية جديد
+New Customer,عميل جديد
+New Payment Entry,سند قبض أو صرف جديد
+New Item,صنف جديد
+{0} of {1} steps done,تم {0} من {1} خطوات
+"What your assets are worth, year by year.",قيمة أصولك سنة بسنة.
+"Your work orders by status, from planned to completed.",أوامر العمل حسب الحالة، من المخطط إلى المكتمل.
+No data yet,لا توجد بيانات بعد
+"Good morning, {0}",صباح الخير، {0}
+"Good afternoon, {0}",مساء الخير، {0}
+"Good evening, {0}",مساء الخير، {0}
+Good morning,صباح الخير
+Good afternoon,مساء الخير
+Good evening,مساء الخير
+Optional,اختياري
+Switch to Helpdesk,الانتقال إلى مكتب المساعدة
+"An area an employee is measured on, such as quality or delivery. See [Appraisal Template](https://docs.frappe.io/hr/appraisal-template).",مجال يُقاس عليه أداء الموظف مثل الجودة أو التسليم. راجع [قالب التقييم](https://docs.frappe.io/hr/appraisal-template).
+"A measurable target for an employee, tracked against a KRA. See [Goal](https://docs.frappe.io/hr/goal).",هدف قابل للقياس للموظف يُتابع ضمن مجال أداء. راجع [الهدف](https://docs.frappe.io/hr/goal).
+"The people you manage, with their joining date, department and reporting manager. See [Employee](https://docs.frappe.io/hr/employee).",الموظفون وتاريخ التحاقهم وأقسامهم ومديروهم. راجع [الموظف](https://docs.frappe.io/hr/employee).
+One employee's ratings for a cycle. The cycle can create these for everyone in it. See [Appraisal](https://docs.frappe.io/hr/appraisal).,تقييم موظف واحد في الدورة، ويمكن للدورة إنشاؤه لكل من فيها. راجع [التقييم](https://docs.frappe.io/hr/appraisal).
+An interview round with the applicant and the people interviewing them. See [Interview](https://docs.frappe.io/hr/interview).,جولة مقابلة تضم المتقدم والقائمين على المقابلة. راجع [المقابلة](https://docs.frappe.io/hr/interview).
+The terms you offer the applicant. Submit it once they accept. See [Job Offer](https://docs.frappe.io/hr/job-offer).,الشروط المعروضة على المتقدم. اعتمد العرض بعد قبوله. راجع [عرض العمل](https://docs.frappe.io/hr/job-offer).
+"Whether an employee was present, absent or on leave on a day. See [Attendance](https://docs.frappe.io/hr/attendance).",حالة الموظف في اليوم: حاضر أو غائب أو في إجازة. راجع [الحضور](https://docs.frappe.io/hr/attendance).
+"A kind of leave, such as casual or sick, and its rules. See [Leave Type](https://docs.frappe.io/hr/leave-type).",نوع إجازة مثل العارضة أو المرضية وقواعدها. راجع [نوع الإجازة](https://docs.frappe.io/hr/leave-type).
+A shift's working hours and the rules for marking attendance from check-ins. See [Shift Type](https://docs.frappe.io/hr/shift-type).,ساعات عمل الوردية وقواعد احتساب الحضور من تسجيلات الدخول. راجع [الوردية](https://docs.frappe.io/hr/shift-type).
+Pick an approved claim from the list this opens and use Create > Payment on it. The payment is then linked to the claim and marks it paid. See [Expense Claim](https://docs.frappe.io/hr/expense-claim#payment-for-expense-claim).,اختر مطالبة معتمدة من القائمة ثم إنشاء > دفع. يرتبط الدفع بالمطالبة وتصبح مدفوعة. راجع [مطالبة المصروفات](https://docs.frappe.io/hr/expense-claim#payment-for-expense-claim).
+"A role you are hiring for, which you can publish on your job portal. See [Job Opening](https://docs.frappe.io/hr/job-opening).",وظيفة تبحث عمن يشغلها ويمكن نشرها في بوابة التوظيف. راجع [الوظيفة الشاغرة](https://docs.frappe.io/hr/job-opening).
+The weekly offs and public holidays your employees get. See [Holiday List](https://docs.frappe.io/hr/holiday-list).,أيام الراحة الأسبوعية والعطلات الرسمية للموظفين. راجع [قائمة العطلات](https://docs.frappe.io/hr/holiday-list).
+How many days of each leave type an employee gets in a year. See [Leave Policy](https://docs.frappe.io/hr/leave-policy).,عدد أيام كل نوع إجازة يستحقها الموظف في السنة. راجع [سياسة الإجازات](https://docs.frappe.io/hr/leave-policy).
+An employee's claim for money they spent on work. The expense approver approves and submits it. See [Expense Claim](https://docs.frappe.io/hr/expense-claim).,مطالبة الموظف بمبالغ أنفقها على العمل، ويعتمدها مسؤول المصروفات. راجع [مطالبة المصروفات](https://docs.frappe.io/hr/expense-claim).
+How gratuity is calculated from years of service. See [Gratuity Rule](https://docs.frappe.io/hr/gratuity-rule).,طريقة احتساب المكافأة حسب سنوات الخدمة. راجع [قاعدة مكافأة نهاية الخدمة](https://docs.frappe.io/hr/gratuity-rule).
+Someone who applied for a job opening. Applications from the job portal arrive here. See [Job Applicant](https://docs.frappe.io/hr/job-applicant).,شخص تقدم لوظيفة. تصل هنا الطلبات الواردة من بوابة التوظيف. راجع [المتقدم للوظيفة](https://docs.frappe.io/hr/job-applicant).
+Creates salary slips for everyone in a period and books the salary. See [Payroll Entry](https://docs.frappe.io/hr/payroll-entry).,ينشئ قسائم الرواتب لكل موظفي الفترة ويقيّد الرواتب في الحسابات. راجع [مسير الرواتب](https://docs.frappe.io/hr/payroll-entry).
+The financial year that tax is calculated over. See [Payroll Period](https://docs.frappe.io/hr/payroll-period).,السنة المالية التي تُحتسب الضريبة عنها. راجع [فترة الرواتب](https://docs.frappe.io/hr/payroll-period).
+A session of a training program and the employees attending it. See [Training Event](https://docs.frappe.io/hr/training-event).,جلسة من برنامج تدريب والموظفون المشاركون فيها. راجع [فعالية التدريب](https://docs.frappe.io/hr/training-event).
+Approval and funding for a work trip before it happens. See [Travel Request](https://docs.frappe.io/hr/travel-request).,اعتماد رحلة العمل وتمويلها قبل موعدها. راجع [طلب السفر](https://docs.frappe.io/hr/travel-request).
+"The review period, and the employees and templates in it. See [Appraisal Cycle](https://docs.frappe.io/hr/appraisal-cycle).",فترة التقييم وما تشمله من موظفين وقوالب. راجع [دورة التقييم](https://docs.frappe.io/hr/appraisal-cycle).
+The tax rate for each range of income. See [Income Tax Slab](https://docs.frappe.io/hr/income-tax-slab).,نسبة الضريبة لكل شريحة من الدخل. راجع [شريحة ضريبة الدخل](https://docs.frappe.io/hr/income-tax-slab).
+"Money paid before the expense, settled later against the claim. See [Employee Advance](https://docs.frappe.io/hr/employee-advance).",مبلغ يُصرف قبل المصروف ويُسوّى لاحقًا مع المطالبة. راجع [سلفة الموظف](https://docs.frappe.io/hr/employee-advance).
+A punch from a biometric device or the mobile app. Auto attendance turns these into attendance. See [Employee Checkin](https://docs.frappe.io/hr/employee-checkin).,تسجيل من جهاز البصمة أو تطبيق الجوال، ويتحول إلى حضور تلقائيًا. راجع [تسجيل الدخول](https://docs.frappe.io/hr/employee-checkin).
+The days an employee can take of a leave type in a period. See [Leave Allocation](https://docs.frappe.io/hr/leave-allocation).,الأيام المتاحة للموظف من نوع إجازة خلال فترة. راجع [تخصيص الإجازة](https://docs.frappe.io/hr/leave-allocation).
+"An earning or deduction on the salary slip, such as Basic or Provident Fund. See [Salary Component](https://docs.frappe.io/hr/salary-component).",استحقاق أو استقطاع في قسيمة الراتب، مثل الراتب الأساسي. راجع [مكون الراتب](https://docs.frappe.io/hr/salary-component).
+"The earnings and deductions that make up a salary, and how each is calculated. See [Salary Structure](https://docs.frappe.io/hr/salary-structure).",الاستحقاقات والاستقطاعات المكوّنة للراتب وطريقة احتساب كل منها. راجع [هيكل الراتب](https://docs.frappe.io/hr/salary-structure).
+Puts an employee on a shift from a date. See [Shift Assignment](https://docs.frappe.io/hr/shift-assignment).,يعيّن الموظف على وردية من تاريخ محدد. راجع [تعيين الوردية](https://docs.frappe.io/hr/shift-assignment).
+"A course you run for employees, with its trainer and what it covers. See [Training Program](https://docs.frappe.io/hr/training-program).",دورة تدريبية للموظفين ومدربها ومحتواها. راجع [برنامج التدريب](https://docs.frappe.io/hr/training-program).
+"A bonus, arrear or deduction for one payroll period. See [Additional Salary](https://docs.frappe.io/hr/additional-salary).",مكافأة أو متأخرات أو استقطاع لفترة رواتب واحدة. راجع [الراتب الإضافي](https://docs.frappe.io/hr/additional-salary).
+An employee's request for time off. Their leave approver approves and submits it. See [Leave Application](https://docs.frappe.io/hr/leave-application).,طلب إجازة من الموظف يعتمده مسؤول الإجازات. راجع [طلب الإجازة](https://docs.frappe.io/hr/leave-application).
+The formal letter that confirms the role and its terms. See [Appointment Letter](https://docs.frappe.io/hr/appointment-letter).,الخطاب الرسمي الذي يؤكد الوظيفة وشروطها. راجع [خطاب التعيين](https://docs.frappe.io/hr/appointment-letter).
+"The KRAs and rating criteria for a role, with their weightage. See [Appraisal Template](https://docs.frappe.io/hr/appraisal-template).",مجالات الأداء ومعايير التقييم للوظيفة وأوزانها. راجع [قالب التقييم](https://docs.frappe.io/hr/appraisal-template).
+An employee's request to be marked present for days on duty or working from home. See [Attendance Request](https://docs.frappe.io/hr/attendance-request).,طلب الموظف احتسابه حاضرًا في أيام المهمات أو العمل من المنزل. راجع [طلب الحضور](https://docs.frappe.io/hr/attendance-request).
+Tracks the joining tasks for one new employee. Submit it once they are done. See [Employee Onboarding](https://docs.frappe.io/hr/employee-onboarding).,متابعة مهام التحاق موظف جديد. اعتمدها بعد اكتمالها. راجع [التحاق الموظف](https://docs.frappe.io/hr/employee-onboarding).
+Tracks the exit tasks when an employee leaves. Submit it once they are done. See [Employee Separation](https://docs.frappe.io/hr/employee-separation).,متابعة مهام إنهاء الخدمة عند مغادرة الموظف. اعتمدها بعد اكتمالها. راجع [إنهاء خدمة الموظف](https://docs.frappe.io/hr/employee-separation).
+Puts an employee on a salary structure with their base pay from a date. See [Salary Structure Assignment](https://docs.frappe.io/hr/salary-structure-assignment).,يعيّن للموظف هيكل راتب براتبه الأساسي من تاريخ محدد. راجع [تعيين هيكل الراتب](https://docs.frappe.io/hr/salary-structure-assignment).
+How an employee splits their flexible benefit amount across components. See [Employee Benefit Application](https://docs.frappe.io/hr/employee-benefit-application).,توزيع مبلغ المزايا المرنة للموظف على المكونات. راجع [طلب المزايا](https://docs.frappe.io/hr/employee-benefit-application).
+"The tasks to finish when someone joins, reused for every new hire. See [Employee Onboarding](https://docs.frappe.io/hr/employee-onboarding).",المهام المطلوبة عند التحاق أي موظف، وتُستخدم مع كل موظف جديد. راجع [التحاق الموظف](https://docs.frappe.io/hr/employee-onboarding).
+A reviewer's ratings and comments on an employee for the cycle. See [Employee Performance Feedback](https://docs.frappe.io/hr/employee-performance-feedback).,تقييم المراجع للموظف وملاحظاته في الدورة. راجع [ملاحظات الأداء](https://docs.frappe.io/hr/employee-performance-feedback).
+The investments and expenses an employee plans to claim against tax. See [Employee Tax Exemption Declaration](https://docs.frappe.io/hr/employee-tax-exemption-declaration).,الاستثمارات والمصروفات التي يطلب الموظف خصمها من الوعاء الضريبي. راجع [إقرار الإعفاء الضريبي](https://docs.frappe.io/hr/employee-tax-exemption-declaration).
+"Proof of what was declared, so the exemption counts in the final tax. See [Employee Tax Exemption Proof Submission](https://docs.frappe.io/hr/employee-tax-exemption-proof-submission).",مستندات تثبت ما ورد في الإقرار ليُحتسب الإعفاء في الضريبة النهائية. راجع [مستندات الإعفاء الضريبي](https://docs.frappe.io/hr/employee-tax-exemption-proof-submission).
+Dismiss:Stop showing the onboarding widget.,إخفاء

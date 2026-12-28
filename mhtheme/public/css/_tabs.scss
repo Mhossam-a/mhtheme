@@ -120,7 +120,10 @@
 	@media (hover: none) { opacity: 1; }
 }
 .mh-tab-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--mh-brand-ink); }
-.mh-tabs-all {
+.mh-tabs .mh-menu-toggle { margin-inline-end: 6px; width: 34px; background: var(--mh-sheet); color: var(--mh-brand-ink); box-shadow: inset 0 0 0 1px var(--mh-line); html[dir="rtl"] & .mh-pic { transform: scaleX(-1); } .mh-pic.mh-pic { width: 18px; height: 18px; } }
+// Without the tabs, the button on the edge of the menu shows all the time.
+html.mh:not([data-mh-tabs="on"]) .sidebar-collapse-arrow { opacity: 1 !important; visibility: visible !important; }
+.mh-tabs-all, .mh-menu-toggle {
 	flex: none;
 	align-self: center;
 	display: grid;
