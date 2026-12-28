@@ -125,7 +125,19 @@ ERPNext بيخفي قسم الدعم من الشريط الجانبي. الثي�
 - السهم اللي في آخر الشريط بيعرض كل المفتوح. أكتر حاجة 15 تاب، وبعدها أقدم تاب متحفظ بيتقفل لوحده.
 - التابات بترجع بعد ما تعمل تحديث للصفحة، لكن المستند الجديد اللي متحفظش بيضيع مع التحديث، والمتصفح بيحذرك قبلها. على الموبايل مفيش تابات.
 
-القوائم والمستندات بتتحرك حركة بسيطة لما تتفتح. التابات والحركة يتقفلوا للموقع كله من إعدادات mhtheme، أو لكل مستخدم من نافذة تبديل المظهر. واللي جهازه متظبط على تقليل الحركة مش هيشوفها.
+القوائم والمستندات بتتحرك حركة بسيطة لما تتفتح. ولما تغيّر الفلتر أو الترتيب، الصفوف اللي فضلت بتتزحلق لمكانها الجديد والجديدة بس هي اللي بتظهر. التابات والحركة يتقفلوا للموقع كله من إعدادات mhtheme، أو لكل مستخدم من نافذة تبديل المظهر. واللي جهازه متظبط على تقليل الحركة مش هيشوفها.
+
+## شروط ERPNext والاعتماد
+
+الثيم بيعرض ERPNext ويضغط زرايره هو، ومفيهوش أي طريق يعدّي شروطه:
+
+- **القيد غير المتوازن** ينفع يتحفظ مسودة زي ERPNext، لكن مينفعش يتعتمد. بطاقة القيد بتقول الفرق كام.
+- **فاتورة المبيعات مع تحديث المخزون** بتخصم الكمية وقت الاعتماد من غير سند تسليم، ولو الكمية مش كفاية ERPNext بيرفضها.
+- **الـ Workflow:** بطاقة المستند بتقول الحالة الحالية وفيها خطوة الاعتماد اللي من حقك، وهي نفس اللي في قائمة الإجراءات. الزراير السريعة في صفحات الثيم (تأكيد ساعات الأسبوع، أمر الشغل، صيانة الأصل، الطلبات) بتقف لو المستند له دورة اعتماد.
+
+## القائمة الجانبية
+
+مجموعة واحدة بس مفتوحة في الوقت الواحد: بتاعة الصفحة اللي إنت فيها، أو آخر واحدة فتحتها.
 
 ## إعدادات الثيم
 
@@ -134,7 +146,7 @@ ERPNext بيخفي قسم الدعم من الشريط الجانبي. الثي�
 - **لون كل قسم:** اضغط على القسم واختار لونه. اللون الفاتح قوي بيتغمّق لوحده عشان الكتابة عليه تفضل واضحة.
 - **حقول تظهر دائمًا:** الحقول اللي تفضل ظاهرة في كل مستند حتى لو فاضية. الملاحظات ظاهرة من الأول في القيد اليومي وفاتورة المبيعات وفاتورة المشتريات والحركة المخزنية وطلب المصروفات، حتى لو ERPNext حاططها في تاب تاني.
 - **فتح المستندات:** على الحقول الأساسية أو على كل الحقول، والمسافات، والنظرة السريعة.
-- **الصفحة الأولى للنظام**، وصفحة الدخول، ولون الأزرار خارج الأقسام.
+- **الصفحة الأولى بعد تسجيل الدخول**، وصفحة الدخول، ولون الأزرار خارج الأقسام.
 
 في القيد اليومي، ERPNext بيكتب الملاحظة لوحده إلا لو "Custom Remark" متعلّم عليها. لما تكتب ملاحظة، الثيم بيعلّم عليها عشان كلامك ميتغيرش.
 
@@ -209,5 +221,9 @@ bench restart
 - `mhtheme/terms/ar.csv` holds better Arabic names for ERPNext's own words. They are sent only to the screen of people who use the theme. A row in the Translation list of the site always wins, and print formats, exported files and data never change. `mhtheme/public/js/terms.js` does the same for words that reach the page already translated, such as the heads of a report.
 - Spacing comes from the `--mh-space-*` values in `mhtheme/public/css/_tokens.scss`.
 - Tests: `bench --site SITE run-tests --app mhtheme`
+
+Rules of ERPNext: a document is submitted only through `confirm()` in `lines.py`, which refuses when its doctype has an active workflow. Call `check_approval()` before any other change that starts outside the form. `tests/test_rules.py` fails when code goes around this. Do not save a Workflow in a test: it adds a column, and the database then commits the test data.
+
+Text sizes are the `--mh-t-*` variables in `css/_tokens.scss`. `js/grids.js` lets the columns of a child table share the width when all of them fit, and `js/groups.js` keeps one group of the sidebar open.
 
 Font: Rubik, under the SIL Open Font License, included in `mhtheme/public/fonts`.

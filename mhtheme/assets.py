@@ -6,7 +6,7 @@ import frappe
 from frappe import _
 from frappe.utils import add_days, flt, getdate, now_datetime, nowdate, strip_html
 
-from mhtheme.lines import can, check_user, company_of_user, permitted_reports, read_list, reads
+from mhtheme.lines import can, check_approval, check_user, company_of_user, confirm, permitted_reports, read_list, reads
 
 GONE = ("Sold", "Scrapped", "Capitalized", "Cancelled")
 MANY = 1000
@@ -102,11 +102,12 @@ def serviced(name: str, note: str | None = None):
 	check_user(available)
 	doc = frappe.get_doc("Asset Maintenance Log", name)
 	doc.check_permission("submit")
+	check_approval(doc, confirming=True)
 	doc.update({"maintenance_status": "Completed", "completion_date": nowdate()})
 	if (note or "").strip():
 		doc.actions_performed = frappe.utils.escape_html(note.strip())
 	doc.save()
-	doc.submit()
+	confirm(doc)
 	return frappe.db.get_value("Asset Maintenance Task", doc.task, "next_due_date")
 
 

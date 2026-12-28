@@ -51,6 +51,16 @@ html.mh {
 	@media (max-width: 1180px) { --mh-space-page: 20px; --mh-space-side: 28px; --mh-space-part: 40px; }
 	@media (max-width: 860px) { --mh-space-page: 16px; --mh-space-title: 20px; --mh-space-part: 36px; }
 
+	// Eight sizes of text and no others. Small print, notes, text, names, then four sizes of titles and figures.
+	--mh-t-xs: 12px;
+	--mh-t-sm: 13px;
+	--mh-t-base: 14px;
+	--mh-t-md: 15px;
+	--mh-t-lg: 18px;
+	--mh-t-xl: 22px;
+	--mh-t-2xl: 28px;
+	--mh-t-3xl: 34px;
+
 	--mh-row: 50px;
 	--mh-gap: 18px;
 	--mh-field-gap: 14px;

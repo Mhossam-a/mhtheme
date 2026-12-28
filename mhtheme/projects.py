@@ -9,7 +9,7 @@ import frappe
 from frappe import _
 from frappe.utils import cint, flt, get_datetime, get_fullname, getdate, nowdate, strip_html
 
-from mhtheme.lines import by_key, can, check_user, company_of_user, permitted_reports, read_list, read_rows, reads
+from mhtheme.lines import by_key, can, check_approval, check_user, company_of_user, confirm, permitted_reports, read_list, read_rows, reads
 
 ENDED = ("Completed", "Cancelled", "Template")
 PROJECTS = 60
@@ -171,6 +171,7 @@ def finish(task: str, done: int = 1):
 	check_user(available)
 	doc = frappe.get_doc("Task", task)
 	doc.check_permission("write")
+	check_approval(doc)
 	doc.status = "Completed" if cint(done) else "Open"
 	doc.save()
 	return doc.status
@@ -294,6 +295,7 @@ def save_week(start: str, rows: str | list):
 	if draft:
 		doc = frappe.get_doc("Timesheet", draft.name)
 		doc.check_permission("write")
+		check_approval(doc)
 	else:
 		frappe.has_permission("Timesheet", "create", throw=True)
 		doc = frappe.new_doc("Timesheet")
@@ -354,7 +356,7 @@ def confirm_week(name: str):
 	check_user(available)
 	doc = frappe.get_doc("Timesheet", name)
 	doc.check_permission("submit")
-	doc.submit()
+	confirm(doc)
 	return doc.name
 
 

@@ -15,7 +15,7 @@
 	gap: var(--mh-space-part) var(--mh-space-side);
 	align-items: start;
 	h2 { margin: 0; padding-bottom: 8px; border-bottom: 2px solid var(--mh-ink); }
-	h3 { margin: 18px 0 0; font: 500 14px/1.5 inherit; font-size: 14px; color: var(--mh-ink-dim); }
+	h3 { margin: 18px 0 0; font: 500 var(--mh-t-base)/1.5 inherit; font-size: var(--mh-t-base); color: var(--mh-ink-dim); }
 }
 .mh-job {
 	display: grid;
@@ -23,10 +23,10 @@
 	gap: 0 14px;
 	padding: 13px 0 15px;
 	border-bottom: 1px solid var(--mh-line);
-	.mh-who { padding: 0; b { font-size: 17px; } span { white-space: normal; font-size: 14px; } }
-	time { font: 600 22px/1.4 var(--mh-title); font-variant-numeric: tabular-nums; direction: ltr; color: var(--mh-ink-dim); }
-	> p { grid-column: 1 / -1; margin-top: 2px; font-size: 13.5px; color: var(--mh-ink-dim); }
-	> div { grid-column: 1 / -1; display: flex; gap: 8px; margin-top: 11px; .btn.btn { flex: 1; min-height: 46px; font-size: 15.5px; } }
+	.mh-who { padding: 0; b { font-size: var(--mh-t-lg); } span { white-space: normal; font-size: var(--mh-t-base); } }
+	time { font: 600 var(--mh-t-xl)/1.4 var(--mh-title); font-variant-numeric: tabular-nums; direction: ltr; color: var(--mh-ink-dim); }
+	> p { grid-column: 1 / -1; margin-top: 2px; font-size: var(--mh-t-base); color: var(--mh-ink-dim); }
+	> div { grid-column: 1 / -1; display: flex; gap: 8px; margin-top: 11px; .btn.btn { flex: 1; min-height: 46px; font-size: var(--mh-t-md); } }
 	&.is-running {
 		margin-top: 12px;
 		padding: 14px 16px 16px;

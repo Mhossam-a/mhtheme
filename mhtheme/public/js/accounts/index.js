@@ -34,7 +34,7 @@ const journal_entry = {
 		return out;
 	},
 	submit: () => __("Confirm the entry"),
-	after: () => __("The balances of these accounts change right away."),
+	after: (frm) => (gap(frm) ? __("The entry cannot be confirmed before both sides are equal.") : __("The balances of these accounts change right away.")),
 	// Beside each account: what is on it, and whether this row adds to it or takes from it.
 	facts: {
 		key: (frm) => [frm.docname, ...rows_of(frm).map((r) => `${r.name}:${r.account}`)].join("|"),

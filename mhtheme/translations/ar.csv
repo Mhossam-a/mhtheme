@@ -264,7 +264,6 @@ One supplier has not answered. Add the price,مورد واحد لم يرد. أد
 Two suppliers have not answered. Add a price,موردان لم يردا. أدخل سعرًا,Mhtheme
 {0} suppliers have not answered. Add a price,{0} موردين لم يردوا. أدخل سعرًا,Mhtheme
 {0} suppliers have not answered. Add a price,{0} موردًا لم يردوا. أدخل سعرًا,Mhtheme many
-This needs an approval. Choose it from Actions at the top.,يحتاج إلى موافقة. اختر الإجراء من قائمة الإجراءات بالأعلى.,Mhtheme
 {0} in stock,المتاح {0},Mhtheme
 {0} of {1} left before,خرج منها {0} من {1},Mhtheme
 {0} of {1} sent,خرج {0} من {1},Mhtheme
@@ -1293,7 +1292,7 @@ All,الكل,Mhtheme
 Debit,مدين,Mhtheme
 Credit,دائن,Mhtheme
 Create,إنشاء,Mhtheme
-The desk opens on,الصفحة الأولى للنظام,Mhtheme Settings
+First page after signing in,الصفحة الأولى بعد تسجيل الدخول,Mhtheme Settings
 Today is the page with each person's work of the day.,صفحة اليوم تعرض أعمال كل مستخدم المطلوبة اليوم.,Mhtheme Settings
 Today,اليوم,Mhtheme Settings
 Color of each module,لون كل قسم,Mhtheme Settings
@@ -1335,8 +1334,21 @@ Not saved,غير محفوظ,Mhtheme
 Close {0},إغلاق {0},Mhtheme
 Tabs for the open pages,تابات للصفحات المفتوحة,Mhtheme
 Light motion,حركة خفيفة,Mhtheme
-Moving between pages,التنقل بين الصفحات,Mhtheme Settings
+Pages and moving between them,الصفحات والتنقل بينها,Mhtheme Settings
 Tabs for the open pages,تابات للصفحات المفتوحة,Mhtheme Settings
 Light motion,حركة خفيفة,Mhtheme Settings
 Every page that is opened stays in a tab at the top. Each user can turn the tabs off in Switch Theme.,كل صفحة تُفتح تبقى في تاب أعلى الشاشة. يستطيع كل مستخدم إيقاف التابات من نافذة تبديل المظهر.,Mhtheme Settings
 Lists and documents move a little when they open. Each user can turn this off in Switch Theme.,تتحرك القوائم والمستندات حركة بسيطة عند فتحها. يستطيع كل مستخدم إيقافها من نافذة تبديل المظهر.,Mhtheme Settings
+"Without it, everyone sees the original look of ERPNext. No data changes either way.","عند إيقافه يرى الجميع شكل ERPNext الأصلي، ولا تتغير أي بيانات في الحالتين.",Mhtheme Settings
+Nothing written,لا يوجد نص,Mhtheme
+"The quantities leave the stock, and the customer then owes this amount.",بعدها تُخصم الكميات من المخزون ويُسجَّل المبلغ مستحقًا على العميل.,Mhtheme
+"The quantities go into stock, and the amount is then owed to the supplier.",بعدها تُضاف الكميات إلى المخزون ويُسجَّل المبلغ مستحقًا للمورد.,Mhtheme
+The entry cannot be confirmed before both sides are equal.,لا يمكن اعتماد القيد قبل أن يتساوى المدين والدائن.,Mhtheme
+{0} goes through an approval. Open it and choose the next step from Actions.,المستند {0} يمر بدورة اعتماد. افتحه واختر الخطوة التالية من قائمة الإجراءات.,Mhtheme
+Total Debit must be equal to Total Credit. The difference is {0},القيد غير متوازن: يجب أن يتساوى إجمالي المدين مع إجمالي الدائن. الفرق {0},
+Insufficient Stock,الكمية في المخزن غير كافية,
+{0} units of {1} needed in {2} to complete this transaction.,ينقص {0} من {1} في {2} لإتمام هذه العملية.,
+{0} units of {1} needed in {2} on {3} {4} to complete this transaction.,ينقص {0} من {1} في {2} بتاريخ {3} {4} لإتمام هذه العملية.,
+{0} units of {1} needed in {2} on {3} {4} for {5} to complete this transaction.,ينقص {0} من {1} في {2} بتاريخ {3} {4} لإتمام {5}.,
+In approval. It is now: {0}.,المستند في دورة الاعتماد. حالته الآن: {0}.,Mhtheme
+The next step is for someone else.,الخطوة التالية عند شخص آخر.,Mhtheme

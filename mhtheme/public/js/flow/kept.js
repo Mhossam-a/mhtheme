@@ -2,6 +2,7 @@
 // Those are shown under the table on the first page. The field stays the same field: only its place on
 // the screen changes.
 import { boot } from "../core";
+import { __ } from "../text";
 
 export const is_kept = (frm, fieldname) => !!boot.kept?.[frm.doctype]?.includes(fieldname);
 
@@ -18,6 +19,13 @@ export function keep(frm, $scope, near) {
 	for (const field of away) {
 		field.mh_place = $('<span hidden></span>').insertBefore(field.$wrapper);
 		frm.mh_kept.append(field.$wrapper);
+	}
+}
+
+// On a finished document a field without words would be a name over nothing.
+export function say_empty(frm) {
+	for (const el of frm.mh_kept?.[0].querySelectorAll(".like-disabled-input") || []) {
+		el.textContent.trim() ? el.removeAttribute("data-mh-none") : el.setAttribute("data-mh-none", __("Nothing written"));
 	}
 }
 

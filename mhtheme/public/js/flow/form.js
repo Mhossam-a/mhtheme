@@ -8,7 +8,7 @@ import { rise } from "../motion";
 import { flow_of_form, flow_of_module } from "./registry";
 import { fetch_lines, on_step, steps_box, verb } from "./line";
 import { act } from "./actions";
-import { is_kept, keep, reach, release } from "./kept";
+import { is_kept, keep, reach, release, say_empty } from "./kept";
 import { against, return_of, start_return } from "./returns";
 
 const own = (frm) => {
@@ -20,22 +20,34 @@ const NUMBERS = ["Check", "Int", "Float", "Currency", "Percent"];
 
 export function setup_forms() {
 	$(document).on("form-refresh", (e, frm) => {
+		// An Arabic name on an English page, or the other way round, is cut at its end and not at its beginning.
+		frm.page.wrapper.find(".page-head .title-text, .es-breadcrumbs__label, .form-sidebar .form-title-text .ellipsis").attr("dir", "auto");
 		if (!flow_of_form(frm)) return plain(frm);
 		prepare(frm);
 		$(frm.wrapper).addClass("mh-form");
-		frm.mh_approve = false;
+		frm.mh_approve = null;
 		fold(frm);
 		card(frm);
 		path(frm);
 		facts(frm);
 	});
-	// With an approval workflow the next step is in the Actions menu, for those who may take it.
+	// With an approval workflow the next step is in the Actions menu, for those who may take it. The card shows
+	// the same steps, and its buttons press the ones in the menu.
+	const steps = {};
+	const { get_transitions } = frappe.workflow;
+	frappe.workflow.get_transitions = function (doc, ...args) {
+		return get_transitions.call(this, doc, ...args).then((found) => {
+			steps[`${doc.doctype}/${doc.name}`] = found || [];
+			return found;
+		});
+	};
 	const States = frappe.ui.form.States;
 	const setup_btn = States.prototype.setup_btn;
 	States.prototype.setup_btn = function (added) {
 		setup_btn.call(this, added);
 		if (!this.frm.mh_card || !flow_of_form(this.frm)) return;
-		this.frm.mh_approve = added;
+		const names = (steps[`${this.frm.doctype}/${this.frm.docname}`] || []).map((d) => window.__(d.action));
+		this.frm.mh_approve = added ? in_menu(this.frm).filter((el) => names.includes(el.textContent.trim())).map((el) => el.textContent.trim()) : [];
 		card(this.frm);
 	};
 	// A new form starts in its first field, and the steps above it are not one.
@@ -57,6 +69,8 @@ export function setup_forms() {
 		return scroll_to_field.call(this, fieldname, ...rest);
 	};
 }
+
+const in_menu = (frm) => frm.page.actions.find(".dropdown-item").get();
 
 // ERPNext uses one form for every document of a kind. A payment between two of our own accounts can
 // come after a customer's payment, and it is shown as ERPNext made it.
@@ -80,6 +94,7 @@ function prepare(frm) {
 	$wrapper
 		.on("click", ".mh-card [data-field]", (e) => frm.scroll_to_field(e.currentTarget.dataset.field))
 		.on("click", ".mh-card [data-main]", () => frm.page.btn_primary.trigger("click"))
+		.on("click", ".mh-card [data-approve]", (e) => in_menu(frm).find((el) => el.textContent.trim() === frm.mh_approve[e.currentTarget.dataset.approve])?.click())
 		.on("click", ".mh-card [data-next]", () => act(next_step(frm).action))
 		.on("click", ".mh-card [data-board]", () => frappe.set_route("mh-home", (flow_of_module(frappe.app.sidebar?.current_module) || flow_of_form(frm)).key))
 		.on("click", ".mh-card [data-side]", (e) => frm.mh_side[e.currentTarget.dataset.side].run());
@@ -179,6 +194,7 @@ function fold(frm) {
 	const $scope = $pane.length ? $pane : $(frm.layout.wrapper).find(".form-page");
 	$scope.find(".mh-folded").removeClass("mh-folded");
 	keep(frm, $scope, own(frm).table || own(frm).task);
+	say_empty(frm);
 	// The site chooses how a document opens, and each person can turn that around for a kind of document.
 	const all = prefs.all_fields.includes(frm.doctype) !== !!boot.all_fields;
 	let hidden = 0;
@@ -222,6 +238,12 @@ function main_button(frm) {
 	return label ? `<button type="button" class="btn btn-primary" data-main>${label}</button>` : "";
 }
 
+function approval(frm) {
+	const state = frm.states?.state_fieldname && frm.doc[frm.states.state_fieldname];
+	const buttons = frm.mh_approve.map((name, i) => `<button type="button" class="btn ${frm.mh_approve.length === 1 ? "btn-primary" : "btn-default"}" data-approve="${i}">${esc(name)}</button>`);
+	return `${state ? `<p>${__("In approval. It is now: {0}.", [`<b>${esc(window.__(state))}</b>`])}</p>` : ""}${buttons.join("") || `<p>${__("The next step is for someone else.")}</p>`}`;
+}
+
 // The figure on top of the card, and the rows under it.
 function of_items(frm) {
 	const { doc } = frm;
@@ -259,7 +281,7 @@ function card(frm) {
 					.join("")}</div>`
 			: "";
 		const button = main_button(frm);
-		if (!button && frm.mh_approve) foot += `<p>${__("This needs an approval. Choose it from Actions at the top.")}</p>`;
+		if (!button && frm.mh_approve && !frm.is_dirty()) foot += approval(frm);
 		const status = !button && own(frm).status?.(frm);
 		if (status) foot += `<p>${status}</p>`;
 		foot += button + (!gaps.length && !frm.is_dirty() && button && (return_of(frm) || own(frm)).after ? `<p>${(return_of(frm) || own(frm)).after(frm)}</p>` : "");

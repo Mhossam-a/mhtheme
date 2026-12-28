@@ -4,6 +4,7 @@ steps and lines that a purchase or a sale is shown as."""
 from collections import defaultdict
 
 import frappe
+from frappe import _
 from frappe.utils import cint, date_diff, flt, strip_html
 
 # Reading stops here. The page says so, and the oldest ones come first.
@@ -131,6 +132,34 @@ def make_line(module, order, doctype, name, who, items, steps, amount, currency,
 def check_user(available):
 	if frappe.get_cached_value("User", frappe.session.user, "user_type") != "System User" or not available():
 		raise frappe.PermissionError
+
+
+def approval_of(doctype):
+	"""The approval workflow of a kind of document, if the site has one."""
+	from frappe.model.workflow import get_workflow_name
+
+	name = get_workflow_name(doctype)
+	return frappe.get_cached_doc("Workflow", name) if name else None
+
+
+def check_approval(doc, confirming=False):
+	"""A document in an approval workflow is confirmed there and nowhere else, and changed only by whoever its state allows.
+
+	ERPNext keeps to this by not showing the buttons on its form. A button of the theme works from outside the form,
+	so it has to ask.
+	"""
+	workflow = approval_of(doc.doctype)
+	if not workflow:
+		return
+	state = doc.get(workflow.workflow_state_field) or workflow.states[0].state
+	allowed = {s.allow_edit for s in workflow.states if s.state == state} & set(frappe.get_roles())
+	if confirming or not allowed:
+		frappe.throw(_("{0} goes through an approval. Open it and choose the next step from Actions.", context="Mhtheme").format(frappe.utils.get_link_to_form(doc.doctype, doc.name)))
+
+
+def confirm(doc):
+	check_approval(doc, confirming=True)
+	doc.submit()
 
 
 def drafted_quantities(child, parent, field, keys):

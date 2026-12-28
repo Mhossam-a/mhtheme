@@ -118,7 +118,7 @@ add_flow({
 			moved_by: "delivery_note",
 			task: ["customer", "due_date", "items", "taxes_and_charges", "taxes"],
 			submit: () => __("Submit the invoice"),
-			after: () => __("The customer then owes this amount."),
+			after: ({ doc }) => (doc.update_stock ? __("The quantities leave the stock, and the customer then owes this amount.") : __("The customer then owes this amount.")),
 			facts,
 			more: balance,
 			side: email,

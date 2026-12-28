@@ -5,9 +5,9 @@
  "engine": "InnoDB",
  "field_order": [
   "enabled",
-  "column_break_0",
-  "start_page",
   "tabs_section",
+  "start_page",
+  "column_break_0",
   "show_tabs",
   "column_break_5",
   "use_motion",
@@ -38,7 +38,8 @@
    "fieldname": "enabled",
    "fieldtype": "Check",
    "label": "Use the theme",
-   "default": "1"
+   "default": "1",
+   "description": "Without it, everyone sees the original look of ERPNext. No data changes either way."
   },
   {
    "fieldname": "column_break_0",
@@ -47,7 +48,7 @@
   {
    "fieldname": "start_page",
    "fieldtype": "Select",
-   "label": "The desk opens on",
+   "label": "First page after signing in",
    "options": "Today\nERPNext",
    "default": "Today",
    "description": "Today is the page with each person's work of the day."
@@ -55,7 +56,7 @@
   {
    "fieldname": "tabs_section",
    "fieldtype": "Section Break",
-   "label": "Moving between pages"
+   "label": "Pages and moving between them"
   },
   {
    "fieldname": "show_tabs",

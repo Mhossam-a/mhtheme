@@ -24,7 +24,7 @@ html.mh .std-form-layout {
 	// A line starts a section that has a name. Without a name the space is enough.
 	.form-dashboard-section, .form-section:not(.mh-folded, .empty-section, .hide-control) ~ .form-section:has(> .section-head) { border-top: 1px solid var(--mh-line-soft); }
 	.form-tabs-list + .form-tab-content .tab-pane { padding-top: 0; }
-	.section-head { font-family: var(--mh-title); font-weight: 600; font-size: 15px; }
+	.section-head { font-family: var(--mh-title); font-weight: 600; font-size: var(--mh-t-md); }
 }
 
 // The steps, the fields, the tables and the comments of a document share one start and one width.
@@ -33,6 +33,14 @@ html.mh body:not(.full-width) .std-form-layout {
 	.form-section.card-section, .form-dashboard-section { max-width: var(--mh-form-width); > .section-body, > .section-head { max-width: none; } }
 }
 html.mh .std-form-layout .form-message-container { max-width: var(--mh-form-width); margin: 0 30px 6px; .form-message { border-radius: 8px; } }
+// Some documents have no page of their own for what is linked to them, and ERPNext then puts the links above
+// the first field. The document comes first. What reports on it (progress, charts) stays on top.
+html.mh .mh-form :is(.tab-pane.active, .form-page:not(:has(> .form-tabs-list))):has(> .form-dashboard):has(> .form-section [data-fieldname]) {
+	display: flex;
+	flex-direction: column;
+	> .mh-unfold { align-self: flex-start; }
+	> .form-dashboard:not(:has(> .form-dashboard-section:not(.form-links, .hidden, .hide-control))) { order: 9; margin-top: 12px; }
+}
 html.mh .form-footer { max-width: 900px; margin-inline: 15px; }
 
 // Without a name, a section goes on where the one before it ended.
@@ -59,7 +67,7 @@ html.mh .mh-form .std-form-layout .tab-pane:first-child .section-body:has(> .for
 
 html.mh .frappe-control:not([data-fieldtype="Table"]) {
 	margin-bottom: var(--mh-field-gap);
-	.control-label { color: var(--mh-ink-dim); font-size: 12.5px; }
+	.control-label { color: var(--mh-ink-dim); font-size: var(--mh-t-xs); }
 }
 
 // Input fields look like fields. Read-only values lose the box, so the two are never confused.
@@ -80,14 +88,22 @@ html.mh .form-grid {
 	overflow: hidden;
 	.grid-heading-row { background: var(--mh-panel); }
 	.form-control:not(:disabled) { border-color: transparent; background: transparent; }
-	// The item is what people read in a row, so it gets the room and a second line instead of a cut.
-	.grid-static-col[data-fieldname="item_code"] {
-		min-width: 170px;
-		padding-block: 6px;
-		.static-area { white-space: normal; line-height: 1.4; }
+	// Without this a long name pushes its own row out of line with the heading above it.
+	.grid-static-col.grid-static-col { min-width: 0; }
+	// An amount or a date with its end cut off is worse than none.
+	.grid-static-col[data-fieldtype="Currency"] { min-width: 114px; }
+	.grid-static-col[data-fieldtype="Date"] { min-width: 98px; }
+	.grid-static-col[data-fieldtype="Datetime"] { min-width: 154px; }
+	// Names are what people read in a row, so they get a second line instead of a cut. A cut in the middle of an
+	// Arabic name on an English page takes away its beginning.
+	.grid-static-col[data-fieldname="item_code"] { min-width: 170px; }
+	.grid-static-col:is([data-fieldtype="Link"], [data-fieldtype="Dynamic Link"]) {
+		padding-block: 4px;
 		.static-area a { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; white-space: normal; unicode-bidi: plaintext; }
 		.indicator::before { display: none; }
 	}
+	.grid-body .grid-static-col:is([data-fieldtype="Link"], [data-fieldtype="Dynamic Link"]) .static-area { white-space: normal; line-height: 1.35; }
+	.data-row:not(.editable-row) > :is(.grid-static-col:not([data-fieldtype="Button"], [data-fieldtype="Check"], :has(.mh-hint)), .row-index):not(.hidden) { display: flex; align-items: center; > div { flex: 1; min-width: 0; } }
 	// A unit is one short word. The warehouse beside it was cut to its first letter.
 	.grid-static-col[data-fieldname="uom"] { flex: 0 0 84px !important; }
 	.grid-static-col[data-fieldname="rate"] { flex: 1 0 112px !important; }
@@ -97,17 +113,37 @@ html.mh .form-grid {
 	&:has(.grid-heading-row [data-fieldname="schedule_date"]):has(.grid-heading-row [data-fieldname="warehouse"]) {
 		.grid-static-col[data-fieldname="item_code"] { min-width: 150px; flex-basis: 150px !important; }
 		@media (max-width: 1360px) { .grid-static-col[data-fieldname="item_code"] { min-width: 116px; flex-basis: 116px !important; } }
-		.grid-static-col[data-fieldname="schedule_date"] { flex: 0 0 90px !important; }
+		.grid-static-col[data-fieldname="schedule_date"] { flex: 0 0 98px !important; }
 		.grid-static-col[data-fieldname="qty"] { min-width: 72px; flex: 0 0 72px !important; }
 		.grid-static-col[data-fieldname="uom"] { flex-basis: 66px !important; }
-		.grid-static-col[data-fieldname="rate"] { flex-basis: 94px !important; }
-		.grid-static-col[data-fieldname="amount"] { flex-basis: 106px !important; }
+		.grid-static-col[data-fieldname="rate"] { min-width: 94px; flex-basis: 94px !important; }
+		.grid-static-col[data-fieldname="amount"] { flex-basis: 114px !important; }
 	}
 	.grid-footer .btn { background: var(--mh-brand-soft); color: var(--mh-brand-ink); }
 }
+// All columns in view (js/grids.js): each gives up what it can spare, down to what its values need.
+html.mh .form-grid-container.mh-fit .form-grid {
+	min-width: 0 !important;
+	.data-row { width: 100%; }
+	.grid-static-col[data-fieldname].col { flex-shrink: 1 !important; min-width: 64px; &:not(.search) { padding-inline: 6px !important; } }
+	.grid-static-col[data-fieldname].col:is([data-fieldtype="Link"], [data-fieldtype="Dynamic Link"]) { min-width: 74px; }
+	.grid-static-col[data-fieldname].col[data-fieldtype="Currency"] { min-width: 104px; }
+	.grid-static-col[data-fieldname].col[data-fieldtype="Date"] { min-width: 92px; }
+	.grid-static-col[data-fieldname].col[data-fieldtype="Datetime"] { min-width: 150px; }
+	.grid-static-col[data-fieldname].col[data-fieldname="uom"] { min-width: 54px; }
+	.grid-static-col[data-fieldname].col[data-fieldname="qty"] { min-width: 68px; }
+	.grid-static-col[data-fieldname].col:is([data-fieldname="item_code"], [data-fieldname="account"]) { min-width: 100px; }
+	.row-index.row-index { min-width: 40px; }
+	.editable-row .grid-static-col[data-fieldname].col { padding-inline: 0 !important; }
+}
 html.mh .form-sidebar, html.mh .form-footer { background: transparent; }
+// Whatever the language of a name, it starts where the rest of the page starts.
+html.mh:not([dir="rtl"]) :is(.es-breadcrumbs, .form-title-text, .mh-day) [dir="auto"], html.mh:not([dir="rtl"]) .title-text[dir="auto"] { text-align: left; }
+html.mh[dir="rtl"] :is(.es-breadcrumbs, .form-title-text, .mh-day) [dir="auto"], html.mh[dir="rtl"] .title-text[dir="auto"] { text-align: right; }
+// A wide table scrolls in its own place. It must not push the card out of the page.
+html.mh .mh-form .layout-main-section-wrapper { min-width: 0; }
 // The card and what ERPNext keeps under it have the same edges.
-html.mh .mh-form .layout-side-section { flex: 0 0 316px; width: 316px; max-width: 316px; @media (max-width: 1280px) { flex-basis: 276px; width: 276px; } .form-sidebar { width: 100%; max-width: none; } }
+html.mh .mh-form .layout-side-section { flex: 0 0 316px; width: 316px; max-width: 316px; @media (max-width: 1400px) { flex-basis: 276px; width: 276px; } @media (max-width: 1300px) { flex-basis: 254px; width: 254px; } .form-sidebar { width: 100%; max-width: none; } }
 
 // Frappe puts the whole form on one white card. The lines replace it.
 html.mh [data-page-route^="Form"] .layout-main-section.frappe-card,

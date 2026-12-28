@@ -38,7 +38,7 @@
 			-webkit-line-clamp: 2;
 			overflow: hidden;
 			max-width: 100%;
-			font-size: 11px;
+			font-size: var(--mh-t-xs);
 			letter-spacing: 0;
 			line-height: 1.35;
 			text-align: center;
@@ -61,8 +61,9 @@ html.mh .body-sidebar {
 		&:hover { background: color-mix(in srgb, var(--mh-ink) 6%, transparent); }
 		.item-anchor { flex: 1; min-width: 0; height: 34px; background: transparent; }
 		// Arabic letters go lower than the line height Frappe gives these labels.
-		.sidebar-item-label { line-height: 2.1; font-size: 14px; }
-		.sidebar-item-icon .mh-pic { color: var(--mh-brand-ink); width: 19px; height: 19px; }
+		.sidebar-item-label { line-height: 2.1; font-size: var(--mh-t-base); padding-inline-end: 0; }
+		// One place for every picture, whoever drew it, so all the names start on one line.
+		.sidebar-item-icon { flex: none; width: 20px; height: 20px; color: var(--mh-brand-ink); svg { width: 17px; height: 17px; } .mh-pic { width: 19px; height: 19px; } }
 		&.active-sidebar {
 			background: var(--mh-sheet);
 			box-shadow: 0 0 0 1px var(--mh-line);
@@ -70,7 +71,24 @@ html.mh .body-sidebar {
 			.sidebar-item-label { font-weight: 500; }
 		}
 	}
-	.header-title { font-family: var(--mh-title); font-weight: 600; font-size: 16px; line-height: 1.8; }
+	.header-title { font-family: var(--mh-title); font-weight: 600; font-size: var(--mh-t-md); line-height: 1.8; }
+
+	// The menu scrolls without a bar beside it. A soft shade on an edge says there is more that way, and the
+	// bar comes with the mouse.
+	.body-sidebar-top {
+		scrollbar-width: thin;
+		scrollbar-color: transparent transparent;
+		background:
+			linear-gradient(var(--mh-wash) 40%, transparent) top / 100% 36px no-repeat local,
+			linear-gradient(transparent, var(--mh-wash) 60%) bottom / 100% 36px no-repeat local,
+			linear-gradient(color-mix(in srgb, var(--mh-ink) 9%, transparent), transparent) top / 100% 9px no-repeat scroll,
+			linear-gradient(transparent, color-mix(in srgb, var(--mh-ink) 9%, transparent)) bottom / 100% 9px no-repeat scroll;
+		&:hover, &:focus-within { scrollbar-color: var(--mh-line-strong) transparent; }
+	}
+	// Documents first, then the groups: a line between them, and what is inside a group is quieter than its name.
+	.sidebar-items > .sidebar-item-container:not(.section-item) + .section-item { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--mh-line); }
+	.nested-container { margin-bottom: 4px; .standard-sidebar-item .item-anchor { height: 31px; padding-inline-start: 12px; } .standard-sidebar-item .sidebar-item-label { font-size: var(--mh-t-sm); } }
+	.section-item:has(.drop-icon[data-state="opened"]) > .standard-sidebar-item .sidebar-item-label { font-weight: 500; color: var(--mh-ink); }
 }
 .mh-new {
 	flex: none;
@@ -127,7 +145,7 @@ html.mh #page-mh-home {
 	flex-wrap: wrap;
 	gap: 12px 24px;
 	margin: 8px 0 12px;
-	legend { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+	legend { font-size: var(--mh-t-base); font-weight: 600; margin-bottom: 8px; }
 	label { display: flex; align-items: center; gap: 8px; cursor: pointer; margin: 0; }
 	input { accent-color: var(--mh-brand); }
 }

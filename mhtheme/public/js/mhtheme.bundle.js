@@ -10,6 +10,8 @@ import "./projects";
 import "./assets";
 import "./support";
 import "./quality";
+import { setup_grids } from "./grids";
+import { setup_groups } from "./groups";
 import { setup_forms } from "./flow/form";
 import { open_remark } from "./flow/kept";
 import { setup_settings } from "./settings";
@@ -39,6 +41,7 @@ if (boot.enabled && !prefs.off) {
 	use_better_terms();
 	// Before the desk starts, so its first sidebar is already ours.
 	patch_shell();
+	setup_groups();
 	setup_reports();
 	setup_charts();
 	open_remark();
@@ -49,6 +52,7 @@ if (boot.enabled && !prefs.off) {
 		remember_opened();
 		setup_slides();
 		if (any_flow()) setup_forms();
+		setup_grids();
 		// After the forms, so a document moves in as it was arranged.
 		setup_motion();
 		setup_tabs();

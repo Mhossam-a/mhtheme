@@ -17,6 +17,7 @@ const LINKS = 5;
 // What people start most, in the order it shows.
 const NEW = ["Sales Invoice", "Quotation", "Purchase Order", "Payment Entry", "Stock Entry", "Work Order", "Expense Claim", "Leave Application", "Task", "Issue", "Journal Entry", "Material Request"];
 const NEW_SHOWN = 6;
+const WIDE = window.matchMedia("(min-width: 1600px)");
 
 export class Today {
 	constructor(page) {
@@ -35,6 +36,7 @@ export class Today {
 				this.opened.add(e.currentTarget.dataset.rest);
 				e.currentTarget.dataset.rest === "given" ? this.draw() : this.draw_all();
 			});
+		WIDE.addEventListener("change", () => this.at && this.draw());
 		$(document).on("mh-changed", () => frappe.get_route()[0] === "mh-today" && this.load());
 	}
 
@@ -112,21 +114,26 @@ export class Today {
 		this.$el.find(".mh-day-sum").html(
 			this.waiting ? __("Reading what waits for you…") : all.length ? `${waiting_work(all.length)}${late ? `${comma()}<b class="is-late">${late_of_them(late)}</b>` : ""}` : __("Nothing waits for you now.")
 		);
-		// Two columns of about the same height, in an order that does not change while the rest arrives.
-		const columns = [[], []];
-		const height = [0, 0];
+		// Columns of about the same height, in an order that does not change while the rest arrives.
+		const count = Math.min(this.columns(), Math.max(some.length, 1));
+		const columns = Array.from({ length: count }, () => []);
+		const height = columns.map(() => 0);
 		for (const [n, group] of some.entries()) {
-			const at = height[1] < height[0] ? 1 : 0;
+			const at = height.indexOf(Math.min(...height));
 			columns[at].push(this.group(group, n));
 			height[at] += 1.6 + Math.min(group.rows.length, FIRST);
 		}
 		const quiet = groups.filter((g) => !g.rows.length && g.flow);
 		const failed = this.sources().filter((s) => this.failed.has(s.key) && !this.data[s.key]);
 		this.$el.find(".mh-day-work").html(`
-			${all.length ? `<div class="mh-day-columns ${columns[1].length ? "" : "is-one"}">${columns.filter((c) => c.length).map((c) => `<div>${c.join("")}</div>`).join("")}</div>`
+			${all.length ? `<div class="mh-day-columns ${count > 1 ? "" : "is-one"}" style="--columns: ${count}">${columns.filter((c) => c.length).map((c) => `<div>${c.join("")}</div>`).join("")}</div>`
 				: this.waiting ? "" : `<div class="mh-empty"><h2>${__("You are up to date")}</h2><p>${__("Work shows here when it is late, due this week or left as a draft.")}</p></div>`}
 			${failed.length ? `<p class="mh-warn">${__("These did not load: {0}.", [failed.map((s) => this.name(s)).join(comma())])} <button type="button" class="mh-link" data-retry>${__("Try again")}</button></p>` : ""}
 			${all.length && quiet.length && !this.waiting ? `<p class="mh-day-quiet">${__("Nothing waits in:")} ${quiet.map((g) => `<button type="button" class="mh-link" data-flow="${g.flow.key}">${esc(g.flow.title())}</button>`).join(comma())}</p>` : ""}`);
+	}
+
+	columns() {
+		return WIDE.matches ? 3 : 2;
 	}
 
 	name(source) {
@@ -147,7 +154,7 @@ export class Today {
 		const n = this.rows.push(r) - 1;
 		const time = r.late ? `<b class="is-late">${late_by(r.late)}</b>` : r.due ? when(r.due) : "";
 		const button = r.act ? `<button type="button" class="mh-do" data-act title="${r.act[2] || r.act[0]}" aria-label="${`${r.act[2] || r.act[0]}: ${esc(strip_html(r.title))}`}">${r.act[0]}</button>` : "";
-		return `<li data-row="${n}"><button type="button" class="mh-who" data-go><b>${r.title}</b><span>${[time, ...r.notes].filter(Boolean).map((t) => `<bdi>${t}</bdi>`).join(comma())}</span></button>${button}</li>`;
+		return `<li data-row="${n}"><button type="button" class="mh-who" data-go><b dir="auto">${r.title}</b><span>${[time, ...r.notes].filter(Boolean).map((t) => `<bdi>${t}</bdi>`).join(comma())}</span></button>${button}</li>`;
 	}
 
 	// ---- around the work
@@ -171,7 +178,7 @@ export class Today {
 		if (boot.me) buttons.push(`<button type="button" data-flow="people/me">${picture("hr")}<span>${__("My page")}</span></button>`);
 		const last = recent().slice(0, 6);
 		this.$el.find(".mh-day-new").html(`${buttons.length ? `<section class="mh-day-start"><h2>${can.length ? __("Create new") : __("For you")}</h2><div>${buttons.join("")}</div></section>` : ""}
-			${last.length ? `<section class="mh-day-last"><h2>${__("Opened last")}</h2><div>${last.map((r) => `<button type="button" data-form="${esc(r.doctype)}" data-name="${esc(r.name)}" title="${esc(r.name)}"><b>${esc(r.title)}</b><span>${esc(window.__(r.doctype))}</span></button>`).join("")}</div></section>` : ""}`);
+			${last.length ? `<section class="mh-day-last"><h2>${__("Opened last")}</h2><div>${last.map((r) => `<button type="button" data-form="${esc(r.doctype)}" data-name="${esc(r.name)}" title="${esc(r.name)}"><b dir="auto">${esc(r.title)}</b><span>${esc(window.__(r.doctype))}</span></button>`).join("")}</div></section>` : ""}`);
 	}
 
 	// Every module with its documents, so any list is one press away.

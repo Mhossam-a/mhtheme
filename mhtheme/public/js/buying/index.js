@@ -112,7 +112,7 @@ add_flow({
 			moved_by: "purchase_receipt",
 			task: ["supplier", "bill_no", "bill_date", "due_date", "items", "taxes_and_charges", "taxes"],
 			submit: () => __("Submit the bill"),
-			after: () => __("The amount is then owed to the supplier."),
+			after: ({ doc }) => (doc.update_stock ? __("The quantities go into stock, and the amount is then owed to the supplier.") : __("The amount is then owed to the supplier.")),
 		},
 	},
 	// The field of a new document's items that names the document it came from.

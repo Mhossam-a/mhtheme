@@ -6,7 +6,7 @@ import frappe
 from frappe import _
 from frappe.utils import add_days, cint, date_diff, flt, getdate, now_datetime, nowdate, strip_html
 
-from mhtheme.lines import by_key, can, check_user, company_of_user, permitted_reports, read_list
+from mhtheme.lines import approval_of, by_key, can, check_user, company_of_user, confirm, permitted_reports, read_list
 
 # Rows of a calendar that a person still reads. More than that is found by name.
 PEOPLE = 60
@@ -61,12 +61,6 @@ def _setting(field):
 	return cint(frappe.db.get_single_value("HR Settings", field)) if field else 0
 
 
-def _has_workflow(doctype):
-	from frappe.model.workflow import get_workflow_name
-
-	return bool(get_workflow_name(doctype))
-
-
 def _may_answer(doctype, doc):
 	"""Those who keep the records answer everything, and others what was sent to them."""
 	kind = REQUESTS[doctype]
@@ -108,7 +102,7 @@ def look(doctype: str, name: str):
 	doc = _request(doctype, name)
 	doc.check_permission("read")
 	out = {**_short(doctype, doc), "modified": str(doc.modified), "reason": strip_html(doc.get("description") or doc.get("explanation") or doc.get("remark") or ""),
-	       "answer": doc.docstatus == 0 and _may_answer(doctype, doc) and not _has_workflow(doctype), "refuse": bool(REQUESTS[doctype]["answer"]),
+	       "answer": doc.docstatus == 0 and _may_answer(doctype, doc) and not approval_of(doctype), "refuse": bool(REQUESTS[doctype]["answer"]),
 	       "files": frappe.db.count("File", {"attached_to_doctype": doctype, "attached_to_name": name})}
 	if doctype == "Leave Application":
 		out["balance"] = next((b for b in _balances(doc.employee, doc.from_date, name) if b["type"] == doc.leave_type), None)
@@ -137,13 +131,13 @@ def answer(doctype: str, name: str, agree: bool, modified: str):
 	check_user(available)
 	doc, kind = _request(doctype, name), REQUESTS[doctype]
 	agree = cint(agree)
-	if doc.docstatus != 0 or not _may_answer(doctype, doc) or _has_workflow(doctype) or not (agree or kind["answer"]):
+	if doc.docstatus != 0 or not _may_answer(doctype, doc) or approval_of(doctype) or not (agree or kind["answer"]):
 		raise frappe.PermissionError
 	if str(doc.modified) != modified:
 		frappe.throw(_("This request changed since you opened it. Look at it again.", context="Mhtheme"))
 	if kind["answer"]:
 		doc.set(kind["answer"], "Approved" if agree else "Rejected")
-	doc.submit()
+	confirm(doc)
 	return {"doctype": doctype, "name": doc.name}
 
 

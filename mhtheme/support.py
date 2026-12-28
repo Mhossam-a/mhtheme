@@ -5,7 +5,7 @@ comes from the last message, not from the status.
 import frappe
 from frappe.utils import add_days, cint, get_datetime, get_fullname, getdate, now_datetime, nowdate, strip_html
 
-from mhtheme.lines import can, check_user, company_of_user, permitted_reports, read_list, read_rows, reads
+from mhtheme.lines import can, check_approval, check_user, company_of_user, permitted_reports, read_list, read_rows, reads
 
 OPEN = ("Open", "Replied", "On Hold")
 STATUSES = ("Open", "On Hold", "Resolved", "Closed")
@@ -131,6 +131,7 @@ def settle(name: str, status: str):
 		raise frappe.ValidationError
 	doc = frappe.get_doc("Issue", name)
 	doc.check_permission("write")
+	check_approval(doc)
 	doc.status = status
 	doc.save()
 

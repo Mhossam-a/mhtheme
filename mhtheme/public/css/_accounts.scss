@@ -4,8 +4,8 @@
 	padding: 18px 20px 14px;
 	border-radius: 14px;
 	background: var(--mh-brand-soft);
-	> span { color: var(--mh-ink-dim); font-size: 13.5px; }
-	strong { display: block; font: 600 29px/1.35 var(--mh-title); overflow-wrap: anywhere; }
+	> span { color: var(--mh-ink-dim); font-size: var(--mh-t-base); }
+	strong { display: block; font: 600 var(--mh-t-2xl)/1.35 var(--mh-title); overflow-wrap: anywhere; }
 	ul { margin-top: 8px; }
 	li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid var(--mh-brand-line); b { font-weight: 500; white-space: nowrap; } }
 	li button { min-width: 0; padding: 0; border: 0; background: none; color: inherit; text-align: start; overflow-wrap: anywhere; &:hover { text-decoration: underline; text-underline-offset: 4px; } }
@@ -14,10 +14,10 @@
 	table { width: 100%; border-collapse: collapse; table-layout: fixed; min-width: 640px; }
 	h2 { margin-bottom: 2px; }
 	th, td { padding: 9px 6px; vertical-align: bottom; text-align: start; font-weight: 400; }
-	thead th { padding-block: 4px 8px; color: var(--mh-ink-dim); font-size: 13.5px; border-bottom: 1px solid var(--mh-line); }
+	thead th { padding-block: 4px 8px; color: var(--mh-ink-dim); font-size: var(--mh-t-base); border-bottom: 1px solid var(--mh-line); }
 	thead td { border-bottom: 1px solid var(--mh-line); }
 	tbody th { color: var(--mh-ink-dim); vertical-align: middle; }
-	tbody td { font-weight: 500; font-size: 15px; }
+	tbody td { font-weight: 500; font-size: var(--mh-t-md); }
 	i { display: block; width: var(--size); height: 8px; margin-bottom: 6px; border-radius: 0 4px 4px 0; background: var(--mh-brand); }
 	.is-out i { background: color-mix(in srgb, var(--mh-ink) 46%, var(--mh-sheet)); }
 	.is-uncounted { color: var(--mh-ink-dim); i { background: none; box-shadow: inset 0 0 0 1.5px var(--mh-brand); } }
@@ -40,17 +40,17 @@
 	border-bottom: 1px solid var(--mh-line);
 	> div > * { display: block; }
 	> b { font-weight: 500; }
-	.mh-dim { font-size: 13.2px; .is-late { display: inline; } }
-	.mh-link { font-size: 13px; text-align: start; }
+	.mh-dim { font-size: var(--mh-t-sm); .is-late { display: inline; } }
+	.mh-link { font-size: var(--mh-t-sm); text-align: start; }
 	.mh-do { min-width: 62px; margin: 0; }
 }
-.mh-name { max-width: 100%; padding: 0; border: 0; background: none; color: inherit; font-weight: 500; font-size: 15.5px; text-align: start; &:hover { color: var(--mh-brand-ink); text-decoration: underline; text-underline-offset: 4px; } }
+.mh-name { max-width: 100%; padding: 0; border: 0; background: none; color: inherit; font-weight: 500; font-size: var(--mh-t-md); text-align: start; &:hover { color: var(--mh-brand-ink); text-decoration: underline; text-underline-offset: 4px; } }
 .mh-drafts {
 	margin-top: var(--mh-space-part);
 	li button { display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%; padding: 10px 0; border: 0; border-bottom: 1px solid var(--mh-line); background: none; color: inherit; text-align: start; &:hover b:first-child { color: var(--mh-brand-ink); text-decoration: underline; text-underline-offset: 4px; } }
 	b { font-weight: 500; }
 	button > span > * { display: block; }
-	.mh-dim { font-size: 13.2px; }
+	.mh-dim { font-size: var(--mh-t-sm); }
 }
 
 // ---- what happened, and which invoices
@@ -58,22 +58,24 @@
 	max-width: 760px;
 	button { display: flex; align-items: center; gap: 18px; width: 100%; padding: 16px 8px; border: 0; border-bottom: 1px solid var(--mh-line); background: none; color: inherit; text-align: start; &:hover { background: var(--mh-brand-soft); } }
 	.mh-pic { flex: none; width: 30px; height: 30px; color: var(--mh-brand-ink); }
-	b { display: block; font-weight: 500; font-size: 17px; }
+	b { display: block; font-weight: 500; font-size: var(--mh-t-lg); }
 	span span { color: var(--mh-ink-dim); }
 }
 .mh-settle {
 	label { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; margin: 0; padding: 10px 2px; border-bottom: 1px solid var(--mh-line); font-weight: 400; cursor: pointer; }
 	b { font-weight: 500; }
-	small { display: block; font-size: 13px; color: var(--mh-ink-dim); }
+	small { display: block; font-size: var(--mh-t-sm); color: var(--mh-ink-dim); }
 	.mh-warn { margin: 0 0 8px; }
-	.mh-sum { display: flex; justify-content: space-between; margin: 12px 2px 0; b { font-size: 19px; font-weight: 600; } }
+	.mh-sum { display: flex; justify-content: space-between; margin: 12px 2px 0; b { font-size: var(--mh-t-lg); font-weight: 600; } }
 }
 
 html.mh .mh-form[data-page-route="Journal Entry"] .form-grid {
-	.grid-static-col[data-fieldname="account"] { min-width: 180px; flex: 1 1 180px !important; }
-	.grid-static-col[data-fieldname="party_type"] { flex: 0 0 92px !important; }
-	.grid-static-col[data-fieldname="party"] { flex: 0 1 130px !important; }
-	.grid-static-col[data-fieldname^="debit"], .grid-static-col[data-fieldname^="credit"] { flex: 0 0 118px !important; }
+	// The account and the party say what the row is. Branch, project and the like are often empty.
+	.grid-static-col[data-fieldtype="Link"] { flex: 1 1 88px !important; }
+	.grid-static-col[data-fieldname="account"] { min-width: 130px; flex: 3 1 190px !important; }
+	.grid-static-col[data-fieldname="party_type"] { flex: 0 1 92px !important; min-width: 70px; }
+	.grid-static-col[data-fieldname="party"] { min-width: 100px; flex: 2 1 150px !important; }
+	.grid-static-col[data-fieldname^="debit"], .grid-static-col[data-fieldname^="credit"] { flex: 0 1 118px !important; min-width: 110px; }
 	.mh-hint { white-space: nowrap; }
 	.grid-static-col[data-fieldname="account"] .mh-hint { text-align: start; }
 }
@@ -89,7 +91,7 @@ html.mh .mh-form[data-page-route="Journal Entry"] .form-grid {
 		.grid-static-col[data-fieldname^="credit"] { display: block !important; grid-area: 2 / 3 / 3 / 4; }
 		.data-row > .col:last-child { grid-area: 1 / 4 / 3 / 5; }
 		.grid-heading-row, .grid-heading-row .grid-row { height: auto; }
-		.grid-static-col[data-fieldname^="debit"], .grid-static-col[data-fieldname^="credit"] { padding-inline: 4px !important; font-size: 13px; }
+		.grid-static-col[data-fieldname^="debit"], .grid-static-col[data-fieldname^="credit"] { padding-inline: 4px !important; font-size: var(--mh-t-sm); }
 		.static-area { white-space: normal; }
 		.data-row { overflow: hidden; .field-area, .field-area * { min-width: 0 !important; max-width: 100% !important; } .field-area, .field-area .frappe-control, .field-area .form-group, .field-area .control-input { width: 100% !important; margin-inline: 0 !important; } }
 	}
@@ -102,6 +104,6 @@ html.mh .mh-form[data-page-route="Journal Entry"] .form-grid {
 	.mh-ahead table { display: grid; grid-template-columns: auto 1fr 1fr 1fr; min-width: 0; thead, tbody, tr { display: grid; grid-template-rows: subgrid; grid-row: 1 / span 7; } }
 	.mh-ahead table thead { grid-column: 1; tr { grid-row: 1 / -1; } }
 	.mh-ahead table tbody { grid-column: 2 / -1; grid-template-columns: subgrid; tr { grid-row: 1 / -1; } }
-	.mh-ahead { th, td { padding: 9px 4px; border: 0 !important; border-bottom: 1px solid var(--mh-line) !important; font-size: 13px !important; min-width: 0; } }
+	.mh-ahead { th, td { padding: 9px 4px; border: 0 !important; border-bottom: 1px solid var(--mh-line) !important; font-size: var(--mh-t-sm) !important; min-width: 0; } }
 	.mh-owed li { gap: 10px; .mh-do { min-height: 40px; } }
 }

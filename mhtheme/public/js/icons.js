@@ -41,9 +41,23 @@ const PICTURES = {
 	list: '<path class="a" d="M3 4h18v16H3z"/><path d="M6 7.4h2.4v2.2H6zm4.4 0H18v2.2h-7.6zM6 11h2.4v2.2H6zm4.4 0H18v2.2h-7.6zM6 14.6h2.4v2.2H6zm4.4 0H18v2.2h-7.6z"/>',
 	page: '<path class="a" d="M5 2h9l5 5v15H5z"/><path d="M14 2v5h5zM8 11h8v2H8zm0 4h6v2H8z"/>',
 	settings: '<path class="a" d="M3 5h18v3H3zm0 6h18v3H3zm0 6h18v3H3z"/><path d="M7 3h3v7H7zm7 6h3v7h-3zm-6 6h3v7H8z"/>',
+	base: '<path class="a" d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5z"/><path d="M12 2c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3zM4 11c0 1.7 3.6 3 8 3s8-1.3 8-3v2.4c0 1.7-3.6 3-8 3s-8-1.3-8-3z"/>',
+	bank: '<path class="a" d="M4 10h16v9H4z"/><path d="M12 2l10 6v2H2V8zM5 11h2.6v7H5zm5.7 0h2.6v7h-2.6zm5.7 0H19v7h-2.6zM2 19h20v3H2z"/>',
+	tax: '<path class="a" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20z"/><path d="M8.4 7a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm7.2 6a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM15.4 6.4l1.7 1.3-8.5 9.9-1.7-1.3z"/>',
+	wallet: '<path class="a" d="M2 6h18v15H2z"/><path d="M2 6l14-4v4zM13 11h9v5h-9z"/>',
 };
 
 export const picture = (name) => `<svg class="mh-pic" viewBox="0 0 24 24" aria-hidden="true">${PICTURES[name]}</svg>`;
+
+// The menu mixes documents with other pages. These are ERPNext's own icons, in the same drawing as the rest.
+const OF_ICON = {
+	house: "home", "chart-column": "rep", sheet: "list", settings: "settings", wrench: "settings", database: "base", landmark: "bank",
+	"badge-percent": "tax", percent: "tax", "piggy-bank": "wallet", wallet: "wallet", coins: "pay", "dollar-sign": "pay",
+	package: "item", store: "stock", "receipt-text": "pi", receipt: "pi", "notepad-text": "page", "scroll-text": "page", "list-tree": "tree",
+	"folder-kanban": "proj", "grid-2x2-check": "count", "list-todo": "count", truck: "truck", factory: "mfg", users: "hr", "users-round": "hr", user: "hr",
+	"calendar-days": "days", headset: "support", "shopping-cart": "po",
+};
+export const icon_picture = (icon) => OF_ICON[icon];
 
 const OF_DOCTYPE = {
 	"Material Request": "req",

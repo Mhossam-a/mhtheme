@@ -1,7 +1,7 @@
 // The shell around every page: which module the person is in, and how each module opens.
 // Those in flow/registry.js have pages of their own. The others open as ERPNext ships them.
 import { boot, esc } from "./core";
-import { doctype_picture, module_picture, picture } from "./icons";
+import { doctype_picture, icon_picture, module_picture, picture } from "./icons";
 import { __ } from "./text";
 import { flow_of_doctype, flow_of_key, flow_of_module, home_module, start_page } from "./flow/registry";
 
@@ -108,6 +108,10 @@ function dress(sidebar) {
 	for (const item of items(sidebar.sidebar_items || frappe.boot.module_sidebars[sidebar.current_module]?.items || [])) {
 		if (item.type === "Link") by_path[frappe.ui.sidebar_item.get_route(item, false, sidebar.current_module)] ||= item;
 	}
+	sidebar.$items_container.find(".sidebar-item-icon[item-icon]").each((i, icon) => {
+		const name = icon_picture(icon.getAttribute("item-icon"));
+		if (name && icon.children.length) $(icon).html(picture(name));
+	});
 	sidebar.$sidebar.find("a.item-anchor[href]").each((i, a) => {
 		const item = by_path[a.getAttribute("href")];
 		if (!item) return;

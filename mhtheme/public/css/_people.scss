@@ -18,8 +18,8 @@
 		text-align: start;
 		line-height: 1.35;
 		b, small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-		b { font-weight: 500; font-size: 15px; }
-		small { font-size: 12.8px; color: var(--mh-ink-dim); }
+		b { font-weight: 500; font-size: var(--mh-t-md); }
+		small { font-size: var(--mh-t-sm); color: var(--mh-ink-dim); }
 		&:hover b { color: var(--mh-brand-ink); text-decoration: underline; text-underline-offset: 4px; }
 	}
 	> i { position: relative; border-inline-start: 1px solid color-mix(in srgb, var(--mh-line) 60%, transparent); }
@@ -33,9 +33,9 @@
 	border-bottom: 2px solid var(--mh-ink);
 	> span:not(:first-child) { position: relative; padding: 20px 0 5px; text-align: center; line-height: 1.25; }
 	small, b { display: block; }
-	small { font-size: 12px; color: var(--mh-ink-dim); }
-	b { font-weight: 500; font-size: 14px; }
-	em { position: absolute; top: 0; inset-inline-start: 6px; white-space: nowrap; font-style: normal; font-size: 12.8px; color: var(--mh-ink-dim); }
+	small { font-size: var(--mh-t-xs); color: var(--mh-ink-dim); }
+	b { font-weight: 500; font-size: var(--mh-t-base); }
+	em { position: absolute; top: 0; inset-inline-start: 6px; white-space: nowrap; font-style: normal; font-size: var(--mh-t-sm); color: var(--mh-ink-dim); }
 	.is-today b { width: 25px; margin-inline: auto; border-radius: 7px; background: var(--mh-brand); color: var(--mh-on-brand); }
 }
 .mh-cal.is-open-days .mh-cal-row > i:not(.is-outside) { cursor: pointer; &:hover { box-shadow: inset 0 0 0 2px var(--mh-brand); } }
@@ -51,7 +51,7 @@
 	border-radius: 7px;
 	background: var(--mh-brand);
 	color: var(--mh-on-brand);
-	font-size: 12.8px;
+	font-size: var(--mh-t-sm);
 	line-height: 28px;
 	text-align: center;
 	overflow: hidden;
@@ -66,7 +66,7 @@
 	&.is-in::after, &.is-home::after, &.is-half::after { content: ""; position: absolute; inset: 0; margin: auto; width: 9px; height: 9px; border-radius: 50%; background: color-mix(in srgb, var(--mh-ink) 62%, var(--mh-sheet)); }
 	&.is-home::after { background: none; border: 2px solid color-mix(in srgb, var(--mh-ink) 62%, var(--mh-sheet)); width: 11px; height: 11px; }
 	&.is-half::after { border-radius: 9px 9px 0 0; height: 5px; }
-	&.is-absent::after { content: "×"; position: absolute; inset: 0; display: grid; place-items: center; font: 600 21px/1 var(--mh-title); color: var(--mh-late); }
+	&.is-absent::after { content: "×"; position: absolute; inset: 0; display: grid; place-items: center; font: 600 var(--mh-t-xl)/1 var(--mh-title); color: var(--mh-late); }
 }
 .mh-cal-row > i.is-late-in::before, .mh-legend i.is-late-in::before { content: ""; position: absolute; bottom: 5px; inset-inline: 32%; height: 3px; border-radius: 2px; background: var(--mh-late); }
 .mh-legend {
@@ -74,7 +74,7 @@
 	flex-wrap: wrap;
 	gap: 6px 20px;
 	margin-top: 14px !important;
-	font-size: 13.2px;
+	font-size: var(--mh-t-sm);
 	color: var(--mh-ink-dim);
 	span { display: flex; align-items: center; gap: 7px; }
 	i { position: relative; width: 20px; height: 16px; border-radius: 4px; }
@@ -103,32 +103,32 @@
 	padding: 0;
 	list-style: none;
 	li > * { display: block; }
-	strong { font: 600 34px/1.25 var(--mh-title); }
+	strong { font: 600 var(--mh-t-3xl)/1.25 var(--mh-title); }
 	i { height: 7px; margin: 4px 0 6px; border-radius: 4px; background: linear-gradient(to var(--mh-end, right), color-mix(in srgb, var(--mh-ink) 16%, var(--mh-sheet)) var(--used), var(--mh-brand) var(--used)); }
-	small { font-size: 13.2px; color: var(--mh-ink-dim); }
+	small { font-size: var(--mh-t-sm); color: var(--mh-ink-dim); }
 }
 [dir="rtl"] .mh-left { --mh-end: left; }
 .mh-plain { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--mh-line); }
 
 // ---- one request in a dialog
 .mh-ask {
-	font-size: 14.5px;
+	font-size: var(--mh-t-base);
 	dl { margin: 0; > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 14px; padding: 9px 0; border-bottom: 1px solid var(--mh-line); } }
 	dt { font-weight: 400; color: var(--mh-ink-dim); }
 	dd { margin: 0; font-weight: 500; .mh-dim { font-weight: 400; } }
-	ul:not(.mh-left) { margin: 14px 0 0; padding: 0; list-style: none; li { display: flex; justify-content: space-between; gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--mh-line); } small { display: block; color: var(--mh-ink-dim); font-size: 13.2px; } b { font-weight: 500; } }
+	ul:not(.mh-left) { margin: 14px 0 0; padding: 0; list-style: none; li { display: flex; justify-content: space-between; gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--mh-line); } small { display: block; color: var(--mh-ink-dim); font-size: var(--mh-t-sm); } b { font-weight: 500; } }
 }
-.mh-ask-foot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; .btn.btn { min-height: 38px; padding: 6px 18px; font-size: 14.5px; border-radius: 9px; } .mh-quiet { margin-inline-end: auto; padding-inline: 0; background: none; border: 0; color: var(--mh-ink-dim); box-shadow: none; } }
+.mh-ask-foot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; .btn.btn { min-height: 38px; padding: 6px 18px; font-size: var(--mh-t-base); border-radius: 9px; } .mh-quiet { margin-inline-end: auto; padding-inline: 0; background: none; border: 0; color: var(--mh-ink-dim); box-shadow: none; } }
 
 // ---- payroll
-.mh-run { margin-bottom: 0; .mh-step { font-size: 13.5px; } }
+.mh-run { margin-bottom: 0; .mh-step { font-size: var(--mh-t-base); } }
 .mh-drafts .mh-rest { justify-content: center; color: var(--mh-brand-ink); }
 .mh-past li { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--mh-line); > button:first-child { border: 0; } > .mh-do { flex: none; border-width: 1px; } > button > span:last-child { text-align: end; } }
 
 html.mh .mh-form .mh-card .btn + .btn { margin-top: 8px; }
 
 @media (max-width: 767px) {
-	.mh-cal-row { grid-template-columns: 112px repeat(var(--days), minmax(34px, 1fr)); > button:first-child b { white-space: normal; font-size: 13.8px; } }
+	.mh-cal-row { grid-template-columns: 112px repeat(var(--days), minmax(34px, 1fr)); > button:first-child b { white-space: normal; font-size: var(--mh-t-base); } }
 	.mh-cal-in { min-width: calc(112px + var(--days) * 34px); }
 	.mh-cal-bar .mh-filter { flex: 1 1 100%; max-width: none; }
 	.mh-turn { width: 100%; strong { min-width: 0; } }

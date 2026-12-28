@@ -1,5 +1,5 @@
 // The start page: the work of the day in the colours of its modules, then the way to everything else.
-.mh-day { max-width: 1320px; }
+.mh-day { max-width: 1320px; @media (min-width: 1600px) { max-width: 1760px; } }
 // No module is open here, so none is marked on the rail.
 html.mh.mh-on-today .dock { --dock-ink-active: var(--dock-ink); .dock-items .dock-item.active { background: none; &:hover { background: var(--mh-rail-press); } .dock-item-label { font-weight: 400; } } }
 
@@ -18,7 +18,7 @@ html.mh.mh-on-today .dock { --dock-ink-active: var(--dock-ink); .dock-items .doc
 	&:hover { border-color: var(--mh-ink); }
 	span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.mh-pic { width: 18px; height: 18px; }
-	kbd { padding: 2px 7px; border-radius: 6px; background: var(--mh-wash); color: inherit; font: 12px/1.6 var(--font-stack); box-shadow: none; direction: ltr; }
+	kbd { padding: 2px 7px; border-radius: 6px; background: var(--mh-wash); color: inherit; font: var(--mh-t-xs)/1.6 var(--font-stack); box-shadow: none; direction: ltr; }
 }
 
 // ---- new documents, and the last ones
@@ -27,11 +27,11 @@ html.mh.mh-on-today .dock { --dock-ink-active: var(--dock-ink); .dock-items .doc
 	grid-template-columns: minmax(0, 1fr);
 	gap: 20px;
 	margin-bottom: 40px;
-	h2 { margin-bottom: 8px; font-size: 14px; font-weight: 500; color: var(--mh-ink-dim); }
+	h2 { margin-bottom: 8px; font-size: var(--mh-t-base); font-weight: 500; color: var(--mh-ink-dim); }
 	section > div { display: flex; flex-wrap: wrap; gap: 8px; }
 	button { border: 1px solid var(--mh-line); border-radius: 10px; background: var(--mh-sheet); color: var(--mh-ink); text-align: start; &:hover { border-color: var(--mh-ink); } }
 }
-.mh-day-start button { display: inline-flex; align-items: center; gap: 9px; min-height: 42px; padding: 6px 14px; font-size: 14.5px; font-weight: 500; .mh-pic { width: 18px; height: 18px; } }
+.mh-day-start button { display: inline-flex; align-items: center; gap: 9px; min-height: 42px; padding: 6px 14px; font-size: var(--mh-t-base); font-weight: 500; .mh-pic { width: 18px; height: 18px; } }
 .mh-day-last button {
 	flex: 0 1 auto;
 	max-width: 240px;
@@ -39,17 +39,18 @@ html.mh.mh-on-today .dock { --dock-ink-active: var(--dock-ink); .dock-items .doc
 	background: none;
 	line-height: 1.45;
 	b, span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-	b { font-weight: 500; font-size: 14px; }
-	span { font-size: 12.8px; color: var(--mh-ink-dim); }
+	b { font-weight: 500; font-size: var(--mh-t-base); }
+	span { font-size: var(--mh-t-sm); color: var(--mh-ink-dim); }
 }
 
 // ---- what waits
 .mh-day-columns {
 	display: grid;
-	grid-template-columns: 1fr 1fr;
+	grid-template-columns: repeat(var(--columns, 2), minmax(0, 1fr));
 	gap: 0 var(--mh-space-side);
 	align-items: start;
-	&.is-one { grid-template-columns: minmax(0, 760px); }
+	// One module alone puts its rows side by side, so half of a wide screen is not left empty.
+	&.is-one ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(480px, 100%), 1fr)); gap: 0 var(--mh-space-side); }
 	> div { min-width: 0; }
 	section { margin-bottom: 38px; }
 	h2 {
@@ -78,12 +79,12 @@ html.mh.mh-on-today .dock { --dock-ink-active: var(--dock-ink); .dock-items .doc
 	grid-template-columns: repeat(auto-fill, minmax(208px, 1fr));
 	gap: 14px;
 	section { padding: 14px 16px 12px; border-radius: 14px; background: var(--mh-brand-soft); }
-	h3 { margin: 0 0 6px; font: 600 16px/1.4 var(--mh-title); }
+	h3 { margin: 0 0 6px; font: 600 var(--mh-t-md)/1.4 var(--mh-title); }
 	h3 button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 34px; }
 	li { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 34px; }
 	a { flex: 1; min-width: 0; padding: 5px 0; color: var(--mh-ink); overflow-wrap: anywhere; &:hover { color: var(--mh-brand-ink); text-decoration: underline; text-underline-offset: 4px; } }
 	.mh-new { position: static; display: grid; place-items: center; flex: none; width: 28px; height: 28px; opacity: 1; border: 0; border-radius: 8px; background: none; color: var(--mh-brand-ink); .mh-pic { width: 14px; height: 14px; } &:hover { background: var(--mh-brand); color: var(--mh-on-brand); } }
-	.mh-rest { margin-top: 2px; font-size: 13.5px; }
+	.mh-rest { margin-top: 2px; font-size: var(--mh-t-base); }
 }
 .mh-day-others {
 	margin-top: 32px;

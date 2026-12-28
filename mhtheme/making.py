@@ -12,7 +12,7 @@ from frappe import _
 from frappe.utils import cint, flt, getdate, now_datetime, nowdate, strip_html, time_diff_in_seconds
 
 from mhtheme.lines import (
-	MOST, act_make, act_open, by_key, can, check_user, company_of_user, make_line, make_step, permitted_reports, read_list, read_rows,
+	MOST, act_make, act_open, approval_of, by_key, can, check_approval, check_user, company_of_user, confirm, make_line, make_step, permitted_reports, read_list, read_rows,
 	step_done, step_later, step_now, step_skip,
 )
 
@@ -442,6 +442,7 @@ def job(name: str, do: str, employee: str | None = None, good: float = 0, lost: 
 	check_user(available)
 	doc = frappe.get_doc("Job Card", name)
 	doc.check_permission("write")
+	check_approval(doc)
 	now = now_datetime()
 	if do == "start":
 		doc.start_timer(start_time=now, employees=[{"employee": employee}] if employee else [])
@@ -452,7 +453,7 @@ def job(name: str, do: str, employee: str | None = None, good: float = 0, lost: 
 	elif do == "end":
 		_end(doc, now, flt(good), flt(lost))
 	elif do == "confirm":
-		doc.submit()
+		confirm(doc)
 	else:
 		raise frappe.ValidationError
 	return {"docstatus": doc.docstatus}
@@ -470,7 +471,7 @@ def _end(doc, now, good, lost):
 	# What was not made now stays on this card, so it is not confirmed yet.
 	doc.complete_job_card(qty=good, for_quantity=left, pending_qty=rest, process_loss_qty=lost, end_time=now)
 	doc.reload()
-	if rest <= LEAST and doc.docstatus == 0 and frappe.has_permission("Job Card", "submit", doc=doc.name):
+	if rest <= LEAST and doc.docstatus == 0 and not approval_of("Job Card") and frappe.has_permission("Job Card", "submit", doc=doc.name):
 		doc.submit()
 
 
