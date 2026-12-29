@@ -4,3 +4,4 @@
 mhtheme.patches.fill_new_settings
 mhtheme.patches.turn_on_tabs
 mhtheme.patches.show_dimensions
+mhtheme.patches.finish_install

@@ -3,7 +3,7 @@ import json
 import frappe
 
 from mhtheme import buying, login_art, modules, order_page, palette, prefs, theme
-from mhtheme.patches import turn_on_tabs
+from mhtheme.patches import finish_install, turn_on_tabs
 
 try:
 	from frappe.tests import IntegrationTestCase as TestCase
@@ -64,6 +64,24 @@ class TestMhtheme(TestCase):
 		self.assertNotIn("#FFE27A", css)
 		self.assertGreaterEqual(palette.contrast(modules.colors(settings)["people"], "#FFFFFF"), 4.5)
 		self.assertNotIn("stock", modules.read(settings.module_colors))
+
+	def test_the_settings_can_be_made_from_nothing(self):
+		"""Frappe does this while it installs the app."""
+		settings = frappe.new_doc("Mhtheme Settings")
+		settings.flags.ignore_mandatory = settings.flags.ignore_validate = True
+		settings.save()
+		self.assertEqual(settings.start_page, "Today")
+		self.assertTrue(settings.enabled and settings.show_tabs and settings.show_dimensions)
+
+	def test_an_install_that_stopped_halfway_is_finished(self):
+		frappe.db.delete("Singles", {"doctype": "Mhtheme Settings"})
+		frappe.clear_document_cache("Mhtheme Settings", "Mhtheme Settings")
+		finish_install.execute()
+		self.assertTrue(theme.get_settings().enabled)
+		# Whoever turned the theme off keeps it off.
+		frappe.db.set_single_value("Mhtheme Settings", "enabled", 0)
+		finish_install.execute()
+		self.assertEqual(frappe.db.get_singles_dict("Mhtheme Settings").enabled, "0")
 
 	def test_the_accounts_are_split_by_the_dimensions_of_the_site(self):
 		names = modules.dimensions()

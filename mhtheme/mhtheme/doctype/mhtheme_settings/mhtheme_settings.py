@@ -7,6 +7,10 @@ from mhtheme.theme import CACHE_KEY
 
 
 class MhthemeSettings(Document):
+	def before_validate(self):
+		# Not a default of the field: Frappe reads the default "Today" as today's date, and then refuses it.
+		self.start_page = self.start_page or "Today"
+
 	def validate(self):
 		if self.custom_brand_color and not palette.is_hex(self.custom_brand_color):
 			frappe.throw(_("Write the brand color as six digits, for example #1C3FFF.", context="Mhtheme"))
