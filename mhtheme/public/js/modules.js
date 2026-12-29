@@ -1,5 +1,6 @@
 // The shell around every page: which module the person is in, and how each module opens.
 // Those in flow/registry.js have pages of their own. The others open as ERPNext ships them.
+import { patch_apps } from "./apps";
 import { boot, esc } from "./core";
 import { doctype_picture, icon_picture, module_picture, picture } from "./icons";
 import { setup_status } from "./status";
@@ -14,6 +15,7 @@ export function patch_shell() {
 	patch_start();
 	patch_sidebar();
 	patch_dock();
+	patch_apps();
 	setup_status();
 	patch_alerts();
 }

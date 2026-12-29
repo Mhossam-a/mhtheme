@@ -48,6 +48,20 @@ class TestToday(TradeCase):
 		frappe.set_user("Administrator")
 		user.remove_roles("Sales User", "Sales Manager")
 
+	def test_what_is_asked_shows_with_its_amount(self):
+		order = self._order()
+		todo = {"doctype": "ToDo", "description": "Look at it", "allocated_to": NEW_USER, "reference_type": "Sales Order", "reference_name": order.name}
+		user = frappe.get_doc("User", NEW_USER)
+		user.add_roles("Sales User")
+		frappe.get_doc(todo).insert()
+		row = next(t for t in self._given(NEW_USER)["tasks"] if t["doc"] == order.name)
+		self.assertEqual((row["amount"], row["currency"]), (order.grand_total, order.currency))
+		# Who may not read the document does not get its amount either.
+		frappe.set_user("Administrator")
+		user.remove_roles("Sales User")
+		frappe.set_user(NEW_USER)
+		self.assertFalse(today._facts([("Sales Order", order.name)]))
+
 	def test_a_guest_reads_nothing(self):
 		with self.assertRaises(frappe.PermissionError):
 			self._given("Guest")

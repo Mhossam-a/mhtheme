@@ -17,7 +17,7 @@ export function setup_quick_look() {
 	$(document).on("mouseenter focusin", ".frappe-list .list-row-container", function () {
 		const $row = $(this);
 		if ($row.find(".list-row-head").length || $row.find(".mh-look").length) return;
-		$row.find(".list-row .level-left").first().append(button);
+		$row.find(".list-row > .level-right").first().prepend(button);
 	});
 	// Captured on the way down, because the row opens the form as soon as the click reaches it.
 	document.addEventListener("click", (e) => {
@@ -99,22 +99,28 @@ async function show(doctype, name) {
 		document.documentElement.classList.add("mh-beside");
 	}
 	shown = [doctype, name];
-	await new Promise((resolve) => frappe.model.with_doctype(doctype, resolve));
-	let doc, lines;
+	let found;
 	try {
-		[doc, lines] = await Promise.all([
-			frappe.db.get_doc(doctype, name),
-			fetch_lines(doctype, name).catch(() => []),
-		]);
+		found = await read_document(doctype, name);
 	} catch {
 		if (mine === request) close();
 		return;
 	}
 	if (mine !== request || !$panel) return;
-	draw(doctype, doc, lines[0]);
+	draw_document($panel.find(".mh-panel-body"), doctype, ...found);
 }
 
-function draw(doctype, doc, line) {
+// The document and where it stands on its way. Quiet, when nobody pressed anything to see it.
+export async function read_document(doctype, name, silent) {
+	await new Promise((resolve) => frappe.model.with_doctype(doctype, resolve));
+	const [doc, lines] = await Promise.all([
+		silent ? frappe.xcall("frappe.client.get", { doctype, name }, "POST", { silent: true }) : frappe.db.get_doc(doctype, name),
+		fetch_lines(doctype, name).catch(() => []),
+	]);
+	return [doc, lines[0]];
+}
+
+export function draw_document($body, doctype, doc, line) {
 	const meta = frappe.get_meta(doctype);
 	const title = doc[meta.title_field] || doc.name;
 	const entry = doctype === "Journal Entry";
@@ -136,7 +142,7 @@ function draw(doctype, doc, line) {
 	);
 	const table = meta.fields.find((df) => df.fieldtype === "Table" && doc[df.fieldname]?.length && !df.hidden);
 
-	const $body = $panel.find(".mh-panel-body").empty();
+	$body.empty();
 	$body.append(`<header><h2 dir="auto">${esc(title)}</h2>
 		<p><bdi>${esc(doc.name)}</bdi>${status_pill(doc, doctype)}</p>
 		${total ? `<strong class="mh-panel-total">${esc(total)}</strong>` : ""}</header>`);

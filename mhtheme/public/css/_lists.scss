@@ -13,7 +13,11 @@ html.mh .frappe-list {
 	}
 	.list-row-container:first-child { background: var(--mh-sheet); }
 
-	.list-row-container .level-right, .list-row-head .level-right { background: var(--mh-sheet); }
+	.list-row-container .level-right, .list-row-head .level-right { background: var(--mh-sheet); border: 0; box-shadow: none !important; }
+	// The line under the heading goes on to the end of it.
+	.list-row-head .level-right { height: calc(100% - 1px); }
+	// The place of the quick look, so it stands beside the text and not over it.
+	@media (min-width: 768px) { .level-right { padding-inline-start: 42px !important; } }
 	.list-row { border-bottom-color: var(--mh-line-soft); }
 	@media (min-width: 768px) { .list-row { height: var(--mh-row); } }
 	.list-row-container { border-radius: 0; position: relative; }
@@ -22,22 +26,22 @@ html.mh .frappe-list {
 	.list-row-container.mh-looking, .list-row-container.mh-looking .level-right { background: var(--mh-brand-soft); }
 	.list-row-container.mh-looking { box-shadow: inset 3px 0 0 var(--mh-hue); }
 
-	// The name is what people look for, and Frappe 16 gives it as little room as a percentage.
-	@media (min-width: 768px) { .list-row-col.list-subject { min-width: 180px !important; } }
-	// A status, a date or a number that is cut in the middle says nothing. A bar can be short.
-	@media (min-width: 992px) {
-		--list-right-width: 132px;
-		.list-row-col { margin-inline-end: 12px; }
-		// The name takes the room that is left. What has a known length gets that length.
-		.list-row-col.list-subject { flex-grow: 2.6; max-width: 620px; }
-		.list-row-col[data-fieldname="status_field"] { flex: 0.15 1 160px; min-width: 126px !important; }
-		.list-row-col[data-fieldname="name"] { flex: 0.15 1 160px; min-width: 150px !important; }
-		.list-row-col[data-fieldname$="_date"], .list-row-col[data-fieldname="valid_till"] { flex: 0.4 1 96px; min-width: 88px !important; }
-		.list-row-col[data-fieldname="company"] { min-width: 130px !important; }
-		.list-row-col[data-fieldname="total_debit"] { flex: 0.3 1 130px; min-width: 110px !important; }
-		.list-row-col[data-fieldname^="per_"] { flex: 0 1 52px !important; }
-		.list-row-col[data-fieldname$="_total"] { flex: 0 1 118px !important; }
+	@media (min-width: 768px) {
+		// How wide the columns are comes from what is in them (js/lists.js).
+		.list-row-col { margin-inline-end: 14px; }
+		.list-row-head .list-row-col.text-right > span { padding-inline-end: 0 !important; }
+		.list-row-head .list-row-col:not(.list-subject) > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; white-space: normal; line-height: 1.3; }
+		// The line that a column is pulled by shows when the heading is pointed at.
+		.list-col-resize-handle { opacity: 0; }
+		.list-row-head:hover .list-col-resize-handle { opacity: 1; }
+		// To measure them, each one is as wide as its text for a moment.
+		.mh-measure { width: max-content; .level-left { flex: none !important; width: max-content !important; max-width: none !important; }
+			.list-row-col { flex: none !important; width: max-content !important; min-width: 0 !important; max-width: none !important; overflow: visible; }
+			.list-row-col .ellipsis { overflow: visible; max-width: none; } .list-row-head .list-row-col.list-row-col > span { display: inline; white-space: nowrap; } .list-subject.list-subject a { display: inline; white-space: nowrap; } }
+		// A long name goes on in a second line.
+		.list-subject a.ellipsis { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; line-height: 1.4; }
 	}
+	&:is(html[data-mh-density="compact"] *) .list-subject a.ellipsis { -webkit-line-clamp: 1; }
 	// A stock entry says its type in its first column and "in transit" in its status. The room goes to the warehouses.
 	.list-row, .list-row-head {
 		&:has([data-fieldname="stock_entry_type"]) [data-fieldname="purpose"], &:has([data-fieldname="stock_entry_type"]) [data-fieldname="per_transferred"], [data-fieldname="is_return"] { display: none; }
@@ -54,14 +58,15 @@ html.mh .frappe-list {
 	.mh-two { display: block; align-self: center; margin: 0; line-height: 1.45; > a { display: block; } }
 	.mh-kind { display: block; overflow: hidden; text-overflow: ellipsis; font-size: var(--mh-t-xs); font-weight: 400; color: var(--mh-ink-dim); }
 	.list-subject .level-item.bold, .list-subject a { font-weight: 500; }
-	.list-row-col:not(.list-subject) { font-size: var(--mh-t-xs); }
+	.list-row-col:not(.list-subject) { font-size: var(--mh-t-sm); }
+	.list-row-head .list-row-col.list-row-col { font-size: var(--mh-t-xs); font-weight: 500; }
 	.progress { height: 5px; background: var(--mh-line); }
 	.progress-bar { background: var(--mh-brand) !important; }
 }
 
 .mh-look {
 	position: absolute;
-	inset-inline-start: 4px;
+	inset-inline-start: 7px;
 	inset-block: 0;
 	margin-block: auto;
 	z-index: 1;
@@ -71,9 +76,13 @@ html.mh .frappe-list {
 	height: 28px;
 	border: 0;
 	border-radius: 7px;
-	background: var(--mh-brand);
-	color: var(--mh-on-brand);
+	background: none;
+	color: var(--mh-brand);
+	.mh-pic { width: 19px; height: 19px; }
+	&:hover, .mh-looking & { background: var(--mh-brand); color: var(--mh-on-brand); }
 }
+// In Arabic the figures stand at the right, and so does what names them.
+html.mh[dir="rtl"] .frappe-list .list-row-col.text-right { text-align: start !important; > span { padding: 0 !important; } }
 
 html.mh .filter-section .btn, html.mh .page-form .form-control, html.mh .page-form .input-with-feedback {
 	background: var(--mh-shell-raised);

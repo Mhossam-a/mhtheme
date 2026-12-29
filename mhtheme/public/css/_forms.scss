@@ -144,6 +144,19 @@ html.mh .std-form-layout, html.mh .modal .form-layout {
 	.like-disabled-input { background: transparent; padding-inline: 0; border: 0; border-radius: 0; color: var(--mh-ink); }
 	.has-error .form-control { border-color: #c23b52; }
 }
+// A button inside a field stands at its end, in the middle of its height, and the text stops before it.
+// ERPNext puts the copy button of a key at the right in every language, which in Arabic is on its first letters.
+html.mh .frappe-control[data-fieldtype="Code"] {
+	> .icon-btn { inset-inline: auto 5px !important; top: 27px !important; display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border-radius: 7px; }
+	&:has(> .icon-btn) .control-value.control-value { min-height: 38px; padding: 9px 12px; padding-inline-end: 42px; border-radius: 8px; background: var(--mh-wash); }
+	&:has(> .icon-btn) .control-value pre { margin: 0; padding: 0; background: none; color: var(--mh-ink); font-size: var(--mh-t-sm); line-height: 20px; white-space: pre-wrap; overflow-wrap: anywhere; unicode-bidi: plaintext; }
+}
+html.mh :is(.std-form-layout, .modal .form-layout) .control-input {
+	&:has(> .action-btn:not(.link-btn)) .form-control, &:has(> .toggle-password:not(.hidden)) .form-control { padding-inline-end: 38px; }
+	> button.action-btn { inset-block: 1px; inset-inline: auto 1px; display: grid; place-items: center; width: 32px; height: auto; padding: 0; border-radius: 7px; background: var(--mh-sheet); }
+	> .toggle-password { top: 0; display: grid; place-items: center; height: var(--input-height); padding: 0; &.hidden { display: none; } }
+	.selected-phone { top: 0; height: var(--input-height); padding-block: 0; align-items: center; }
+}
 html.mh .form-grid {
 	border-color: var(--mh-line);
 	border-radius: 10px;
@@ -159,23 +172,19 @@ html.mh .form-grid {
 	.grid-heading-row .row-check input { margin: 0; }
 	.grid-heading-row .static-area { font-size: var(--mh-t-sm); font-weight: 600; line-height: 1.35; }
 	.grid-body .data-row { min-height: 42px; }
-	.grid-body .static-area, .grid-body .data-row .form-control { font-size: var(--mh-t-base); font-weight: 420; color: var(--mh-ink); }
+	// One size and one weight for all of a row, in every table. Only what the row is about, and its sum, are firmer.
+	.grid-body .static-area, .grid-body .data-row .form-control { font-size: var(--mh-t-base); @media (max-width: 1600px) { font-size: var(--mh-t-sm); } font-weight: 420; color: var(--mh-ink); }
 	.grid-body :is([data-fieldname="item_code"], [data-fieldname="account"], [data-fieldname="amount"]) :is(.static-area, .form-control) { font-weight: 500; }
-	.grid-body [data-fieldtype="Currency"] :is(.static-area, .form-control) { @media (max-width: 1600px) { font-size: var(--mh-t-sm); } }
 	.grid-body .row-index { color: var(--mh-ink-dim); font-size: var(--mh-t-sm); }
 	.grid-body .grid-row:hover > .data-row { background: color-mix(in srgb, var(--mh-brand) 4%, transparent); }
 	.form-control:not(:disabled) { border-color: transparent; background: transparent; }
-	// Without this a long name pushes its own row out of line with the heading above it.
+	// The widths come from what is in the columns (js/grids.js). These are for a phone, where the table scrolls.
 	.grid-static-col.grid-static-col { min-width: 0; }
-	// An amount or a date with its end cut off is worse than none.
 	.grid-static-col[data-fieldtype="Currency"] { min-width: 114px; }
-	// A long amount moves its currency to a second line. Cut, it would read as a smaller amount.
-	.data-row:not(.editable-row) .grid-static-col[data-fieldtype="Currency"] .static-area, .data-row:not(.editable-row) .grid-static-col[data-fieldtype="Currency"] .static-area > div { white-space: normal !important; overflow-wrap: anywhere; }
 	.grid-static-col[data-fieldtype="Date"] { min-width: 98px; }
 	.grid-static-col[data-fieldtype="Datetime"] { min-width: 154px; }
 	// Names are what people read in a row, so they get a second line instead of a cut. A cut in the middle of an
 	// Arabic name on an English page takes away its beginning.
-	.grid-static-col[data-fieldname="item_code"] { min-width: 170px; }
 	.grid-static-col:is([data-fieldtype="Link"], [data-fieldtype="Dynamic Link"]) {
 		padding-block: 4px;
 		.static-area a { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; white-space: normal; unicode-bidi: plaintext; }
@@ -183,21 +192,6 @@ html.mh .form-grid {
 	}
 	.grid-body .grid-static-col:is([data-fieldtype="Link"], [data-fieldtype="Dynamic Link"]) .static-area { white-space: normal; line-height: 1.35; }
 	.data-row:not(.editable-row) > :is(.grid-static-col:not([data-fieldtype="Button"], [data-fieldtype="Check"], :has(.mh-hint)), .row-index):not(.hidden) { display: flex; align-items: center; > div { flex: 1; min-width: 0; } }
-	// A unit is one short word. The warehouse beside it was cut to its first letter.
-	.grid-static-col[data-fieldname="uom"] { flex: 0 0 84px !important; }
-	.grid-static-col[data-fieldname="rate"] { flex: 1 0 112px !important; }
-	.grid-static-col[data-fieldname="warehouse"] { min-width: 96px; }
-	.grid-static-col[data-fieldname="qty"] { min-width: 80px; }
-	// An order has a date on every row as well, so each column gives a little.
-	&:has(.grid-heading-row [data-fieldname="schedule_date"]):has(.grid-heading-row [data-fieldname="warehouse"]) {
-		.grid-static-col[data-fieldname="item_code"] { min-width: 150px; flex-basis: 150px !important; }
-		@media (max-width: 1360px) { .grid-static-col[data-fieldname="item_code"] { min-width: 116px; flex-basis: 116px !important; } }
-		.grid-static-col[data-fieldname="schedule_date"] { flex: 0 0 98px !important; }
-		.grid-static-col[data-fieldname="qty"] { min-width: 72px; flex: 0 0 72px !important; }
-		.grid-static-col[data-fieldname="uom"] { flex-basis: 76px !important; }
-		.grid-static-col[data-fieldname="rate"] { min-width: 94px; flex-basis: 94px !important; }
-		.grid-static-col[data-fieldname="amount"] { flex-basis: 114px !important; }
-	}
 	// The cell being typed in is the cell itself, inside its own lines.
 	.editable-row .grid-static-col {
 		.field-area, .frappe-control, .form-group, .control-input-wrapper, .control-input, .link-field, .awesomplete, .grid-currency-input { height: 100%; margin: 0 !important; }
@@ -209,26 +203,10 @@ html.mh .form-grid {
 }
 // In Arabic the figures stand at the right, and so does what names them.
 html.mh[dir="rtl"] .form-grid .grid-heading-row :is(.grid-static-col, .static-area) { text-align: start !important; }
-// All columns in view (js/grids.js): each gives up what it can spare, down to what its values need.
-html.mh .form-grid-container.mh-fit .form-grid {
-	min-width: 0 !important;
-	.data-row { width: 100%; }
-	.grid-heading-row .static-area { font-size: var(--mh-t-xs); }
-	.grid-static-col[data-fieldname].col { flex-shrink: 1 !important; min-width: 64px; &:not(.search) { padding-inline: 6px !important; } }
-	.grid-static-col[data-fieldname].col:is([data-fieldtype="Link"], [data-fieldtype="Dynamic Link"]) { min-width: 74px; }
-	.grid-static-col[data-fieldname].col[data-fieldtype="Currency"] { min-width: 108px; }
-	.grid-static-col[data-fieldname].col[data-fieldtype="Date"] { min-width: 92px; }
-	.grid-static-col[data-fieldname].col[data-fieldtype="Datetime"] { min-width: 150px; }
-	.grid-static-col[data-fieldname].col[data-fieldname="uom"] { min-width: 72px; }
-	.grid-static-col[data-fieldname].col[data-fieldname="qty"] { min-width: 68px; }
-	.grid-static-col[data-fieldname].col:is([data-fieldname="item_code"], [data-fieldname="account"]) { min-width: 100px; }
-	.row-index.row-index { min-width: 40px; }
-	.editable-row .grid-static-col[data-fieldname].col { padding-inline: 0 !important; }
-}
 html.mh .form-sidebar, html.mh .form-footer { background: transparent; }
 // Whatever the language of a name, it starts where the rest of the page starts.
-html.mh:not([dir="rtl"]) :is(.es-breadcrumbs, .form-title-text, .mh-day) [dir="auto"], html.mh:not([dir="rtl"]) .title-text[dir="auto"] { text-align: left; }
-html.mh[dir="rtl"] :is(.es-breadcrumbs, .form-title-text, .mh-day) [dir="auto"], html.mh[dir="rtl"] .title-text[dir="auto"] { text-align: right; }
+// Written for the left: Frappe turns the whole sheet over for Arabic, so there it becomes the right.
+html.mh :is(.es-breadcrumbs, .form-title-text, .mh-home, .mh-panel, .mh-pane, .mh-tab, .mh-tabs-menu) [dir="auto"], html.mh .title-text[dir="auto"] { text-align: left; }
 // A wide table scrolls in its own place. It must not push the card out of the page.
 html.mh .mh-form .layout-main-section-wrapper { min-width: 0; }
 // The card and what ERPNext keeps under it have the same edges.

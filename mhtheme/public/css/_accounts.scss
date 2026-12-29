@@ -17,7 +17,7 @@
 	thead th { padding-block: 4px 8px; color: var(--mh-ink-dim); font-size: var(--mh-t-base); border-bottom: 1px solid var(--mh-line); }
 	thead td { border-bottom: 1px solid var(--mh-line); }
 	tbody th { color: var(--mh-ink-dim); vertical-align: middle; }
-	tbody td { font-weight: 500; font-size: var(--mh-t-md); }
+	tbody td { font-weight: 500; font-size: var(--mh-t-base); }
 	i { display: block; width: var(--size); height: 8px; margin-bottom: 6px; border-radius: 0 4px 4px 0; background: var(--mh-brand); }
 	.is-out i { background: color-mix(in srgb, var(--mh-ink) 46%, var(--mh-sheet)); }
 	.is-uncounted { color: var(--mh-ink-dim); i { background: none; box-shadow: inset 0 0 0 1.5px var(--mh-brand); } }
@@ -44,7 +44,7 @@
 	.mh-link { font-size: var(--mh-t-sm); text-align: start; }
 	.mh-do { min-width: 62px; margin: 0; }
 }
-.mh-name { max-width: 100%; padding: 0; border: 0; background: none; color: inherit; font-weight: 500; font-size: var(--mh-t-md); text-align: start; &:hover { color: var(--mh-brand-ink); text-decoration: underline; text-underline-offset: 4px; } }
+.mh-name { max-width: 100%; padding: 0; border: 0; background: none; color: inherit; font-weight: 500; font-size: var(--mh-t-base); text-align: start; &:hover { color: var(--mh-brand-ink); text-decoration: underline; text-underline-offset: 4px; } }
 .mh-drafts {
 	margin-top: var(--mh-space-part);
 	li button { display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%; padding: 10px 0; border: 0; border-bottom: 1px solid var(--mh-line); background: none; color: inherit; text-align: start; &:hover b:first-child { color: var(--mh-brand-ink); text-decoration: underline; text-underline-offset: 4px; } }
@@ -71,11 +71,6 @@
 
 html.mh .mh-form[data-page-route="Journal Entry"] .form-grid {
 	// The account and the party say what the row is. Branch, project and the like are often empty.
-	.grid-static-col[data-fieldtype="Link"] { flex: 1 1 88px !important; }
-	.grid-static-col[data-fieldname="account"] { min-width: 130px; flex: 3 1 190px !important; }
-	.grid-static-col[data-fieldname="party_type"] { flex: 0 1 92px !important; min-width: 70px; }
-	.grid-static-col[data-fieldname="party"] { min-width: 100px; flex: 2 1 150px !important; }
-	.grid-static-col[data-fieldname^="debit"], .grid-static-col[data-fieldname^="credit"] { flex: 0 1 118px !important; min-width: 110px; }
 	.mh-hint { white-space: nowrap; }
 	.grid-static-col[data-fieldname="account"] .mh-hint { text-align: start; }
 }

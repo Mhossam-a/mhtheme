@@ -35,7 +35,7 @@ button.mh-do { --mh-under: transparent; border: 0; margin-top: 1px; &:hover { ba
 	min-height: 38px;
 	padding: 5px 14px;
 	border: 1px solid var(--mh-line-strong);
-	border-radius: 9px;
+	border-radius: 8px;
 	background: var(--mh-sheet);
 	color: var(--mh-ink);
 	b { margin-inline-start: 4px; font-weight: 600; color: var(--mh-late); }
@@ -52,14 +52,14 @@ button.mh-do { --mh-under: transparent; border: 0; margin-top: 1px; &:hover { ba
 	tbody th {
 		> div { display: inline-block; vertical-align: middle; max-width: calc(100% - 110px); > * { display: block; } }
 		> .mh-do { float: inline-end; }
-		[data-item] { padding: 0; border: 0; background: none; color: inherit; font-weight: 500; font-size: var(--mh-t-md); text-align: start; &:hover { color: var(--mh-brand-ink); text-decoration: underline; text-underline-offset: 4px; } }
+		[data-item] { padding: 0; border: 0; background: none; color: inherit; font-weight: 500; font-size: var(--mh-t-base); text-align: start; &:hover { color: var(--mh-brand-ink); text-decoration: underline; text-underline-offset: 4px; } }
 		.is-late { font-size: var(--mh-t-sm); }
 	}
 	td { min-width: 82px; text-align: center; }
 	td [data-place] { min-width: 52px; padding: 5px 10px; border: 0; border-radius: 8px; background: var(--mh-wash); color: inherit; font-weight: 500; &:hover { background: var(--mh-brand-soft); color: var(--mh-brand-ink); } }
 	tbody tr:hover { background: color-mix(in srgb, var(--mh-ink) 2.5%, transparent); }
 	th:last-child, .mh-total { min-width: 120px; padding-inline-end: 4px; text-align: end; }
-	.mh-total { b { font-weight: 600; font-size: var(--mh-t-md); } span, small { color: var(--mh-ink-dim); font-size: var(--mh-t-sm); } small { display: block; } }
+	.mh-total { b { font-weight: 600; font-size: var(--mh-t-base); } span, small { color: var(--mh-ink-dim); font-size: var(--mh-t-sm); } small { display: block; } }
 }
 .mh-spot { p { margin: 0 0 8px; b { font-size: var(--mh-t-lg); font-weight: 600; } } }
 
@@ -79,14 +79,14 @@ button.mh-do { --mh-under: transparent; border: 0; margin-top: 1px; &:hover { ba
 		border-bottom: 1px solid var(--mh-line);
 		font-weight: 400;
 		&:focus-within { background: var(--mh-brand-soft); box-shadow: -8px 0 var(--mh-brand-soft), 8px 0 var(--mh-brand-soft); }
-		b { display: block; font-weight: 500; font-size: var(--mh-t-md); }
+		b { display: block; font-weight: 500; font-size: var(--mh-t-base); }
 	}
 	input {
 		width: 108px;
 		height: 42px;
 		padding: 4px 10px;
 		border: 1px solid var(--mh-line-strong);
-		border-radius: 9px;
+		border-radius: 8px;
 		background: var(--mh-sheet);
 		color: var(--mh-ink);
 		font-size: var(--mh-t-lg);
@@ -118,9 +118,6 @@ button.mh-do { --mh-under: transparent; border: 0; margin-top: 1px; &:hover { ba
 html.mh .mh-form:is([data-page-route="Stock Entry"], [data-page-route="Stock Reconciliation"]) .std-form-layout {
 	.form-section.form-section { border-top: 0; padding-block: 2px 0; }
 	.section-head { font-size: var(--mh-t-base); }
-	.form-grid .grid-static-col[data-fieldname="qty"] { min-width: 112px; }
-	.form-grid .grid-static-col[data-fieldname="stock_uom"] { flex: 0 0 70px !important; }
-	.form-grid .grid-static-col[data-fieldname="basic_rate"] { flex: 0 0 104px !important; }
 	.mh-hint { white-space: nowrap; }
 }
 

@@ -1,44 +1,64 @@
 // The first page after signing in: what waits for this person in every module, and the way to everything else.
+import { all_apps, open_app, open_apps } from "../apps";
 import { boot, esc } from "../core";
 import { doctype_picture, module_picture, picture } from "../icons";
 import { START, start } from "../modules";
 import { __ } from "../text";
-import { late_by, late_of_them, short_date, waiting_work, when } from "../words";
+import { ago, late_by, late_of_them, short_date, waiting_work, when } from "../words";
 import { comma } from "../flow/parts";
-import { flow_of_key, flow_of_module } from "../flow/registry";
+import { flow_of_doctype, flow_of_key, flow_of_module } from "../flow/registry";
+import { Pane } from "./pane";
 import { recent } from "./recent";
 import { SOURCES, rows_of } from "./waits";
 
 const AT_ONCE = 3; // A small server has few workers, and other people need them too.
 const PATIENCE = 1500; // After this, what is there is shown while the rest comes.
 const FRESH = 30 * 1000;
-const FIRST = 4;
 const LINKS = 5;
 // What people start most, in the order it shows.
 const NEW = ["Sales Invoice", "Quotation", "Purchase Order", "Payment Entry", "Stock Entry", "Work Order", "Expense Claim", "Leave Application", "Task", "Issue", "Journal Entry", "Material Request"];
 const NEW_SHOWN = 6;
-const WIDE = window.matchMedia("(min-width: 1600px)");
+const APPS = 6;
+// With this much room the document stands beside the list. With less, a press opens it.
+const BESIDE = window.matchMedia("(min-width: 1200px)");
+// What is late comes first, then what others wait for.
+const PARTS = [
+	["late", () => __("Late", null, "work"), (r) => r.late || r.urgent],
+	["ask", () => __("Waiting for your decision"), (r) => r.ask],
+	["due", () => __("Due this week"), (r) => r.due],
+	["rest", () => __("Without a date"), () => true],
+];
 
 export class Today {
 	constructor(page) {
-		Object.assign(this, { page, data: {}, failed: new Set(), rows: [], opened: new Set() });
+		Object.assign(this, { page, data: {}, failed: new Set(), rows: [], opened: new Set(), only: null, pane: new Pane() });
 		page.add_menu_item(__("ERPNext's apps page"), () => frappe.set_route("desktop"));
-		this.$el = $('<div class="mh-home mh-day"><header class="mh-head"></header><div class="mh-day-new"></div><div class="mh-day-work"></div><div class="mh-day-all"></div></div>').appendTo(page.main);
+		this.$el = $('<div class="mh-home mh-day"><header class="mh-head"></header><div class="mh-day-new"></div><div class="mh-day-new mh-day-apps"></div><div class="mh-day-work"></div><div class="mh-day-last"></div><div class="mh-day-all"></div></div>').appendTo(page.main);
 		this.$el
 			.on("click", "[data-act]", (e) => this.row_of(e).act[1]())
-			.on("click", "[data-go]", (e) => this.row_of(e).go())
+			.on("click", "[data-pick]", (e) => this.press(e))
+			.on("dblclick", "[data-pick]", (e) => this.row_of(e).go())
+			.on("keydown", "[data-pick]", (e) => ({ ArrowUp: () => this.walk(e, -1), ArrowDown: () => this.walk(e, 1) })[e.key]?.())
+			.on("click", "[data-step-to]", (e) => this.step(Number(e.currentTarget.dataset.stepTo)))
+			.on("click", "[data-only]", (e) => {
+				this.only = e.currentTarget.dataset.only || null;
+				this.draw();
+				this.$el.find(`[data-only="${this.only || ""}"]`).trigger("focus");
+			})
 			.on("click", "[data-flow]", (e) => frappe.set_route("mh-home", ...e.currentTarget.dataset.flow.split("/")))
 			.on("click", "[data-new]", (e) => start(e.currentTarget.dataset.new))
 			.on("click", "[data-module]", (e) => frappe.app.sidebar.open_module(e.currentTarget.dataset.module))
+			.on("click", "[data-app]", (e) => open_app(this.apps[e.currentTarget.dataset.app].app))
+			.on("click", "[data-all-apps]", (e) => open_apps(e.currentTarget))
 			.on("click", "[data-retry]", () => this.load())
 			.on("click", "[data-form]", (e) => frappe.set_route("Form", e.currentTarget.dataset.form, e.currentTarget.dataset.name))
 			.on("click", "[data-rest]", (e) => {
 				this.opened.add(e.currentTarget.dataset.rest);
-				e.currentTarget.dataset.rest === "given" ? this.draw() : this.draw_all();
+				PARTS.some(([key]) => key === e.currentTarget.dataset.rest) ? this.draw() : this.draw_all();
 			});
-		WIDE.addEventListener("change", () => this.at && this.draw());
+		BESIDE.addEventListener("change", () => this.at && this.draw());
 		$(document).on("mh-company", () => (this.at = 0));
-		$(document).on("mh-changed", () => frappe.get_route()[0] === "mh-today" && this.load());
+		$(document).on("mh-changed", () => frappe.get_route()[0] === "mh-today" && (this.pane.forget(), this.load()));
 	}
 
 	open() {
@@ -59,7 +79,7 @@ export class Today {
 		const queue = this.sources();
 		const began = Date.now();
 		this.waiting = queue.length;
-		if (!this.at) this.$el.find(".mh-day-work").html(`<div class="mh-wait" role="status" aria-label="${__("Loading")}">${"<div><i></i><i></i><i></i></div>".repeat(4)}</div>`);
+		if (!this.at) this.$el.find(".mh-day-work").html(`<div class="mh-wait" role="status" aria-label="${__("Loading")}">${"<div><i></i><i></i><i></i></div>".repeat(5)}</div>`);
 		const timer = setTimeout(() => this.asked === asked && this.draw(), PATIENCE);
 		const worker = async () => {
 			for (let source = queue.shift(); source; source = queue.shift()) {
@@ -107,55 +127,114 @@ export class Today {
 	}
 
 	draw() {
-		const groups = this.groups();
-		const some = groups.filter((g) => g.rows.length);
-		const all = some.flatMap((g) => g.rows);
+		const groups = this.groups().filter((g) => g.rows.length);
+		// A module that has nothing left cannot be the one that is shown alone.
+		if (!groups.some((g) => g.source.key === this.only)) this.only = null;
+		const all = groups.flatMap((g) => g.rows);
 		const late = all.filter((r) => r.late || r.urgent).length;
-		this.rows = [];
 		this.$el.find(".mh-day-sum").html(
 			this.waiting ? __("Reading what waits for you…") : all.length ? `${waiting_work(all.length)}${late ? `${comma()}<b class="is-late">${late_of_them(late)}</b>` : ""}` : __("Nothing waits for you now.")
 		);
-		// Columns of about the same height, in an order that does not change while the rest arrives.
-		const count = Math.min(this.columns(), Math.max(some.length, 1));
-		const columns = Array.from({ length: count }, () => []);
-		const height = columns.map(() => 0);
-		for (const [n, group] of some.entries()) {
-			const at = height.indexOf(Math.min(...height));
-			columns[at].push(this.group(group, n));
-			height[at] += 1.6 + Math.min(group.rows.length, FIRST);
-		}
-		const quiet = groups.filter((g) => !g.rows.length && g.flow);
 		const failed = this.sources().filter((s) => this.failed.has(s.key) && !this.data[s.key]);
+		const parts = this.parts(groups);
+		this.rows = parts.flatMap((p) => p.shown);
+		let n = 0;
+		const list = parts.map((p) => `<section><h2 class="${p.key === "late" ? "is-late" : ""}">${p.title} <b>${p.rows.length}</b></h2>
+			<ul>${p.shown.map((r) => this.row(r, n++)).join("")}</ul>
+			${p.rows.length > p.shown.length ? `<button type="button" class="mh-rest" data-rest="${p.key}">${__("Show {0} more", [p.rows.length - p.shown.length])}</button>` : ""}</section>`);
 		this.$el.find(".mh-day-work").html(`
-			${all.length ? `<div class="mh-day-columns ${count > 1 ? "" : "is-one"}" style="--columns: ${count}">${columns.filter((c) => c.length).map((c) => `<div>${c.join("")}</div>`).join("")}</div>`
+			${all.length ? `${this.chips(groups, all.length)}<div class="mh-day-desk"><div class="mh-day-list">${list.join("")}</div><div class="mh-day-pane"></div></div>`
 				: this.waiting ? "" : `<div class="mh-empty"><h2>${__("You are up to date")}</h2><p>${__("Work shows here when it is late, due this week or left as a draft.")}</p></div>`}
-			${failed.length ? `<p class="mh-warn">${__("These did not load: {0}.", [failed.map((s) => this.name(s)).join(comma())])} <button type="button" class="mh-link" data-retry>${__("Try again")}</button></p>` : ""}
-			${all.length && quiet.length && !this.waiting ? `<p class="mh-day-quiet">${__("Nothing waits in:")} ${quiet.map((g) => `<button type="button" class="mh-link" data-flow="${g.flow.key}">${esc(g.flow.title())}</button>`).join(comma())}</p>` : ""}`);
+			${failed.length ? `<p class="mh-warn">${__("These did not load: {0}.", [failed.map((s) => this.name(s)).join(comma())])} <button type="button" class="mh-link" data-retry>${__("Try again")}</button></p>` : ""}`);
+		this.draw_pane();
 	}
 
-	columns() {
-		return WIDE.matches ? (window.innerWidth >= 2300 ? 4 : 3) : 2;
+	parts(groups) {
+		const chosen = groups.filter((g) => !this.only || g.source.key === this.only);
+		const rows = chosen.flatMap((g) => g.rows.map((r) => this.dress(r, g)));
+		const parts = PARTS.map(([key, title]) => ({ key, title: title(), rows: [] }));
+		for (const row of rows) parts[PARTS.findIndex(([, , fits]) => fits(row))].rows.push(row);
+		// The latest first, whatever module it is in. The rest keeps the order of the modules, the nearest date first.
+		parts[0].rows.sort((a, b) => (b.late || 0) - (a.late || 0));
+		parts[2].rows.sort((a, b) => String(a.due).localeCompare(String(b.due)));
+		const some = parts.filter((p) => p.rows.length);
+		const first = some.length > 2 ? 4 : some.length > 1 ? 6 : 10;
+		for (const p of some) p.shown = this.opened.has(p.key) || p.rows.length <= first + 1 ? p.rows : p.rows.slice(0, first);
+		return some;
+	}
+
+	// How a row looks: the picture of its document, in the colour of the module that it belongs to.
+	dress(r, { flow }) {
+		const own = (r.doc && flow_of_doctype(r.doc[0])) || flow;
+		return {
+			...r,
+			hue: own ? `data-mh-part="${frappe.scrub(own.module)}"` : "",
+			icon: (r.doc && doctype_picture(r.doc[0])) || (own && module_picture(own.module)) || "rep",
+			said: r.notes.filter(Boolean).map((t) => `<bdi>${t}</bdi>`).join(comma()),
+			open: r.doc ? () => frappe.set_route("Form", ...r.doc) : r.go,
+		};
+	}
+
+	chips(groups, all) {
+		if (groups.length < 2) return "";
+		const chip = (key, inside, count) => `<button type="button" data-only="${key}" aria-pressed="${(this.only || "") === key}">${inside} <b>${count}</b></button>`;
+		return `<div class="mh-day-chips" role="group" aria-label="${__("Show only")}">${chip("", `<span>${__("All")}</span>`, all)}
+			${groups.map(({ source, flow, rows }) => chip(source.key, `<i class="mh-part" ${flow ? `data-mh-part="${frappe.scrub(flow.module)}"` : ""}>${picture(flow ? module_picture(flow.module) || "rep" : source.icon)}</i><span>${this.name(source)}</span>`, rows.length)).join("")}</div>`;
 	}
 
 	name(source) {
 		return esc(source.title ? source.title() : flow_of_key(source.key).title());
 	}
 
-	group({ source, flow, rows }, n) {
-		const shown = this.opened.has(source.key) || rows.length <= FIRST + 1 ? rows : rows.slice(0, FIRST);
-		const hue = flow ? `data-mh-part="${frappe.scrub(flow.module)}"` : "";
-		const name = this.name(source);
-		const rest = rows.length - shown.length;
-		const more = !rest ? "" : flow ? `<button type="button" class="mh-rest" data-flow="${flow.key}">${__("{0} more in {1}", [rest, name])}</button>` : `<button type="button" class="mh-rest" data-rest="${source.key}">${__("Show {0} more", [rest])}</button>`;
-		return `<section class="mh-part" ${hue} style="order: ${n}"><h2><i>${picture(flow ? module_picture(flow.module) || "rep" : source.icon)}</i>${flow ? `<button type="button" data-flow="${flow.key}">${name}</button>` : name} <b>${rows.length}</b></h2>
-			<ul>${shown.map((r) => this.row(r)).join("")}</ul>${more}</section>`;
+	row(r, n) {
+		const time = r.late ? `<b class="is-late">${late_by(r.late)}</b>` : r.due ? when(r.due) : r.since ? __("For {0}", [ago(frappe.datetime.get_minute_diff(frappe.datetime.now_datetime(), r.since))], "time") : "";
+		const button = r.act ? `<button type="button" class="mh-do" data-act title="${r.act[2] || r.act[0]}" aria-label="${`${r.act[2] || r.act[0]}: ${esc(strip_html(r.title))}`}">${r.act[0]}</button>` : "";
+		return `<li class="mh-part" ${r.hue} data-row="${n}"><button type="button" class="mh-who" data-pick><i>${picture(r.icon)}</i><b dir="auto">${r.title}</b><span>${r.said}</span></button><small>${time}</small>${button}</li>`;
 	}
 
-	row(r) {
-		const n = this.rows.push(r) - 1;
-		const time = r.late ? `<b class="is-late">${late_by(r.late)}</b>` : r.due ? when(r.due) : "";
-		const button = r.act ? `<button type="button" class="mh-do" data-act title="${r.act[2] || r.act[0]}" aria-label="${`${r.act[2] || r.act[0]}: ${esc(strip_html(r.title))}`}">${r.act[0]}</button>` : "";
-		return `<li data-row="${n}"><button type="button" class="mh-who" data-go><b dir="auto">${r.title}</b><span>${[time, ...r.notes].filter(Boolean).map((t) => `<bdi>${t}</bdi>`).join(comma())}</span></button>${button}</li>`;
+	// ---- the one that is shown beside the list
+
+	draw_pane() {
+		const $pane = this.$el.find(".mh-day-pane");
+		if (!BESIDE.matches || !this.rows.length) return this.pane.clear();
+		// The first one is chosen when all is read, because until then another may still come before it.
+		let n = this.rows.findIndex((r) => r.key === this.chosen);
+		if (n < 0) {
+			if (this.waiting) return;
+			n = Math.min(this.at_row || 0, this.rows.length - 1);
+		}
+		this.choose(n, $pane);
+	}
+
+	choose(n, $pane = this.$el.find(".mh-day-pane")) {
+		this.at_row = n;
+		this.chosen = this.rows[n].key;
+		this.$el.find(".mh-day-list li").removeClass("is-chosen").find("[data-pick]").removeAttr("aria-current");
+		this.$el.find(`.mh-day-list li[data-row=${n}]`).addClass("is-chosen").find("[data-pick]").attr("aria-current", "true");
+		this.pane.put($pane, this.rows[n], { at: n + 1, of: this.rows.length });
+	}
+
+	press(e) {
+		const n = Number(e.currentTarget.closest("[data-row]").dataset.row);
+		// From the keyboard, a second press opens what the first one showed.
+		if (!BESIDE.matches || (e.detail === 0 && this.chosen === this.rows[n].key)) return this.rows[n].go();
+		this.choose(n);
+	}
+
+	walk(e, by) {
+		e.preventDefault();
+		const $next = this.$el.find(`.mh-day-list li[data-row=${Number(e.currentTarget.closest("[data-row]").dataset.row) + by}] [data-pick]`);
+		if (!$next.length) return;
+		$next.trigger("focus");
+		if (BESIDE.matches) this.choose(Number($next.closest("li")[0].dataset.row));
+	}
+
+	step(by) {
+		const n = this.at_row + by;
+		if (!this.rows[n]) return;
+		this.choose(n);
+		this.$el.find(`.mh-day-list li[data-row=${n}]`)[0].scrollIntoView({ block: "nearest" });
+		this.$el.find(`[data-step-to="${by}"]`).trigger("focus");
 	}
 
 	// ---- around the work
@@ -177,9 +256,12 @@ export class Today {
 		const can = NEW.filter((d) => frappe.model.can_create(d) && (boot.people || !["Expense Claim", "Leave Application"].includes(d))).slice(0, NEW_SHOWN);
 		const buttons = can.map((d) => `<button type="button" data-new="${d}">${picture(doctype_picture(d) || "plus")}<span>${esc(window.__(d))}</span></button>`);
 		if (boot.me) buttons.push(`<button type="button" data-flow="people/me">${picture("hr")}<span>${__("My page")}</span></button>`);
+		this.$el.find(".mh-day-new").first().html(buttons.length ? `<h2>${can.length ? __("Create new") : __("For you")}</h2>${buttons.join("")}` : "");
+		this.apps = all_apps();
+		this.$el.find(".mh-day-apps").html(`<h2>${__("Apps")}</h2>${this.apps.slice(0, APPS).map((a, n) => `<button type="button" data-app="${n}"><span class="mh-app-logo">${a.logo}</span><span dir="auto">${esc(a.title)}</span></button>`).join("")}
+			<button type="button" data-all-apps aria-haspopup="dialog">${picture("more")}<span>${__("All apps and sections")}</span></button>`);
 		const last = recent().slice(0, 6);
-		this.$el.find(".mh-day-new").html(`${buttons.length ? `<section class="mh-day-start"><h2>${can.length ? __("Create new") : __("For you")}</h2><div>${buttons.join("")}</div></section>` : ""}
-			${last.length ? `<section class="mh-day-last"><h2>${__("Opened last")}</h2><div>${last.map((r) => `<button type="button" data-form="${esc(r.doctype)}" data-name="${esc(r.name)}" title="${esc(r.name)}"><b dir="auto">${esc(r.title)}</b><span>${esc(window.__(r.doctype))}</span></button>`).join("")}</div></section>` : ""}`);
+		this.$el.find(".mh-day-last").html(last.length ? `<h2>${__("Opened last")}</h2><div>${last.map((r) => `<button type="button" data-form="${esc(r.doctype)}" data-name="${esc(r.name)}" title="${esc(r.name)}"><b dir="auto">${esc(r.title)}</b><span>${esc(window.__(r.doctype))}</span></button>`).join("")}</div>` : "");
 	}
 
 	// Every module with its documents, so any list is one press away.
@@ -202,7 +284,7 @@ export class Today {
 		};
 		const rest = others.map((entry) => `<button type="button" data-module="${esc(entry.module)}">${esc(entry.label)}</button>`).join("");
 		this.$el.find(".mh-day-all").html(`${mine.length ? `<h2>${__("All sections")}</h2><div class="mh-day-modules">${mine.map(module).join("")}</div>` : ""}
-			${rest ? `<div class="mh-day-others"><h2>${mine.length ? __("More sections") : __("All sections")}</h2><div>${rest}</div></div>` : ""}`);
+			${rest && !mine.length ? `<div class="mh-day-others"><h2>${__("All sections")}</h2><div>${rest}</div></div>` : ""}`);
 	}
 
 	links(module) {

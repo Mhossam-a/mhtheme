@@ -114,7 +114,7 @@ html.mh .mh-report {
 		display: none;
 		margin-inline-start: auto;
 		padding: 3px;
-		border-radius: 9px;
+		border-radius: 8px;
 		background: var(--mh-panel);
 		button { min-height: 38px; padding: 0 16px; border: 0; border-radius: 7px; background: none; color: var(--mh-ink-dim); &[aria-pressed="true"] { background: var(--mh-sheet); color: var(--mh-ink); font-weight: 500; } }
 	}
@@ -153,7 +153,6 @@ html.mh .datatable {
 	a { color: var(--mh-ink); &:hover { color: var(--mh-brand-ink); text-decoration: underline; text-underline-offset: 3px; } }
 	.mh-nil { color: color-mix(in srgb, var(--mh-ink) 48%, var(--mh-canvas)); }
 	.dt-cell--sticky-last::after { box-shadow: 4px 0 6px -4px rgb(0 0 0 / 20%); }
-	&[dir="rtl"] .dt-cell--sticky-last::after { right: auto; left: -1px; box-shadow: -4px 0 6px -4px rgb(0 0 0 / 20%); }
 	// Frappe writes these greens and reds into the cells.
 	[style*="color:green"], [style*="color: green"], [style*="color:#2e7d32"] { color: var(--mh-ink) !important; }
 	[style*="color:red"], [style*="color: red"] { color: var(--mh-late) !important; }
@@ -177,8 +176,8 @@ html.mh .mh-report .datatable .dt-scrollable { height: var(--mh-table-height, ca
 		color: var(--mh-ink);
 		text-align: start;
 		align-content: center;
-		b { font-weight: 500; font-size: var(--mh-t-md); overflow-wrap: anywhere; }
-		strong { font-weight: 500; font-size: var(--mh-t-md); white-space: nowrap; }
+		b { font-weight: 500; font-size: var(--mh-t-base); overflow-wrap: anywhere; }
+		strong { font-weight: 500; font-size: var(--mh-t-base); white-space: nowrap; }
 		small { grid-column: 1 / -1; font-size: var(--mh-t-sm); color: var(--mh-ink-dim); }
 	}
 	.is-group > button { b, strong { font-weight: 600; } }

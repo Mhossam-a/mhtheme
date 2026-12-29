@@ -23,16 +23,17 @@ export function about(r) {
 }
 export const leave_days = (n) => (n === 0.5 ? __("Half a day") : Number.isInteger(n) ? days(n) : __("{0} days", [number(n)]));
 
-export async function open_request({ doctype, name }, done) {
-	const r = await frappe.xcall("mhtheme.people.look", { doctype, name });
-	const dialog = new frappe.ui.Dialog({ title: `${esc(r.who)}${comma()}${kind_of(r)}` });
+export const has_look = (doctype) => doctype in KINDS;
+export const read_request = ({ doctype, name }, silent) => frappe.xcall("mhtheme.people.look", { doctype, name }, "POST", silent ? { silent: true } : undefined);
+
+export function request_html(r) {
 	const row = (label, value, late) => (value ? `<div><dt>${label}</dt><dd class="${late ? "is-late" : ""}">${value}</dd></div>` : "");
 	const after = r.balance && r.docstatus === 0 ? r.balance.left - r.days : null;
 	const away = (r.away || []).map((a) => `${esc(a.who)} <span class="mh-dim">${span(a.from, a.to)}${a.open ? comma() + __("not agreed yet") : ""}</span>`).join("<br>");
 	const money_rows = (r.rows || [])
 		.map((x) => `<li><span><b>${esc(window.__(x.what))}</b><small>${[x.date ? short_date(x.date) : "", esc(x.note)].filter(Boolean).join(comma())}</small></span><b>${money(x.amount, r.currency)}</b></li>`)
 		.join("");
-	dialog.$body.append(`<div class="mh-ask"><dl>
+	return `<div class="mh-ask"><dl>
 		${row(r.doctype === "Leave Application" ? __("Leave type") : __("For what"), esc(window.__(r.what)))}
 		${row(__("When"), r.from ? span(r.from, r.to) : r.date ? short_date(r.date) : "")}
 		${row(__("How long"), r.days ? leave_days(r.days) : "")}
@@ -41,30 +42,38 @@ export async function open_request({ doctype, name }, done) {
 		${after === null ? "" : row(__("Balance left after it"), __("{0} of {1}", [number(after), number(r.balance.total)]), after < 0)}
 		${r.doctype === "Leave Application" && r.docstatus === 0 && r.away ? row(__("Also away then"), away || __("Nobody")) : ""}
 		${r.files ? row(__("Attached files"), number(r.files)) : ""}
-		</dl>${money_rows ? `<ul>${money_rows}</ul>` : ""}</div>`);
+		</dl>${money_rows ? `<ul>${money_rows}</ul>` : ""}</div>`;
+}
 
-	const $foot = $('<div class="mh-ask-foot"></div>').appendTo(dialog.$body);
+// The way to the document, and the answer when it is this person's to give.
+export function request_foot(r, { open, done }) {
+	const $foot = $('<div class="mh-ask-foot"></div>');
 	const reply = (agree) => async () => {
 		$foot.find("button").prop("disabled", true);
 		try {
 			await send(r, agree);
-			dialog.hide();
 			done?.();
 		} catch {
 			// Frappe HR says why, and the request stays as it was.
 			$foot.find("button").prop("disabled", false);
 		}
 	};
-	$(`<button type="button" class="btn mh-quiet">${__("Open the document")}</button>`)
-		.on("click", () => {
-			dialog.hide();
-			frappe.set_route("Form", doctype, name);
-		})
-		.appendTo($foot);
+	$(`<button type="button" class="btn mh-quiet">${__("Open the document")}</button>`).on("click", open).appendTo($foot);
 	if (r.answer) {
 		if (r.refuse) $(`<button type="button" class="btn btn-default">${__("Refuse")}</button>`).on("click", reply(false)).appendTo($foot);
 		$(`<button type="button" class="btn btn-primary">${__("Agree")}</button>`).on("click", reply(true)).appendTo($foot);
 	}
+	return $foot;
+}
+
+export async function open_request({ doctype, name }, done) {
+	const r = await read_request({ doctype, name });
+	const dialog = new frappe.ui.Dialog({ title: `${esc(r.who)}${comma()}${kind_of(r)}` });
+	const leave = (next) => () => {
+		dialog.hide();
+		next?.();
+	};
+	dialog.$body.append(request_html(r), request_foot(r, { open: leave(() => frappe.set_route("Form", doctype, name)), done: leave(done) }));
 	dialog.show();
 }
 

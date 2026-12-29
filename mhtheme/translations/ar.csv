@@ -1225,9 +1225,7 @@ For you,خاص بك,Mhtheme
 "Good evening, {0}",مساء الخير، {0},Mhtheme
 "Good morning, {0}",صباح الخير، {0},Mhtheme
 Match,مطابقة,Mhtheme
-More sections,أقسام أخرى,Mhtheme
 Nothing waits for you now.,لا توجد مهام بانتظارك الآن.,Mhtheme
-Nothing waits in:,لا مهام بانتظارك في:,Mhtheme
 One thing waits for you,مهمة واحدة بانتظارك,Mhtheme
 Opened last,آخر ما فتحته,Mhtheme
 Payroll of {0},مسير رواتب {0},Mhtheme
@@ -1236,7 +1234,6 @@ These did not load: {0}.,تعذّر تحميل: {0}.,Mhtheme
 Two things wait for you,مهمتان بانتظارك,Mhtheme
 "Work shows here when it is late, due this week or left as a draft.",يظهر هنا كل عمل متأخر أو مستحق خلال أسبوع أو محفوظ كمسودة.,Mhtheme
 You are up to date,كل أعمالك منجزة,Mhtheme
-{0} more in {1},عرض {0} أخرى في {1},Mhtheme
 {0} of them late,منها {0} متأخرة,Mhtheme
 {0} things wait for you,{0} مهام بانتظارك,Mhtheme
 {0} things wait for you,{0} مهمة بانتظارك,Mhtheme many
@@ -1390,3 +1387,13 @@ Got it,تم الاطلاع,Mhtheme
 Emptied,أُفرغ الحقل,Mhtheme
 It was {0},كان {0},Mhtheme
 "The currency was {0} and is now {1}. The prices kept the same figures, so check them.",كانت العملة {0} وأصبحت {1}. الأسعار بقيت بنفس الأرقام ولم تُحوَّل، يرجى مراجعتها.,Mhtheme
+Waiting for your decision,بانتظار قرارك,Mhtheme
+Due this week,مستحق هذا الأسبوع,Mhtheme
+Without a date,بدون موعد محدد,Mhtheme
+Show only,عرض قسم واحد,Mhtheme
+Details,التفاصيل,Mhtheme
+Late,المتأخر,Mhtheme work
+Apps,التطبيقات,Mhtheme
+Find an app or a section,ابحث عن تطبيق أو قسم,Mhtheme
+All apps and sections,كل التطبيقات والأقسام,Mhtheme
+Nothing has this name.,لا توجد نتائج بهذا الاسم.,Mhtheme

@@ -4,6 +4,8 @@
 //   key    the document it is about, so two modules never show the same work twice
 //   late   days late, and due a date, when there is one
 //   notes  more about it, already safe to show
+//   doc    [doctype, name] to show beside the list      ask  an answer that this person has to give
+//   since  when it was asked, for what has no date of its own
 //   act    [label, what the button does]     go  opens the document
 import { boot, esc, money, number } from "../core";
 import { ago, days, days_to, short_date } from "../words";
@@ -12,7 +14,7 @@ import { act, open_draft } from "../flow/actions";
 import { verb } from "../flow/line";
 import { comma } from "../flow/parts";
 import { settle } from "../accounts/settle";
-import { open_request } from "../people/request";
+import { leave_days, open_request } from "../people/request";
 
 // What is due later than this is read on the page of its module.
 const SOON = 7;
@@ -31,10 +33,11 @@ function of_line(line, step = line.steps[line.current]) {
 	const target = ["review", "finish", "look"].includes(action.kind) ? `${action.doctype}:${action.name}` : `${line.doctype}:${line.name}`;
 	return {
 		key: target,
+		doc: target.split(/:(.*)/s).slice(0, 2),
 		title: esc(line.who || items || line.name),
 		late: step.late || 0,
 		due: step.due,
-		notes: [step.text === "draft" ? __("Draft") : "", line.who ? esc(items) : "", line.amount ? money(line.amount, line.currency) : ""],
+		notes: [step.text === "draft" ? __("Draft") : "", line.amount ? money(line.amount, line.currency) : "", line.who ? esc(items) : ""],
 		act: [esc(words[0]), () => act(action), esc(words[1])],
 		go: form(line.doctype, line.name),
 	};
@@ -80,6 +83,7 @@ function accounts({ unfinished = [], bank, owed, currency }) {
 		...party("out", boot.buying),
 		...unfinished.map((d) => ({
 			key: `${d.doctype}:${d.name}`,
+			doc: [d.doctype, d.name],
 			title: d.who ? esc(d.who) : esc(window.__(d.type || d.doctype)),
 			notes: [__("Draft"), esc(window.__(d.doctype)), money(d.amount, d.currency || currency)],
 			act: [__("Review"), form(d.doctype, d.name)],
@@ -91,6 +95,7 @@ function accounts({ unfinished = [], bank, owed, currency }) {
 
 const projects = ({ mine }) => mine.map((t) => ({
 	key: `Task:${t.name}`,
+	doc: ["Task", t.name],
 	title: esc(t.what),
 	late: t.late,
 	due: t.to,
@@ -103,32 +108,34 @@ const projects = ({ mine }) => mine.map((t) => ({
 }));
 
 const assets = ({ repairs, services }) => [
-	...repairs.map((r) => ({ key: `Asset Repair:${r.name}`, title: esc(r.what), notes: [__("Broken"), r.days ? __("For {0}", [days(r.days)], "time") : __("Since today"), esc(r.text)], act: [__("Open"), form("Asset Repair", r.name)], go: form("Asset Repair", r.name) })),
-	...services.map((s) => ({ key: `Asset Maintenance Log:${s.name}`, title: esc(s.task || __("Service")), late: late(s.due), due: s.due, notes: [esc(s.what), esc(s.who || "")], act: [__("Open"), () => frappe.set_route("mh-home", "assets")], go: form("Asset Maintenance Log", s.name) })),
+	...repairs.map((r) => ({ key: `Asset Repair:${r.name}`, doc: ["Asset Repair", r.name], title: esc(r.what), notes: [__("Broken"), r.days ? __("For {0}", [days(r.days)], "time") : __("Since today"), esc(r.text)], act: [__("Open"), form("Asset Repair", r.name)], go: form("Asset Repair", r.name) })),
+	...services.map((s) => ({ key: `Asset Maintenance Log:${s.name}`, doc: ["Asset Maintenance Log", s.name], title: esc(s.task || __("Service")), late: late(s.due), due: s.due, notes: [esc(s.what), esc(s.who || "")], act: [__("Open"), () => frappe.set_route("mh-home", "assets")], go: form("Asset Maintenance Log", s.name) })),
 ];
 
 const support = ({ issues, claims, may }) => [
 	...(may.answer ? issues : []).filter((i) => i.turn === "ours" && (i.mine || !i.who.length)).map((i) => ({
-		key: `Issue:${i.name}`,
+		key: `Issue:${i.name}`, doc: ["Issue", i.name],
 		title: esc(i.what),
 		notes: [i.late ? `<b class="is-late">${__("Past its time")}</b>` : ago(i.minutes), esc(i.customer || "")],
 		urgent: i.late,
 		act: [__("Answer"), form("Issue", i.name)],
 		go: form("Issue", i.name),
 	})),
-	...claims.filter((c) => !c.started).map((c) => ({ key: `Warranty Claim:${c.name}`, title: esc(c.what || c.item), notes: [__("Warranty claim"), c.days ? __("For {0}", [days(c.days)], "time") : __("Since today"), esc(c.customer)], act: [__("Open"), form("Warranty Claim", c.name)], go: form("Warranty Claim", c.name) })),
+	...claims.filter((c) => !c.started).map((c) => ({ key: `Warranty Claim:${c.name}`, doc: ["Warranty Claim", c.name], title: esc(c.what || c.item), notes: [__("Warranty claim"), c.days ? __("For {0}", [days(c.days)], "time") : __("Since today"), esc(c.customer)], act: [__("Open"), form("Warranty Claim", c.name)], go: form("Warranty Claim", c.name) })),
 ];
 
 const quality = ({ waiting, actions }) => [
 	...waiting.map((r) => {
 		const inspect = r.draft ? form("Quality Inspection", r.draft) : () => open_draft("mhtheme.quality.inspect_draft", { doctype: r.doctype, name: r.doc, row: r.row });
-		return { key: `inspect:${r.doc}:${r.row}`, title: esc(r.what), notes: [r.days ? __("For {0}", [days(r.days)], "time") : __("Since today"), esc(r.party), esc(r.doc || "")], act: [r.draft ? __("Finish") : __("Inspect"), inspect], go: r.doctype ? form(r.doctype, r.doc) : inspect };
+		return { key: `inspect:${r.doc}:${r.row}`, doc: r.draft ? ["Quality Inspection", r.draft] : r.doctype && [r.doctype, r.doc], title: esc(r.what), notes: [r.days ? __("For {0}", [days(r.days)], "time") : __("Since today"), esc(r.party), esc(r.doc || "")], act: [r.draft ? __("Finish") : __("Inspect"), inspect], go: r.doctype ? form(r.doctype, r.doc) : inspect };
 	}),
-	...actions.map((a, n) => ({ key: `Quality Action:${a.name}:${n}`, title: esc(a.what), late: late(a.due), due: a.due, notes: [esc(a.who || "")], act: [__("Open"), form("Quality Action", a.name)], go: form("Quality Action", a.name) })),
+	...actions.map((a, n) => ({ key: `Quality Action:${a.name}:${n}`, doc: ["Quality Action", a.name], title: esc(a.what), late: late(a.due), due: a.due, notes: [esc(a.who || "")], act: [__("Open"), form("Quality Action", a.name)], go: form("Quality Action", a.name) })),
 ];
 
 const people = ({ requests }) => requests.map((r) => ({
 	key: `${r.doctype}:${r.name}`,
+	doc: [r.doctype, r.name],
+	ask: true,
 	title: esc(r.who),
 	notes: [esc(window.__(r.what || r.doctype)), r.days ? days(r.days) : "", r.from ? __("From {0}", [short_date(r.from)], "date") : "", r.amount ? money(r.amount, r.currency) : ""],
 	act: [__("Look"), () => open_request(r, again), __("Look at the request")],
@@ -140,21 +147,30 @@ function payroll({ runs, month, people: all, without, may }) {
 	const run = runs.filter((r) => r.current).pop();
 	const step = run?.steps[run.current];
 	const words = step && verb(step);
-	if (words) return [{ key: `Payroll Entry:${run.name}`, title: __("Payroll of {0}", [month_name(run.from)]), notes: [run.amount ? money(run.amount, run.currency) : ""], act: [esc(words[0]), () => act(step.action), esc(words[1])], go: () => frappe.set_route("mh-home", "payroll") }];
+	if (words) return [{ key: `Payroll Entry:${run.name}`, doc: ["Payroll Entry", run.name], title: __("Payroll of {0}", [month_name(run.from)]), notes: [run.amount ? money(run.amount, run.currency) : ""], act: [esc(words[0]), () => act(step.action), esc(words[1])], go: () => frappe.set_route("mh-home", "payroll") }];
 	// A payroll is started when its month is about to end.
 	const begin = !month.started && may["Payroll Entry"] && all > without.length && days_to(month.to) <= SOON;
 	return begin ? [{ key: "payroll", title: __("The payroll of {0} has not started", [month_name(month.from)]), due: month.to, notes: [], act: [__("Start"), () => open_draft("mhtheme.pay.payroll_draft", { start: month.from })], go: () => frappe.set_route("mh-home", "payroll") }] : [];
 }
 
+// What a document is about, in the few words that decide how urgent it is.
+const facts = ({ days: n, from, amount, currency }) => [n ? leave_days(n) : "", from ? __("From {0}", [short_date(from)], "date") : "", amount ? money(amount, currency) : ""];
+
 const given = ({ approvals, tasks }) => [
-	...approvals.map((a) => ({ key: `${a.doctype}:${a.name}`, title: esc(a.what), notes: [esc(window.__(a.doctype)), a.what === a.name ? "" : esc(a.name), short_date(a.since)], act: [__("Look"), form(a.doctype, a.name), __("Look at the request")], go: form(a.doctype, a.name) })),
+	...approvals.map((a) => {
+		const doc = [a.doctype, a.name];
+		// ERPNext asks for the answer on the document itself, with the steps the company gave it.
+		return { key: doc.join(":"), doc, ask: true, title: esc(a.what), since: a.since, notes: [esc(window.__(a.doctype)), ...facts(a), a.what === a.name ? "" : esc(a.name)], act: [__("Look"), form(...doc), __("Look at the request")], go: form(...doc) };
+	}),
 	// Tasks are read with their project, where their own date counts.
 	...tasks.filter((t) => t.doctype !== "Task" || !boot.projects).map((t) => ({
 		key: t.doctype ? `${t.doctype}:${t.doc}` : `ToDo:${t.name}`,
+		doc: t.doctype ? [t.doctype, t.doc] : ["ToDo", t.name],
 		title: esc(t.what),
 		late: late(t.due),
 		due: t.due,
-		notes: [t.doctype ? esc(window.__(t.doctype)) : "", esc(t.text), t.by ? __("Assigned by {0}", [esc(t.by)]) : ""],
+		since: t.since,
+		notes: [t.doctype ? esc(window.__(t.doctype)) : "", ...facts(t), esc(t.text), t.by ? __("Assigned by {0}", [esc(t.by)]) : ""],
 		act: t.doctype ? [__("Open"), form(t.doctype, t.doc)] : [__("Done"), () => frappe.xcall("frappe.client.set_value", { doctype: "ToDo", name: t.name, fieldname: "status", value: "Closed" }).then(again)],
 		go: t.doctype ? form(t.doctype, t.doc) : form("ToDo", t.name),
 	})),

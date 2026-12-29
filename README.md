@@ -10,11 +10,15 @@
 
 | الجزء | بيعمل إيه |
 |---|---|
-| **المستني منك** | المتأخر، والمستحق خلال أسبوع، والمسودات، والموافقات، واللي اتسند إليك. كل سطر عليه زرار الخطوة اللي بعده. |
+| **المستني منك** | قايمة واحدة مرتبة: المتأخر، وبعده اللي بانتظار قرارك، وبعده المستحق خلال أسبوع، وبعده اللي من غير تاريخ. كل سطر عليه المبلغ أو الأيام، وزرار الخطوة اللي بعده. الأزرار اللي فوق القايمة بتعرض شغل قسم واحد. |
+| **التفاصيل جنب القايمة** | لما تختار سطر، المستند بيظهر جنبه وتاخد القرار من غير ما تسيب الصفحة. الموافقة والرفض بيظهروا للطلبات اللي ERPNext نفسه سامحلك بيها، والمستند اللي عليه workflow بيتفتح علشان خطواته تمشي زي ما هي. على الشاشات الصغيرة السطر بيفتح المستند. |
+| **التطبيقات** | كل تطبيق متسطب على الموقع ليك صلاحية عليه. |
 | **إنشاء جديد، وآخر ما فتحته** | أكتر المستندات استخدامًا، وآخر 6 مستندات فتحتهم على نفس المتصفح. |
 | **كل الأقسام** | كل قسم وقوايمه، وعلامة + للإنشاء على طول. |
 
-صفحة تطبيقات ERPNext الأصلية موجودة من قايمة النقط فوق، أو على `/desk/desktop`.
+## التطبيقات
+
+زرار **التطبيقات** أول حاجة في الشريط الجانبي، من أي صفحة. بيعرض كل التطبيقات وأقسام كل تطبيق، وفوقهم بحث: اكتب أول حروف القسم واضغط Enter. صفحة التطبيقات الأصلية لسه موجودة من قايمة النقط فوق في صفحة اليوم، أو على `/desk/desktop`.
 
 ## المشتريات
 
@@ -188,6 +192,14 @@ ERPNext بيخفي قسم الدعم من الشريط الجانبي. الثي�
 - اسم كل حقل بخط أوضح ولون أغمق، وقيمته تحته بخط أكبر، ومقاس واحد في كل المستندات والنوافذ والفلاتر.
 - عناوين أعمدة الجدول تقيلة وواضحة، ولو العمود ضيق العنوان بينزل سطر تاني بدل ما يتقطع. الأرقام تحت عناوينها.
 - الجدول اللي اسمه زي اسم القسم مبيتكررش اسمه مرتين.
+- عرض كل عمود بيتحسب من اللي مكتوب فيه، فالأرقام والتواريخ بتبان كاملة والاسم بياخد الباقي. لو الشاشة مش مكفية الجدول بيتحرك بالعرض. العمود اللي سحبته بإيدك بيفضل زي ما سبته.
+
+## القوائم
+
+- الاسم بيبان كامل، ولو طويل بينزل سطر تاني. باقي الأعمدة بتاخد قد اللي فيها.
+- العمود اللي كل قيمه زي الاسم بالظبط مبيظهرش، لأنه تكرار.
+- زرار العين (العرض السريع) له مكان لوحده في آخر السطر، ومبيغطيش على علامة التحديد.
+- اسحب حرف العمود من فوق علشان تغير عرضه، وERPNext بيحفظه.
 
 ## تغيير الشركة في المستند
 
@@ -267,6 +279,9 @@ bench restart
 - `mhtheme/buying.py`, `mhtheme/selling.py`, `mhtheme/assets.py` and the like read one module each, with the pieces in `mhtheme/lines.py`.
 - `mhtheme/public/js/flow/` draws the pages and forms of every module. The folders next to it (`buying/`, `assets/` and so on) describe one module each.
 - `mhtheme/public/js/today/` is the first page. `waits.js` turns the board of each module into rows, and `mhtheme/today.py` reads assignments and approvals.
+- `mhtheme/public/js/today/pane.js` draws what stands beside that list, through `read_document()` and `draw_document()` of `quick_look.js` and the request functions of `people/request.js`. `_facts()` in `today.py` reads amounts with the permissions of the user.
+- `mhtheme/public/js/apps.js` is the apps button of the rail and what it opens. It asks the sidebar of ERPNext for the apps and sections, so permissions are ERPNext's.
+- `mhtheme/public/js/lists.js` fills `column_max_widths` of a list from what is in its rows and leaves the rest to ERPNext. Widths that a person dragged (`col.df.width`) stay.
 - `mhtheme/public/js/flow/returns.js` says what a return does, for the four documents that can be one.
 - `mhtheme/public/js/reports/` changes how a report looks. `index.js` wraps ERPNext's own report class, and ERPNext still runs, prints and exports it. `direction.js` corrects its table in Arabic.
 - `mhtheme/public/js/slides.js` gives everything that scrolls sideways the same edges, arrows and keys.
@@ -289,6 +304,8 @@ Rules of ERPNext: a document is submitted only through `confirm()` in `lines.py`
 
 `js/status.js` gives every status one of eight meanings, and `css/_status.scss` draws them. The colour names stay the ones ERPNext uses, so `green` there means "done" and is drawn blue. `STATUSES` in `theme.py` lists the statuses that read the same on every document.
 
-Text sizes are the `--mh-t-*` variables in `css/_tokens.scss`. `js/grids.js` lets the columns of a child table share the width when all of them fit, and `js/groups.js` keeps one group of the sidebar open.
+Text sizes are the `--mh-t-*` variables in `css/_tokens.scss`. Buttons have two heights: 32 in a bar, 38 for the step of the page. `js/grids.js` measures what is in a child table and gives each column its width, and lets the table scroll when that does not fit, and `js/groups.js` keeps one group of the sidebar open.
+
+Arabic: Frappe flips every physical `left` and `right` of the stylesheet for Arabic, also inside a rule for `[dir="rtl"]`. Write a rule once, for the left, or use logical properties.
 
 Font: Rubik, under the SIL Open Font License, included in `mhtheme/public/fonts`.

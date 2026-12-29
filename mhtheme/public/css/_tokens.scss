@@ -126,6 +126,13 @@ html.mh {
 	}
 
 	.btn:not(.btn-reset):not(.icon-btn), .es-button { border-radius: 8px; }
+	// Two heights: 32 for what stands in a bar, 38 for the step of the page (.mh-do and the like).
+	@media (min-width: 768px) {
+		.page-head :is(.btn, .es-button):not(.btn-reset), .page-form :is(.btn, .es-button):not(.btn-reset), .page-form .form-control, :is(.grid-footer, .list-paging-area) :is(.btn, .es-button) { min-height: 32px; }
+		.page-form select.form-control { padding-block: 0; line-height: 30px; ~ .placeholder, ~ .select-icon { top: 0; line-height: 28px; height: 32px; } }
+		.page-head :is(.btn, .es-button).icon-btn, .page-head .es-button[data-icon-only] { min-width: 32px; }
+		.page-head :is(.btn, .es-button):not(.btn-reset), .page-form :is(.btn, .es-button), :is(.grid-footer, .list-paging-area) :is(.btn, .es-button):not(.btn-paging) { font-weight: 500; }
+	}
 
 	// Secondary buttons sit on the tinted page, so they get a soft fill.
 	.page-head .btn-default:not(.btn-reset),

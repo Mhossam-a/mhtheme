@@ -18,7 +18,7 @@
 		text-align: start;
 		line-height: 1.35;
 		b, small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-		b { font-weight: 500; font-size: var(--mh-t-md); }
+		b { font-weight: 500; font-size: var(--mh-t-base); }
 		small { font-size: var(--mh-t-sm); color: var(--mh-ink-dim); }
 		&:hover b { color: var(--mh-brand-ink); text-decoration: underline; text-underline-offset: 4px; }
 	}
@@ -65,7 +65,7 @@
 .mh-cal-row > i, .mh-legend i {
 	&.is-in::after, &.is-home::after, &.is-half::after { content: ""; position: absolute; inset: 0; margin: auto; width: 9px; height: 9px; border-radius: 50%; background: color-mix(in srgb, var(--mh-ink) 62%, var(--mh-sheet)); }
 	&.is-home::after { background: none; border: 2px solid color-mix(in srgb, var(--mh-ink) 62%, var(--mh-sheet)); width: 11px; height: 11px; }
-	&.is-half::after { border-radius: 9px 9px 0 0; height: 5px; }
+	&.is-half::after { border-radius: 8px 9px 0 0; height: 5px; }
 	&.is-absent::after { content: "×"; position: absolute; inset: 0; display: grid; place-items: center; font: 600 var(--mh-t-xl)/1 var(--mh-title); color: var(--mh-late); }
 }
 .mh-cal-row > i.is-late-in::before, .mh-legend i.is-late-in::before { content: ""; position: absolute; bottom: 5px; inset-inline: 32%; height: 3px; border-radius: 2px; background: var(--mh-late); }
@@ -118,7 +118,7 @@
 	dd { margin: 0; font-weight: 500; .mh-dim { font-weight: 400; } }
 	ul:not(.mh-left) { margin: 14px 0 0; padding: 0; list-style: none; li { display: flex; justify-content: space-between; gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--mh-line); } small { display: block; color: var(--mh-ink-dim); font-size: var(--mh-t-sm); } b { font-weight: 500; } }
 }
-.mh-ask-foot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; .btn.btn { min-height: 38px; padding: 6px 18px; font-size: var(--mh-t-base); border-radius: 9px; } .mh-quiet { margin-inline-end: auto; padding-inline: 0; background: none; border: 0; color: var(--mh-ink-dim); box-shadow: none; } }
+.mh-ask-foot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; .btn.btn { min-height: 38px; padding: 6px 18px; font-size: var(--mh-t-base); border-radius: 8px; } .mh-quiet { margin-inline-end: auto; padding-inline: 0; background: none; border: 0; color: var(--mh-ink-dim); box-shadow: none; } }
 
 // ---- payroll
 .mh-run { margin-bottom: 0; .mh-step { font-size: var(--mh-t-base); } }
