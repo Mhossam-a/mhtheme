@@ -66,6 +66,7 @@ function patch(QueryReport) {
 	const chart = own.render_chart;
 	own.render_chart = function (options) {
 		if (this.$report) guard(() => (options = for_module(options)));
+		if (this.$report && options?.type === "percentage") options = { ...options, height: 84 };
 		const result = chart.call(this, options);
 		if (this.$report) guard(() => this.$chart.toggle(has_figures(options)));
 		return result;
@@ -153,7 +154,9 @@ function arrange(report) {
 	report.$summary.find(".summary-label").each((i, label) => (label.textContent = better(label.textContent)));
 	if (has_rows) draw_totals(report);
 	const figures = report.$summary.is(":visible") || main.find(".mh-rep-totals").length;
-	main.toggleClass("mh-rep-both", !!figures && report.$chart.is(":visible"));
+	// Shares of one sum are one bar, which needs a line and not a square beside the figures.
+	const slim = report.chart_options?.type === "percentage" && report.$chart.is(":visible");
+	main.toggleClass("mh-rep-slim", slim).toggleClass("mh-rep-both", !slim && !!figures && report.$chart.is(":visible"));
 	report.$message.find("div").first().toggleClass("mh-rep-empty", !has_rows);
 	if (!has_rows) return;
 	draw_tools(report);

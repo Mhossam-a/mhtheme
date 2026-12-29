@@ -24,11 +24,11 @@ html.mh {
 	--modal-bg: var(--mh-sheet);
 	--popover-bg: var(--mh-sheet);
 	--toast-bg: var(--mh-sheet);
-	--desk-sidebar-bg: var(--mh-panel);
+	--desk-sidebar-bg: var(--mh-frame);
 	--focus-default: 0 0 0 3px var(--mh-brand-line);
 	--focus-outline-default: 2px solid var(--mh-brand);
 
-	// Status colours. Orange means late or stopped, the module's colour means open, and ink means done.
+	// Status colours. Orange means late or stopped, blue means open, and ink means done.
 	--bg-red: #ffe4df;
 	--text-on-red: #a32512;
 	--bg-yellow: #fff0c9;
@@ -45,11 +45,11 @@ html.mh {
 
 	// One measure for every page of the theme: under the title, between its parts, and between columns.
 	--mh-space-page: 28px;
-	--mh-space-title: 28px;
-	--mh-space-part: 48px;
-	--mh-space-side: 40px;
-	@media (max-width: 1180px) { --mh-space-page: 20px; --mh-space-side: 28px; --mh-space-part: 40px; }
-	@media (max-width: 860px) { --mh-space-page: 16px; --mh-space-title: 20px; --mh-space-part: 36px; }
+	--mh-space-title: 22px;
+	--mh-space-part: 20px;
+	--mh-space-side: 20px;
+	@media (max-width: 1180px) { --mh-space-page: 20px; --mh-space-side: 16px; --mh-space-part: 16px; }
+	@media (max-width: 860px) { --mh-space-page: 16px; --mh-space-title: 18px; --mh-space-part: 14px; }
 
 	// Eight sizes of text and no others. Small print, notes, text, names, then four sizes of titles and figures.
 	--mh-t-xs: 12px;
@@ -95,7 +95,7 @@ html.mh, html.mh[data-theme] {
 
 html.mh body {
 	font-family: var(--font-stack);
-	background: var(--mh-canvas);
+	background: var(--mh-frame);
 	font-variant-numeric: tabular-nums;
 }
 

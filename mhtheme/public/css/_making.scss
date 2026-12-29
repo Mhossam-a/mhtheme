@@ -14,7 +14,7 @@
 	grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
 	gap: var(--mh-space-part) var(--mh-space-side);
 	align-items: start;
-	h2 { margin: 0; padding-bottom: 8px; border-bottom: 2px solid var(--mh-ink); }
+	h2 { margin: 0; padding-bottom: 8px; border-bottom: 1px solid var(--mh-line); }
 	h3 { margin: 18px 0 0; font: 500 var(--mh-t-base)/1.5 inherit; font-size: var(--mh-t-base); color: var(--mh-ink-dim); }
 }
 .mh-job {

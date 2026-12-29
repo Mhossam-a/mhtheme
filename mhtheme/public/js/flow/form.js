@@ -10,7 +10,7 @@ import { flow_of_form, flow_of_module } from "./registry";
 import { fetch_lines, on_step, steps_box, verb } from "./line";
 import { act } from "./actions";
 import { is_kept, keep, reach, release, say_empty } from "./kept";
-import { gather, is_essential } from "./essentials";
+import { even_rows, gather, is_essential } from "./essentials";
 import { against, return_of, start_return } from "./returns";
 
 const own = (frm) => {
@@ -60,6 +60,11 @@ export function setup_forms() {
 		focus_on_first_input.apply(this, args);
 		this.mh_path?.show();
 		this.mh_paper?.css("display", "");
+	};
+	// The card says what submitting does, so ERPNext's blue line over the form would say it again.
+	const { show_submit_message } = frappe.ui.form.Form.prototype;
+	frappe.ui.form.Form.prototype.show_submit_message = function (...args) {
+		if (!flow_of_form(this)) return show_submit_message.apply(this, args);
 	};
 	// A field that ERPNext points at must be visible, whatever was folded.
 	const Form = frappe.ui.form.Form;
@@ -113,7 +118,7 @@ function prepare(frm) {
 		fold(frm);
 		rise(before.filter((el) => !el.classList.contains("mh-folded")), { step: 12 });
 	});
-	// The button of the card is the one in the header, which ERPNext may change a moment later.
+	// The card speaks of the button in the header, which ERPNext may change a moment later.
 	const { toolbar } = frm;
 	const set_page_actions = toolbar.set_page_actions;
 	toolbar.set_page_actions = function (...args) {
@@ -224,6 +229,7 @@ function fold(frm) {
 		if (!el.querySelector(".frappe-control[data-fieldname]:not(.hide-control)")) el.classList.add("mh-folded");
 	}
 	say_once(frm);
+	even_rows($scope);
 	frm.mh_more
 		.toggle(all || hidden > 0)
 		.attr("aria-expanded", all)
@@ -248,18 +254,22 @@ function say_once(frm) {
 
 // ---- the card
 
-function main_button(frm) {
+// The button itself is in the header, always in sight, so the card says what it does and does not repeat it.
+// Only a request keeps its own button, because "Save" does not say that it is sent.
+function main_step(frm) {
 	const $button = frm.page.btn_primary;
 	// With an approval workflow, or without permission, ERPNext shows no such button and neither do we.
-	if (!$button?.length || $button.hasClass("hide") || $button.hasClass("hidden")) return "";
+	if (!$button?.length || $button.hasClass("hide") || $button.hasClass("hidden")) return null;
 	const { current_status } = frm.toolbar;
 	// A request is answered with yes or no, and its answer confirms it.
-	if (own(frm).answered && !frm.is_new() && !frm.is_dirty()) return "";
+	if (own(frm).answered && !frm.is_new() && !frm.is_dirty()) return null;
 	// What is never confirmed needs no button while there is nothing to save.
-	if (!frm.meta.is_submittable && !frm.is_new() && !frm.is_dirty()) return "";
+	if (!frm.meta.is_submittable && !frm.is_new() && !frm.is_dirty()) return null;
 	const save = own(frm).answered && frm.is_new() ? __("Send the request") : frm.meta.is_submittable ? __("Save draft") : __("Save");
 	const label = current_status === "Submit" ? (return_of(frm) || own(frm)).submit(frm) : current_status === "Save" ? save : null;
-	return label ? `<button type="button" class="btn btn-primary" data-main>${label}</button>` : "";
+	if (!label) return null;
+	if (label === save && own(frm).answered && frm.is_new()) return { button: `<button type="button" class="btn btn-primary" data-main>${label}</button>` };
+	return { label: current_status === "Submit" ? label : "" };
 }
 
 function approval(frm) {
@@ -304,11 +314,13 @@ function card(frm) {
 					.map((f) => `<button type="button" data-field="${esc(f.df.fieldname)}">${esc(window.__(f.df.label, null, frm.doctype))}</button>`)
 					.join("")}</div>`
 			: "";
-		const button = main_button(frm);
-		if (!button && frm.mh_approve && !frm.is_dirty()) foot += approval(frm);
-		const status = !button && own(frm).status?.(frm);
+		const step = main_step(frm);
+		if (!step && frm.mh_approve && !frm.is_dirty()) foot += approval(frm);
+		const status = !step && own(frm).status?.(frm);
 		if (status) foot += `<p>${status}</p>`;
-		foot += button + (!gaps.length && !frm.is_dirty() && button && (return_of(frm) || own(frm)).after ? `<p>${(return_of(frm) || own(frm)).after(frm)}</p>` : "");
+		foot += step?.button || "";
+		const after = !gaps.length && !frm.is_dirty() && step?.label && (return_of(frm) || own(frm)).after;
+		if (after) foot += `<p class="mh-then"><b>${step.label}</b> ${after(frm)}</p>`;
 	} else if (doc.docstatus === 1 && frm.mh_line) {
 		const step = next_step(frm);
 		const words = step && verb(step);

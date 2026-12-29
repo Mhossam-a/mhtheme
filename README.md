@@ -18,7 +18,9 @@
 
 ## التطبيقات
 
-زرار **التطبيقات** أول حاجة في الشريط الجانبي، من أي صفحة. بيعرض كل التطبيقات وأقسام كل تطبيق، وفوقهم بحث: اكتب أول حروف القسم واضغط Enter. صفحة التطبيقات الأصلية لسه موجودة من قايمة النقط فوق في صفحة اليوم، أو على `/desk/desktop`.
+زرار **سطح المكتب** تحت التطبيقات على طول، ومعاه زرار تاني في صفحة اليوم: بيفتح سطح مكتب ERPNext الأصلي بكل أيقوناته.
+
+زرار **التطبيقات** أول حاجة في الشريط الجانبي، من أي صفحة. بيعرض كل التطبيقات وأقسام كل تطبيق، وفوقهم بحث: اكتب أول حروف القسم واضغط Enter. عنوان سطح المكتب الأصلي `/desk/desktop`.
 
 ## المشتريات
 
@@ -193,6 +195,9 @@ ERPNext بيخفي قسم الدعم من الشريط الجانبي. الثي�
 - اسم كل حقل بخط أوضح ولون أغمق، وقيمته تحته بخط أكبر، ومقاس واحد في كل المستندات والنوافذ والفلاتر.
 - عناوين أعمدة الجدول تقيلة وواضحة، ولو العمود ضيق العنوان بينزل سطر تاني بدل ما يتقطع. الأرقام تحت عناوينها.
 - الجدول اللي اسمه زي اسم القسم مبيتكررش اسمه مرتين.
+- عنوان العمود الطويل بياخد سطرين بالكتير طول ما فيه مكان، والجدول الفاضي أعمدته متوازنة.
+- مفيش حقل بيقف لوحده في آخر صف من أول المستند، وخانة الباركود سطر واحد فوق جدولها.
+- في الحركة المخزنية أعمدة المخازن بتتغير أول ما تختار نوع الحركة.
 - عرض كل عمود بيتحسب من اللي مكتوب فيه، فالأرقام والتواريخ بتبان كاملة والاسم بياخد الباقي. لو الشاشة مش مكفية الجدول بيتحرك بالعرض. العمود اللي سحبته بإيدك بيفضل زي ما سبته.
 
 ## القوائم
@@ -218,7 +223,7 @@ ERPNext بيخفي قسم الدعم من الشريط الجانبي. الثي�
 - **لون كل قسم:** اضغط على القسم واختار لونه. اللون الفاتح قوي بيتغمّق لوحده عشان الكتابة عليه تفضل واضحة.
 - **حقول تظهر دائمًا:** الحقول اللي تفضل ظاهرة في كل مستند حتى لو فاضية. الملاحظات ظاهرة من الأول في القيد اليومي وفاتورة المبيعات وفاتورة المشتريات والحركة المخزنية وطلب المصروفات، حتى لو ERPNext حاططها في تاب تاني.
 - **فتح المستندات:** على الحقول الأساسية أو على كل الحقول، والمسافات، والنظرة السريعة.
-- **الصفحة الأولى بعد تسجيل الدخول**، وصفحة الدخول، ولون الأزرار خارج الأقسام.
+- **الصفحة الأولى بعد تسجيل الدخول**، وصفحة الدخول، ولون الأزرار في كل الصفحات (كوبالت أو حبر).
 
 في القيد اليومي، ERPNext بيكتب الملاحظة لوحده إلا لو "Custom Remark" متعلّم عليها. لما تكتب ملاحظة، الثيم بيعلّم عليها عشان كلامك ميتغيرش.
 
@@ -242,6 +247,8 @@ ERPNext بيخفي قسم الدعم من الشريط الجانبي. الثي�
 من فاتورة أو سند تسليم أو سند استلام معتمد: زرار "تسجيل مرتجع" أو "إنشاء إشعار دائن/مدين". الفورم بيقول هيحصل إيه للمخزون وللمستحق، والمسودات بتظهر في صفحة المخازن أو الحسابات.
 
 ## الألوان
+
+الإطار والأزرار لونهم ثابت في كل الأقسام: القايمة غامقة، والصفحات بيضا، والزرار الأساسي أزرق كوبالت (أو حبر غامق من الإعدادات). لون القسم في الأيقونات والعلامات بس.
 
 كل قسم له لون واحد ثابت، فتعرف إنت فين من أول نظرة: المشتريات توتي، المبيعات أزرق، المخازن برونزي، الحسابات بنفسجي، الموارد البشرية أحمر غامق، الأصول طوبي، الدعم والجودة درجتين من النيلي. واللون المميز للمتأخر بس.
 
@@ -295,7 +302,8 @@ bench restart
 - `mhtheme/public/js/flow/original.js` builds on the attachment preview of Frappe 16. Files for a document that is not saved wait in memory by its name, and the `rename` event of the first save uploads them through `upload_file`. Where Frappe has no preview (15), it does nothing.
 - `mhtheme/login_art.py` builds the picture beside the sign-in form from the module colours and the drawings in `icons.js`.
 - `mhtheme/order_page.py` and `mhtheme/www/order-status.html` are the customer's page and its link.
-- `mhtheme/palette.py` and `mhtheme/theme.py` build the colours of buttons and backgrounds from Mhtheme Settings.
+- `mhtheme/palette.py` and `mhtheme/theme.py` build the colours of buttons and backgrounds from Mhtheme Settings. `--mh-brand*` is the one colour of actions, on every page. `--mh-hue`, `--mh-on-hue`, `--mh-hue-ink` and `--mh-tint` are the colour of a module, only for its pictures and marks. `--mh-rail*`, `--mh-frame` and `--mh-field*` are the frame and the fields.
+- `patches/one_button_colour.py` moves a site that never chose a colour from Ink to Cobalt.
 - The theme's own phrases have the translation context `Mhtheme`, in `mhtheme/translations/`.
 - `mhtheme/terms/ar.csv` holds better Arabic names for ERPNext's own words. They are sent only to the screen of people who use the theme. A row in the Translation list of the site always wins, and print formats, exported files and data never change. `mhtheme/public/js/terms.js` does the same for words that reach the page already translated, such as the heads of a report.
 - Spacing comes from the `--mh-space-*` values in `mhtheme/public/css/_tokens.scss`.

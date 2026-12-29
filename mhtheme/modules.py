@@ -7,26 +7,26 @@ from frappe import _
 
 from mhtheme import palette
 
-# Every module has one colour, so people know where they are before they read a word. They share one depth,
-# so the desk stays calm when the module changes. Orange is only for what is late.
+# Every module has one colour, and wears it on its pictures and marks only: the frame and the buttons are the same
+# everywhere, so people press the same thing in every module. All of them carry white drawings.
 COLORS = {
-	"buying": "#9b1f58",
-	"selling": "#1746a2",
-	"stock": "#7a4a12",
-	"accounts": "#50327a",
-	"manufacturing": "#3a5166",
-	"projects": "#14558a",
-	"assets": "#76393a",
-	"crm": "#7f2f7d",
-	"support": "#3b4f9b",
-	"quality": "#494a8f",
-	"people": "#a02c38",
+	"buying": "#c22f6b",
+	"selling": "#1769e0",
+	"stock": "#9a6300",
+	"accounts": "#7442b8",
+	"manufacturing": "#4a6580",
+	"projects": "#0b7a9b",
+	"assets": "#a04b3c",
+	"crm": "#a53a96",
+	"support": "#4257c9",
+	"quality": "#6a5a99",
+	"people": "#cf3e4f",
 }
 # Frappe HR is nine modules, and people know it as one.
 PARTS = {"people": ["hr_setup", "recruitment", "tenure", "performance", "leaves", "shift_&_attendance", "expenses", "payroll", "tax_&_benefits"]}
 
 # Modules that other apps bring. Each keeps the same one of these, so it is never mistaken for a module of ERPNext.
-OTHERS = {"other_0": "#0b5a73", "other_1": "#6b3a2c", "other_2": "#4d4a80", "other_3": "#7b2e4a"}
+OTHERS = {"other_0": "#0b6a86", "other_1": "#8a4a34", "other_2": "#4d4a80", "other_3": "#7b2e4a"}
 
 # ERPNext keeps the remarks on another tab, and people write them on every one of these.
 KEPT = {
@@ -85,24 +85,18 @@ def stylesheet(settings):
 
 	def light(color):
 		return {
-			"--mh-brand": color,
-			"--mh-brand-hover": f"color-mix(in srgb,#000 18%,{color})",
-			"--mh-brand-press": f"color-mix(in srgb,#000 32%,{color})",
-			"--mh-on-brand": "#fff",
-			"--mh-brand-ink": color,
-			"--mh-brand-soft": f"color-mix(in srgb,{color} 8%,#fff)",
-			"--mh-brand-line": f"color-mix(in srgb,{color} 34%,#fff)",
+			"--mh-hue": color,
+			"--mh-on-hue": "#fff",
+			"--mh-hue-ink": color,
+			"--mh-tint": f"color-mix(in srgb,{color} 11%,#fff)",
 		}
 
 	def dark(color):
 		return {
-			"--mh-brand": f"color-mix(in oklab,#fff 52%,{color})",
-			"--mh-brand-hover": f"color-mix(in oklab,#fff 62%,{color})",
-			"--mh-brand-press": f"color-mix(in oklab,#fff 44%,{color})",
-			"--mh-on-brand": f"color-mix(in srgb,#000 72%,{color})",
-			"--mh-brand-ink": f"color-mix(in oklab,#fff 60%,{color})",
-			"--mh-brand-soft": f"color-mix(in srgb,{color} 34%,var(--mh-sheet))",
-			"--mh-brand-line": f"color-mix(in srgb,{color} 60%,#888)",
+			"--mh-hue": f"color-mix(in oklab,#fff 30%,{color})",
+			"--mh-on-hue": f"color-mix(in srgb,#000 78%,{color})",
+			"--mh-hue-ink": f"color-mix(in oklab,#fff 60%,{color})",
+			"--mh-tint": f"color-mix(in srgb,{color} 34%,var(--mh-sheet))",
 		}
 
 	rules = []
@@ -110,18 +104,11 @@ def stylesheet(settings):
 		for name in PARTS.get(key, [key]):
 			page = f'html.mh[data-mh-module="{name}"]'
 			part = f'[data-mh-part="{name}"]'
-			# On the page of a module everything has its colour, the rail too.
 			rules += [
-				rule(
-					f'{page},{page} [data-theme="light"]',
-					{**light(color), "--mh-rail": color, "--mh-rail-press": f"color-mix(in srgb,#000 20%,{color})", "--mh-wash": f"color-mix(in srgb,{color} 3.5%,#f8f8fa)"},
-				),
-				rule(
-					f'{page}[data-theme="dark"],{page} [data-theme="dark"]',
-					{**dark(color), "--mh-rail": f"color-mix(in srgb,#000 32%,{color})", "--mh-rail-press": f"color-mix(in srgb,#000 48%,{color})", "--mh-wash": "color-mix(in srgb,#fff 5%,var(--mh-sheet))"},
-				),
-				# On the first page each part has the colour of its own module.
-				rule(f"html.mh {part}", light(color)),
-				rule(f'html.mh[data-theme="dark"] {part}', dark(color)),
+				# The page of the module, and anything of it on another page.
+				rule(f'{page},{page} [data-theme="light"],html.mh {part}', light(color)),
+				rule(f'{page}[data-theme="dark"],{page} [data-theme="dark"],html.mh[data-theme="dark"] {part}', dark(color)),
+				# The rail is dark in both looks, so its pictures are lighter.
+				rule(f"html.mh .dock {part}", {"--mh-rail-hue": f"color-mix(in oklab,#fff 50%,{color})"}),
 			]
 	return "\n".join(rules)

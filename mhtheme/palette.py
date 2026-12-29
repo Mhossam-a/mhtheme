@@ -8,8 +8,8 @@ import math
 import re
 
 # The colour of buttons and links. The signal marks where you are and what needs you, nothing else.
-SCHEMES = {"Ink": "#14171F", "Cobalt": "#1C3FFF"}
-DEFAULT_SCHEME = "Ink"
+SCHEMES = {"Cobalt": "#1F4BD8", "Ink": "#14171F"}
+DEFAULT_SCHEME = "Cobalt"
 SIGNAL, ON_SIGNAL = "#FF4B33", "#14171F"
 WHITE = "#FFFFFF"
 
@@ -120,6 +120,12 @@ def build(scheme=DEFAULT_SCHEME, custom_brand=None, major=16):
 		"--mh-brand-ink": brand,
 		"--mh-brand-soft": oklch_to_hex(0.965, min(chroma, 0.014), hue),
 		"--mh-brand-line": oklch_to_hex(0.84, min(chroma, 0.055), hue),
+		# The frame holds the menu, the tabs and the ground under cards. What people read stands on white.
+		"--mh-rail": oklch_to_hex(0.235, min(chroma, 0.042), hue),
+		"--mh-rail-raised": oklch_to_hex(0.31, min(chroma, 0.045), hue),
+		"--mh-frame": oklch_to_hex(0.95, min(chroma, 0.009), hue),
+		"--mh-field": oklch_to_hex(0.975, min(chroma, 0.004), hue),
+		"--mh-field-line": grey(0.87),
 		"--mh-canvas": WHITE,
 		"--mh-sheet": WHITE,
 		"--mh-panel": grey(0.98),
@@ -128,7 +134,7 @@ def build(scheme=DEFAULT_SCHEME, custom_brand=None, major=16):
 		"--mh-ink-dim": grey(0.505),
 		"--mh-ink-label": grey(0.36),
 		"--mh-line-strong": grey(0.72),
-		"--mh-line": grey(0.9),
+		"--mh-line": grey(0.915),
 		"--mh-line-soft": grey(0.94),
 		"--mh-shadow": "0 0 #0000",
 		"--mh-shadow-lift": f"0 2px 6px #14171F14, 0 18px 40px -12px #14171F38",
@@ -150,6 +156,11 @@ def build(scheme=DEFAULT_SCHEME, custom_brand=None, major=16):
 		"--mh-brand-ink": brand_dark,
 		"--mh-brand-soft": oklch_to_hex(0.32, min(chroma, 0.04), hue),
 		"--mh-brand-line": oklch_to_hex(0.45, min(chroma, 0.055), hue),
+		"--mh-rail": oklch_to_hex(0.145, min(chroma, 0.02), hue),
+		"--mh-rail-raised": oklch_to_hex(0.25, min(chroma, 0.025), hue),
+		"--mh-frame": grey(page - 0.045),
+		"--mh-field": grey(page + 0.035),
+		"--mh-field-line": grey(0.38),
 		"--mh-canvas": grey(page),
 		"--mh-sheet": grey(page),
 		"--mh-panel": grey(page + 0.015),

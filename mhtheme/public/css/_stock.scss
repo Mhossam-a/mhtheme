@@ -4,7 +4,7 @@ html.mh { --mh-comma: ", "; &[dir="rtl"] { --mh-comma: "، "; } }
 	display: grid;
 	grid-template-columns: repeat(var(--mh-lanes), minmax(0, 1fr));
 	gap: var(--mh-space-part) var(--mh-space-side);
-	h2 { display: flex; gap: 9px; align-items: baseline; margin: 0; padding-bottom: 8px; border-bottom: 2px solid var(--mh-ink); b { font-weight: 500; color: var(--mh-ink-dim); } }
+	h2 { display: flex; gap: 9px; align-items: baseline; margin: 0; padding-bottom: 8px; border-bottom: 1px solid var(--mh-line); b { font-weight: 500; color: var(--mh-ink-dim); } }
 	> section > .mh-dim { padding: 14px 0; }
 	li {
 		display: grid;
@@ -18,7 +18,7 @@ html.mh { --mh-comma: ", "; &[dir="rtl"] { --mh-comma: "، "; } }
 	.mh-note { grid-column: 1; font-size: var(--mh-t-sm); color: var(--mh-ink-dim); > span { display: inline; } > span::before { content: var(--mh-comma); white-space: pre; } }
 }
 .mh-rest { margin-top: 8px; padding: 5px 0; border: 0; background: none; color: var(--mh-brand-ink); font-weight: 500; &:hover { text-decoration: underline; text-underline-offset: 4px; } }
-button.mh-do { --mh-under: transparent; border: 0; margin-top: 1px; &:hover { background: var(--mh-brand-hover); color: var(--mh-on-brand); } }
+button.mh-do { --mh-under: transparent; border: 0; margin-top: 1px; &:hover { background: var(--mh-brand); color: var(--mh-on-brand) !important; } }
 
 // ---- every item against every warehouse
 .mh-shelf-part { margin-top: var(--mh-space-part); }
@@ -34,8 +34,8 @@ button.mh-do { --mh-under: transparent; border: 0; margin-top: 1px; &:hover { ba
 .mh-toggle {
 	min-height: 38px;
 	padding: 5px 14px;
-	border: 1px solid var(--mh-line-strong);
-	border-radius: 8px;
+	border: 1px solid var(--mh-field-line);
+	border-radius: 9px;
 	background: var(--mh-sheet);
 	color: var(--mh-ink);
 	b { margin-inline-start: 4px; font-weight: 600; color: var(--mh-late); }
@@ -85,7 +85,7 @@ button.mh-do { --mh-under: transparent; border: 0; margin-top: 1px; &:hover { ba
 		width: 108px;
 		height: 42px;
 		padding: 4px 10px;
-		border: 1px solid var(--mh-line-strong);
+		border: 1px solid var(--mh-field-line);
 		border-radius: 8px;
 		background: var(--mh-sheet);
 		color: var(--mh-ink);
@@ -109,7 +109,7 @@ button.mh-do { --mh-under: transparent; border: 0; margin-top: 1px; &:hover { ba
 	max-width: 980px;
 	margin-top: 18px;
 	padding: 12px 0;
-	border-top: 2px solid var(--mh-ink);
+	border-top: 1px solid var(--mh-line);
 	background: var(--mh-canvas);
 	p { flex: 1; b { font-weight: 600; } span { display: block; color: var(--mh-ink-dim); font-size: var(--mh-t-base); } }
 }

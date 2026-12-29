@@ -2,12 +2,13 @@
 .mh-money { display: grid; grid-template-columns: minmax(220px, 280px) minmax(0, 1fr); gap: var(--mh-space-side); align-items: start; }
 .mh-have {
 	padding: 18px 20px 14px;
-	border-radius: 14px;
-	background: var(--mh-brand-soft);
+	border-radius: 16px;
+	background: var(--mh-sheet);
+	box-shadow: var(--mh-card-shadow);
 	> span { color: var(--mh-ink-dim); font-size: var(--mh-t-base); }
 	strong { display: block; font: 600 var(--mh-t-2xl)/1.35 var(--mh-title); overflow-wrap: anywhere; }
 	ul { margin-top: 8px; }
-	li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid var(--mh-brand-line); b { font-weight: 500; white-space: nowrap; } }
+	li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid var(--mh-line-soft); b { font-weight: 500; white-space: nowrap; } }
 	li button { min-width: 0; padding: 0; border: 0; background: none; color: inherit; text-align: start; overflow-wrap: anywhere; &:hover { text-decoration: underline; text-underline-offset: 4px; } }
 }
 .mh-ahead {
@@ -27,7 +28,7 @@
 
 // ---- who owes whom
 .mh-owed, .mh-drafts {
-	h2 { display: flex; justify-content: space-between; gap: 12px; margin: 0; padding-bottom: 8px; border-bottom: 2px solid var(--mh-ink); b { font-weight: 600; } }
+	h2 { display: flex; justify-content: space-between; gap: 12px; margin: 0; padding-bottom: 8px; border-bottom: 1px solid var(--mh-line); b { font-weight: 600; } }
 	> .mh-dim { padding: 14px 0; }
 }
 .mh-owed li {

@@ -85,8 +85,8 @@ html.mh .frappe-list {
 html.mh[dir="rtl"] .frappe-list .list-row-col.text-right { text-align: start !important; > span { padding: 0 !important; } }
 
 html.mh .filter-section .btn, html.mh .page-form .form-control, html.mh .page-form .input-with-feedback {
-	background: var(--mh-shell-raised);
-	border-radius: 8px;
+	background: var(--mh-field);
+	border-radius: 9px;
 }
 html.mh .page-form { background: transparent; border: 0; }
 html.mh .kanban .kanban-column { background: var(--mh-panel); border-radius: 12px; }
@@ -95,3 +95,14 @@ html.mh .kanban .kanban-card { border: 0; }
 
 // Version 16 gives some people a green circle.
 html.mh .es-avatar[data-theme="green"] .es-avatar__fallback { background: var(--green-avatar-bg); color: var(--green-avatar-color); }
+
+// The filters of a list share one row while there is room, and none of them is left alone in a second one.
+@media (min-width: 768px) {
+	html.mh .page-form.list-page-form {
+		align-items: center;
+		> * { margin-block: 0; padding-block: 0; }
+		padding-block: 12px;
+		.standard-filter-section { flex: 1 1 0; min-width: 0; flex-wrap: wrap; gap: 8px; }
+		.standard-filter-section > .form-group { flex: 1 1 112px; width: auto; min-width: 0; max-width: 190px; margin: 0; padding: 0; }
+	}
+}

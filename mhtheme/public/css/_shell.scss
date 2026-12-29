@@ -1,34 +1,37 @@
-// ---- the rail: every module by name, in the colour of the one you are in
+// ---- the rail: every module by name, each with the colour of its drawing
 @media (min-width: 768px) {
 	html.mh .dock {
 		--dock-width: 88px;
 		--dock-bg: var(--mh-rail);
 		--dock-ink: color-mix(in srgb, #fff 84%, var(--mh-rail));
 		--dock-ink-hover: #fff;
-		--dock-ink-active: var(--mh-rail);
+		--dock-ink-active: #fff;
 		border-color: transparent !important;
 
-		.dock-logo, .dock-utilities { border-color: rgb(255 255 255 / 18%) !important; }
+		.dock-logo, .dock-utilities { border-color: rgb(255 255 255 / 10%) !important; }
 		.dock-utilities {
 			flex-direction: row;
 			justify-content: center;
 			gap: 0;
 			padding-bottom: 10px !important;
-			.dock-item { width: 26px; color: var(--dock-ink); &:hover { background: var(--mh-rail-press); color: #fff; } }
+			.dock-item { width: 26px; color: var(--dock-ink); &:hover { background: var(--mh-rail-raised); color: #fff; } }
 		}
 		.dock-item-dot { background: #ffd9a8; }
-		.dock-items { overflow-y: auto; scrollbar-width: none; min-height: 0; }
+		.dock-items { gap: 2px; padding-block: 6px; overflow-y: auto; scrollbar-width: none; min-height: 0; }
 		.dock-items .dock-item {
 			width: 86px;
 			height: auto;
-			min-height: 54px;
-			padding: 7px 0 5px;
+			min-height: 46px;
+			padding: 4px 0 2px;
 			flex-direction: column;
 			justify-content: center;
-			gap: 3px;
-			border-radius: 8px;
-			&:hover { background: var(--mh-rail-press); }
-			&.active { background: #fff; box-shadow: none; }
+			gap: 1px;
+			border-radius: 10px;
+			.dock-item-icon { color: var(--mh-rail-hue); }
+			&:hover { background: var(--mh-rail-raised); }
+			&.active { background: var(--mh-rail-raised); box-shadow: none; .dock-item-icon { color: #fff; } }
+			&.active::before { content: ""; position: absolute; inset-block: 11px; inset-inline-start: -1px; width: 3px; border-radius: 3px; background: var(--mh-rail-hue); }
+			position: relative;
 			&:focus-visible { outline-color: #fff; outline-offset: -3px; }
 			.mh-pic { width: 21px; height: 21px; }
 		}
@@ -46,7 +49,6 @@
 		}
 		.dock-item.active .dock-item-label { font-weight: 500; }
 	}
-	html.mh[data-theme="dark"] .dock { --dock-ink-active: #fff; .dock-items .dock-item.active { background: rgb(255 255 255 / 18%); } }
 }
 
 // ---- all apps, from anywhere
@@ -66,7 +68,7 @@
 	color: var(--mh-ink);
 	box-shadow: 0 0 0 1px var(--mh-line), var(--mh-shadow-lift);
 	header { display: flex; align-items: center; gap: 16px; padding: 18px 22px 14px; h2 { margin: 0; font-size: var(--mh-t-lg); font-weight: 600; } > span { flex: 1; } }
-	label { display: flex; align-items: center; gap: 9px; flex: 1; max-width: 420px; height: 40px; margin: 0; margin-inline: auto; padding-inline: 12px; border: 1px solid var(--mh-line-strong); border-radius: 10px; color: var(--mh-ink-dim); &:focus-within { border-color: var(--mh-ink); } .mh-pic { width: 17px; height: 17px; } }
+	label { display: flex; align-items: center; gap: 9px; flex: 1; max-width: 420px; height: 40px; margin: 0; margin-inline: auto; padding-inline: 12px; border: 1px solid var(--mh-field-line); border-radius: 10px; color: var(--mh-ink-dim); &:focus-within { border-color: var(--mh-ink); } .mh-pic { width: 17px; height: 17px; } }
 	input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; color: var(--mh-ink); font-size: var(--mh-t-base); }
 	button { border: 0; background: none; color: inherit; text-align: start; }
 	.mh-apps-close { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 8px; color: var(--mh-ink-mid); &:hover { background: var(--mh-wash); } .mh-pic { width: 16px; height: 16px; } }
@@ -84,17 +86,17 @@
 	.mh-part { display: flex; align-items: center; gap: 11px; min-width: 0; min-height: 44px; padding: 5px 8px; border-radius: 10px; font-size: var(--mh-t-base);
 		span { min-width: 0; line-height: 1.35; overflow-wrap: anywhere; }
 		i { width: 30px; height: 30px; background: var(--mh-wash); color: var(--mh-ink-mid); svg { width: 17px; height: 17px; } }
-		&[data-mh-part] i { background: var(--mh-brand-soft); color: var(--mh-brand); }
-		&:hover { background: var(--mh-wash); &[data-mh-part] { background: var(--mh-brand-soft); i { background: var(--mh-brand); color: var(--mh-on-brand); } } }
+		&[data-mh-part] i { background: var(--mh-tint); color: var(--mh-hue-ink); }
+		&:hover { background: var(--mh-wash); &[data-mh-part] i { background: var(--mh-hue); color: var(--mh-on-hue); } }
 	}
 }
 @media (max-width: 767px) { .mh-apps { inset: 8px; width: auto; max-height: calc(100vh - 16px); header { padding: 14px; gap: 10px; } } .mh-apps-list section > div { grid-template-columns: 1fr 1fr; } }
 
 // ---- the sidebar
 html.mh .body-sidebar {
-	--desk-sidebar-bg: var(--mh-wash);
-	background: var(--mh-wash);
-	border-color: var(--mh-line);
+	--desk-sidebar-bg: var(--mh-frame);
+	background: var(--mh-frame);
+	border-color: transparent;
 
 	.standard-sidebar-item {
 		display: flex;
@@ -107,11 +109,11 @@ html.mh .body-sidebar {
 		&:has(.mh-long) .item-anchor { height: auto !important; min-height: 34px; padding-block: 5px; }
 		.sidebar-item-label.mh-long { line-height: 1.5; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 		// One place for every picture, whoever drew it, so all the names start on one line.
-		.sidebar-item-icon { flex: none; width: 20px; height: 20px; color: var(--mh-brand-ink); svg { width: 17px; height: 17px; } .mh-pic { width: 19px; height: 19px; } }
+		.sidebar-item-icon { flex: none; width: 20px; height: 20px; color: var(--mh-hue-ink); svg { width: 17px; height: 17px; } .mh-pic { width: 19px; height: 19px; } }
 		&.active-sidebar {
 			background: var(--mh-sheet);
-			box-shadow: 0 0 0 1px var(--mh-line);
-			.item-anchor { color: var(--mh-brand-ink); }
+			box-shadow: var(--mh-card-shadow);
+			.item-anchor { color: var(--mh-ink); }
 			.sidebar-item-label { font-weight: 500; }
 		}
 	}
@@ -123,8 +125,8 @@ html.mh .body-sidebar {
 		scrollbar-width: thin;
 		scrollbar-color: transparent transparent;
 		background:
-			linear-gradient(var(--mh-wash) 40%, transparent) top / 100% 36px no-repeat local,
-			linear-gradient(transparent, var(--mh-wash) 60%) bottom / 100% 36px no-repeat local,
+			linear-gradient(var(--mh-frame) 40%, transparent) top / 100% 36px no-repeat local,
+			linear-gradient(transparent, var(--mh-frame) 60%) bottom / 100% 36px no-repeat local,
 			linear-gradient(color-mix(in srgb, var(--mh-ink) 9%, transparent), transparent) top / 100% 9px no-repeat scroll,
 			linear-gradient(transparent, color-mix(in srgb, var(--mh-ink) 9%, transparent)) bottom / 100% 9px no-repeat scroll;
 		&:hover, &:focus-within { scrollbar-color: var(--mh-line-strong) transparent; }
@@ -219,13 +221,13 @@ html.mh[dir="rtl"] .onboarding-step-content svg:has(use[href*="arrow-right"]) { 
 		opacity: 1;
 		visibility: visible;
 		pointer-events: auto;
-		border: 2px solid var(--mh-sheet);
-		background: var(--mh-brand);
-		color: #fff;
-		box-shadow: 0 0 0 1px var(--mh-line), 0 2px 6px rgb(0 0 0 / 16%);
+		border: 0;
+		background: var(--mh-sheet);
+		color: var(--mh-brand-ink);
+		box-shadow: 0 0 0 1px var(--mh-line), 0 2px 8px rgb(20 25 50 / 16%);
 		svg { width: 16px; height: 16px; stroke-width: 2.6; }
 		&::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; }
-		&:hover { background: var(--mh-brand-ink); color: var(--mh-sheet); }
+		&:hover { background: var(--mh-brand); color: var(--mh-on-brand); }
 		&:focus-visible { outline: 3px solid var(--mh-brand-soft); outline-offset: 1px; }
 	}
 	// ERPNext turns its arrow for a menu on the left only.
@@ -234,3 +236,36 @@ html.mh[dir="rtl"] .onboarding-step-content svg:has(use[href*="arrow-right"]) { 
 	html.mh .mh-tabs { padding-inline-start: 24px; }
 	html.mh:is(.mh-no-tabs, :not([data-mh-tabs="on"])) .page-head .page-head-content { padding-inline-start: 24px; }
 }
+
+// ---- the page on its frame
+// The menu, the tabs and the rail are one frame. The page lies on it as one sheet, and the home pages put
+// their parts on cards of their own straight on the frame.
+@media (min-width: 768px) {
+	html.mh .mh-stage { background: var(--mh-frame); .main-section { background: var(--mh-canvas); border-start-start-radius: 16px; } }
+	html.mh:not([data-mh-tabs="on"]) .mh-stage .main-section, html.mh.mh-no-tabs .mh-stage .main-section { border-start-start-radius: 0; }
+}
+html.mh :is(#page-mh-home, #page-mh-today, #page-desktop) { --mh-canvas: var(--mh-frame); background: var(--mh-frame); min-height: 100%; .page-head { border-bottom-color: transparent; } }
+html.mh body:is([data-route^="mh-home"], [data-route^="mh-today"], [data-route="desktop"]) .mh-stage .main-section { background: var(--mh-frame); }
+// The tab, the menu and the rail already name the page, and its first line says what is in it. The bar above it
+// only keeps its menu, which stands at the end of that line.
+@media (min-width: 1200px) {
+	html.mh :is(#page-mh-home, #page-mh-today) {
+		.page-head.page-head { position: relative; top: 0; z-index: 6; height: 0; min-height: 0; margin: 0; background: none; border: 0; pointer-events: none; > .container { max-width: none; margin: 0; padding: 0; } .page-title { visibility: hidden; } .page-actions { pointer-events: auto; } .page-head-content { height: auto; min-height: 0; margin: 0; padding: 25px var(--mh-space-page) 0; align-items: flex-start; } .page-actions { padding: 0; .menu-more-button { margin: 0; } } }
+		.mh-home > .mh-head, .mh-home > div:not([hidden]) > .mh-head, &.mh-home > .mh-head { align-items: flex-start; padding-inline-end: 44px; }
+		.mh-home { padding-top: 22px; }
+	}
+}
+
+@mixin card { --mh-canvas: var(--mh-sheet); padding: 16px 20px 18px; border-radius: 16px; background: var(--mh-sheet); box-shadow: var(--mh-card-shadow); }
+.mh-home {
+	:is(.mh-lanes > section, .mh-owed, .mh-drafts, .mh-ahead, .mh-shelf-part, .mh-hands > section, .mh-gates > section, .mh-rates, .mh-places > section, .mh-reports > section, .mh-day-list, .mh-cal, .mh-mine, .mh-empty, .mh-run, .mh-orders, .mh-kinds, .mh-count, .mh-two > section, .mh-scroll:has(> :is(.mh-week, .mh-compare)), .mh-block, :has(> .mh-line-head), :has(> .mh-time-head)) { @include card; li:last-child, li:last-child > button, &.mh-kinds > button:last-child, &.mh-orders > button:last-child, &.mh-count > label:last-child { border-bottom: 0; } }
+}
+.mh-home .mh-empty { max-width: 720px; padding: 22px 24px 24px; }
+// On a phone each piece of work has its button, and a column of filled ones would all shout at once.
+.mh-phone .btn-primary.btn-primary { background: var(--mh-brand-soft); color: var(--mh-brand-ink); &:active { background: var(--mh-brand) !important; } }
+.mh-home .mh-orders:empty, .mh-home .mh-count:empty { display: none; }
+.mh-home .mh-mail { --mh-canvas: var(--mh-sheet); border-top: 0; border-radius: 16px; background: var(--mh-sheet); box-shadow: var(--mh-card-shadow); overflow: hidden; > nav { padding-inline-start: 14px; } }
+
+// The step of the work is the one filled button of a page. When the card beside a document has it, the button
+// of ERPNext that opens a list of other documents is as quiet as its neighbours.
+html.mh .mh-form:has(.mh-card .btn-primary) .page-head .inner-group-button .es-button[data-variant="solid"] { --bt-solid-bg: var(--mh-shell-raised); --bt-solid-bg-hover: var(--mh-line); --bt-solid-bg-active: var(--mh-line); --bt-solid-fg: var(--mh-ink); background: var(--mh-shell-raised); color: var(--mh-ink); --icon-stroke: currentColor; }

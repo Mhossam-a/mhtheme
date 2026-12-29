@@ -203,7 +203,7 @@ function shown() {
 	const key = place()?.key;
 	if (key === last_key || frappe.is_mobile()) return (last_key = key);
 	last_key = key;
-	const scroll = wanted?.key === key ? wanted.scroll : went_back ? tab_of(key)?.scroll : null;
+	const scroll = wanted && wanted.key === key ? wanted.scroll : went_back ? tab_of(key)?.scroll : null;
 	wanted = went_back = null;
 	// The pages share one scroll, so a new page would open as far down as the one before it.
 	main.scrollTop = 0;

@@ -159,9 +159,9 @@
    "fieldname": "scheme",
    "fieldtype": "Select",
    "label": "Buttons",
-   "options": "Ink\nCobalt",
-   "default": "Ink",
-   "description": "Ink uses black buttons, Cobalt uses blue ones."
+   "options": "Cobalt\nInk",
+   "default": "Cobalt",
+   "description": "Cobalt has blue buttons, Ink has black ones. The rail and the frame follow."
   },
   {
    "fieldname": "column_break_1",

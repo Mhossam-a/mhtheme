@@ -17,8 +17,8 @@ const FRESH = 30 * 1000;
 const LINKS = 5;
 // What people start most, in the order it shows.
 const NEW = ["Sales Invoice", "Quotation", "Purchase Order", "Payment Entry", "Stock Entry", "Work Order", "Expense Claim", "Leave Application", "Task", "Issue", "Journal Entry", "Material Request"];
-const NEW_SHOWN = 6;
-const APPS = 6;
+const NEW_SHOWN = 5;
+const APPS = 5;
 // With this much room the document stands beside the list. With less, a press opens it.
 const BESIDE = window.matchMedia("(min-width: 1200px)");
 // What is late comes first, then what others wait for.
@@ -32,8 +32,8 @@ const PARTS = [
 export class Today {
 	constructor(page) {
 		Object.assign(this, { page, data: {}, failed: new Set(), rows: [], opened: new Set(), only: null, pane: new Pane() });
-		page.add_menu_item(__("ERPNext's apps page"), () => frappe.set_route("desktop"));
-		this.$el = $('<div class="mh-home mh-day"><header class="mh-head"></header><div class="mh-day-new"></div><div class="mh-day-new mh-day-apps"></div><div class="mh-day-work"></div><div class="mh-day-last"></div><div class="mh-day-all"></div></div>').appendTo(page.main);
+		page.add_menu_item(__("ERPNext's desktop"), () => frappe.set_route("desktop"));
+		this.$el = $('<div class="mh-home mh-day"><header class="mh-head"></header><div class="mh-day-bar"><div class="mh-day-new"></div><div class="mh-day-new mh-day-apps"></div></div><div class="mh-day-work"></div><div class="mh-day-last"></div><div class="mh-day-all"></div></div>').appendTo(page.main);
 		this.$el
 			.on("click", "[data-act]", (e) => this.row_of(e).act[1]())
 			.on("click", "[data-pick]", (e) => this.press(e))
@@ -50,6 +50,7 @@ export class Today {
 			.on("click", "[data-module]", (e) => frappe.app.sidebar.open_module(e.currentTarget.dataset.module))
 			.on("click", "[data-app]", (e) => open_app(this.apps[e.currentTarget.dataset.app].app))
 			.on("click", "[data-all-apps]", (e) => open_apps(e.currentTarget))
+			.on("click", "[data-desktop]", () => frappe.set_route("desktop"))
 			.on("click", "[data-retry]", () => this.load())
 			.on("click", "[data-form]", (e) => frappe.set_route("Form", e.currentTarget.dataset.form, e.currentTarget.dataset.name))
 			.on("click", "[data-rest]", (e) => {
@@ -258,8 +259,8 @@ export class Today {
 		if (boot.me) buttons.push(`<button type="button" data-flow="people/me">${picture("hr")}<span>${__("My page")}</span></button>`);
 		this.$el.find(".mh-day-new").first().html(buttons.length ? `<h2>${can.length ? __("Create new") : __("For you")}</h2>${buttons.join("")}` : "");
 		this.apps = all_apps();
-		this.$el.find(".mh-day-apps").html(`<h2>${__("Apps")}</h2>${this.apps.slice(0, APPS).map((a, n) => `<button type="button" data-app="${n}"><span class="mh-app-logo">${a.logo}</span><span dir="auto">${esc(a.title)}</span></button>`).join("")}
-			<button type="button" data-all-apps aria-haspopup="dialog">${picture("more")}<span>${__("All apps and sections")}</span></button>`);
+		this.$el.find(".mh-day-apps").html(`<button type="button" data-desktop>${picture("desk")}<span>${__("Desktop")}</span></button><button type="button" data-all-apps aria-haspopup="dialog">${picture("more")}<span>${__("All apps")}</span></button>
+			${this.apps.slice(0, APPS).map((a, n) => `<button type="button" class="mh-day-app" data-app="${n}" title="${esc(a.title)}" aria-label="${esc(a.title)}"><span class="mh-app-logo">${a.logo}</span></button>`).join("")}`);
 		const last = recent().slice(0, 6);
 		this.$el.find(".mh-day-last").html(last.length ? `<h2>${__("Opened last")}</h2><div>${last.map((r) => `<button type="button" data-form="${esc(r.doctype)}" data-name="${esc(r.name)}" title="${esc(r.name)}"><b dir="auto">${esc(r.title)}</b><span>${esc(window.__(r.doctype))}</span></button>`).join("")}</div>` : "");
 	}

@@ -53,3 +53,27 @@ export function gather(frm, $scope) {
 		else $(target).append(field.$wrapper);
 	}
 }
+
+// The rows of the first page have as many fields as the width allows. When that leaves one field alone in the
+// last row at the top of the document, fewer in a row fill it better. The sections under it keep the same columns.
+const LEAST = 250;
+const GAP = 30;
+const rows = new ResizeObserver((entries) => entries.forEach((e) => even(e.target)));
+const watched = new WeakSet();
+export function even(body) {
+	const page = body?.closest(".tab-pane, .form-page");
+	if (!body?.offsetWidth || !page) return;
+	const most = Math.floor((body.clientWidth + GAP) / (LEAST + GAP));
+	const count = [...body.querySelectorAll(".frappe-control[data-fieldname]")].filter((el) => el.offsetWidth && !el.parentElement.closest(".frappe-control") && el.dataset.fieldtype !== "Check").length;
+	const holes = (n) => (n - (count % n)) % n;
+	let best = most;
+	if (count > most && count % most === 1) for (const n of [most - 1, most - 2]) if ((n > 2 || (n === 2 && count === 4)) && holes(n) < holes(best)) best = n;
+	if (most > 1) page.style.setProperty("--mh-cols", best);
+	else page.style.removeProperty("--mh-cols");
+}
+export function even_rows($scope) {
+	const body = [...($scope[0]?.querySelectorAll(".form-section .section-body") || [])].find((el) => el.offsetWidth && getComputedStyle(el).display === "grid");
+	if (!body) return;
+	even(body);
+	if (!watched.has(body)) watched.add(body), rows.observe(body);
+}

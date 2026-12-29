@@ -63,7 +63,7 @@ export function open_apps(from) {
 			<button type="button" class="mh-app" data-open><span class="mh-app-logo">${a.logo}</span><b dir="auto">${esc(a.title)}</b></button>
 			<div>${a.parts.map((p, i) => `<button type="button" class="mh-part" data-part="${i}" ${module_picture(p.module) ? `data-mh-part="${frappe.scrub(p.module)}"` : ""}><i>${p.icon}</i><span>${esc(p.label)}</span></button>`).join("")}</div></section>`).join("")}
 			<p class="mh-dim" hidden>${__("Nothing has this name.")}</p></div>
-		<footer><button type="button" class="mh-link" data-page>${__("ERPNext's apps page")}</button></footer></div></div>`)
+		<footer><button type="button" class="mh-link" data-page>${__("ERPNext's desktop")}</button></footer></div></div>`)
 		.on("mousedown", (e) => e.target === $box[0] && close_apps())
 		.on("click", ".mh-apps-close", close_apps)
 		.on("click", "[data-page]", () => leave(() => frappe.set_route("desktop")))
@@ -130,9 +130,14 @@ export function patch_apps() {
 	Dock.prototype.render_entries = function (...args) {
 		const out = render_entries.apply(this, args);
 		const $apps = $(`<button type="button" class="dock-item mh-dock-apps" aria-haspopup="dialog" aria-expanded="false"><span class="dock-item-icon">${picture("more")}</span><span class="dock-item-label">${__("Apps")}</span></button>`);
+		// ERPNext's own desktop, by the name people know it by. The logo leads to the page of the day instead.
+		const $desktop = $(`<button type="button" class="dock-item mh-dock-desktop"><span class="dock-item-icon">${picture("desk")}</span><span class="dock-item-label">${__("Desktop")}</span></button>`);
 		this.$items.prepend($apps.on("click", (e) => {
 			e.stopPropagation();
 			open_apps($apps[0]);
+		}), $desktop.on("click", (e) => {
+			e.stopPropagation();
+			frappe.set_route("desktop");
 		}));
 		return out;
 	};

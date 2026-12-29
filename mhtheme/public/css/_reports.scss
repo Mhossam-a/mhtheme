@@ -39,7 +39,7 @@ html.mh .mh-report {
 		padding: 16px 0 20px;
 		.form-group, .mh-filter { display: block; height: auto; border: 0; background: none; box-shadow: none; width: auto; max-width: none; min-width: 0; margin: 0 !important; padding: 0 !important; flex: none; }
 		.mh-filter-name { display: block; margin-bottom: 4px; font-size: var(--mh-t-sm); line-height: 1.5; font-weight: 500; color: var(--mh-ink-label); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-		:is(.form-control, .input-with-feedback):not([type="checkbox"]), .es-combobox { height: 36px; background: var(--mh-sheet); box-shadow: 0 0 0 1px var(--mh-line-strong); border-radius: 8px; font-size: var(--mh-t-base); font-weight: 400; color: var(--mh-ink); }
+		:is(.form-control, .input-with-feedback):not([type="checkbox"]), .es-combobox { height: 36px; background: var(--mh-field); box-shadow: inset 0 0 0 1px var(--mh-field-line); border-radius: 9px; font-size: var(--mh-t-base); font-weight: 400; color: var(--mh-ink); }
 		.multiselect-list { height: auto; .form-control { display: flex; align-items: center; } }
 		.link-field, .control-input, .awesomplete, .control-input-wrapper { margin: 0; }
 		// The name is above, so what Frappe writes inside an empty choice would say it twice.
@@ -88,6 +88,7 @@ html.mh .mh-report {
 	.summary-separator { display: flex; align-items: end; margin: 0 -14px; .summary-value { min-width: 0; margin: 0; padding: 0; border: 0; background: none; color: var(--mh-ink-dim); font-weight: 400; } }
 
 	.chart-wrapper { margin: 0 0 20px; padding: 0; max-width: 100%; }
+	&.mh-rep-slim { .chart-wrapper { height: 84px !important; margin-bottom: 12px; } .report-summary, .mh-rep-totals { margin-bottom: 8px; } }
 
 	// Figures beside their chart, so that the rows start higher.
 	@media (min-width: 1100px) {
@@ -138,7 +139,8 @@ html.mh .datatable {
 	.dt-cell__content { padding-inline: 10px; }
 	.dt-row { background: var(--mh-canvas); }
 	.dt-header { border: 0; background: var(--mh-canvas); }
-	.dt-row-header { background: var(--mh-canvas) !important; .dt-cell { border-top: 0; border-bottom: 2px solid var(--mh-ink); } }
+	.dt-row-header { background: var(--mh-canvas) !important; .dt-cell { border-block: 0; } }
+	&:not(:has(.dt-row-filter)) .dt-row-header .dt-cell { border-bottom: 1px solid var(--mh-line); }
 	.dt-header .dt-cell--header .dt-cell__content { background: var(--mh-canvas); color: var(--mh-ink-dim); font-size: var(--mh-t-sm); font-weight: 500; }
 	.dt-row-filter .dt-cell { border-bottom: 1px solid var(--mh-line); }
 	.dt-row-filter .dt-filter.dt-input { background: var(--mh-wash); border-radius: 6px; padding-inline: 8px; }
@@ -149,7 +151,7 @@ html.mh .datatable {
 	.dt-row:has(> .dt-cell--col-0 input) .dt-cell--col-1 { color: var(--mh-ink-dim) !important; .dt-cell__content { padding-inline: 2px; font-size: var(--mh-t-sm); } }
 	.dt-cell--focus .dt-cell__content { border-color: var(--mh-brand); }
 	.dt-footer .dt-row, .dt-footer .dt-cell { background: var(--mh-wash); }
-	.dt-footer .dt-cell { border-top: 2px solid var(--mh-ink); font-weight: 600; }
+	.dt-footer .dt-cell { border-top: 1px solid var(--mh-line); font-weight: 600; }
 	a { color: var(--mh-ink); &:hover { color: var(--mh-brand-ink); text-decoration: underline; text-underline-offset: 3px; } }
 	.mh-nil { color: color-mix(in srgb, var(--mh-ink) 48%, var(--mh-canvas)); }
 	.dt-cell--sticky-last::after { box-shadow: 4px 0 6px -4px rgb(0 0 0 / 20%); }
@@ -162,7 +164,7 @@ html.mh .mh-report .datatable .dt-scrollable { height: var(--mh-table-height, ca
 // ---- the rows as a list, on a phone
 .mh-rows {
 	> input { height: 44px; margin-bottom: 6px; border-radius: 10px; }
-	ul { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--mh-ink); }
+	ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--mh-line); }
 	li { border-bottom: 1px solid var(--mh-line); padding-inline-start: calc(var(--deep, 0) * 14px); }
 	li > button[aria-expanded] {
 		display: grid;

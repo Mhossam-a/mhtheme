@@ -6,6 +6,8 @@ import { boot } from "./core";
 // Where even the least does not fit, the table scrolls sideways in its own place.
 const LEAST = 60;
 const LONGEST = 340;
+const NAMED = 160; // A name still to be chosen needs a place to type it in.
+const FIGURE = 104; // A figure alone reads better with some air, where there is enough.
 const ROOM = 18; // The space at both sides of the text, and its lines.
 const FIGURES = ["Currency", "Float", "Int", "Percent"];
 const EXACT = [...FIGURES, "Date", "Datetime", "Time", "Duration"];
@@ -61,11 +63,20 @@ const font_of = (el) => {
 	return [s.fontWeight, s.fontSize, s.fontFamily, s.fontVariantNumeric].join("/");
 };
 const longest = (text, font) => Math.max(0, ...text.split(/\s+/).map((word) => wide(word, font)));
+// The least width at which a text takes two lines.
+const in_two = (text, font) => {
+	const words = text.split(/\s+/);
+	return Math.min(wide(text, font), ...words.map((w, n) => Math.max(wide(words.slice(0, n).join(" "), font), wide(words.slice(n).join(" "), font))));
+};
 
 // The least a column can do with, and what it would like to have.
 function need(box, head, df) {
 	const name = head.querySelector(".static-area") || head;
-	const title = longest(name.textContent.trim(), font_of(name)) + (df.reqd ? 8 : 0);
+	const called = name.textContent.trim();
+	const star = ROOM + (df.reqd ? 8 : 0);
+	const title = longest(called, font_of(name)) + star;
+	// A long heading over a small figure would stand on five lines, so it gets two wherever there is room.
+	const head_width = Math.max(title, in_two(called, font_of(name)) + star + 1);
 	const cells = [...box.querySelectorAll(`.grid-body .rows > .grid-row > .data-row > [data-fieldname="${df.fieldname}"]`)];
 	const texts = [], hints = [];
 	let font;
@@ -79,15 +90,16 @@ function need(box, head, df) {
 		if (hint) hints.push((getComputedStyle(hint).whiteSpace === "nowrap" ? wide : longest)(hint.textContent.trim(), font_of(hint)));
 	}
 	const text = Math.max(0, ...[...new Set(texts)].map((t) => wide(t, font)));
-	const least = Math.max(LEAST, title + ROOM, ...hints.map((h) => h + ROOM));
-	if (df.fieldtype === "Check") return { least, want: least };
+	const least = Math.max(LEAST, title, ...hints.map((h) => h + ROOM));
+	if (df.fieldtype === "Check") return { least, headed: Math.max(least, head_width), want: least, exact: true };
 	// A date with its time is a little wider while it is being typed.
 	const exact = Math.max(least, text + ROOM + (df.fieldtype === "Datetime" ? 5 : 0));
-	if (EXACT.includes(df.fieldtype)) return { least: exact, want: exact, exact: true };
+	if (EXACT.includes(df.fieldtype)) return { least: exact, headed: Math.max(exact, head_width), want: exact, exact: true };
 	const word = Math.max(0, ...[...new Set(texts)].map((t) => longest(t, font)));
-	const want = Math.min(Math.max(least, text + ROOM), LONGEST);
+	const want = Math.min(Math.max(head_width, text + ROOM, NAMED), LONGEST);
 	// Two lines hold a long name. A short one stays on one.
-	return { least: Math.max(least, Math.min(want, Math.max(word + ROOM, text / 2 + ROOM + 12, 84), 170)), want };
+	const name_least = Math.max(least, Math.min(want, Math.max(word + ROOM, text / 2 + ROOM + 12, 84), 170));
+	return { least: name_least, headed: Math.max(name_least, head_width), want: Math.max(want, name_least) };
 }
 
 // Somebody dragged this column to a width, and it stays. ERPNext keeps the widths of all columns when one is
@@ -105,22 +117,31 @@ function fit(box, held) {
 	const columns = heads.filter((c) => c.dataset.fieldname).map((head) => {
 		const df = grid.visible_columns.find(([d]) => d.fieldname === head.dataset.fieldname)?.[0];
 		if (!df) return null;
-		return { name: df.fieldname, sticky: df.sticky, ...(by_hand(df.width) ? { least: df.width, want: df.width, exact: true } : need(box, head, df)) };
+		return { name: df.fieldname, sticky: df.sticky, ...(by_hand(df.width) ? { least: df.width, headed: df.width, want: df.width, exact: true, held: true } : need(box, head, df)) };
 	});
 	if (!columns.length || columns.includes(null)) return rule?.remove();
 	const sum = (key) => columns.reduce((all, c) => all + c[key], 0);
 	const beside = heads.filter((c) => !c.dataset.fieldname).reduce((all, c) => all + c.offsetWidth, 0);
 	const room = Math.floor(box.clientWidth - 2 - beside);
-	const spare = room - sum("least");
-	const wish = sum("want") - sum("least");
-	for (const c of columns) c.width = c.least + (spare > 0 && wish ? Math.floor((c.want - c.least) * Math.min(1, spare / wish)) : 0);
-	// What is still left goes to the names. In a table of figures only, every column gets a part.
+	for (const c of columns) c.width = c.least;
+	// The room goes first to the headings, then to the names, then to some air around the figures.
+	const grow = (group, target) => {
+		const spare = room - sum("width");
+		const wish = group.reduce((all, c) => all + Math.max(0, target(c) - c.width), 0);
+		if (spare > 0 && wish) for (const c of group) c.width += Math.floor(Math.max(0, target(c) - c.width) * Math.min(1, spare / wish));
+	};
 	const names = columns.filter((c) => !c.exact);
-	const takers = names.length ? names : columns;
+	const figures = columns.filter((c) => c.exact && !c.held);
+	grow(columns, (c) => c.headed);
+	grow(names, (c) => c.want);
+	grow(figures, (c) => Math.max(c.width, FIGURE));
+	// What is still left is shared, and a name takes three times what a figure takes.
+	const takers = names.length || figures.length ? [...names, ...figures] : columns;
+	const part = (c) => c.width * (c.exact && names.length ? 1 : 3);
 	const left = room - sum("width");
 	if (left > 0) {
-		const whole = takers.reduce((all, c) => all + c.want, 0);
-		for (const c of takers) c.width += Math.floor((left * c.want) / whole);
+		const whole = takers.reduce((all, c) => all + part(c), 0);
+		for (const [c, more] of takers.map((c) => [c, Math.floor((left * part(c)) / whole)])) c.width += more;
 		takers[0].width += room - sum("width");
 	}
 	box.dataset.mhGrid ||= ++count;

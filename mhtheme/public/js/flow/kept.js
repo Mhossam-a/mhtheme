@@ -53,6 +53,9 @@ export function reach(frm, fieldname) {
 // ERPNext writes the remark of an entry itself, and locks it until "Custom Remark" is ticked. Whoever
 // types one wants to keep it, so typing ticks the box, as ERPNext's own window for an entry does.
 export function open_remark() {
+	// ERPNext shows the two warehouses of a line by the kind of movement, but only once the page is drawn again.
+	// Its own function runs as soon as the kind is chosen, so a transfer has its target column from the start.
+	frappe.ui.form.on("Stock Entry", { purpose: (frm) => frm.trigger("toggle_warehouse_fields") });
 	frappe.ui.form.on("Journal Entry", {
 		onload: unlock,
 		refresh: unlock,

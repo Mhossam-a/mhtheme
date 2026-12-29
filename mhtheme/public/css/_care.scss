@@ -28,7 +28,7 @@
 .mh-mail {
 	display: grid;
 	grid-template-columns: minmax(270px, 350px) minmax(0, 1fr);
-	border-top: 2px solid var(--mh-ink);
+	border-top: 1px solid var(--mh-line);
 	> nav { padding-block: 6px 20px; border-inline-end: 1px solid var(--mh-line); .mh-filter { margin: 10px 0; margin-inline-end: 16px; } }
 	nav h2 { margin: 14px 0 6px; font-size: var(--mh-t-md); b { color: var(--mh-ink-dim); font-weight: 500; } }
 	ul, ol { margin: 0; padding: 0; list-style: none; }
@@ -67,7 +67,7 @@
 .mh-gates {
 	display: grid;
 	gap: var(--mh-space-part);
-	h2 { display: flex; gap: 9px; align-items: baseline; margin: 0; padding-bottom: 8px; border-bottom: 2px solid var(--mh-ink); b { color: var(--mh-ink-dim); font-weight: 500; } }
+	h2 { display: flex; gap: 9px; align-items: baseline; margin: 0; padding-bottom: 8px; border-bottom: 1px solid var(--mh-line); b { color: var(--mh-ink-dim); font-weight: 500; } }
 	ul { margin: 0; padding: 0; list-style: none; }
 	li { display: flex; align-items: center; gap: 18px; min-height: 68px; border-bottom: 1px solid var(--mh-line); .mh-who { flex: 1; min-width: 0; } }
 }

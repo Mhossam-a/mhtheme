@@ -1,15 +1,20 @@
 // The colour of each module is a choice of the site, so it comes from mhtheme/modules.py with the palette.
-// Settings, users and what other apps add stay in ink.
+// `hue` marks where something belongs: pictures, the open tab, the menu. Buttons, links and the frame never use it.
 html.mh {
-	--mh-rail: #2b2b33;
-	--mh-rail-press: #1f1f26;
-	--mh-hue: var(--mh-brand);
-	--mh-on-hue: var(--mh-on-brand);
-	--mh-tint: var(--mh-brand-soft);
-	--mh-late: #b84300;
-	--mh-wash: #f5f5f7;
-	&[data-theme="dark"] { --mh-late: #ffa066; --mh-wash: color-mix(in srgb, #fff 5%, var(--mh-sheet)); --mh-rail: #101014; --mh-rail-press: #000; }
+	--mh-hue: var(--mh-ink-mid);
+	--mh-on-hue: var(--mh-sheet);
+	--mh-hue-ink: var(--mh-ink-mid);
+	--mh-tint: var(--mh-line-soft);
+	--mh-rail-hue: #c9cede;
+	// Only for what is late or refused.
+	--mh-late: #c4320f;
+	--mh-late-soft: #fdebe5;
+	--mh-wash: color-mix(in srgb, var(--mh-frame) 60%, var(--mh-sheet));
+	--mh-card-shadow: 0 1px 2px rgb(20 25 50 / 5%), 0 4px 14px -6px rgb(20 25 50 / 7%);
+	&[data-theme="dark"] {
+		--mh-late: #ffa066;
+		--mh-late-soft: #4a2a17;
+		--mh-wash: color-mix(in srgb, #fff 5%, var(--mh-sheet));
+		--mh-card-shadow: 0 0 0 1px var(--mh-line-soft);
+	}
 }
-
-// Beside bronze, orange would not stand out.
-html.mh[data-mh-module="stock"] { --mh-late: #c0211a; &[data-theme="dark"] { --mh-late: #ff9b8c; } }

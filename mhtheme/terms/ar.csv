@@ -1777,3 +1777,113 @@ A reviewer's ratings and comments on an employee for the cycle. See [Employee Pe
 The investments and expenses an employee plans to claim against tax. See [Employee Tax Exemption Declaration](https://docs.frappe.io/hr/employee-tax-exemption-declaration).,الاستثمارات والمصروفات التي يطلب الموظف خصمها من الوعاء الضريبي. راجع [إقرار الإعفاء الضريبي](https://docs.frappe.io/hr/employee-tax-exemption-declaration).
 "Proof of what was declared, so the exemption counts in the final tax. See [Employee Tax Exemption Proof Submission](https://docs.frappe.io/hr/employee-tax-exemption-proof-submission).",مستندات تثبت ما ورد في الإقرار ليُحتسب الإعفاء في الضريبة النهائية. راجع [مستندات الإعفاء الضريبي](https://docs.frappe.io/hr/employee-tax-exemption-proof-submission).
 Dismiss:Stop showing the onboarding widget.,إخفاء
+Leave Type Name,اسم نوع الإجازة
+Is Compensatory,إجازة تعويضية
+Is Leave Without Pay,إجازة بدون راتب
+Is Partially Paid Leave,إجازة مدفوعة جزئيًا
+Fraction of Daily Salary per Leave,نسبة الأجر اليومي عن كل يوم إجازة
+Allow Negative Balance,السماح برصيد سالب
+Allow Over Allocation,السماح بتجاوز الرصيد المخصص
+Allows allocating more leaves than the number of days in the allocation period.,يسمح بتخصيص أيام إجازة أكثر من أيام فترة التخصيص.
+Include holidays within leaves as leaves,احتساب العطلات الواقعة خلال الإجازة من رصيدها
+Leave for optional holiday,إجازة للعطلات الاختيارية
+"These leaves are holidays permitted by the company however, availing it is optional for an Employee.",عطلات تسمح بها الشركة، وللموظف أن يأخذها أو لا.
+Carry Forward,ترحيل الرصيد
+Maximum Carry Forwarded Leaves,الحد الأقصى للأيام المرحّلة
+Expire Carry Forwarded Leaves (Days),مدة صلاحية الأيام المرحّلة (بالأيام)
+Calculated in days,تُحسب بالأيام
+Encashment,الصرف النقدي
+Allow Encashment,السماح بصرف البدل النقدي
+Maximum Encashable Leaves,الحد الأقصى للأيام القابلة للصرف
+Non-Encashable Leaves,أيام لا يمكن صرفها نقدًا
+Earning Component,بند الاستحقاق
+Earned Leave,الإجازة المكتسبة
+Is Earned Leave,إجازة مكتسبة بالتدريج
+Earned Leave Frequency,دورية اكتساب الإجازة
+Allocate on Day,يوم إضافة الرصيد
+The day of the month when leaves should be allocated,اليوم الذي يُضاف فيه رصيد الإجازات من كل شهر
+First Day,أول يوم
+Last Day,آخر يوم
+Rounding,التقريب
+Limits,الحدود
+Maximum Leave Allocation Allowed per Leave Period,الحد الأقصى للرصيد في كل فترة إجازات
+Maximum Consecutive Leaves Allowed,الحد الأقصى للأيام المتتالية
+Allow Leave Application After (Calendar Days),السماح بطلب الإجازة بعد (أيام من التعيين)
+Minimum calendar days required since Date of Joining to apply for this leave,أقل عدد أيام من تاريخ التعيين لطلب هذه الإجازة
+New Leaves Allocated,الأيام المضافة
+Add unused leaves from previous allocations,إضافة الأيام غير المستخدمة من الفترات السابقة
+Unused leaves,الأيام غير المستخدمة
+Total Leaves Allocated,إجمالي رصيد الإجازات
+Total Leaves Encashed,إجمالي الأيام المصروفة نقدًا
+Carry Forwarded Leaves,الأيام المرحّلة
+Earned Leave Schedule,جدول اكتساب الإجازة
+Leave Policy Name,اسم سياسة الإجازات
+Leave Policy Details,تفاصيل سياسة الإجازات
+Employee name,اسم الموظف
+Assignment based on,التعيين بناءً على
+Joining Date,تاريخ التعيين
+Effective From,سارية من
+Effective To,سارية حتى
+Holiday List for Optional Leave,قائمة العطلات الاختيارية
+Select if any of the days selected for request are holidays,اختره إذا كان ضمن أيام الطلب عطلات
+Note: Shift will not be overwritten in existing attendance records,ملاحظة: لن تتغير الوردية في سجلات الحضور الموجودة
+Roster Color,لون الوردية في الجدول
+Fuchsia,فوشيا
+Lime,ليموني
+Violet,بنفسجي
+Enable Auto Attendance,تفعيل الحضور التلقائي
+Mark attendance based on 'Employee Checkin' for Employees assigned to this shift.,يُسجَّل حضور موظفي هذه الوردية من سجلات الدخول والخروج.
+Auto Attendance Settings,إعدادات الحضور التلقائي
+Determine Check-in and Check-out,تحديد الدخول والخروج
+Alternating entries as IN and OUT during the same shift,التسجيلات بالتناوب دخول ثم خروج خلال الوردية
+Strictly based on Log Type in Employee Checkin,حسب نوع التسجيل في سجل الدخول والخروج فقط
+Working Hours Calculation Based On,حساب ساعات العمل بناءً على
+First Check-in and Last Check-out,أول دخول وآخر خروج
+Every Valid Check-in and Check-out,كل دخول وخروج صحيح
+Begin check-in before shift start time (in minutes),بدء تسجيل الدخول قبل الوردية (بالدقائق)
+The time before the shift start time during which Employee Check-in is considered for attendance.,المدة قبل بداية الوردية التي يُحتسب فيها تسجيل الدخول حضورًا.
+Allow check-out after shift end time (in minutes),السماح بتسجيل الخروج بعد الوردية (بالدقائق)
+Time after the end of shift during which check-out is considered for attendance.,المدة بعد نهاية الوردية التي يُحتسب فيها تسجيل الخروج.
+Mark Auto Attendance on Holidays,تسجيل الحضور التلقائي في العطلات
+"If enabled, auto attendance will be marked on holidays if Employee Checkins exist",عند تفعيله يُسجَّل الحضور في العطلات إذا وُجدت سجلات دخول وخروج
+Working Hours Threshold for Half Day,حد ساعات العمل لنصف اليوم
+Working hours below which Half Day is marked. (Zero to disable),أقل من هذه الساعات يُسجَّل نصف يوم. (صفر للإيقاف)
+Working Hours Threshold for Absent,حد ساعات العمل للغياب
+Working hours below which Absent is marked. (Zero to disable),أقل من هذه الساعات يُسجَّل غياب. (صفر للإيقاف)
+Process Attendance After,احتساب الحضور بعد
+Attendance will be marked automatically only after this date.,يُسجَّل الحضور تلقائيًا بعد هذا التاريخ فقط.
+Last Sync of Checkin,آخر مزامنة لسجلات الدخول
+Automatically update Last Sync of Checkin,تحديث وقت آخر مزامنة تلقائيًا
+Recommended for a single biometric device / checkins via mobile app,يُنصح به عند وجود جهاز بصمة واحد أو التسجيل من تطبيق الجوال
+Late Entry & Early Exit Settings for Auto Attendance,إعدادات التأخير والخروج المبكر
+Enable Late Entry Marking,تسجيل التأخير
+Late Entry Grace Period,مهلة السماح بالتأخير
+The time after the shift start time when check-in is considered as late (in minutes).,عدد الدقائق بعد بداية الوردية التي يُعد بعدها الدخول متأخرًا.
+Enable Early Exit Marking,تسجيل الخروج المبكر
+Early Exit Grace Period,مهلة السماح بالخروج المبكر
+The time before the shift end time when check-out is considered as early (in minutes).,عدد الدقائق قبل نهاية الوردية التي يُعد عندها الخروج مبكرًا.
+Shift Details,تفاصيل الوردية
+Log Type,نوع التسجيل
+OUT,خروج
+Location / Device ID,الموقع أو رقم الجهاز
+Skip Auto Attendance,استثناء من الحضور التلقائي
+Attendance Marked,سُجِّل الحضور
+Fetch Geolocation,تحديد الموقع الجغرافي
+Shift Timings,مواعيد الوردية
+Sanctioned Amount (Company Currency),المبلغ المعتمد (بعملة الشركة)
+Amount of expense,مبلغ المصروف
+Amount that has been paid against this advance,المبلغ المدفوع من هذه السلفة
+Pending (unpaid) amount from previous advances,المتبقي غير المدفوع من السلف السابقة
+Amount claimed via Expense Claim,المبلغ المطالب به في مطالبات المصروفات
+Amount scheduled for deduction via salary,المبلغ المجدول خصمه من الراتب
+Earning,استحقاق
+Deduction,خصم
+Employer Contribution,مساهمة صاحب العمل
+Required Skills,المهارات المطلوبة
+Skills,المهارات
+Formula,المعادلة
+Amount based on formula,المبلغ بناءً على معادلة
+Payroll Periods,فترات الرواتب
+Days for which Holidays are blocked for this department.,الأيام التي تُمنع فيها الإجازات عن هذا القسم.
+The first Approver in the list will be set as the default Approver.,أول معتمِد في القائمة هو المعتمِد الافتراضي.
+Additional Discount per Stock Unit,خصم إضافي لكل وحدة مخزنية

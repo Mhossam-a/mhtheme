@@ -66,7 +66,7 @@ export class QualityHome {
 		const row = (r) => {
 			const n = waiting.indexOf(r);
 			return `<li><button type="button" class="mh-who" data-doctype="${esc(r.doctype)}" data-name="${esc(r.doc)}"><b>${esc(r.what)}</b><span>${[esc(r.party), code(r.doc), r.days ? __("For {0}", [days(r.days)], "time") : ""].filter(Boolean).join(frappe.utils.is_rtl() ? "، " : ", ")}</span></button>
-				<b class="mh-amount">${number(r.qty)}</b><button type="button" class="btn ${r.draft ? "btn-default" : "btn-primary"}" data-inspect="${n}">${r.draft ? __("Finish the inspection") : __("Inspect")}</button></li>`;
+				<b class="mh-amount">${number(r.qty)}</b><button type="button" class="mh-do" data-inspect="${n}">${r.draft ? __("Finish the inspection") : __("Inspect")}</button></li>`;
 		};
 		return `<div class="mh-gates">${Object.entries(ways).map(([way, label]) => {
 			const rows = waiting.filter((r) => r.way === way);

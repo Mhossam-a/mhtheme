@@ -10,7 +10,7 @@
 	h2 { margin: 0 0 10px; font: 600 var(--mh-t-lg)/1.4 var(--mh-title); color: var(--mh-ink); }
 	p { margin: 0; }
 	.btn.btn:not(.btn-md) { min-height: 38px; padding: 6px 16px; font-size: var(--mh-t-base); font-weight: 500; border-radius: 8px; }
-	.btn-default { background: var(--mh-sheet); border: 1px solid var(--mh-line-strong); color: var(--mh-ink); box-shadow: none; &:hover { border-color: var(--mh-ink); } }
+	.btn-default { background: var(--mh-sheet); border: 1px solid var(--mh-field-line); color: var(--mh-ink); box-shadow: none; &:hover { border-color: var(--mh-line-strong); background: var(--mh-wash); } }
 	ul, ol { list-style: none; margin: 0; padding: 0; }
 }
 .mh-head {
@@ -42,8 +42,9 @@
 	max-width: 380px;
 	margin: 0 0 14px;
 	padding-inline: 12px;
-	border: 1px solid var(--mh-line-strong);
-	border-radius: 8px;
+	border: 1px solid var(--mh-field-line);
+	border-radius: 10px;
+	background: var(--mh-sheet);
 	color: var(--mh-ink-dim);
 	font-weight: 400;
 	&:focus-within { border-color: var(--mh-brand); box-shadow: 0 0 0 1px var(--mh-brand); }
@@ -165,9 +166,9 @@ button.mh-step {
 	font-weight: 500;
 	line-height: 1.55;
 	white-space: nowrap;
-	&.is-late { background: var(--mh-brand); color: var(--mh-on-brand) !important; }
-	&.is-other { background: var(--mh-under); border: 1px dashed var(--mh-brand-line); padding-block: 3px; }
-	button:hover > & { background: var(--mh-brand-hover); color: var(--mh-on-brand); }
+	&.is-late { color: var(--mh-brand-ink) !important; }
+	.mh-step &.is-other { background: var(--mh-under); border: 1px solid var(--mh-field-line); color: var(--mh-ink-mid); padding-block: 3px; }
+	button:hover > & { background: var(--mh-brand); border-color: transparent; color: var(--mh-on-brand) !important; }
 }
 .mh-note, .mh-phone > span, .mh-orders em > span { b { font-weight: 500; } > span { display: block; } }
 .mh-note { max-width: 100%; overflow-wrap: anywhere; }
@@ -263,9 +264,8 @@ button.mh-step {
 // ---- the card beside a form or a comparison
 .mh-card {
 	padding: 18px;
-	border: 1px solid var(--mh-line);
 	border-radius: 14px;
-	background: var(--mh-sheet);
+	background: var(--mh-wash);
 	color: var(--mh-ink);
 	font-size: var(--mh-t-base);
 	line-height: 1.55;
@@ -277,8 +277,9 @@ button.mh-step {
 	dt { min-width: 0; overflow-wrap: anywhere; }
 	dd { margin: 0; text-align: end; white-space: nowrap; }
 	.btn-primary { width: 100%; min-height: 38px; margin-top: 14px; font-size: var(--mh-t-base); font-weight: 500; border-radius: 8px; white-space: normal; }
-	.btn-default { width: 100%; min-height: 38px; margin-top: 8px; font-size: var(--mh-t-base); border-radius: 8px; white-space: normal; background: var(--mh-sheet); border: 1px solid var(--mh-line-strong); }
+	.btn-default { width: 100%; min-height: 38px; margin-top: 8px; font-size: var(--mh-t-base); border-radius: 8px; white-space: normal; background: var(--mh-sheet); border: 1px solid var(--mh-field-line); }
 	> p { margin: 9px 0 0; font-size: var(--mh-t-sm); color: var(--mh-ink-dim); }
+	> .mh-then { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--mh-line); line-height: 1.65; b { display: block; font-weight: 600; color: var(--mh-ink); } }
 }
 .mh-gaps {
 	margin-top: 14px;
@@ -295,6 +296,8 @@ button.mh-step {
 html.mh .mh-form {
 	.layout-side-section { display: block !important; > .mh-card { margin: 14px 14px 10px; } }
 	&:has(.std-form-layout) .form-sidebar .sidebar-section:first-child { border-top: 0; }
+	// The header and the tab say the name already.
+	.form-sidebar .sidebar-meta-details .form-details { display: none; }
 	// Items come right after what the person fills in, whatever is between them in the definition.
 	.mh-folded { display: none !important; }
 	.form-grid .grid-static-col[data-fieldname="qty"], .form-grid .grid-static-col[data-fieldname="rate"] { font-weight: 500; }
@@ -308,7 +311,7 @@ html[dir="rtl"] .mh-hint { text-align: start; }
 	display: block;
 	margin: 10px 30px 28px;
 	padding: 9px 16px;
-	border: 1px solid var(--mh-line-strong);
+	border: 1px solid var(--mh-field-line);
 	border-radius: 8px;
 	background: var(--mh-sheet);
 	color: var(--mh-ink);
@@ -348,7 +351,7 @@ html[dir="rtl"] .mh-hint { text-align: start; }
 	columns: 2;
 	column-gap: var(--mh-space-side);
 	section { break-inside: avoid; margin-bottom: 36px; }
-	h2 { margin: 0; padding-bottom: 8px; border-bottom: 2px solid var(--mh-ink); }
+	h2 { margin: 0; padding-bottom: 8px; border-bottom: 1px solid var(--mh-line); }
 	li button { display: block; width: 100%; padding: 11px 0; border: 0; border-bottom: 1px solid var(--mh-line); background: none; color: inherit; text-align: start; &:hover b { color: var(--mh-brand-ink); text-decoration: underline; text-underline-offset: 4px; } }
 	b { display: block; font-weight: 500; font-size: var(--mh-t-base); }
 	span { font-size: var(--mh-t-sm); color: var(--mh-ink-dim); }

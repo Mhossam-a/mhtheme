@@ -34,7 +34,7 @@ Ink,حبر,
 Ink,حبر,Mhtheme
 Cobalt,كوبالت,
 Cobalt,كوبالت,Mhtheme
-"Ink uses black buttons, Cobalt uses blue ones.",حبر أزراره سوداء وكوبالت أزراره زرقاء.,
+"Cobalt has blue buttons, Ink has black ones. The rail and the frame follow.",كوبالت أزراره زرقاء وحبر أزراره سوداء، ويتبعهما لون القائمة والإطار.,
 Lead,عميل محتمل,Mhtheme
 Quotation,عرض سعر,Mhtheme
 Sales Order,أمر بيع,Mhtheme
@@ -1219,7 +1219,8 @@ All sections,كل الأقسام,Mhtheme
 Assigned to you,مُسند إليك,Mhtheme
 Bank transactions to match: {0},حركات بنكية بانتظار المطابقة: {0},Mhtheme
 Create new,إنشاء جديد,Mhtheme
-ERPNext's apps page,صفحة تطبيقات ERPNext,Mhtheme
+ERPNext's desktop,سطح مكتب ERPNext,Mhtheme
+Desktop,سطح المكتب,Mhtheme
 "Find a document, a list or a report",ابحث عن مستند أو قائمة أو تقرير,Mhtheme
 For you,خاص بك,Mhtheme
 "Good evening, {0}",مساء الخير، {0},Mhtheme
@@ -1397,5 +1398,5 @@ Details,التفاصيل,Mhtheme
 Late,المتأخر,Mhtheme work
 Apps,التطبيقات,Mhtheme
 Find an app or a section,ابحث عن تطبيق أو قسم,Mhtheme
-All apps and sections,كل التطبيقات والأقسام,Mhtheme
+All apps,كل التطبيقات,Mhtheme
 Nothing has this name.,لا توجد نتائج بهذا الاسم.,Mhtheme

@@ -30,6 +30,7 @@ class TestMhtheme(TestCase):
 				with self.subTest(brand=brand, mode=mode):
 					self.assertGreaterEqual(palette.contrast(colors["--mh-brand"], colors["--mh-on-brand"]), 4.5)
 					self.assertGreaterEqual(palette.contrast(colors["--mh-ink-dim"], colors["--mh-canvas"]), 4.5)
+					self.assertGreaterEqual(palette.contrast(colors["--mh-ink-dim"], colors["--mh-frame"]), 4.5)
 					self.assertGreaterEqual(palette.contrast(colors["--mh-signal"], colors["--mh-shell"]), 3)
 					self.assertGreaterEqual(palette.contrast(colors["--mh-shell-ink-dim"], colors["--mh-shell"]), 4.5)
 
@@ -59,7 +60,7 @@ class TestMhtheme(TestCase):
 		settings.save()
 		css = theme.build_stylesheet()
 		self.assertIn('html.mh[data-mh-module="selling"],', css)
-		self.assertIn("--mh-rail:#0B6B8A", css)
+		self.assertIn("--mh-hue:#0B6B8A", css)
 		# White words are read on it, so a light colour becomes a darker one. The same colour as ours is not a choice.
 		self.assertNotIn("#FFE27A", css)
 		self.assertGreaterEqual(palette.contrast(modules.colors(settings)["people"], "#FFFFFF"), 4.5)

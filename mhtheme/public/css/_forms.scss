@@ -8,7 +8,7 @@ html.mh .std-form-layout {
 		align-items: center;
 		padding-inline-start: 15px;
 		.nav-link { background: transparent; }
-		.nav-link.active { color: var(--mh-brand-ink); font-weight: 600; border-bottom: 2px solid var(--mh-hue); }
+		.nav-link.active { color: var(--mh-ink); font-weight: 600; border-bottom: 2px solid var(--mh-brand); }
 	}
 
 	// One quiet line between sections, and no boxes.
@@ -55,7 +55,8 @@ html.mh .std-form-layout .form-section.card-section:has(> .section-head.collapse
 // first page of a document the fields run in even rows, in the same order.
 html.mh .mh-form .std-form-layout :is(.tab-pane:first-child .section-body:has(> .form-column), .section-body.mh-even) {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+	// How many in a row comes from js/flow/essentials.js, so that no field is left alone in the last one.
+	grid-template-columns: repeat(var(--mh-cols, auto-fill), minmax(min(250px, 100%), 1fr));
 	gap: 0 30px;
 	width: 100%;
 	margin: 0 !important;
@@ -69,6 +70,17 @@ html.mh .mh-form .std-form-layout :is(.tab-pane:first-child .section-body:has(> 
 	// The ticks come after the fields, side by side. Between them they leave holes in the rows.
 	&:has(.frappe-control:is([data-fieldname="posting_date"], [data-fieldname="transaction_date"])):not(:has(.frappe-control[data-fieldtype="Table"])) .frappe-control[data-fieldtype="Check"] { order: 1; }
 }
+// Reading barcodes fills the table under it. Alone in its section it is one line over that table.
+html.mh .mh-form .std-form-layout .section-body:has(.frappe-control[data-fieldname="scan_barcode"]:not(.hide-control, .mh-folded)):not(:has(.frappe-control[data-fieldname]:not([data-fieldname="scan_barcode"], .hide-control, .mh-folded))) .frappe-control[data-fieldname="scan_barcode"] {
+	grid-column: 1 / -1;
+	> .form-group { display: flex; align-items: center; gap: 14px; }
+	.clearfix { flex: none; }
+	.control-label { margin: 0; }
+	.control-input-wrapper { flex: 1; min-width: 0; }
+}
+html.mh .mh-form .frappe-control[data-fieldname="scan_barcode"] { padding-inline: 0; .control-input { padding: 0; margin: 0; width: 100%; } }
+// A field that is closed and empty shows a name over nothing. ERPNext leaves these out once a document is saved.
+html.mh .mh-form .frappe-control:not([data-fieldtype="Table"]):has(> .form-group > .control-input-wrapper > .control-value.like-disabled-input:not(.hide, [style*="none"]):empty) { display: none; }
 // This choice is about the table under it, so the two stand together.
 html.mh .mh-form .std-form-layout .form-section:has(.frappe-control[data-fieldname="update_stock"]:not(.hide-control)):has(+ .form-section .frappe-control[data-fieldname="items"]) {
 	padding-bottom: 0;
@@ -135,11 +147,11 @@ html.mh .std-form-layout .frappe-control[data-fieldtype="Table"] {
 // Input fields look like fields. Read-only values lose the box, so the two are never confused.
 html.mh .std-form-layout, html.mh .modal .form-layout {
 	.form-control:not(:disabled):not([readonly]) {
-		background: var(--mh-sheet);
-		border: 1px solid var(--mh-line-strong);
-		border-radius: 8px;
-		&:hover { border-color: var(--mh-ink-dim); }
-		&:focus { border-color: var(--mh-brand); box-shadow: 0 0 0 3px var(--mh-brand-soft); }
+		background: var(--mh-field);
+		border: 1px solid var(--mh-field-line);
+		border-radius: 9px;
+		&:hover { border-color: var(--mh-line-strong); }
+		&:focus { background: var(--mh-sheet); border-color: var(--mh-brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--mh-brand) 16%, transparent); }
 	}
 	.like-disabled-input { background: transparent; padding-inline: 0; border: 0; border-radius: 0; color: var(--mh-ink); }
 	.has-error .form-control { border-color: #c23b52; }
@@ -153,7 +165,7 @@ html.mh .frappe-control[data-fieldtype="Code"] {
 }
 html.mh :is(.std-form-layout, .modal .form-layout) .control-input {
 	&:has(> .action-btn:not(.link-btn)) .form-control, &:has(> .toggle-password:not(.hidden)) .form-control { padding-inline-end: 38px; }
-	> button.action-btn { inset-block: 1px; inset-inline: auto 1px; display: grid; place-items: center; width: 32px; height: auto; padding: 0; border-radius: 7px; background: var(--mh-sheet); }
+	> button.action-btn { inset-block: 1px; inset-inline: auto 1px; display: grid; place-items: center; width: 32px; height: auto; padding: 0; border-radius: 7px; background: none; }
 	> .toggle-password { top: 0; display: grid; place-items: center; height: var(--input-height); padding: 0; &.hidden { display: none; } }
 	.selected-phone { top: 0; height: var(--input-height); padding-block: 0; align-items: center; }
 }
@@ -164,7 +176,7 @@ html.mh .form-grid {
 	font-size: var(--mh-t-base);
 	font-variant-numeric: tabular-nums;
 	// The heading stands apart from the lines, and the lines have room to be read across.
-	.grid-heading-row { background: var(--mh-panel); border-bottom: 1px solid var(--mh-line-strong); }
+	.grid-heading-row { background: var(--mh-wash); border-bottom: 1px solid var(--mh-line); }
 	.grid-heading-row, .grid-heading-row :is(.grid-row, .data-row, .grid-static-col) { height: auto !important; }
 	.grid-heading-row :is(.grid-row, .data-row) { min-height: 38px; }
 	.grid-heading-row .data-row > *:not(.hidden) { display: flex; align-items: center; height: auto; min-height: 38px; }
@@ -174,6 +186,11 @@ html.mh .form-grid {
 	.grid-body .data-row { min-height: 42px; }
 	// One size and one weight for all of a row, in every table. Only what the row is about, and its sum, are firmer.
 	.grid-body .static-area, .grid-body .data-row .form-control { font-size: var(--mh-t-base); @media (max-width: 1600px) { font-size: var(--mh-t-sm); } font-weight: 420; color: var(--mh-ink); }
+	// The row being typed in looks as it did before, so nothing grows or jumps under the cursor.
+	.grid-body .editable-row .grid-static-col .frappe-control.frappe-control .form-control.form-control { font-size: var(--mh-t-base); @media (max-width: 1600px) { font-size: var(--mh-t-sm); } font-weight: 420 !important; }
+	.grid-body .editable-row .grid-static-col:is([data-fieldname="item_code"], [data-fieldname="account"], [data-fieldname="amount"]) .frappe-control.frappe-control .form-control.form-control { font-weight: 500 !important; }
+	.grid-body .data-row > :is(.row-check, .row-index):not(.hidden) { display: flex; align-items: center; > * { margin-block: 0; } }
+	.grid-heading-row .static-area.reqd::after { content: "\00a0*"; }
 	.grid-body :is([data-fieldname="item_code"], [data-fieldname="account"], [data-fieldname="amount"]) :is(.static-area, .form-control) { font-weight: 500; }
 	.grid-body .row-index { color: var(--mh-ink-dim); font-size: var(--mh-t-sm); }
 	.grid-body .grid-row:hover > .data-row { background: color-mix(in srgb, var(--mh-brand) 4%, transparent); }
@@ -203,6 +220,7 @@ html.mh .form-grid {
 }
 // In Arabic the figures stand at the right, and so does what names them.
 html.mh[dir="rtl"] .form-grid .grid-heading-row :is(.grid-static-col, .static-area) { text-align: start !important; }
+html.mh[dir="rtl"] .form-grid .editable-row .form-control.form-control { text-align: start !important; }
 html.mh .form-sidebar, html.mh .form-footer { background: transparent; }
 // Whatever the language of a name, it starts where the rest of the page starts.
 // Written for the left: Frappe turns the whole sheet over for Arabic, so there it becomes the right.

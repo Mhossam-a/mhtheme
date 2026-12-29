@@ -30,7 +30,7 @@
 .mh-cal-head {
 	min-height: 0;
 	align-items: end;
-	border-bottom: 2px solid var(--mh-ink);
+	border-bottom: 1px solid var(--mh-line);
 	> span:not(:first-child) { position: relative; padding: 20px 0 5px; text-align: center; line-height: 1.25; }
 	small, b { display: block; }
 	small { font-size: var(--mh-t-xs); color: var(--mh-ink-dim); }

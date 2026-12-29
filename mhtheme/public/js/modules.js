@@ -148,7 +148,7 @@ function patch_dock() {
 	frappe.ui.Dock.prototype.make_dock_item = function (entry) {
 		const $item = make_dock_item.call(this, entry);
 		const name = module_picture(entry.module);
-		if ($item && name) $item.find(".dock-item-icon").html(picture(name));
+		if ($item && name) $item.attr("data-mh-part", frappe.scrub(entry.module)).find(".dock-item-icon").html(picture(name));
 		return $item;
 	};
 }
