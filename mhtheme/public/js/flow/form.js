@@ -1,7 +1,7 @@
 // The forms of a module, arranged around the task: the items first, the rest one press away, and a
 // card at the side that says how much, what is missing and what comes next. The form stays ERPNext's
 // own. Fields are only shown or folded, never moved, renamed or changed.
-import { boot, esc, money, number, prefs, save_prefs } from "../core";
+import { boot, esc, many_companies, money, number, prefs, save_prefs } from "../core";
 import { hidden_fields } from "../words";
 import { status_pill } from "../status";
 import { __ } from "../text";
@@ -176,7 +176,6 @@ const missing = (frm, df) => {
 	if (df.fieldname === "suppliers") return !frm.doc.suppliers?.some((r) => r.supplier);
 	return !value_of(frm, df);
 };
-const many_companies = () => Object.keys(locals[":Company"] || {}).length > 1;
 
 function needed(frm, field) {
 	const df = field.df;

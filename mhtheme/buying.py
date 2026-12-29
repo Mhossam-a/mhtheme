@@ -560,7 +560,7 @@ def purchase(doctype: str, name: str):
 
 
 @frappe.whitelist()
-def facts(doctype: str, rows: str | list):
+def facts(doctype: str, rows: str | list, company: str | None = None):
 	"""What the person needs beside each item while they fill a form, so they do not have to look it up."""
 	check_user(available)
 	rows = frappe.parse_json(rows)[:200]
@@ -571,13 +571,13 @@ def facts(doctype: str, rows: str | list):
 		found = frappe.get_all("Purchase Order Item", filters={"name": ["in", wanted]}, fields=["name", "parent", "qty", "received_qty", "uom"], limit=0)
 		readable = {o.name for o in read_list("Purchase Order", {"name": ["in", unique(r.parent for r in found)]}, limit=0)}
 		return {r.name: {"ordered": flt(r.qty), "received": flt(r.received_qty), "uom": r.uom} for r in found if r.parent in readable}
-	return _last_prices(unique(r.get("item_code") for r in rows))
+	return _last_prices(unique(r.get("item_code") for r in rows), company)
 
 
-def _last_prices(items):
+def _last_prices(items, company=None):
 	if not items:
 		return {}
-	company = company_of_user()
+	company = company or company_of_user()
 	orders = read_list("Purchase Order", {"docstatus": 1, **({"company": company} if company else {}), "name": ["in", unique(
 		frappe.get_all("Purchase Order Item", filters={"item_code": ["in", items], "docstatus": 1}, pluck="parent", order_by="creation desc", limit=500)
 	)]}, ["supplier_name", "supplier", "transaction_date"], order_by="transaction_date desc, creation desc", limit=500)

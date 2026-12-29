@@ -13,6 +13,7 @@ import "./quality";
 import { setup_grids } from "./grids";
 import { setup_groups } from "./groups";
 import { setup_forms } from "./flow/form";
+import { setup_company } from "./flow/company";
 import { setup_original } from "./flow/original";
 import { open_remark } from "./flow/kept";
 import { setup_settings } from "./settings";
@@ -29,6 +30,7 @@ import { Today } from "./today";
 import { remember_opened } from "./today/recent";
 import { setup_lists } from "./lists";
 import { setup_motion } from "./motion";
+import { setup_side_menu } from "./side_menu";
 import { setup_tabs } from "./tabs";
 
 Object.assign(mhtheme, { Home, Today });
@@ -57,10 +59,12 @@ if (boot.enabled && !prefs.off) {
 			setup_forms();
 			setup_original();
 		}
+		setup_company();
 		setup_grids();
 		setup_lists();
 		// After the forms, so a document moves in as it was arranged.
 		setup_motion();
 		setup_tabs();
+		setup_side_menu();
 	});
 }

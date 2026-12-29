@@ -438,14 +438,14 @@ def sale(doctype: str, name: str):
 
 
 @frappe.whitelist()
-def facts(doctype: str, rows: str | list, party: str | None = None):
+def facts(doctype: str, rows: str | list, party: str | None = None, company: str | None = None):
 	"""Beside each item: what is on the shelf, what the order says, and the last price this customer paid."""
 	check_user(available)
 	if doctype not in DOCTYPES:
 		raise frappe.PermissionError
 	rows = [frappe._dict(r) for r in frappe.parse_json(rows)[:200]]
 	stock = on_shelf((r.item_code, r.warehouse) for r in rows)
-	prices = _last_prices(unique(r.item_code for r in rows), party) if party and doctype != "Delivery Note" else {}
+	prices = _last_prices(unique(r.item_code for r in rows), party, company) if party and doctype != "Delivery Note" else {}
 	ordered = {}
 	if doctype == "Delivery Note" and (wanted := unique(r.so_detail for r in rows)):
 		found = frappe.get_all("Sales Order Item", filters={"name": ["in", wanted]}, fields=["name", "parent", "qty", "delivered_qty"], limit=0)
@@ -454,10 +454,10 @@ def facts(doctype: str, rows: str | list, party: str | None = None):
 	return [{"stock": stock.get((r.item_code, r.warehouse)), **ordered.get(r.so_detail, {}), **prices.get(r.item_code, {})} for r in rows]
 
 
-def _last_prices(items, customer):
+def _last_prices(items, customer, company=None):
 	if not items:
 		return {}
-	company = company_of_user()
+	company = company or company_of_user()
 	orders = read_list("Sales Order", {"docstatus": 1, "customer": customer, **({"company": company} if company else {})},
 	                   ["transaction_date"], order_by="transaction_date desc, creation desc", limit=200)
 	place = {o.name: i for i, o in enumerate(orders)}

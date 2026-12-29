@@ -53,7 +53,7 @@ html.mh .std-form-layout .form-section.card-section:has(> .section-head.collapse
 
 // ERPNext fills its columns one after the other, so one holds five fields and the next holds one. On the
 // first page of a document the fields run in even rows, in the same order.
-html.mh .mh-form .std-form-layout .tab-pane:first-child .section-body:has(> .form-column) {
+html.mh .mh-form .std-form-layout :is(.tab-pane:first-child .section-body:has(> .form-column), .section-body.mh-even) {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
 	gap: 0 30px;
@@ -65,6 +65,41 @@ html.mh .mh-form .std-form-layout .tab-pane:first-child .section-body:has(> .for
 	.frappe-control:is([data-fieldtype="Table"], [data-fieldtype="HTML"], [data-fieldtype="Text Editor"], [data-fieldtype="Text"], [data-fieldtype="Code"]), .form-column-label, .column-label { grid-column: 1 / -1; }
 	.frappe-control[data-fieldtype="Check"] { align-self: end; }
 	> .mh-folded, > .hide-control { display: none !important; }
+	// The ticks come after the fields, side by side. Between them they leave holes in the rows.
+	&:has(.frappe-control:is([data-fieldname="posting_date"], [data-fieldname="transaction_date"])):not(:has(.frappe-control[data-fieldtype="Table"])) .frappe-control[data-fieldtype="Check"] { order: 1; }
+}
+// This choice is about the table under it, so the two stand together.
+html.mh .mh-form .std-form-layout .form-section:has(.frappe-control[data-fieldname="update_stock"]:not(.hide-control)):has(+ .form-section .frappe-control[data-fieldname="items"]) {
+	padding-bottom: 0;
+	.frappe-control[data-fieldname="update_stock"] { margin-bottom: 0; .checkbox { margin-bottom: 0; } }
+}
+// The tick that opens the date stands under the date it opens, not in a place of its own.
+html.mh .mh-form .frappe-control[data-fieldname="posting_date"] > .frappe-control[data-fieldname="set_posting_time"] {
+	margin: 0;
+	.checkbox { margin: 0; }
+	.label-area { font-size: var(--mh-t-xs); color: var(--mh-ink-dim); }
+	.help-box { display: none; }
+}
+
+html.mh .mh-form .frappe-control[data-fieldname="posting_date"]:has(> .frappe-control[data-fieldname="set_posting_time"]:not(.hide-control)) > .form-group:first-child { margin-bottom: 2px; }
+html.mh .mh-form .mh-moved { --mh-moved-side: 30px; @media (max-width: 767px) { --mh-moved-side: 15px; } }
+// What changed when the draft went to another company.
+html.mh .mh-moved {
+	margin: 16px var(--mh-moved-side, 15px) 8px;
+	padding: 14px 16px;
+	border: 1px solid var(--mh-line);
+	border-inline-start: 4px solid var(--mh-brand);
+	border-radius: 10px;
+	background: var(--mh-brand-soft);
+	color: var(--mh-ink);
+	header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+	b { font-weight: 600; }
+	p { margin: 2px 0 10px; color: var(--mh-ink-mid); font-size: var(--mh-t-sm); }
+	.is-money { color: var(--mh-ink); font-weight: 500; }
+	ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 10px 24px; margin: 0; padding: 0; list-style: none; }
+	li { display: grid; min-width: 0; overflow-wrap: anywhere; }
+	span, small { color: var(--mh-ink-mid); font-size: var(--mh-t-xs); }
+	strong { font-weight: 600; &.is-empty { font-weight: 500; } }
 }
 
 html.mh .frappe-control:not([data-fieldtype="Table"]) {
@@ -127,7 +162,7 @@ html.mh .form-grid {
 	.editable-row .grid-static-col {
 		.field-area, .frappe-control, .form-group, .control-input-wrapper, .control-input, .link-field, .awesomplete, .grid-currency-input { height: 100%; margin: 0 !important; }
 		// The heading already names the currency, and the number needs the room.
-		.grid-currency-prefix { display: none; }
+		.grid-currency-input.grid-currency-input :is(.grid-currency-prefix, .grid-currency-suffix) { display: none; }
 		.form-control.form-control { height: 100%; min-height: 38px; padding-inline: 7px; margin: 0; border: 0; border-radius: 0; background: transparent; &:hover { border: 0; } &:focus { border: 0; background: var(--mh-sheet); box-shadow: inset 0 0 0 2px var(--mh-brand); } }
 	}
 	.grid-footer .btn { background: var(--mh-brand-soft); color: var(--mh-brand-ink); }

@@ -37,6 +37,7 @@ export class Today {
 				e.currentTarget.dataset.rest === "given" ? this.draw() : this.draw_all();
 			});
 		WIDE.addEventListener("change", () => this.at && this.draw());
+		$(document).on("mh-company", () => (this.at = 0));
 		$(document).on("mh-changed", () => frappe.get_route()[0] === "mh-today" && this.load());
 	}
 

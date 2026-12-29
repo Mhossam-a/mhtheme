@@ -1384,3 +1384,9 @@ Rotate,تدوير,Mhtheme
 {0} is larger than {1} MB.,حجم {0} أكبر من {1} ميجابايت.,Mhtheme
 This document cannot take more files.,لا يمكن إضافة ملفات أخرى إلى هذا المستند.,Mhtheme
 {0} is attached.,تم إرفاق {0}.,Mhtheme
+The company is now {0},الشركة الآن {0},Mhtheme
+Got it,تم الاطلاع,Mhtheme
+"These belonged to the other company, so they were replaced. Check them before you save.",القيم التالية كانت تخص الشركة السابقة فتم استبدالها. راجعها قبل الحفظ.,Mhtheme
+Emptied,أُفرغ الحقل,Mhtheme
+It was {0},كان {0},Mhtheme
+"The currency was {0} and is now {1}. The prices kept the same figures, so check them.",كانت العملة {0} وأصبحت {1}. الأسعار بقيت بنفس الأرقام ولم تُحوَّل، يرجى مراجعتها.,Mhtheme

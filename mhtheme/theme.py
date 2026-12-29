@@ -8,7 +8,7 @@ from frappe.translate import get_all_translations
 from frappe.utils import cint
 from werkzeug.wrappers import Response
 
-from mhtheme import __version__, accounts, assets, buying, login_art, making, modules, palette, pay, people, projects, quality, selling, stock, support
+from mhtheme import __version__, accounts, assets, buying, company, login_art, making, modules, palette, pay, people, projects, quality, selling, stock, support
 
 DEFAULT_PREFS = {"density": "", "all_fields": [], "off": 0, "tabs": "", "motion": ""}
 # With the version, so an update never shows the colours that an older one left in the cache.
@@ -97,6 +97,7 @@ def extend_bootinfo(bootinfo):
 		"all_fields": settings.default_view == "All fields",
 		"kept": modules.kept_fields(settings),
 		"dimensions": modules.dimensions() if cint(settings.show_dimensions) else [],
+		"owned": company.owned(),
 		"prefs": get_prefs(),
 		"buying": bool(cint(settings.enabled) and buying.available()),
 		"selling": bool(cint(settings.enabled) and selling.available()),

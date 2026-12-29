@@ -8,7 +8,6 @@ const PICTURES = {
 	turn: '<path d="M12 5.200V2l5.200 4.200L12 10.400V7.600a5.600 5.600 0 1 0 5.600 5.600H20a8 8 0 1 1-8-8z"/>',
 	before: '<path d="M15.200 5 17 6.800 11.800 12l5.200 5.200-1.800 1.800-7-7z"/>',
 	after: '<path d="M8.800 5 7 6.800l5.200 5.200L7 17.200 8.800 19l7-7z"/>',
-	panel: '<path class="a" d="M3 4h18v16H3z"/><path d="M3 4h7v16H3z"/>',
 	home: '<path class="a" d="M3 5h18v14H3z"/><path d="M5 8h4v3H5zm6 0h8v2h-8zM5 13h4v3H5zm6 0h8v2h-8z"/>',
 	req: '<path class="a" d="M5 4h14v17H5z"/><path d="M9 2h6v4H9zM8 10h8v2H8zm0 4h5v2H8z"/>',
 	rfq: '<path class="a" d="M2 5h20v14H2z"/><path d="M2 5h20v3l-10 6L2 8z"/>',

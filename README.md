@@ -179,10 +179,18 @@ ERPNext بيخفي قسم الدعم من الشريط الجانبي. الثي�
 
 ## القائمة الجانبية
 
-الزرار اللي في أول شريط التابات بيقفل القائمة وبيفتحها من نفس المكان، أو `Ctrl+/`. الثيم بيفتكر اختيارك.
-
+السهم الملوّن اللي على حافة القائمة بيقفلها، ولما تتقفل بيفضل مكانه على الحافة ويفتحها تاني. ينفع كمان `Ctrl+/`. الثيم بيفتكر اختيارك.
 
 مجموعة واحدة بس مفتوحة في الوقت الواحد: بتاعة الصفحة اللي إنت فيها، أو آخر واحدة فتحتها.
+
+## تغيير الشركة في المستند
+
+لو غيّرت الشركة في مستند لسه مسودة، ERPNext بيسيب عليه حسابات ومخازن ومراكز تكلفة الشركة القديمة، وبيرفضها بعدين وقت الاعتماد. الثيم بيشيلها في ساعتها:
+
+- كل حساب أو مخزن أو مركز تكلفة أو قالب ضريبة بيتبدل باللي يقابله في الشركة الجديدة (نفس الدور في إعدادات الشركة، أو نفس الاسم).
+- اللي ملوش مقابل، زي المشروع، بيتفضى.
+- فوق المستند بيظهر بيان بكل قيمة اتغيرت وكانت إيه، ولو العملة اتغيرت بينبهك إن الأسعار متحولتش.
+- الحفظ بيستنى لحد ما ده يخلص. المستند المعتمد مبيتلمسش، وشروط ERPNext زي ما هي.
 
 ## إعدادات الثيم
 
@@ -261,6 +269,7 @@ bench restart
 - `mhtheme/public/js/tabs/` holds the tabs: `places.js` turns a route into a tab, `store.js` keeps the open ones, `index.js` moves between them, closes and draws them. ERPNext keeps documents that are not saved in memory (`locals`), and the tabs rely on that. `mhtheme/public/js/motion.js` holds the movement.
 - `mhtheme/modules.py` holds the colour of every module and the fields that always show, with what the site chose instead. `mhtheme/public/js/settings.js` draws them on the page of Mhtheme Settings, and `mhtheme/public/js/flow/kept.js` keeps those fields on the first page of a document.
 - `mhtheme/public/js/flow/essentials.js` moves the date and the accounting dimensions (`modules.dimensions()`) to the top of a document. The fields stay ERPNext's own, a hidden marker keeps their old place, and `grids.js` adds the same dimensions to the lines of a Journal Entry.
+- `mhtheme/company.py` and `mhtheme/public/js/flow/company.js` clean a draft that goes to another company. The server only reads: it says which names belong to another company (`OWNED`, plus accounting dimensions with a company) and what the new one has instead. Employees and linked documents are left alone. It runs only on sites with more than one company.
 - `mhtheme/public/js/flow/original.js` builds on the attachment preview of Frappe 16. Files for a document that is not saved wait in memory by its name, and the `rename` event of the first save uploads them through `upload_file`. Where Frappe has no preview (15), it does nothing.
 - `mhtheme/login_art.py` builds the picture beside the sign-in form from the module colours and the drawings in `icons.js`.
 - `mhtheme/order_page.py` and `mhtheme/www/order-status.html` are the customer's page and its link.

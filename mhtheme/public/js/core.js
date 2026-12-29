@@ -26,6 +26,8 @@ export async function save_prefs(changes) {
 	return frappe.xcall("mhtheme.prefs.save", args);
 }
 
+export const many_companies = () => Object.keys(locals[":Company"] || {}).length > 1;
+
 // Opens a new document in the sidebar the person is already in.
 export const new_doc = (doctype) => frappe.new_doc(doctype);
 

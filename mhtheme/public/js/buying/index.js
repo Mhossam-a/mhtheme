@@ -11,9 +11,9 @@ import { add_flow } from "../flow/registry";
 import { Compare } from "./compare";
 
 const item_facts = (key_field) => ({
-	key: (frm) => rows_with(frm, key_field).map((r) => r[key_field]).join("|"),
+	key: (frm) => rows_with(frm, key_field).length && [frm.doc.company, ...rows_with(frm, key_field).map((r) => r[key_field])].join("|"),
 	ask: (frm) =>
-		frappe.xcall("mhtheme.buying.facts", { doctype: frm.doctype, rows: JSON.stringify(rows_with(frm, key_field).map((r) => ({ [key_field]: r[key_field] }))) }),
+		frappe.xcall("mhtheme.buying.facts", { doctype: frm.doctype, company: frm.doc.company, rows: JSON.stringify(rows_with(frm, key_field).map((r) => ({ [key_field]: r[key_field] }))) }),
 });
 const rows_with = (frm, field) => (frm.doc.items || []).filter((r) => r[field]);
 

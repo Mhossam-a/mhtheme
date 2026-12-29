@@ -162,3 +162,34 @@ html.mh #page-mh-home {
 // A wide screen has room for more than ERPNext's narrow page, and Arabic goes on to the left.
 @media (min-width: 1600px) { html.mh { --page-max-width: 1160px; } }
 html.mh[dir="rtl"] .onboarding-step-content svg:has(use[href*="arrow-right"]) { transform: scaleX(-1); }
+
+// ---- the arrow that closes the side menu and brings it back
+// On the edge of the menu, in line with its name, and it points the way the menu will go. ERPNext draws it at
+// the foot, and only under the pointer.
+@media (min-width: 768px) {
+	html.mh .sidebar-collapse-arrow.sidebar-collapse-arrow {
+		top: 7px;
+		bottom: auto;
+		width: 28px;
+		height: 28px;
+		margin-inline-start: -2px;
+		// Over the rail as well, where it stands while the menu is closed.
+		z-index: 1031;
+		opacity: 1;
+		visibility: visible;
+		pointer-events: auto;
+		border: 2px solid var(--mh-sheet);
+		background: var(--mh-brand);
+		color: #fff;
+		box-shadow: 0 0 0 1px var(--mh-line), 0 2px 6px rgb(0 0 0 / 16%);
+		svg { width: 16px; height: 16px; stroke-width: 2.6; }
+		&::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; }
+		&:hover { background: var(--mh-brand-ink); color: var(--mh-sheet); }
+		&:focus-visible { outline: 3px solid var(--mh-brand-soft); outline-offset: 1px; }
+	}
+	// ERPNext turns its arrow for a menu on the left only.
+	html.mh[dir="rtl"] .body-sidebar-container .sidebar-collapse-arrow svg { transform: rotate(180deg); }
+	html.mh[dir="rtl"] .body-sidebar-container:is(.sidebar-hidden, :not(.expanded)) .sidebar-collapse-arrow svg { transform: none; }
+	html.mh .mh-tabs { padding-inline-start: 24px; }
+	html.mh:is(.mh-no-tabs, :not([data-mh-tabs="on"])) .page-head .page-head-content { padding-inline-start: 24px; }
+}

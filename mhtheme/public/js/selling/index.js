@@ -19,7 +19,7 @@ const facts = {
 		const rows = items_of(frm);
 		const asked = rows.map((r) => ({ item_code: r.item_code, warehouse: r.warehouse, so_detail: r.so_detail }));
 		const [found, customer] = await Promise.all([
-			rows.length ? frappe.xcall("mhtheme.selling.facts", { doctype: frm.doctype, rows: JSON.stringify(asked), party }) : [],
+			rows.length ? frappe.xcall("mhtheme.selling.facts", { doctype: frm.doctype, rows: JSON.stringify(asked), party, company: frm.doc.company }) : [],
 			party ? frappe.xcall("mhtheme.selling.customer", { name: party, company: frm.doc.company }).catch(() => null) : null,
 		]);
 		return { rows: Object.fromEntries(rows.map((r, i) => [r.name, found[i]])), customer };
