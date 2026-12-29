@@ -24,7 +24,7 @@ html.mh .std-form-layout {
 	// A line starts a section that has a name. Without a name the space is enough.
 	.form-dashboard-section, .form-section:not(.mh-folded, .empty-section, .hide-control) ~ .form-section:has(> .section-head) { border-top: 1px solid var(--mh-line-soft); }
 	.form-tabs-list + .form-tab-content .tab-pane { padding-top: 0; }
-	.section-head { font-family: var(--mh-title); font-weight: 600; font-size: var(--mh-t-md); }
+	.section-head { font-family: var(--mh-title); font-weight: 600; font-size: 16px; letter-spacing: 0; color: var(--mh-ink); }
 }
 
 // The steps, the fields, the tables and the comments of a document share one start and one width.
@@ -61,8 +61,9 @@ html.mh .mh-form .std-form-layout :is(.tab-pane:first-child .section-body:has(> 
 	margin: 0 !important;
 	align-items: start;
 	> .form-column, > .form-column > form { display: contents; }
+	.frappe-control:not([data-fieldtype="Table"]) > .form-group { margin-bottom: 8px; }
 	.frappe-control { max-width: none; min-width: 0; }
-	.frappe-control:is([data-fieldtype="Table"], [data-fieldtype="HTML"], [data-fieldtype="Text Editor"], [data-fieldtype="Text"], [data-fieldtype="Code"]), .form-column-label, .column-label { grid-column: 1 / -1; }
+	.frappe-control:is([data-fieldtype="Table"], [data-fieldtype="HTML"], [data-fieldtype="Text Editor"], [data-fieldtype="Text"], [data-fieldtype="Long Text"], [data-fieldtype="Code"], [data-fieldtype="Vue Component"], [data-fieldtype="HTML Editor"], [data-fieldtype="Markdown Editor"], [data-fieldtype="Geolocation"], [data-fieldtype="Heading"]), .form-column-label, .column-label { grid-column: 1 / -1; }
 	.frappe-control[data-fieldtype="Check"] { align-self: end; }
 	> .mh-folded, > .hide-control { display: none !important; }
 	// The ticks come after the fields, side by side. Between them they leave holes in the rows.
@@ -77,11 +78,11 @@ html.mh .mh-form .std-form-layout .form-section:has(.frappe-control[data-fieldna
 html.mh .mh-form .frappe-control[data-fieldname="posting_date"] > .frappe-control[data-fieldname="set_posting_time"] {
 	margin: 0;
 	.checkbox { margin: 0; }
-	.label-area { font-size: var(--mh-t-xs); color: var(--mh-ink-dim); }
+	.label-area.label-area { font-size: var(--mh-t-sm); color: var(--mh-ink-mid); }
 	.help-box { display: none; }
 }
 
-html.mh .mh-form .frappe-control[data-fieldname="posting_date"]:has(> .frappe-control[data-fieldname="set_posting_time"]:not(.hide-control)) > .form-group:first-child { margin-bottom: 2px; }
+html.mh .mh-form .frappe-control[data-fieldname="posting_date"]:has(> .frappe-control[data-fieldname="set_posting_time"]:not(.hide-control)) > .form-group:first-child { margin-bottom: 2px !important; }
 html.mh .mh-form .mh-moved { --mh-moved-side: 30px; @media (max-width: 767px) { --mh-moved-side: 15px; } }
 // What changed when the draft went to another company.
 html.mh .mh-moved {
@@ -102,13 +103,37 @@ html.mh .mh-moved {
 	strong { font-weight: 600; &.is-empty { font-weight: 500; } }
 }
 
+// ---- names and values
+// A name is read first and its value is what people look for: the name is smaller and softer, but as firm, and
+// close to what it names. Letters stand at their own distance, because Arabic ones are joined.
 html.mh .frappe-control:not([data-fieldtype="Table"]) {
 	margin-bottom: var(--mh-field-gap);
-	.control-label { color: var(--mh-ink-dim); font-size: var(--mh-t-xs); }
+	.control-label { padding: 0 !important; margin-bottom: 5px; color: var(--mh-ink-label); font-size: var(--mh-t-sm); font-weight: 500; line-height: 1.5; letter-spacing: 0; }
+}
+html.mh .control-label.reqd::after { color: #c23b52; font-weight: 600; }
+html.mh .std-form-layout, html.mh .modal .form-layout {
+	--input-height: 34px;
+	:is(.form-control, .like-disabled-input, .label-area, .control-label, .grid-static-col, .static-area) { letter-spacing: 0; }
+	.frappe-control:not([data-fieldtype="Table"]) {
+		:is(input.form-control, select.form-control, .like-disabled-input) { min-height: var(--input-height); font-size: var(--mh-t-base); font-weight: 500; }
+		input.form-control, select.form-control { height: var(--input-height); padding-block: 5px; }
+		.like-disabled-input { padding-block: 7px; line-height: 20px; }
+		textarea.form-control { font-weight: 420; line-height: 1.6; }
+		// ERPNext makes the values of what is required heavier. The star says that already.
+		.bold, .bold .form-control, .form-control.bold { font-weight: 500 !important; }
+		.help-box { margin-top: 4px; color: var(--mh-ink-dim); font-size: var(--mh-t-xs); line-height: 1.5; }
+	}
+	.checkbox .label-area { color: var(--mh-ink); font-size: var(--mh-t-base); font-weight: 420; }
+}
+html.mh[data-mh-density="compact"] :is(.std-form-layout, .modal .form-layout) { --input-height: 30px; .like-disabled-input.like-disabled-input { padding-block: 5px; } }
+// The name of a table is a title. Under a section with the same name it would only say it twice (js/flow/form.js).
+html.mh .std-form-layout .frappe-control[data-fieldtype="Table"] {
+	> .form-group > .clearfix .control-label, .grid-field > .control-label, > .control-label { margin-bottom: 8px; color: var(--mh-ink); font-size: var(--mh-t-base); font-weight: 600; letter-spacing: 0; }
+	&.mh-said { > .form-group > .clearfix, .grid-field > .control-label, > .control-label { display: none; } }
 }
 
 // Input fields look like fields. Read-only values lose the box, so the two are never confused.
-html.mh .std-form-layout {
+html.mh .std-form-layout, html.mh .modal .form-layout {
 	.form-control:not(:disabled):not([readonly]) {
 		background: var(--mh-sheet);
 		border: 1px solid var(--mh-line-strong);
@@ -123,7 +148,22 @@ html.mh .form-grid {
 	border-color: var(--mh-line);
 	border-radius: 10px;
 	overflow: hidden;
-	.grid-heading-row { background: var(--mh-panel); }
+	font-size: var(--mh-t-base);
+	font-variant-numeric: tabular-nums;
+	// The heading stands apart from the lines, and the lines have room to be read across.
+	.grid-heading-row { background: var(--mh-panel); border-bottom: 1px solid var(--mh-line-strong); }
+	.grid-heading-row, .grid-heading-row :is(.grid-row, .data-row, .grid-static-col) { height: auto !important; }
+	.grid-heading-row :is(.grid-row, .data-row) { min-height: 38px; }
+	.grid-heading-row .data-row > *:not(.hidden) { display: flex; align-items: center; height: auto; min-height: 38px; }
+	.grid-heading-row .grid-static-col > .static-area { flex: 1; min-width: 0; white-space: normal; }
+	.grid-heading-row .row-check input { margin: 0; }
+	.grid-heading-row .static-area { font-size: var(--mh-t-sm); font-weight: 600; line-height: 1.35; }
+	.grid-body .data-row { min-height: 42px; }
+	.grid-body .static-area, .grid-body .data-row .form-control { font-size: var(--mh-t-base); font-weight: 420; color: var(--mh-ink); }
+	.grid-body :is([data-fieldname="item_code"], [data-fieldname="account"], [data-fieldname="amount"]) :is(.static-area, .form-control) { font-weight: 500; }
+	.grid-body [data-fieldtype="Currency"] :is(.static-area, .form-control) { @media (max-width: 1600px) { font-size: var(--mh-t-sm); } }
+	.grid-body .row-index { color: var(--mh-ink-dim); font-size: var(--mh-t-sm); }
+	.grid-body .grid-row:hover > .data-row { background: color-mix(in srgb, var(--mh-brand) 4%, transparent); }
 	.form-control:not(:disabled) { border-color: transparent; background: transparent; }
 	// Without this a long name pushes its own row out of line with the heading above it.
 	.grid-static-col.grid-static-col { min-width: 0; }
@@ -154,7 +194,7 @@ html.mh .form-grid {
 		@media (max-width: 1360px) { .grid-static-col[data-fieldname="item_code"] { min-width: 116px; flex-basis: 116px !important; } }
 		.grid-static-col[data-fieldname="schedule_date"] { flex: 0 0 98px !important; }
 		.grid-static-col[data-fieldname="qty"] { min-width: 72px; flex: 0 0 72px !important; }
-		.grid-static-col[data-fieldname="uom"] { flex-basis: 66px !important; }
+		.grid-static-col[data-fieldname="uom"] { flex-basis: 76px !important; }
 		.grid-static-col[data-fieldname="rate"] { min-width: 94px; flex-basis: 94px !important; }
 		.grid-static-col[data-fieldname="amount"] { flex-basis: 114px !important; }
 	}
@@ -167,16 +207,19 @@ html.mh .form-grid {
 	}
 	.grid-footer .btn { background: var(--mh-brand-soft); color: var(--mh-brand-ink); }
 }
+// In Arabic the figures stand at the right, and so does what names them.
+html.mh[dir="rtl"] .form-grid .grid-heading-row :is(.grid-static-col, .static-area) { text-align: start !important; }
 // All columns in view (js/grids.js): each gives up what it can spare, down to what its values need.
 html.mh .form-grid-container.mh-fit .form-grid {
 	min-width: 0 !important;
 	.data-row { width: 100%; }
+	.grid-heading-row .static-area { font-size: var(--mh-t-xs); }
 	.grid-static-col[data-fieldname].col { flex-shrink: 1 !important; min-width: 64px; &:not(.search) { padding-inline: 6px !important; } }
 	.grid-static-col[data-fieldname].col:is([data-fieldtype="Link"], [data-fieldtype="Dynamic Link"]) { min-width: 74px; }
-	.grid-static-col[data-fieldname].col[data-fieldtype="Currency"] { min-width: 104px; }
+	.grid-static-col[data-fieldname].col[data-fieldtype="Currency"] { min-width: 108px; }
 	.grid-static-col[data-fieldname].col[data-fieldtype="Date"] { min-width: 92px; }
 	.grid-static-col[data-fieldname].col[data-fieldtype="Datetime"] { min-width: 150px; }
-	.grid-static-col[data-fieldname].col[data-fieldname="uom"] { min-width: 54px; }
+	.grid-static-col[data-fieldname].col[data-fieldname="uom"] { min-width: 72px; }
 	.grid-static-col[data-fieldname].col[data-fieldname="qty"] { min-width: 68px; }
 	.grid-static-col[data-fieldname].col:is([data-fieldname="item_code"], [data-fieldname="account"]) { min-width: 100px; }
 	.row-index.row-index { min-width: 40px; }
@@ -196,4 +239,4 @@ html.mh [data-page-route^="Form"] .layout-main-section.frappe-card,
 html.mh .layout-main-section.frappe-card:has(> .std-form-layout),
 html.mh .layout-main-section:has(> div > .std-form-layout) { background: transparent; border: 0; box-shadow: none; overflow: visible; }
 html.mh .std-form-layout, html.mh .std-form-layout > .form-layout, html.mh .form-tabs-list { border-inline: 0; border-top: 0; }
-html.mh .form-grid .grid-heading-row, html.mh .form-grid .grid-heading-row .static-area { color: var(--mh-ink-dim); }
+html.mh .form-grid .grid-heading-row, html.mh .form-grid .grid-heading-row .static-area { color: var(--mh-ink-label); }

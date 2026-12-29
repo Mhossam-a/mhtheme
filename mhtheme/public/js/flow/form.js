@@ -223,11 +223,27 @@ function fold(frm) {
 	for (const el of frm.layout.wrapper[0].querySelectorAll(".form-column:has(.mh-place), .form-section:has(.mh-place)")) {
 		if (!el.querySelector(".frappe-control[data-fieldname]:not(.hide-control)")) el.classList.add("mh-folded");
 	}
+	say_once(frm);
 	frm.mh_more
 		.toggle(all || hidden > 0)
 		.attr("aria-expanded", all)
 		.text(all ? __("Show only what is needed") : hidden_fields(hidden))
 		.appendTo($scope);
+}
+
+// A table under a section of the same name does not need that name again.
+function say_once(frm) {
+	const words = (el) => (el?.textContent || "").replace("*", "").trim();
+	const seen = (el) => !el.classList.contains("mh-folded") && !el.classList.contains("hide-control") && !el.classList.contains("empty-section");
+	let title = "";
+	for (const section of frm.layout.wrapper[0].querySelectorAll(".form-section")) {
+		if (!seen(section)) continue;
+		const head = [...section.children].find((el) => el.classList.contains("section-head") && !el.classList.contains("hidden"));
+		if (head && words(head)) title = words(head);
+		for (const table of section.querySelectorAll('.frappe-control[data-fieldtype="Table"]')) {
+			table.classList.toggle("mh-said", !!title && words(table.querySelector(".control-label")) === title);
+		}
+	}
 }
 
 // ---- the card

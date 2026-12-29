@@ -38,7 +38,7 @@ html.mh .mh-report {
 		margin: 0;
 		padding: 16px 0 20px;
 		.form-group, .mh-filter { display: block; height: auto; border: 0; background: none; box-shadow: none; width: auto; max-width: none; min-width: 0; margin: 0 !important; padding: 0 !important; flex: none; }
-		.mh-filter-name { display: block; margin-bottom: 4px; font-size: var(--mh-t-sm); line-height: 1.5; color: var(--mh-ink-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+		.mh-filter-name { display: block; margin-bottom: 4px; font-size: var(--mh-t-sm); line-height: 1.5; font-weight: 500; color: var(--mh-ink-label); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 		:is(.form-control, .input-with-feedback):not([type="checkbox"]), .es-combobox { height: 36px; background: var(--mh-sheet); box-shadow: 0 0 0 1px var(--mh-line-strong); border-radius: 8px; font-size: var(--mh-t-base); font-weight: 400; color: var(--mh-ink); }
 		.multiselect-list { height: auto; .form-control { display: flex; align-items: center; } }
 		.link-field, .control-input, .awesomplete, .control-input-wrapper { margin: 0; }
