@@ -1316,6 +1316,8 @@ Theme settings,إعدادات الثيم,Mhtheme
 "Write the color of a module as six digits, for example #1746A2.",اكتب لون القسم من ستة أرقام أو حروف، مثل ‎#1746A2.,Mhtheme
 Open pages,الصفحات المفتوحة,Mhtheme
 All open pages,كل الصفحات المفتوحة,Mhtheme
+Find an open page,ابحث في الصفحات المفتوحة,Mhtheme
+{0} more,{0} أخرى,Mhtheme
 Save the changes before closing?,حفظ التغييرات قبل الإغلاق؟,Mhtheme
 Save and close,حفظ وإغلاق,Mhtheme
 Close without saving,إغلاق بدون حفظ,Mhtheme

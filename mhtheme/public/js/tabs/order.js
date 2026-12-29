@@ -3,6 +3,13 @@ import { moves } from "../motion";
 
 const kind = (li) => ["is-fixed", "is-pinned"].map((c) => li.classList.contains(c)).join();
 
+// Tabs without room are not on screen, and the one that moves goes past them.
+function beside(li, way) {
+	let next = li[way];
+	while (next && (!next.offsetWidth || next.classList.contains("is-going"))) next = next[way];
+	return next;
+}
+
 export function setup_order(list, done) {
 	list.addEventListener("pointerdown", (e) => {
 		const li = e.target.closest(".mh-tab");
@@ -19,7 +26,8 @@ export function setup_order(list, done) {
 			const by = e.clientX - from;
 			li.style.transform = `translateX(${by}px)`;
 			const box = li.getBoundingClientRect();
-			const next = by > 0 === (document.documentElement.dir === "rtl") ? li.previousElementSibling : li.nextElementSibling;
+			const back = by > 0 === (document.documentElement.dir === "rtl");
+			const next = beside(li, back ? "previousElementSibling" : "nextElementSibling");
 			// A pinned tab stays among the pinned ones.
 			if (!next || kind(next) !== kind(li)) return;
 			const other = next.getBoundingClientRect();
@@ -27,7 +35,7 @@ export function setup_order(list, done) {
 			if (!passed) return;
 			li.style.transform = "";
 			const before = li.getBoundingClientRect().left;
-			if (next === li.previousElementSibling) next.before(li);
+			if (back) next.before(li);
 			else next.after(li);
 			// The place of the tab is another one now, so the pointer is that much closer to it.
 			from += li.getBoundingClientRect().left - before;

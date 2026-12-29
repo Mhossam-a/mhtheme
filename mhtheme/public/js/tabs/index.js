@@ -25,7 +25,7 @@ export function setup_tabs() {
 	const $stage = $('<div class="mh-stage"></div>').insertBefore(main);
 	$bar = $(`<nav class="mh-tabs" aria-label="${__("Open pages")}">
 		<ul></ul>
-		<button type="button" class="mh-tabs-all" aria-haspopup="menu" aria-label="${__("All open pages")}" title="${__("All open pages")}">${picture("down")}</button></nav>`);
+		<button type="button" class="mh-tabs-all" aria-haspopup="menu" aria-label="${__("All open pages")}" title="${__("All open pages")}"><b></b>${picture("down")}</button></nav>`);
 	$stage.append($bar, main);
 	$list = $bar.find("ul");
 	read();
@@ -37,6 +37,13 @@ export function setup_tabs() {
 	});
 	follow();
 	arrange();
+	let wide = 0;
+	new ResizeObserver(([{ contentRect }]) => {
+		if (Math.abs(contentRect.width - wide) < 1) return;
+		wide = contentRect.width;
+		fit();
+	}).observe($bar[0]);
+	document.fonts?.ready.then(fit);
 }
 
 function listen() {
@@ -336,15 +343,26 @@ function one_menu(tab, at, from) {
 	], from);
 }
 
-function all_menu(button) {
-	if (document.querySelector(".mh-tabs-menu")) return close_menu();
+function all_menu(button = $bar.find(".mh-tabs-all")[0], again) {
+	if (document.querySelector(".mh-tabs-menu") && !again) return close_menu();
 	const box = button.getBoundingClientRect();
-	const end = document.documentElement.dir === "rtl" ? box.left : box.right;
-	open_menu({ x: document.documentElement.dir === "rtl" ? end + 260 : end - 260, y: box.bottom + 4 }, [
-		...tabs.map((t) => ({ label: t.label, small: t.small, icon: t.icon, part: t.part, current: t === current, unsaved: is_unsaved(t), run: () => go(t) })),
+	const rtl = document.documentElement.dir === "rtl";
+	const wide = 320;
+	const row = (t) => ({
+		label: t.label, small: t.small, icon: t.icon, part: t.part, current: t === current, unsaved: is_unsaved(t), run: () => go(t),
+		close_label: __("Close {0}", [t.label]),
+		// The list opens again, because whoever tidies up closes more than one.
+		close: t.fixed || t.pinned ? null : async () => {
+			const asks = would_lose(t);
+			await close(t);
+			if (!asks && tabs.length > 1) all_menu(undefined, true);
+		},
+	});
+	open_menu({ x: rtl ? box.left + wide : box.right - wide, y: box.bottom + 4 }, [
+		...tabs.map(row),
 		null,
 		{ label: __("Close all"), run: () => close_many(tabs.slice()) },
-	], button);
+	], button, __("Find an open page"));
 }
 
 // ---- drawing
@@ -359,6 +377,7 @@ function draw() {
 		drawn.delete(key);
 		vanish(li);
 	}
+	let opening;
 	tabs.forEach((tab, i) => {
 		let li = drawn.get(tab.key);
 		const fresh = !li;
@@ -369,15 +388,51 @@ function draw() {
 		fill(li, tab);
 		const before = [...$list[0].children].filter((c) => !c.classList.contains("is-going"))[i];
 		if (before !== li && !held) $list[0].insertBefore(li, before || null);
-		if (fresh && moves() && document.readyState === "complete" && tab === current) {
-			const { width } = li.getBoundingClientRect();
-			li.animate([{ maxWidth: 0, opacity: 0 }, { maxWidth: `${width}px`, opacity: 1 }], { duration: 200, easing: "ease-out" });
-		}
+		if (fresh && moves() && document.readyState === "complete" && tab === current) opening = li;
 	});
+	if (!held) fit();
+	if (opening) {
+		const { width } = opening.getBoundingClientRect();
+		opening.animate([{ maxWidth: 0, opacity: 0 }, { maxWidth: `${width}px`, opacity: 1 }], { duration: 200, easing: "ease-out" }).onfinish = fit;
+	}
 	if (current && drawn.get(current.key) !== draw.last) {
 		draw.last = drawn.get(current.key);
 		draw.last.scrollIntoView({ block: "nearest", inline: "nearest" });
 	}
+}
+
+// A name that is cut tells nothing, so the tabs keep their size. The ones used last stay in view, in their
+// order, and the button at the end says how many more there are and lists them.
+function fit() {
+	const list = $list?.[0];
+	if (!list?.offsetWidth) return;
+	const button = $bar.find(".mh-tabs-all")[0];
+	const label = button.firstElementChild;
+	const all = tabs.map((tab) => ({ tab, li: drawn.get(tab.key) })).filter((t) => t.li);
+	for (const { li } of all) li.classList.remove("is-over");
+	label.textContent = "";
+	const gap = 2;
+	// A tab that is still opening is not at its width yet.
+	const widths = new Map(all.map(({ li }) => {
+		if (!li.mh_wide || !li.getAnimations().some((a) => a.playState === "running")) li.mh_wide = li.offsetWidth + gap;
+		return [li, li.mh_wide];
+	}));
+	const total = [...widths.values()].reduce((sum, w) => sum + w, 0);
+	let over = 0;
+	if (total > list.clientWidth + gap) {
+		// The room that the number takes, measured with the longest it can be.
+		label.textContent = __("{0} more", [all.length]);
+		let room = list.clientWidth + gap;
+		const first = ({ tab }) => (tab === current ? 0 : tab.fixed ? 1 : tab.pinned ? 2 : 3);
+		for (const { li } of all.slice().sort((a, b) => first(a) - first(b) || b.tab.used - a.tab.used)) {
+			// Once one has no room, an older and shorter one does not take its place.
+			if (over || widths.get(li) > room) li.classList.add("is-over"), over++;
+			else room -= widths.get(li);
+		}
+		label.textContent = over ? __("{0} more", [over]) : "";
+	}
+	button.classList.toggle("has-more", !!over);
+	button.setAttribute("aria-label", over ? `${__("All open pages")}, ${label.textContent}` : __("All open pages"));
 }
 
 function fill(li, tab) {
