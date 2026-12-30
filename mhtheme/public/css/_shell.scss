@@ -246,12 +246,12 @@ html.mh[dir="rtl"] .onboarding-step-content svg:has(use[href*="arrow-right"]) { 
 }
 html.mh :is(#page-mh-home, #page-mh-today, #page-desktop) { --mh-canvas: var(--mh-frame); background: var(--mh-frame); min-height: 100%; .page-head { border-bottom-color: transparent; } }
 html.mh body:is([data-route^="mh-home"], [data-route^="mh-today"], [data-route="desktop"]) .mh-stage .main-section { background: var(--mh-frame); }
-// The tab, the menu and the rail already name the page, and its first line says what is in it. The bar above it
-// only keeps its menu, which stands at the end of that line.
-@media (min-width: 1200px) {
-	html.mh :is(#page-mh-home, #page-mh-today) {
+// The tab, the menu and the rail already name the page, and its first line says what is in it. What the bar above it
+// holds stands at the end of that line, when js/home_head.js finds that there is room for all of it.
+@media (min-width: 1000px) {
+	html.mh :is(#page-mh-home, #page-mh-today).mh-joined {
 		.page-head.page-head { position: relative; top: 0; z-index: 6; height: 0; min-height: 0; margin: 0; background: none; border: 0; pointer-events: none; > .container { max-width: none; margin: 0; padding: 0; } .page-title { visibility: hidden; } .page-actions { pointer-events: auto; } .page-head-content { height: auto; min-height: 0; margin: 0; padding: 25px var(--mh-space-page) 0; align-items: flex-start; } .page-actions { padding: 0; .menu-more-button { margin: 0; } } }
-		.mh-home > .mh-head, .mh-home > div:not([hidden]) > .mh-head, &.mh-home > .mh-head { align-items: flex-start; padding-inline-end: 44px; }
+		.mh-home > .mh-head, .mh-home > div:not([hidden]) > .mh-head, &.mh-home > .mh-head { align-items: flex-start; padding-inline-end: var(--mh-head-room, 44px); }
 		.mh-home { padding-top: 22px; }
 	}
 }
