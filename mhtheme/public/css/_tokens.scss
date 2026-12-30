@@ -1,6 +1,9 @@
 // Points Frappe's own variables at the palette that mhtheme/palette.py builds. Everything Frappe
 // draws from a variable follows, so the files after this one only hold what variables can't reach.
 html.mh {
+	// Frappe's 420 beside our 400 looks like two fonts in one line.
+	--font-weight-regular: 400;
+	--weight-regular: 400;
 	--font-stack: "Mhtheme", "Segoe UI", Tahoma, sans-serif;
 	--mh-title: "Mhtheme", sans-serif;
 
@@ -176,3 +179,7 @@ html.mh .frappe-island {
 	--surface-green-6: var(--mh-brand);
 	--ink-green-7: var(--mh-ink);
 }
+
+// The calendar of a date field in the sizes and weights of the rest.
+html.mh .datepicker { .datepicker--day-name { font-size: var(--mh-t-xs); } .datepicker--cell.-current- { font-weight: 600; } }
+html.mh .number-widget-box .widget-body .number, html.mh .report-summary .summary-value { font-weight: 600; }

@@ -26,6 +26,8 @@ const PICTURES = {
 	hr: '<path class="a" d="M3 21c0-5 4-8 9-8s9 3 9 8z"/><path d="M12 3a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z"/>',
 	proj: '<path class="a" d="M3 4h18v16H3z"/><path d="M5 7h8v2.5H5zm4 4h8v2.5H9zm3 4h7v2.5h-7z"/>',
 	mfg: '<path class="a" d="M2 21V9l6 4V9l6 4V9l8 5v7z"/><path d="M16 2h4l1 11-6-3zM5 16h3v3H5zm5 0h3v3h-3z"/>',
+	bigger: '<path d="M3 3h7v2.200H5.200V10H3zm18 0v7h-2.200V5.200H14V3zM3 21v-7h2.200v4.800H10V21zm18 0h-7v-2.200h4.800V14H21z"/><path class="a" d="M8 8h8v8H8z"/>',
+	smaller: '<path d="M10 3v7H3V7.800h4.800V3zm4 0h2.200v4.800H21V10h-7zM3 14h7v7H7.800v-4.800H3zm11 0h7v2.200h-4.800V21H14z"/>',
 	more: '<path d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z"/>',
 	close: '<path d="M6.4 4.6 12 10.2l5.6-5.6 1.8 1.8L13.8 12l5.6 5.6-1.8 1.8L12 13.8l-5.6 5.6-1.8-1.8L10.2 12 4.6 6.4z"/>',
 	up: '<path d="m12 7 7 7-1.8 1.8L12 10.6l-5.2 5.2L5 14z"/>',
@@ -40,6 +42,11 @@ const PICTURES = {
 	book: '<path class="a" d="M4 3h16v18H4z"/><path d="M4 3h3v18H4zm6 4h7v2h-7zm0 4h7v2h-7zm0 4h4v2h-4z"/>',
 	move: '<path class="a" d="M2 5h9v14H2zm11 0h9v14h-9z"/><path d="M5 10.8h9.5V7l6 5-6 5v-3.8H5z"/>',
 	count: '<path class="a" d="M4 3h16v18H4z"/><path d="M7 7.2 8.2 6l1.3 1.3L12 4.8 13.2 6 9.5 9.7zM14 7h4v2h-4zM7 12h11v2H7zm0 4h11v2H7z"/>',
+	clock: '<path class="a" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20z"/><path d="M10.800 6h2.400v5.500l3.800 2.600-1.400 2-4.800-3.300z"/>',
+	hire: '<path class="a" d="M2 21c0-5 3.500-8 8-8s8 3 8 8z"/><path d="M10 3a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9zM18 3h2.400v2.800H23v2.400h-2.600V11H18V8.200h-2.600V5.800H18z"/>',
+	path: '<path class="a" d="M3 15h5v6H3zm6.500-5h5v11h-5zM16 5h5v16h-5z"/><path d="M3 11.300 9.500 6l2 1.800L16.400 3H13V1h7v6.600h-2V4.700l-6.500 6.100-2.100-1.900L3 14z"/>',
+	leave: '<path class="a" d="M2 19h20v3H2z"/><path d="M12 2a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9zM10.900 11h2.200v9h-2.200z"/>',
+	talk: '<path class="a" d="M9 9h13v10h-2.500v3L16 19H9z"/><path d="M2 3h14v10H9l-4 3.500V13H2zm3 3.500v1.800h8V6.500zm0 0"/>',
 	desk: '<path class="a" d="M2 4h20v13H2z"/><path d="M5 7h4v3H5zm6 0h4v3h-4zm-6 4h4v3H5zM8 19h8v2H8z"/>',
 	days: '<path class="a" d="M3 5h18v16H3z"/><path d="M3 5h18v5H3zM7 2h2.4v5H7zm7.6 0H17v5h-2.4zM7 13h4v4H7z"/>',
 	back: '<path d="M15.4 4.6 17 6.2 11.2 12l5.8 5.8-1.6 1.6L8 12z"/>',
@@ -127,7 +134,7 @@ const OF_MODULE = {
 	Manufacturing: "mfg",
 	Projects: "proj",
 	Assets: "asset",
-	CRM: "crm",
+	CRM: "talk",
 	Support: "support",
 	Quality: "quality",
 	"ERPNext Settings": "settings",
@@ -136,12 +143,25 @@ const OF_MODULE = {
 	Payroll: "pay",
 	Accounts: "acc",
 	Setup: "settings",
-	Recruitment: "hr",
-	Tenure: "hr",
+	Recruitment: "hire",
+	Tenure: "path",
 	Performance: "rep",
-	Leaves: "days",
-	"Shift & Attendance": "days",
+	Leaves: "leave",
+	"Shift & Attendance": "clock",
 	Expenses: "pi",
 	"Tax & Benefits": "acc",
 };
 export const module_picture = (module) => OF_MODULE[module];
+
+// ERPNext's desktop also has icons for single subjects of the accounts and the stock.
+const OF_ICON_NAME = {
+	Accounting: ["acc", "accounts"], Banking: ["bank", "accounts"], Budget: ["wallet", "accounts"], Taxes: ["tax", "accounts"],
+	"Accounts Setup": ["tree", "accounts"], "Share Management": ["rep", "accounts"], Subscription: ["days", "accounts"], Invoicing: ["pi", "accounts"],
+	Payments: ["pay", "accounts"], "Financial Reports": ["book", "accounts"], Subcontracting: ["move", "manufacturing"], Organization: ["tree", ""],
+	"ERPNext Settings": ["settings", ""], Setup: ["settings", ""], Home: ["home", ""],
+};
+export function desktop_picture(label) {
+	const [name, part] = OF_ICON_NAME[label] || [OF_MODULE[label], frappe.scrub(label)];
+	return name && { name, part };
+}
+

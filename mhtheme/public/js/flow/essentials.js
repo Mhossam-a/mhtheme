@@ -33,7 +33,7 @@ export function gather(frm, $scope) {
 		[...body.querySelectorAll(".frappe-control[data-fieldname]:not(.hide-control)")].some((el) => !NOT_ITS_OWN.includes(el.dataset.fieldname)));
 	if (!first) return;
 	// A document without tabs gets the same even rows for what stands at its top.
-	if (!first.closest(".tab-pane")) first.classList.add("mh-even");
+	if (!first.closest(".tab-pane")) for (const body of $scope[0].querySelectorAll(".form-section > .section-body")) if (body.querySelector(":scope > .form-column")) body.classList.add("mh-even");
 	for (const name of [...DATES, ...dimensions(frm)]) {
 		const field = frm.fields_dict[name];
 		if (!field?.$wrapper || field.mh_place) continue;
@@ -57,6 +57,7 @@ export function gather(frm, $scope) {
 // The rows of the first page have as many fields as the width allows. When that leaves one field alone in the
 // last row at the top of the document, fewer in a row fill it better. The sections under it keep the same columns.
 const LEAST = 250;
+const NARROW = 180;
 const GAP = 30;
 const rows = new ResizeObserver((entries) => entries.forEach((e) => even(e.target)));
 const watched = new WeakSet();
@@ -67,7 +68,10 @@ export function even(body) {
 	const count = [...body.querySelectorAll(".frappe-control[data-fieldname]")].filter((el) => el.offsetWidth && !el.parentElement.closest(".frappe-control") && el.dataset.fieldtype !== "Check").length;
 	const holes = (n) => (n - (count % n)) % n;
 	let best = most;
-	if (count > most && count % most === 1) for (const n of [most - 1, most - 2]) if ((n > 2 || (n === 2 && count === 4)) && holes(n) < holes(best)) best = n;
+	// One more in a row, when they stay wide enough, or else one or two less.
+	const more = (body.clientWidth + GAP) / (most + 1) - GAP >= NARROW ? [most + 1] : [];
+	if (count > most && count % most === 1) for (const n of [...more, most - 1, most - 2]) if ((n > 2 || (n === 2 && count === 4)) && holes(n) < holes(best)) best = n;
+	page.style.setProperty("--mh-least", best > most ? "0px" : "");
 	if (most > 1) page.style.setProperty("--mh-cols", best);
 	else page.style.removeProperty("--mh-cols");
 }

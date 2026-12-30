@@ -1,0 +1,43 @@
+html.mh { --mh-plain-tile: #2b3650; &[data-theme="dark"] { --mh-plain-tile: #46506a; } }
+// ERPNext's desktop: each app on a card, its sections as icons.
+html.mh body.desktop-page {
+	.desktop-container { display: block; }
+	.desktop-navbar { border-bottom-color: transparent; }
+	.desktop-navbar .search-bar button { height: 38px; padding-inline: 12px; border: 1px solid var(--mh-field-line); border-radius: 10px; background: var(--mh-sheet); color: var(--mh-ink-dim); font-size: var(--mh-t-base); }
+	// The icons that people arrange themselves.
+	.icon-title { color: var(--mh-ink); font-size: var(--mh-t-base); font-weight: 500; }
+	.icon-subtitle { color: var(--mh-ink-dim); font-size: var(--mh-t-xs); }
+}
+.desktop-wrapper:not([data-mode="Edit"]) .mh-under, .desktop-wrapper[data-mode="Edit"] .mh-desk { display: none !important; }
+.mh-probe { background: var(--mh-plain-tile); color: #fff; &[data-mh-part] { background: var(--mh-hue); color: var(--mh-on-hue); } }
+.mh-desk {
+	display: grid;
+	gap: 16px;
+	width: min(1160px, 100% - 48px);
+	margin: 28px auto 56px;
+	section { padding: 18px 22px 20px; border-radius: 16px; background: var(--mh-sheet); box-shadow: var(--mh-card-shadow); }
+	section > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px 4px; }
+	button { border: 0; background: none; color: var(--mh-ink); }
+	.mh-app { display: flex; align-items: center; gap: 12px; min-height: 44px; margin: 0 0 10px; margin-inline-start: -8px; padding: 4px 8px; border-radius: 10px; .mh-app-logo { width: 32px; height: 32px; } b { font-size: var(--mh-t-lg); font-weight: 600; } &:hover { background: var(--mh-wash); } }
+}
+.mh-tile {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+	min-width: 0;
+	padding: 12px 6px 10px;
+	border-radius: 14px;
+	i { display: grid; place-items: center; flex: none; width: 58px; height: 58px; border-radius: 17px; background: var(--mh-wash); color: var(--mh-ink-mid); transition: transform .14s ease-out; > svg { width: 30px; height: 30px; } .mh-app-logo { width: 58px; height: 58px; } }
+	&[data-mh-part] i { background: var(--mh-hue); color: var(--mh-on-hue); }
+	// Settings are no department, so they take no department's colour.
+	&:is([data-mh-part="setup"], [data-mh-part="erpnext_settings"]) i { background: var(--mh-plain-tile); color: #fff; }
+	span[dir] { max-width: 100%; font-size: var(--mh-t-base); font-weight: 500; line-height: 1.3; text-align: center; text-wrap: balance; overflow-wrap: anywhere; }
+	&:hover { background: var(--mh-wash); i { transform: translateY(-2px); } }
+	&:active i { transform: scale(.96); }
+}
+@media (prefers-reduced-motion: reduce) { .mh-tile i { transition: none; transform: none !important; } }
+@media (max-width: 767px) {
+	.mh-desk { width: calc(100% - 24px); margin-top: 16px; gap: 12px; section { padding: 14px 10px; } section > div { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); } .mh-app { margin-inline-start: 0; } }
+	.mh-tile { padding-inline: 2px; i, i .mh-app-logo { width: 52px; height: 52px; } span[dir] { font-size: var(--mh-t-sm); } }
+}

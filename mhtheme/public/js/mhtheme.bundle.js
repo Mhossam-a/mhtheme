@@ -32,6 +32,7 @@ import { setup_lists } from "./lists";
 import { setup_motion } from "./motion";
 import { setup_side_menu } from "./side_menu";
 import { setup_tabs } from "./tabs";
+import { setup_desktop } from "./desktop";
 import { setup_home_heads } from "./home_head";
 
 Object.assign(mhtheme, { Home, Today });
@@ -57,6 +58,7 @@ if (boot.enabled && !prefs.off) {
 		remember_opened();
 		setup_slides();
 		setup_home_heads();
+		setup_desktop();
 		if (any_flow()) {
 			setup_forms();
 			setup_original();

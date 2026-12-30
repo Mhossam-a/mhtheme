@@ -17,7 +17,8 @@
 			.dock-item { width: 26px; color: var(--dock-ink); &:hover { background: var(--mh-rail-raised); color: #fff; } }
 		}
 		.dock-item-dot { background: #ffd9a8; }
-		.dock-items { gap: 2px; padding-block: 6px; overflow-y: auto; scrollbar-width: none; min-height: 0; }
+		// A shade at the edge says that there are more, on a screen that is too low for all of them.
+		.dock-items { gap: 2px; padding-block: 6px; overflow-y: auto; scrollbar-width: none; min-height: 0; background: linear-gradient(var(--mh-rail) 40%, transparent) top / 100% 36px, linear-gradient(transparent, var(--mh-rail) 60%) bottom / 100% 36px, linear-gradient(rgb(255 255 255 / 22%), transparent) top / 100% 12px, linear-gradient(transparent, rgb(255 255 255 / 22%)) bottom / 100% 12px; background-repeat: no-repeat; background-attachment: local, local, scroll, scroll; }
 		.dock-items .dock-item {
 			width: 86px;
 			height: auto;
@@ -155,6 +156,13 @@ html.mh .body-sidebar {
 // ---- page header
 html.mh .page-head { background: var(--mh-canvas); border-bottom-color: var(--mh-line-soft); }
 html.mh .page-head .title-text { font-weight: 600; }
+// Buttons of the document and of other apps can fill the bar. The name of what is open stays readable: first the kind of
+// document goes, which the side menu and the tab show too, and then the arrows to the next one.
+@media (min-width: 768px) {
+	html.mh .page-head .page-head-content { container: mh-bar / inline-size; .page-title { flex: 1 1 190px; min-width: 0; .title-area { min-width: 0; } .page-indicator-pill { flex: none; } } .standard-items-section { flex: 0 1 auto; min-width: 0; } }
+	html.mh .es-breadcrumbs ol { flex-wrap: nowrap; li { min-width: 0; } li:last-child { flex: 0 1 auto; } }
+	@container mh-bar (max-width: 1080px) { html.mh body[data-route^="Form"] .es-breadcrumbs li:not(:last-child) { display: none; } html.mh body[data-route^="Form"] .es-breadcrumbs li + li::before { content: none; } html.mh .page-icon-group { display: none !important; } }
+}
 // The title stands over the page it names, on the same edge.
 html.mh #page-mh-home .page-head {
 	> .container { padding-inline: 0; }

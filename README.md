@@ -22,6 +22,11 @@
 
 زرار **التطبيقات** أول حاجة في الشريط الجانبي، من أي صفحة. بيعرض كل التطبيقات وأقسام كل تطبيق، وفوقهم بحث: اكتب أول حروف القسم واضغط Enter. عنوان سطح المكتب الأصلي `/desk/desktop`.
 
+### سطح المكتب
+
+- صفحة سطح المكتب في ERPNext بتعرض كل تطبيق ببطاقة، وتحته أيقونة ملونة لكل قسم فيه، فأي قسم على بُعد ضغطة واحدة. الأقسام اللي مش من صلاحياتك مبتظهرش.
+- لو موقعك على وضع "Desktop Icons" ورتبت الأيقونات بنفسك، ترتيبك بيفضل زي ما هو، والأيقونات بس بتاخد رسومات الثيم وألوانه. كليك يمين ثم Edit Layout لسه شغالة.
+
 ## المشتريات
 
 كل عملية شراء سطر واحد من ست خطوات: الطلب، عرض السعر، أمر الشراء، الاستلام، الفاتورة، الدفع. الزرار اللي على السطر هو الخطوة الجاية.
@@ -200,6 +205,15 @@ ERPNext بيخفي قسم الدعم من الشريط الجانبي. الثي�
 - في الحركة المخزنية أعمدة المخازن بتتغير أول ما تختار نوع الحركة.
 - عرض كل عمود بيتحسب من اللي مكتوب فيه، فالأرقام والتواريخ بتبان كاملة والاسم بياخد الباقي. لو الشاشة مش مكفية الجدول بيتحرك بالعرض. العمود اللي سحبته بإيدك بيفضل زي ما سبته.
 
+## إدخال البيانات بالكيبورد
+
+- **Enter** بينقلك للحقل اللي بعده، و**Shift + Enter** بيرجعك. جوه الجدول بيمشي خلية خلية، وفي آخر السطر بيضيف سطر جديد. سيب السطر الأخير فاضي واضغط Enter، بيخرج من الجدول والسطر الفاضي بيتشال.
+- **F8** بينسخ القيمة من السطر اللي فوق.
+- زرار **تكبير الجدول** بيدي الجدول الصفحة كلها، وبيرجع بنفس الزرار.
+- الخانة البيضا بخط حواليها للكتابة، والخانة المظللة من غير خط النظام بيملاها.
+- القسم المقفول بيعرض أهم 3 قيم جواه من غير ما تفتحه.
+- بطاقة المستند بتعد البيانات المطلوبة الناقصة، وكل واحدة بتوديك لمكانها.
+
 ## القوائم
 
 - الاسم بيبان كامل، ولو طويل بينزل سطر تاني. باقي الأعمدة بتاخد قد اللي فيها.
@@ -289,6 +303,9 @@ bench restart
 - `mhtheme/public/js/today/` is the first page. `waits.js` turns the board of each module into rows, and `mhtheme/today.py` reads assignments and approvals.
 - `mhtheme/public/js/today/pane.js` draws what stands beside that list, through `read_document()` and `draw_document()` of `quick_look.js` and the request functions of `people/request.js`. `_facts()` in `today.py` reads amounts with the permissions of the user.
 - `mhtheme/public/js/apps.js` is the apps button of the rail and what it opens. It asks the sidebar of ERPNext for the apps and sections, so permissions are ERPNext's.
+- `mhtheme/public/js/desktop.js` draws the sections of every app on ERPNext's desktop, and gives the arrangeable icons the pictures of the theme. ERPNext's own grid stays under it for "Edit Layout".
+- `mhtheme/public/js/home_head.js` puts the page bar in line with the first line of Today and the homes, only when both fit. Other apps add buttons to that bar, so test with some there.
+- `mhtheme/public/js/flow/entry.js` is the keyboard (Enter, F8), the enlarged table and the summary of a closed section. It never saves or submits.
 - `mhtheme/public/js/lists.js` fills `column_max_widths` of a list from what is in its rows and leaves the rest to ERPNext. Widths that a person dragged (`col.df.width`) stay.
 - `mhtheme/public/js/flow/returns.js` says what a return does, for the four documents that can be one.
 - `mhtheme/public/js/reports/` changes how a report looks. `index.js` wraps ERPNext's own report class, and ERPNext still runs, prints and exports it. `direction.js` corrects its table in Arabic.

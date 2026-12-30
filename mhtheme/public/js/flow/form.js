@@ -10,6 +10,7 @@ import { flow_of_form, flow_of_module } from "./registry";
 import { fetch_lines, on_step, steps_box, verb } from "./line";
 import { act } from "./actions";
 import { is_kept, keep, reach, release, say_empty } from "./kept";
+import { offer_bigger, leave_big, setup_entry, sum_up } from "./entry";
 import { even_rows, gather, is_essential } from "./essentials";
 import { against, return_of, start_return } from "./returns";
 
@@ -26,7 +27,9 @@ export function setup_forms() {
 		frm.page.wrapper.find(".page-head .title-text, .es-breadcrumbs__label, .form-sidebar .form-title-text .ellipsis").attr("dir", "auto");
 		if (!flow_of_form(frm)) return plain(frm);
 		prepare(frm);
-		$(frm.wrapper).addClass("mh-form");
+		if (frm.mh_shown !== frm.docname) leave_big(frm);
+		frm.mh_shown = frm.docname;
+		$(frm.wrapper).addClass("mh-form").toggleClass("mh-writing", frm.doc.docstatus === 0);
 		frm.mh_approve = null;
 		fold(frm);
 		card(frm);
@@ -87,6 +90,7 @@ function plain(frm) {
 	if (!frm.mh_opened) return;
 	$(frm.wrapper).removeClass("mh-form mh-answers").find(".mh-folded").removeClass("mh-folded");
 	release(frm);
+	leave_big(frm);
 	frm.mh_card.detach();
 	frm.mh_more.detach();
 	frm.mh_path.empty();
@@ -145,6 +149,7 @@ function prepare(frm) {
 			return add_custom_button.apply(this, args);
 		};
 	}
+	setup_entry(frm);
 	open_sections(frm);
 	place_card(frm);
 	window.matchMedia("(min-width: 992px)").addEventListener("change", () => place_card(frm));
@@ -172,6 +177,10 @@ const value_of = (frm, df) => {
 	if (Array.isArray(value)) return value.length > 0;
 	return NUMBERS.includes(df.fieldtype) ? !!flt(value) : value !== undefined && value !== null && value !== "";
 };
+// ERPNext works these out itself, from what the person chooses. They only count when nothing else is left to do.
+const FOLLOWS = ["debit_to", "credit_to", "grand_total", "conversion_rate", "plc_conversion_rate"];
+const follows = (df) => FOLLOWS.includes(df.fieldname) || df.fieldname.startsWith("base_");
+
 const missing = (frm, df) => {
 	if (df.reqd !== 1 && df.reqd !== true && !own(frm).needs?.(frm).includes(df.fieldname)) return false;
 	// A new grid starts with one empty row, which is not an item yet.
@@ -230,6 +239,8 @@ function fold(frm) {
 	}
 	say_once(frm);
 	even_rows($scope);
+	offer_bigger(frm);
+	sum_up(frm);
 	frm.mh_more
 		.toggle(all || hidden > 0)
 		.attr("aria-expanded", all)
@@ -307,11 +318,15 @@ function card(frm) {
 
 	let foot = "";
 	if (doc.docstatus === 0) {
-		const gaps = frm.fields.filter((f) => f.df.fieldname && !f.df.hidden && !f.df.hidden_due_to_dependency && missing(frm, f.df));
+		const asked = frm.fields.filter((f) => f.df.fieldname && !f.df.hidden && !f.df.hidden_due_to_dependency && !f.df.read_only && (f.df.reqd || missing(frm, f.df)));
+		const open = asked.filter((f) => missing(frm, f.df));
+		const own_gaps = open.filter((f) => !follows(f.df));
+		const gaps = own_gaps.length ? own_gaps : open;
+		const count = asked.filter((f) => !follows(f.df)).length;
 		foot = gaps.length
-			? `<div class="mh-gaps"><span>${__("Still needed")}</span>${gaps
+			? `<div class="mh-gaps"><span>${__("Still needed")}<b>${number(gaps.length)}</b></span><progress max="${count || 1}" value="${Math.max(0, count - own_gaps.length)}" aria-hidden="true"></progress>${gaps
 					.slice(0, 5)
-					.map((f) => `<button type="button" data-field="${esc(f.df.fieldname)}">${esc(window.__(f.df.label, null, frm.doctype))}</button>`)
+					.map((f) => `<button type="button" data-field="${esc(f.df.fieldname)}"${f.$wrapper?.hasClass("has-error") ? ' class="is-asked"' : ""}><i></i>${esc(window.__(f.df.label, null, frm.doctype))}</button>`)
 					.join("")}</div>`
 			: "";
 		const step = main_step(frm);

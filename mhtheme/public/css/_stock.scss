@@ -48,10 +48,12 @@ button.mh-do { --mh-under: transparent; border: 0; margin-top: 1px; &:hover { ba
 	border-collapse: collapse;
 	th, td { padding: 9px 8px; border-bottom: 1px solid var(--mh-line); vertical-align: middle; font-weight: 400; }
 	thead th { padding-block: 8px; color: var(--mh-ink-dim); font-size: var(--mh-t-base); text-align: center; vertical-align: bottom; line-height: 1.35; }
-	th:first-child { width: 34%; min-width: 230px; padding-inline-start: 0; text-align: start; }
+	th:first-child { width: 38%; min-width: 330px; padding-inline-start: 0; text-align: start; }
 	tbody th {
-		> div { display: inline-block; vertical-align: middle; max-width: calc(100% - 110px); > * { display: block; } }
-		> .mh-do { float: inline-end; }
+		// A long name takes its lines, and the button keeps its place at the end.
+		position: relative; padding-inline-end: 118px;
+		> div > * { display: block; }
+		> .mh-do { position: absolute; inset-inline-end: 8px; top: 50%; margin: 0; transform: translateY(-50%); white-space: nowrap; }
 		[data-item] { padding: 0; border: 0; background: none; color: inherit; font-weight: 500; font-size: var(--mh-t-base); text-align: start; &:hover { color: var(--mh-brand-ink); text-decoration: underline; text-underline-offset: 4px; } }
 		.is-late { font-size: var(--mh-t-sm); }
 	}
@@ -131,7 +133,7 @@ html.mh .mh-form:is([data-page-route="Stock Entry"], [data-page-route="Stock Rec
 		thead, .is-none { display: none; }
 		tr { display: flex; flex-wrap: wrap; gap: 6px 8px; padding: 12px 0; border-bottom: 1px solid var(--mh-line); }
 		th, td { display: block; padding: 0; border: 0; min-width: 0; }
-		tbody th:first-child { flex: 1 1 58%; min-width: 0; width: auto; > div { max-width: none; display: block; } > .mh-do { float: none; margin-top: 8px; min-height: 38px; padding-inline: 14px; } }
+		tbody th:first-child { flex: 1 1 58%; min-width: 0; width: auto; padding: 0; > .mh-do { position: static; transform: none; margin-top: 8px; min-height: 38px; padding-inline: 14px; } }
 		.mh-total { order: 0; flex: 0 1 34%; }
 		td[data-label] { order: 1; button { min-height: 38px; } }
 		td[data-label] { display: inline-flex; align-items: center; gap: 6px; &::before { content: attr(data-label); color: var(--mh-ink-dim); font-size: var(--mh-t-sm); } }

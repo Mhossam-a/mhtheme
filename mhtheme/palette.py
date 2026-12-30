@@ -124,8 +124,9 @@ def build(scheme=DEFAULT_SCHEME, custom_brand=None, major=16):
 		"--mh-rail": oklch_to_hex(0.235, min(chroma, 0.042), hue),
 		"--mh-rail-raised": oklch_to_hex(0.31, min(chroma, 0.045), hue),
 		"--mh-frame": oklch_to_hex(0.95, min(chroma, 0.009), hue),
-		"--mh-field": oklch_to_hex(0.975, min(chroma, 0.004), hue),
-		"--mh-field-line": grey(0.87),
+		# White is for writing in. A tinted field reads as one that is closed.
+		"--mh-field": "#ffffff",
+		"--mh-field-line": grey(0.84),
 		"--mh-canvas": WHITE,
 		"--mh-sheet": WHITE,
 		"--mh-panel": grey(0.98),

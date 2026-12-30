@@ -99,10 +99,12 @@ html.mh .es-avatar[data-theme="green"] .es-avatar__fallback { background: var(--
 // The filters of a list share one row while there is room, and none of them is left alone in a second one.
 @media (min-width: 768px) {
 	html.mh .page-form.list-page-form {
-		align-items: center;
+		// The buttons stay beside the first row of filters when there are two.
+		align-items: flex-start;
 		> * { margin-block: 0; padding-block: 0; }
 		padding-block: 12px;
-		.standard-filter-section { flex: 1 1 0; min-width: 0; flex-wrap: wrap; gap: 8px; }
-		.standard-filter-section > .form-group { flex: 1 1 112px; width: auto; min-width: 0; max-width: 190px; margin: 0; padding: 0; }
+		// Every filter has the same width, so a second row stands under the first one.
+		.standard-filter-section { flex: 1 1 0; min-width: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); gap: 8px; }
+		.standard-filter-section > .form-group { width: auto; min-width: 0; max-width: 230px; margin: 0; padding: 0; }
 	}
 }

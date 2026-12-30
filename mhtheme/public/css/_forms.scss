@@ -44,6 +44,8 @@ html.mh .mh-form :is(.tab-pane.active, .form-page:not(:has(> .form-tabs-list))):
 	> .form-dashboard:not(:has(> .form-dashboard-section:not(.form-links, .hidden, .hide-control))) { order: 9; margin-top: 12px; }
 }
 html.mh .form-footer { max-width: 1100px; margin-inline: 15px; }
+// It floats over the last row of a table and its buttons. The tabs of the document stay in view and go up as well.
+html.mh .form-footer .scroll-to-top { display: none !important; }
 
 // Without a name, a section goes on where the one before it ended.
 html.mh .std-form-layout .form-section.card-section:not(:has(> .section-head)) { padding-block: 0 4px; }
@@ -56,7 +58,7 @@ html.mh .std-form-layout .form-section.card-section:has(> .section-head.collapse
 html.mh .mh-form .std-form-layout :is(.tab-pane:first-child .section-body:has(> .form-column), .section-body.mh-even) {
 	display: grid;
 	// How many in a row comes from js/flow/essentials.js, so that no field is left alone in the last one.
-	grid-template-columns: repeat(var(--mh-cols, auto-fill), minmax(min(250px, 100%), 1fr));
+	grid-template-columns: repeat(var(--mh-cols, auto-fill), minmax(min(var(--mh-least, 250px), 100%), 1fr));
 	gap: 0 30px;
 	width: 100%;
 	margin: 0 !important;
@@ -236,3 +238,21 @@ html.mh .layout-main-section.frappe-card:has(> .std-form-layout),
 html.mh .layout-main-section:has(> div > .std-form-layout) { background: transparent; border: 0; box-shadow: none; overflow: visible; }
 html.mh .std-form-layout, html.mh .std-form-layout > .form-layout, html.mh .form-tabs-list { border-inline: 0; border-top: 0; }
 html.mh .form-grid .grid-heading-row, html.mh .form-grid .grid-heading-row .static-area { color: var(--mh-ink-label); }
+
+// While a document is written, what ERPNext filled in itself stands in a box of the same size as what is typed. A white
+// box with a line is for writing in, and a tinted one is closed. So the values of a row share one line.
+html.mh .mh-form.mh-writing .std-form-layout .frappe-control:not([data-fieldtype="Table"], [data-fieldtype="Text Editor"], [data-fieldtype="HTML"], [data-fieldtype="Check"], .grid-static-col *) > .form-group > .control-input-wrapper > .like-disabled-input:not(.for-description) { padding-inline: 10px; border: 1px solid transparent; border-radius: 9px; background: var(--mh-wash); }
+
+// The first values of a section that is closed.
+html.mh .section-head .mh-sum { display: none; }
+html.mh .mh-form .section-head.collapsed .mh-sum { display: inline-flex; flex-wrap: wrap; gap: 4px 6px; margin-inline-start: 14px; vertical-align: middle; font: 400 var(--mh-t-sm)/1.4 var(--mh-text, inherit); color: var(--mh-ink-dim); bdi { padding: 2px 9px; border-radius: 20px; background: var(--mh-wash); } }
+
+// A table that has the page to itself, until its button gives the document back.
+.mh-bigger.mh-bigger { display: inline-flex; align-items: center; vertical-align: middle; margin-block: 0; gap: 6px; margin-inline-end: 6px; .mh-pic { width: 14px; height: 14px; } }
+@media (max-width: 767px) { .mh-bigger { display: none !important; } }
+html.mh .mh-form.mh-big {
+	.layout-side-section, .mh-path, .form-tabs-list, .form-footer, .mh-unfold, .form-message-container { display: none !important; }
+	.mh-big-way > :not(.mh-big-way):is(.form-section, .form-column, .form-dashboard, .frappe-control, .tab-pane, .section-head) { display: none !important; }
+	.frappe-control.mh-big-way > .form-group > .clearfix { display: block !important; }
+	.form-section.mh-big-way { max-width: none; border: 0 !important; padding-top: 14px; }
+}
