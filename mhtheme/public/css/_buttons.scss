@@ -1,0 +1,78 @@
+// Three kinds of button and no others: filled for the step to take, white with an edge for the rest, and
+// red for what cannot be taken back. Frappe keeps two families (.btn and .es-button), and gives its plain
+// button a grey close to the page behind it and to the button beside it; its filled one turns black when pressed.
+@mixin plain {
+	background: var(--mh-sheet);
+	border-color: var(--mh-field-line);
+	color: var(--mh-ink);
+	box-shadow: none;
+}
+@mixin filled($rest, $hover, $press, $ink) {
+	background: $rest;
+	border-color: transparent;
+	box-shadow: none;
+	color: $ink;
+	--icon-stroke: currentColor;
+	&:focus { background: $rest; color: $ink; }
+	@media (hover: hover) { &:hover { background: $hover; color: $ink; } }
+	&:active, &.active { background: $press !important; border-color: transparent !important; box-shadow: none; color: $ink !important; }
+	&:disabled, &.disabled { background: var(--mh-line); color: var(--mh-ink-dim); opacity: 1; }
+}
+
+html.mh {
+	--mh-danger: #c42b2b;
+	--mh-danger-hover: #ab2222;
+	--mh-danger-press: #931b1b;
+	--mh-danger-ink: #a32512;
+	&[data-theme="dark"] { --mh-danger-ink: #ff9d8f; }
+
+	.btn:not(.btn-reset) { border: 1px solid transparent; }
+
+	:is(.btn-default, .btn-secondary, .btn-secondary-dark, .btn-light, .btn-dark, .btn-outline, .btn-outline-primary, .btn-outline-secondary):not(.btn-reset) {
+		@include plain;
+		&:focus { background: var(--mh-sheet); color: var(--mh-ink); }
+		@media (hover: hover) { &:hover { background: var(--mh-wash); border-color: var(--mh-line-strong); color: var(--mh-ink); } }
+		&:active, &.active, .show > &, &[aria-expanded="true"] { background: var(--mh-line) !important; border-color: var(--mh-line-strong) !important; box-shadow: none; color: var(--mh-ink) !important; }
+		&:disabled, &.disabled { background: transparent; border-color: var(--mh-line); color: var(--mh-ink-dim); opacity: 1; }
+	}
+
+	.btn-primary, .btn-success, .btn-info { @include filled(var(--mh-brand), var(--mh-brand-hover), var(--mh-brand-press), var(--mh-on-brand)); }
+	.btn-danger:not(.es-button) { @include filled(var(--mh-danger), var(--mh-danger-hover), var(--mh-danger-press), #fff); }
+	.btn-primary-light { @include filled(var(--mh-brand-soft), var(--mh-brand-line), var(--mh-brand-line), var(--mh-brand-ink)); }
+	.btn-warning { @include filled(var(--bg-yellow), var(--bg-yellow), var(--bg-yellow), var(--text-on-yellow)); }
+	.btn-outline-danger:not(.btn-reset) { @include plain; color: var(--mh-danger-ink); &:hover, &:active, &.active { border-color: transparent !important; box-shadow: none; background: var(--bg-red) !important; color: var(--text-on-red) !important; } }
+
+	.es-button {
+		--bt-border: var(--mh-field-line);
+		--bt-border-hover: var(--mh-line-strong);
+		--bt-disabled-bg: var(--mh-line);
+		--bt-disabled-fg: var(--mh-ink-dim);
+		&:is([data-theme="red"], .btn-danger) {
+			--bt-solid-bg: var(--mh-danger);
+			--bt-solid-bg-hover: var(--mh-danger-hover);
+			--bt-solid-bg-active: var(--mh-danger-press);
+			--bt-solid-fg: #fff;
+			--bt-fg: var(--mh-danger-ink);
+			&[data-variant="solid"] { color: #fff; }
+		}
+		&[data-variant="solid"]:is(:disabled, .disabled) { color: var(--mh-ink-dim) !important; --icon-stroke: currentColor; }
+		&[data-variant="outline"]:is(:disabled, .disabled) { background: transparent; }
+	}
+	.es-button:is(:not([data-variant]), [data-variant="subtle"]) {
+		--bt-fill-bg: var(--mh-sheet);
+		--bt-fill-bg-hover: var(--mh-wash);
+		--bt-fill-bg-active: var(--mh-line);
+		--bt-disabled-bg: transparent;
+		border-color: var(--mh-field-line);
+		@media (hover: hover) { &:hover { border-color: var(--mh-line-strong); } }
+		&:disabled { border-color: var(--mh-line); }
+	}
+
+	// The small pictures beside the number of a document (print, favourite) stand without an edge.
+	.form-sidebar .icon-btn.p-0, .form-sidebar .icon-btn.p-0:focus { background: transparent; border-color: transparent; }
+
+	// The button inside a field is part of the field, and two joined buttons share one edge.
+	.match-type-dropdown-btn.match-type-dropdown-btn { background: transparent; border-color: transparent; }
+	.sort-selector-button { margin-inline-start: -1px; }
+	.es-menu__item[data-theme="red"] { color: var(--mh-danger-ink); }
+}

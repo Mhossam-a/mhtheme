@@ -307,6 +307,7 @@ bench restart
 - `mhtheme/public/js/today/` is the first page. `waits.js` turns the board of each module into rows, and `mhtheme/today.py` reads assignments and approvals.
 - `mhtheme/public/js/today/pane.js` draws what stands beside that list, through `read_document()` and `draw_document()` of `quick_look.js` and the request functions of `people/request.js`. `_facts()` in `today.py` reads amounts with the permissions of the user.
 - `mhtheme/public/js/apps.js` is the apps button of the rail and what it opens. It asks the sidebar of ERPNext for the apps and sections, so permissions are ERPNext's.
+- `mhtheme/public/css/_buttons.scss` holds the three kinds of button (filled, white with an edge, red) for both of Frappe's button families, with their hover, pressed and disabled looks. Change a button there and nowhere else.
 - `mhtheme/public/js/desktop/` draws ERPNext's desktop: `index.js` the sheets, figures and search, `walk.js` the arrow keys, `grow.js` the opening movement, `drawings.js` the pictures (Phosphor Icons, MIT licence, in the file itself). ERPNext's own grid stays under it for "Edit Layout". What waits is read by `today/work.js`, which the page of the day shares.
 - `mhtheme/prices.py` and `mhtheme/public/js/flow/past.js` tell the last prices of an item and where it is. They only read, with the permissions of the user and for the company of the document.
 - `mhtheme/public/js/home_head.js` puts the page bar in line with the first line of Today and the homes, only when both fit. Other apps add buttons to that bar, so test with some there.

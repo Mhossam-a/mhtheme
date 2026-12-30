@@ -276,4 +276,7 @@ html.mh body:is([data-route^="mh-home"], [data-route^="mh-today"], [data-route="
 
 // The step of the work is the one filled button of a page. When the card beside a document has it, the button
 // of ERPNext that opens a list of other documents is as quiet as its neighbours.
-html.mh .mh-form:has(.mh-card .btn-primary) .page-head .inner-group-button .es-button[data-variant="solid"] { --bt-solid-bg: var(--mh-shell-raised); --bt-solid-bg-hover: var(--mh-line); --bt-solid-bg-active: var(--mh-line); --bt-solid-fg: var(--mh-ink); background: var(--mh-shell-raised); color: var(--mh-ink); --icon-stroke: currentColor; }
+html.mh .mh-form:has(.mh-card .btn-primary) .page-head .inner-group-button .es-button[data-variant="solid"] { --bt-solid-bg: var(--mh-sheet); --bt-solid-bg-hover: var(--mh-wash); --bt-solid-bg-active: var(--mh-line); --bt-solid-fg: var(--mh-ink); border-color: var(--mh-field-line); color: var(--mh-ink); --icon-stroke: currentColor; }
+
+// The dot on the bell of a dark bar: Frappe draws it in ink, which can't be seen there.
+html.mh :is(.desktop-notification-icon, .dock-item) .notification-count { background: #ff7a5c; color: transparent; border-color: var(--mh-rail); }

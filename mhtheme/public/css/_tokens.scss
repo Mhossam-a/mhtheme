@@ -121,13 +121,6 @@ html.mh {
 		color: var(--mh-on-brand);
 		--icon-stroke: var(--mh-on-brand);
 	}
-	.btn-primary {
-		background: var(--mh-brand);
-		border-color: transparent;
-		&:hover, &:focus { background: var(--mh-brand-hover); color: var(--mh-on-brand); }
-		&:active { background: var(--mh-brand-press) !important; color: var(--mh-on-brand) !important; }
-	}
-
 	.btn:not(.btn-reset):not(.icon-btn), .es-button { border-radius: 8px; }
 	// Two heights: 32 for what stands in a bar, 38 for the step of the page (.mh-do and the like).
 	@media (min-width: 768px) {
@@ -135,15 +128,6 @@ html.mh {
 		.page-form select.form-control { padding-block: 0; line-height: 30px; ~ .placeholder, ~ .select-icon { top: 0; line-height: 28px; height: 32px; } }
 		.page-head :is(.btn, .es-button).icon-btn, .page-head .es-button[data-icon-only] { min-width: 32px; }
 		.page-head :is(.btn, .es-button):not(.btn-reset), .page-form :is(.btn, .es-button), :is(.grid-footer, .list-paging-area) :is(.btn, .es-button):not(.btn-paging) { font-weight: 500; }
-	}
-
-	// Secondary buttons sit on the tinted page, so they get a soft fill.
-	.page-head .btn-default:not(.btn-reset),
-	.page-head .es-button:not([data-variant]),
-	.page-head .es-button[data-variant="subtle"] {
-		background: var(--mh-shell-raised);
-		box-shadow: none;
-		&:hover { background: var(--mh-line); }
 	}
 
 	input[type="checkbox"]:checked { background-color: var(--mh-brand); }
