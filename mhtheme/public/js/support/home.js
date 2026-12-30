@@ -1,7 +1,7 @@
 // Support as a conversation: those who wait for us at the side, the longest first, and what they wrote beside it.
 import { esc } from "../core";
 import { picture } from "../icons";
-import { ago, days, waiting_customers, when } from "../words";
+import { ago, days, for_days, waiting_customers, when } from "../words";
 import { __ } from "../text";
 import { lane, lane_row, lanes, open_row } from "../flow/lanes";
 import { comma, failed, skeleton } from "../flow/parts";
@@ -61,7 +61,7 @@ export class SupportHome {
 			${issues.length ? `<div class="mh-mail"><nav aria-label="${__("Open issues")}">${issues.length > 8 ? `<label class="mh-filter">${picture("find")}<input type="search" value="${esc(this.text)}" placeholder="${__("Find a customer or an issue")}"></label>` : ""}<div class="mh-turns"></div></nav><article></article></div>`
 				: may.Issue ? `<div class="mh-empty"><h2>${__("Where do you start?")}</h2><p>${__("Write down what a customer asks for. With an email account in ERPNext, their mails come here by themselves.")}</p>${add}</div>` : ""}
 			${lanes([
-				lane("claims", __("Warranty claims"), claims, (c) => lane_row({ doctype: "Warranty Claim", name: c.name, title: esc(c.what || c.item), notes: [c.days ? __("For {0}", [days(c.days)], "time") : __("Since today"), esc(c.customer), esc(c.item), c.state ? (c.covered ? __("Under warranty") : `<i class="is-late">${esc(window.__(c.state))}</i>`) : "", c.started ? __("Being worked on") : ""] }), this.opened),
+				lane("claims", __("Warranty claims"), claims, (c) => lane_row({ doctype: "Warranty Claim", name: c.name, title: esc(c.what || c.item), notes: [c.days ? for_days(c.days) : __("Since today"), esc(c.customer), esc(c.item), c.state ? (c.covered ? __("Under warranty") : `<i class="is-late">${esc(window.__(c.state))}</i>`) : "", c.started ? __("Being worked on") : ""] }), this.opened),
 				lane("visits", __("Visits that are planned"), visits, (v) => lane_row({ doctype: "Maintenance Schedule", name: v.plan, title: esc(v.customer), notes: [`<b class="${frappe.datetime.get_day_diff(v.due, frappe.datetime.get_today()) < 0 ? "is-late" : ""}">${when(v.due)}</b>`, esc(v.item)] }), this.opened),
 			])}`);
 		this.draw_list();

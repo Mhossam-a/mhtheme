@@ -24,6 +24,6 @@ export function remember_opened() {
 		if (!frm?.doc || frm.is_new() || frm.meta.issingle || frm.meta.istable) return;
 		const { doctype, doc } = frm;
 		const title = strip_html(String(doc[frm.meta.title_field] || doc.name));
-		keep([{ doctype, name: doc.name, title }, ...recent().filter((r) => r.doctype !== doctype || r.name !== doc.name)]);
+		keep([{ doctype, name: doc.name, title, at: Date.now() }, ...recent().filter((r) => r.doctype !== doctype || r.name !== doc.name)]);
 	});
 }

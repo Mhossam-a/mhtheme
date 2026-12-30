@@ -193,6 +193,17 @@ const minutes = (n) =>
 // How long someone waits, in the one unit that says enough.
 export const ago = (n) => (n < 1 ? __("Now") : n < 60 ? minutes(n) : n < 60 * 48 ? hours(Math.floor(n / 60)) : days(Math.floor(n / 1440)));
 
+// "Two" has another form in Arabic after "since".
+export const for_days = (n) => (n === 2 ? __("For two days") : __("For {0}", [days(n)], "time"));
+
+export function time_ago(n) {
+	if (n < 1) return __("Now");
+	if (n === 2) return __("Two minutes ago");
+	if (n >= 120 && n < 180) return __("Two hours ago");
+	if (n >= 2880 && n < 4320) return __("Two days ago");
+	return __("{0} ago", [ago(n)]);
+}
+
 export const items = (n) =>
 	pick(
 		n,
@@ -305,3 +316,14 @@ export function short_date(date, format = { day: "numeric", month: "short" }) {
 		timeZone: "UTC",
 	}).format(new Date(Date.UTC(y, m - 1, d)));
 }
+
+export function greeting() {
+	const name = frappe.utils.escape_html((frappe.boot.user.first_name || frappe.session.user_fullname || "").split(" ")[0]);
+	return {
+		hello: new Date().getHours() < 12 ? __("Good morning, {0}", [name]) : __("Good evening, {0}", [name]),
+		date: short_date(frappe.datetime.get_today(), { weekday: "long", day: "numeric", month: "long" }),
+	};
+}
+
+// For looking a name up: the forms of a letter that people mix, and "ال", are left out.
+export const plain = (text) => text.toLowerCase().replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/(^|\s)ال/g, "$1").trim();

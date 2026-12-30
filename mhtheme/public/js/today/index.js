@@ -4,16 +4,13 @@ import { boot, esc } from "../core";
 import { doctype_picture, module_picture, picture } from "../icons";
 import { START, start } from "../modules";
 import { __ } from "../text";
-import { ago, late_by, late_of_them, short_date, waiting_work, when } from "../words";
+import { greeting, late_by, late_of_them, short_date, time_ago, waiting_work, when } from "../words";
 import { comma } from "../flow/parts";
 import { flow_of_doctype, flow_of_key, flow_of_module } from "../flow/registry";
 import { Pane } from "./pane";
 import { recent } from "./recent";
-import { SOURCES, rows_of } from "./waits";
+import { work } from "./work";
 
-const AT_ONCE = 3; // A small server has few workers, and other people need them too.
-const PATIENCE = 1500; // After this, what is there is shown while the rest comes.
-const FRESH = 30 * 1000;
 const LINKS = 5;
 // What people start most, in the order it shows.
 const NEW = ["Sales Invoice", "Quotation", "Purchase Order", "Payment Entry", "Stock Entry", "Work Order", "Expense Claim", "Leave Application", "Task", "Issue", "Journal Entry", "Material Request"];
@@ -31,7 +28,7 @@ const PARTS = [
 
 export class Today {
 	constructor(page) {
-		Object.assign(this, { page, data: {}, failed: new Set(), rows: [], opened: new Set(), only: null, pane: new Pane() });
+		Object.assign(this, { page, work: work(), rows: [], opened: new Set(), only: null, pane: new Pane() });
 		page.add_menu_item(__("ERPNext's desktop"), () => frappe.set_route("desktop"));
 		this.$el = $('<div class="mh-home mh-day"><header class="mh-head"></header><div class="mh-day-bar"><div class="mh-day-new"></div><div class="mh-day-new mh-day-apps"></div></div><div class="mh-day-work"></div><div class="mh-day-last"></div><div class="mh-day-all"></div></div>').appendTo(page.main);
 		this.$el
@@ -57,8 +54,7 @@ export class Today {
 				this.opened.add(e.currentTarget.dataset.rest);
 				PARTS.some(([key]) => key === e.currentTarget.dataset.rest) ? this.draw() : this.draw_all();
 			});
-		BESIDE.addEventListener("change", () => this.at && this.draw());
-		$(document).on("mh-company", () => (this.at = 0));
+		BESIDE.addEventListener("change", () => this.work.at && this.draw());
 		$(document).on("mh-changed", () => frappe.get_route()[0] === "mh-today" && (this.pane.forget(), this.load()));
 	}
 
@@ -66,77 +62,29 @@ export class Today {
 		this.draw_head();
 		this.draw_new();
 		this.draw_all();
-		if (this.at && Date.now() - this.at < FRESH) return this.draw();
+		if (this.work.is_fresh()) return this.draw();
 		return this.load();
 	}
 
-	sources() {
-		return SOURCES.filter((s) => s.key === "given" || flow_of_key(s.key));
-	}
-
-	// What was read last stays while the new answers come.
-	async load() {
-		const asked = (this.asked = {});
-		const queue = this.sources();
-		const began = Date.now();
-		this.waiting = queue.length;
-		if (!this.at) this.$el.find(".mh-day-work").html(`<div class="mh-wait" role="status" aria-label="${__("Loading")}">${"<div><i></i><i></i><i></i></div>".repeat(5)}</div>`);
-		const timer = setTimeout(() => this.asked === asked && this.draw(), PATIENCE);
-		const worker = async () => {
-			for (let source = queue.shift(); source; source = queue.shift()) {
-				// One module that does not answer must not take the others with it.
-				await frappe.xcall(source.method, {}, "POST", { silent: true }).then(
-					(data) => {
-						if (this.asked !== asked) return;
-						this.data[source.key] = data;
-						this.failed.delete(source.key);
-					},
-					() => this.asked === asked && this.failed.add(source.key)
-				);
-				if (this.asked !== asked) return;
-				this.waiting--;
-				if (Date.now() - began > PATIENCE) this.draw();
-			}
-		};
-		await Promise.all(Array.from({ length: AT_ONCE }, worker));
-		clearTimeout(timer);
-		if (this.asked !== asked) return;
-		this.at = Date.now();
-		this.draw();
+	load() {
+		if (!this.work.at) this.$el.find(".mh-day-work").html(`<div class="mh-wait" role="status" aria-label="${__("Loading")}">${"<div><i></i><i></i><i></i></div>".repeat(5)}</div>`);
+		return this.work.load(() => this.draw());
 	}
 
 	row_of(e) {
 		return this.rows[e.currentTarget.closest("[data-row]").dataset.row];
 	}
 
-	groups() {
-		const seen = new Set();
-		// What somebody asked of this person comes first, and its module does not repeat it.
-		const groups = {};
-		for (const source of this.sources()) {
-			if (!this.data[source.key]) continue;
-			let rows = [];
-			try {
-				rows = rows_of(source, this.data[source.key]);
-			} catch (e) {
-				console.error(e);
-				this.failed.add(source.key);
-			}
-			groups[source.key] = rows.filter((r) => !seen.has(r.key) && seen.add(r.key));
-		}
-		return this.sources().map((source) => ({ source, flow: flow_of_key(source.key), rows: groups[source.key] })).filter((g) => g.rows);
-	}
-
 	draw() {
-		const groups = this.groups().filter((g) => g.rows.length);
+		const groups = this.work.groups().filter((g) => g.rows.length);
 		// A module that has nothing left cannot be the one that is shown alone.
 		if (!groups.some((g) => g.source.key === this.only)) this.only = null;
 		const all = groups.flatMap((g) => g.rows);
 		const late = all.filter((r) => r.late || r.urgent).length;
 		this.$el.find(".mh-day-sum").html(
-			this.waiting ? __("Reading what waits for you…") : all.length ? `${waiting_work(all.length)}${late ? `${comma()}<b class="is-late">${late_of_them(late)}</b>` : ""}` : __("Nothing waits for you now.")
+			this.work.waiting ? __("Reading what waits for you…") : all.length ? `${waiting_work(all.length)}${late ? `${comma()}<b class="is-late">${late_of_them(late)}</b>` : ""}` : __("Nothing waits for you now.")
 		);
-		const failed = this.sources().filter((s) => this.failed.has(s.key) && !this.data[s.key]);
+		const failed = this.work.sources().filter((s) => this.work.failed.has(s.key) && !this.work.data[s.key]);
 		const parts = this.parts(groups);
 		this.rows = parts.flatMap((p) => p.shown);
 		let n = 0;
@@ -145,7 +93,7 @@ export class Today {
 			${p.rows.length > p.shown.length ? `<button type="button" class="mh-rest" data-rest="${p.key}">${__("Show {0} more", [p.rows.length - p.shown.length])}</button>` : ""}</section>`);
 		this.$el.find(".mh-day-work").html(`
 			${all.length ? `${this.chips(groups, all.length)}<div class="mh-day-desk"><div class="mh-day-list">${list.join("")}</div><div class="mh-day-pane"></div></div>`
-				: this.waiting ? "" : `<div class="mh-empty"><h2>${__("You are up to date")}</h2><p>${__("Work shows here when it is late, due this week or left as a draft.")}</p></div>`}
+				: this.work.waiting ? "" : `<div class="mh-empty"><h2>${__("You are up to date")}</h2><p>${__("Work shows here when it is late, due this week or left as a draft.")}</p></div>`}
 			${failed.length ? `<p class="mh-warn">${__("These did not load: {0}.", [failed.map((s) => this.name(s)).join(comma())])} <button type="button" class="mh-link" data-retry>${__("Try again")}</button></p>` : ""}`);
 		this.draw_pane();
 	}
@@ -188,7 +136,7 @@ export class Today {
 	}
 
 	row(r, n) {
-		const time = r.late ? `<b class="is-late">${late_by(r.late)}</b>` : r.due ? when(r.due) : r.since ? __("For {0}", [ago(frappe.datetime.get_minute_diff(frappe.datetime.now_datetime(), r.since))], "time") : "";
+		const time = r.late ? `<b class="is-late">${late_by(r.late)}</b>` : r.due ? when(r.due) : r.since ? time_ago(frappe.datetime.get_minute_diff(frappe.datetime.now_datetime(), r.since)) : "";
 		const button = r.act ? `<button type="button" class="mh-do" data-act title="${r.act[2] || r.act[0]}" aria-label="${`${r.act[2] || r.act[0]}: ${esc(strip_html(r.title))}`}">${r.act[0]}</button>` : "";
 		return `<li class="mh-part" ${r.hue} data-row="${n}"><button type="button" class="mh-who" data-pick><i>${picture(r.icon)}</i><b dir="auto">${r.title}</b><span>${r.said}</span></button><small>${time}</small>${button}</li>`;
 	}
@@ -201,7 +149,7 @@ export class Today {
 		// The first one is chosen when all is read, because until then another may still come before it.
 		let n = this.rows.findIndex((r) => r.key === this.chosen);
 		if (n < 0) {
-			if (this.waiting) return;
+			if (this.work.waiting) return;
 			n = Math.min(this.at_row || 0, this.rows.length - 1);
 		}
 		this.choose(n, $pane);
@@ -241,10 +189,7 @@ export class Today {
 	// ---- around the work
 
 	draw_head() {
-		const hour = new Date().getHours();
-		const name = esc((frappe.boot.user.first_name || frappe.session.user_fullname || "").split(" ")[0]);
-		const hello = hour < 12 ? __("Good morning, {0}", [name]) : __("Good evening, {0}", [name]);
-		const date = short_date(frappe.datetime.get_today(), { weekday: "long", day: "numeric", month: "long" });
+		const { hello, date } = greeting();
 		const $head = this.$el.find(".mh-head");
 		if ($head.children().length) return $head.find("h1").html(hello);
 		const keys = frappe.is_mobile() ? "" : `<kbd>${frappe.utils.is_mac() ? "⌘K" : "Ctrl+K"}</kbd>`;

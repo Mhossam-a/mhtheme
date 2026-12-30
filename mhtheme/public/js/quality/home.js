@@ -1,6 +1,6 @@
 // Quality: goods that wait for an inspection, what failed and why, and the problems that are still open.
 import { esc, number } from "../core";
-import { days, inspections, problems_open, short_date, when, days_to } from "../words";
+import { days, days_to, for_days, inspections, problems_open, short_date, when } from "../words";
 import { __ } from "../text";
 import { open_draft } from "../flow/actions";
 import { lane, lane_row, lanes, open_row } from "../flow/lanes";
@@ -52,7 +52,7 @@ export class QualityHome {
 			${this.waiting()}
 			${lanes([
 				lane("failed", __("Did not pass"), bad, (r) => lane_row({ doctype: "Quality Inspection", name: r.name, title: esc(r.what), notes: [r.why.length ? `<b class="is-late">${r.why.map((w) => esc(window.__(w))).join(frappe.utils.is_rtl() ? "، " : ", ")}</b>` : "", short_date(r.date), code(r.doc)] }), this.opened),
-				lane("problems", inspects ? __("Open problems") : __("Problems you reported"), problems, (p) => lane_row({ doctype: "Non Conformance", name: p.name, title: esc(p.what), notes: [p.days ? __("For {0}", [days(p.days)], "time") : __("Since today"), esc(p.who), p.answered ? __("Has an answer") : ""] }), this.opened),
+				lane("problems", inspects ? __("Open problems") : __("Problems you reported"), problems, (p) => lane_row({ doctype: "Non Conformance", name: p.name, title: esc(p.what), notes: [p.days ? for_days(p.days) : __("Since today"), esc(p.who), p.answered ? __("Has an answer") : ""] }), this.opened),
 				lane("actions", __("What was agreed"), [...actions, ...reviews.map((r) => ({ ...r, review: 1 }))], (a) => lane_row({ doctype: a.review ? "Quality Review" : "Quality Action", name: a.name, title: a.review ? __("Review: {0}", [esc(a.what)]) : esc(a.what), notes: [a.due ? `<b class="${days_to(a.due) < 0 ? "is-late" : ""}">${when(a.due)}</b>` : a.date ? short_date(a.date) : "", esc(a.who || "")] }), this.opened),
 			])}
 			${all >= 5 && items.length ? `<section class="mh-rates"><h2>${__("What fails most")}</h2><p class="mh-dim">${__("{0}% of {1} inspections passed in the last three months.", [number(rate), number(all)])}</p>
@@ -65,7 +65,7 @@ export class QualityHome {
 		const ways = { Incoming: __("Coming in"), Outgoing: __("Going out"), "In Process": __("Made here") };
 		const row = (r) => {
 			const n = waiting.indexOf(r);
-			return `<li><button type="button" class="mh-who" data-doctype="${esc(r.doctype)}" data-name="${esc(r.doc)}"><b>${esc(r.what)}</b><span>${[esc(r.party), code(r.doc), r.days ? __("For {0}", [days(r.days)], "time") : ""].filter(Boolean).join(frappe.utils.is_rtl() ? "، " : ", ")}</span></button>
+			return `<li><button type="button" class="mh-who" data-doctype="${esc(r.doctype)}" data-name="${esc(r.doc)}"><b>${esc(r.what)}</b><span>${[esc(r.party), code(r.doc), r.days ? for_days(r.days) : ""].filter(Boolean).join(frappe.utils.is_rtl() ? "، " : ", ")}</span></button>
 				<b class="mh-amount">${number(r.qty)}</b><button type="button" class="mh-do" data-inspect="${n}">${r.draft ? __("Finish the inspection") : __("Inspect")}</button></li>`;
 		};
 		return `<div class="mh-gates">${Object.entries(ways).map(([way, label]) => {

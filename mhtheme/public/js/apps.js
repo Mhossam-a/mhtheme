@@ -3,6 +3,7 @@
 import { esc } from "./core";
 import { module_picture, picture } from "./icons";
 import { __ } from "./text";
+import { plain } from "./words";
 
 // An app that puts itself in the rail of another one, as the additions to Frappe HR do, is found there.
 export function all_apps() {
@@ -86,8 +87,6 @@ function leave(next) {
 	close_apps();
 	next();
 }
-
-const plain = (text) => text.toLowerCase().replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").trim();
 
 function sift(text) {
 	const wanted = plain(text);

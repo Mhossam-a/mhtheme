@@ -8,7 +8,7 @@
 //   since  when it was asked, for what has no date of its own
 //   act    [label, what the button does]     go  opens the document
 import { boot, esc, money, number } from "../core";
-import { ago, days, days_to, short_date } from "../words";
+import { ago, days, days_to, for_days, short_date } from "../words";
 import { __ } from "../text";
 import { act, open_draft } from "../flow/actions";
 import { verb } from "../flow/line";
@@ -108,7 +108,7 @@ const projects = ({ mine }) => mine.map((t) => ({
 }));
 
 const assets = ({ repairs, services }) => [
-	...repairs.map((r) => ({ key: `Asset Repair:${r.name}`, doc: ["Asset Repair", r.name], title: esc(r.what), notes: [__("Broken"), r.days ? __("For {0}", [days(r.days)], "time") : __("Since today"), esc(r.text)], act: [__("Open"), form("Asset Repair", r.name)], go: form("Asset Repair", r.name) })),
+	...repairs.map((r) => ({ key: `Asset Repair:${r.name}`, doc: ["Asset Repair", r.name], title: esc(r.what), notes: [__("Broken"), r.days ? for_days(r.days) : __("Since today"), esc(r.text)], act: [__("Open"), form("Asset Repair", r.name)], go: form("Asset Repair", r.name) })),
 	...services.map((s) => ({ key: `Asset Maintenance Log:${s.name}`, doc: ["Asset Maintenance Log", s.name], title: esc(s.task || __("Service")), late: late(s.due), due: s.due, notes: [esc(s.what), esc(s.who || "")], act: [__("Open"), () => frappe.set_route("mh-home", "assets")], go: form("Asset Maintenance Log", s.name) })),
 ];
 
@@ -121,13 +121,13 @@ const support = ({ issues, claims, may }) => [
 		act: [__("Answer"), form("Issue", i.name)],
 		go: form("Issue", i.name),
 	})),
-	...claims.filter((c) => !c.started).map((c) => ({ key: `Warranty Claim:${c.name}`, doc: ["Warranty Claim", c.name], title: esc(c.what || c.item), notes: [__("Warranty claim"), c.days ? __("For {0}", [days(c.days)], "time") : __("Since today"), esc(c.customer)], act: [__("Open"), form("Warranty Claim", c.name)], go: form("Warranty Claim", c.name) })),
+	...claims.filter((c) => !c.started).map((c) => ({ key: `Warranty Claim:${c.name}`, doc: ["Warranty Claim", c.name], title: esc(c.what || c.item), notes: [__("Warranty claim"), c.days ? for_days(c.days) : __("Since today"), esc(c.customer)], act: [__("Open"), form("Warranty Claim", c.name)], go: form("Warranty Claim", c.name) })),
 ];
 
 const quality = ({ waiting, actions }) => [
 	...waiting.map((r) => {
 		const inspect = r.draft ? form("Quality Inspection", r.draft) : () => open_draft("mhtheme.quality.inspect_draft", { doctype: r.doctype, name: r.doc, row: r.row });
-		return { key: `inspect:${r.doc}:${r.row}`, doc: r.draft ? ["Quality Inspection", r.draft] : r.doctype && [r.doctype, r.doc], title: esc(r.what), notes: [r.days ? __("For {0}", [days(r.days)], "time") : __("Since today"), esc(r.party), esc(r.doc || "")], act: [r.draft ? __("Finish") : __("Inspect"), inspect], go: r.doctype ? form(r.doctype, r.doc) : inspect };
+		return { key: `inspect:${r.doc}:${r.row}`, doc: r.draft ? ["Quality Inspection", r.draft] : r.doctype && [r.doctype, r.doc], title: esc(r.what), notes: [r.days ? for_days(r.days) : __("Since today"), esc(r.party), esc(r.doc || "")], act: [r.draft ? __("Finish") : __("Inspect"), inspect], go: r.doctype ? form(r.doctype, r.doc) : inspect };
 	}),
 	...actions.map((a, n) => ({ key: `Quality Action:${a.name}:${n}`, doc: ["Quality Action", a.name], title: esc(a.what), late: late(a.due), due: a.due, notes: [esc(a.who || "")], act: [__("Open"), form("Quality Action", a.name)], go: form("Quality Action", a.name) })),
 ];

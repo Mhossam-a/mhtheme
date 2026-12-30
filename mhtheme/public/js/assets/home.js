@@ -1,7 +1,7 @@
 // What the company owns: first what needs a hand, then where everything is and who has it.
 import { esc, money, number, prefs, save_prefs } from "../core";
 import { picture } from "../icons";
-import { assets_to_see, days, short_date, things, when } from "../words";
+import { assets_to_see, days, for_days, short_date, things, when } from "../words";
 import { __ } from "../text";
 import { open_draft } from "../flow/actions";
 import { lane, lane_row, lanes, open_row } from "../flow/lanes";
@@ -59,7 +59,7 @@ export class AssetsHome {
 			<button type="button" class="btn mh-quiet" data-reports>${__("Reports")}</button>${may.Asset && assets.length ? add : ""}</div></header>
 			${!assets.length && may.Asset ? `<div class="mh-empty"><h2>${__("Where do you start?")}</h2><p>${__("Add what the company owns: what it is, where it is and what it cost. Purchases of assets come here by themselves.")}</p>${add}</div>` : ""}
 			${lanes([
-				lane("repairs", __("Broken"), repairs, (r) => lane_row({ doctype: "Asset Repair", name: r.name, title: esc(r.what), notes: [`<b class="is-late">${r.days ? __("For {0}", [days(r.days)], "time") : __("Since today")}</b>`, esc(r.text), esc(r.place || "")] }), this.opened),
+				lane("repairs", __("Broken"), repairs, (r) => lane_row({ doctype: "Asset Repair", name: r.name, title: esc(r.what), notes: [`<b class="is-late">${r.days ? for_days(r.days) : __("Since today")}</b>`, esc(r.text), esc(r.place || "")] }), this.opened),
 				lane("services", __("Due for service"), services, (s, i) => lane_row({
 					doctype: "Asset Maintenance Log", name: s.name, title: `${esc(s.task || __("Service"))}`,
 					notes: [`<b class="${frappe.datetime.get_day_diff(s.due, frappe.datetime.get_today()) < 0 ? "is-late" : ""}">${when(s.due)}</b>`, esc(s.what), s.who && esc(s.who)],

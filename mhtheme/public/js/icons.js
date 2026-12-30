@@ -152,16 +152,3 @@ const OF_MODULE = {
 	"Tax & Benefits": "acc",
 };
 export const module_picture = (module) => OF_MODULE[module];
-
-// ERPNext's desktop also has icons for single subjects of the accounts and the stock.
-const OF_ICON_NAME = {
-	Accounting: ["acc", "accounts"], Banking: ["bank", "accounts"], Budget: ["wallet", "accounts"], Taxes: ["tax", "accounts"],
-	"Accounts Setup": ["tree", "accounts"], "Share Management": ["rep", "accounts"], Subscription: ["days", "accounts"], Invoicing: ["pi", "accounts"],
-	Payments: ["pay", "accounts"], "Financial Reports": ["book", "accounts"], Subcontracting: ["move", "manufacturing"], Organization: ["tree", ""],
-	"ERPNext Settings": ["settings", ""], Setup: ["settings", ""], Home: ["home", ""],
-};
-export function desktop_picture(label) {
-	const [name, part] = OF_ICON_NAME[label] || [OF_MODULE[label], frappe.scrub(label)];
-	return name && { name, part };
-}
-
