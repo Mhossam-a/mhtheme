@@ -7,6 +7,7 @@ import { Goods } from "../flow/goods";
 import { Reports } from "../flow/reports";
 import { money_out } from "../flow/payment";
 import { act } from "../flow/actions";
+import { price_hint } from "../flow/past";
 import { add_flow } from "../flow/registry";
 import { Compare } from "./compare";
 
@@ -20,16 +21,8 @@ const rows_with = (frm, field) => (frm.doc.items || []).filter((r) => r[field]);
 const last_price = {
 	...item_facts("item_code"),
 	hints(frm, row) {
-		const fact = frm.mh_facts[row.item_code];
-		if (!fact) return [];
-		const last = (fact.price * (flt(row.conversion_factor) || 1)) / (flt(frm.doc.conversion_rate) || 1);
-		const same = Math.abs(flt(row.rate) - last) < 0.005 * Math.max(last, 1);
-		return [{
-			field: "rate",
-			text: same ? __("Same as last price") : __("Last price {0}", [money(last, frm.doc.currency)]),
-			title: `${fact.supplier}, ${short_date(fact.date)}`,
-			late: flt(row.rate) > last && !same,
-		}];
+		const hint = price_hint(frm, row, frm.mh_facts[row.item_code]);
+		return hint ? [{ ...hint, title: `${frm.mh_facts[row.item_code].who}, ${hint.title}`, late: hint.above }] : [];
 	},
 };
 const ordered = {
@@ -113,6 +106,7 @@ add_flow({
 			task: ["supplier", "bill_no", "bill_date", "due_date", "items", "taxes_and_charges", "taxes"],
 			submit: () => __("Submit the bill"),
 			after: ({ doc }) => (doc.update_stock ? __("The quantities go into stock, and the amount is then owed to the supplier.") : __("The amount is then owed to the supplier.")),
+			facts: last_price,
 		},
 	},
 	// The field of a new document's items that names the document it came from.

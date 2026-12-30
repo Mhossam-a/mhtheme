@@ -7,6 +7,7 @@ import { Board } from "../flow/board";
 import { Goods } from "../flow/goods";
 import { Reports } from "../flow/reports";
 import { money_in } from "../flow/payment";
+import { price_hint } from "../flow/past";
 import { add_flow } from "../flow/registry";
 
 const party_of = (frm) => (frm.doctype === "Quotation" ? frm.doc.quotation_to === "Customer" && frm.doc.party_name : frm.doc.customer) || null;
@@ -30,17 +31,17 @@ const facts = {
 		const out = [];
 		const need = flt(row.qty) * (flt(row.conversion_factor) || 1);
 		// An invoice for goods that left before says nothing about the shelf.
-		const moves = !frm.doc.is_return && (frm.doctype !== "Sales Invoice" || (frm.doc.update_stock && !row.delivery_note));
-		if (moves && fact.stock !== null && fact.stock !== undefined) {
+		const invoice = frm.doctype === "Sales Invoice";
+		if (!(invoice && row.delivery_note) && fact.stock !== null && fact.stock !== undefined) {
 			const text = fact.stock > 0 ? __("{0} in stock", [number(fact.stock / (flt(row.conversion_factor) || 1))]) : __("Not in stock");
-			out.push({ field: "qty", text, late: fact.stock < need - 0.001 });
+			// It only stands in the way where this document takes the goods out.
+			const leaves = !fact.free && (!invoice || frm.doc.update_stock);
+			out.push({ field: "qty", text, late: leaves && fact.stock < need - 0.001, past: true });
+			if (fact.elsewhere > 0) out.push({ field: "warehouse", text: __("Elsewhere: {0}", [number(fact.elsewhere / (flt(row.conversion_factor) || 1))]), past: true });
 		}
 		if (fact.moved) out.push({ field: "qty", text: __("{0} of {1} left before", [number(fact.moved), number(fact.ordered)]) });
-		if (fact.price) {
-			const last = (fact.price * (flt(row.conversion_factor) || 1)) / (flt(frm.doc.conversion_rate) || 1);
-			const same = Math.abs(flt(row.rate) - last) < 0.005 * Math.max(last, 1);
-			out.push({ field: "rate", text: same ? __("Same as last price") : __("Last price {0}", [money(last, frm.doc.currency)]), title: short_date(fact.date) });
-		}
+		const price = price_hint(frm, row, fact);
+		if (price) out.push(price);
 		return out;
 	},
 };

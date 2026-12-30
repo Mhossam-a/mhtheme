@@ -6,6 +6,7 @@ import { hidden_fields } from "../words";
 import { status_pill } from "../status";
 import { __ } from "../text";
 import { rise } from "../motion";
+import { setup_past } from "./past";
 import { flow_of_form, flow_of_module } from "./registry";
 import { fetch_lines, on_step, steps_box, verb } from "./line";
 import { act } from "./actions";
@@ -139,6 +140,7 @@ function prepare(frm) {
 	}, 250);
 	$wrapper.on("dirty change", follow);
 	$wrapper.on("grid-row-render", (e, row) => hint(frm, row));
+	setup_past(frm, flow_of_form);
 	const refresh_grids = frappe.utils.debounce(() => flow_of_form(frm) && facts(frm), 400);
 	$wrapper.on("change", ".form-grid", refresh_grids);
 	if (own(frm).follows_buttons) {
@@ -427,9 +429,11 @@ function hint(frm, row) {
 	if (!doc || !flow_of_form(frm) || doc.parentfield !== table_of(frm)) return;
 	row.row?.find(".mh-hint").remove();
 	if (!frm.mh_facts || !own(frm).facts || frm.doc.docstatus !== 0) return;
-	for (const { field, text, title = "", late } of own(frm).facts.hints(frm, doc)) {
+	for (const { field, text, title = "", late, past } of own(frm).facts.hints(frm, doc)) {
 		row.row
 			?.find(`.grid-static-col[data-fieldname="${field}"]`)
-			.append(`<small class="mh-hint ${late ? "is-late" : ""}" title="${esc(title)}">${text}</small>`);
+			.append(past
+				? `<button type="button" tabindex="-1" class="mh-hint ${late ? "is-late" : ""}" data-past title="${esc([title, __("Previous prices and stock (F9)")].filter(Boolean).join(". "))}">${text}</button>`
+				: `<small class="mh-hint ${late ? "is-late" : ""}" title="${esc(title)}">${text}</small>`);
 	}
 }

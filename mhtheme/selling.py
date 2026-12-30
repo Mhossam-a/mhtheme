@@ -7,12 +7,13 @@ do we have the goods, was it invoiced, and who still owes us. It never changes a
 from collections import defaultdict
 
 import frappe
-from frappe.utils import add_days, date_diff, flt, getdate, nowdate, strip_html
+from frappe.utils import add_days, cint, date_diff, flt, getdate, nowdate, strip_html
 
 from mhtheme.lines import (
 	MOST, act_make, act_open, by_key, can, check_user, company_of_user, docs_of, drafted_quantities, make_line, not_billed,
 	on_shelf, part_of, permitted_reports, read_list, read_rows, step_done, step_later, step_now, step_skip, unique,
 )
+from mhtheme.prices import last_prices, shelves
 
 STEPS = ["quote", "order", "delivery", "invoice", "pay"]
 # A quotation without an end date that nobody answered in this time is not open work any more.
@@ -444,29 +445,20 @@ def facts(doctype: str, rows: str | list, party: str | None = None, company: str
 	if doctype not in DOCTYPES:
 		raise frappe.PermissionError
 	rows = [frappe._dict(r) for r in frappe.parse_json(rows)[:200]]
-	stock = on_shelf((r.item_code, r.warehouse) for r in rows)
-	prices = _last_prices(unique(r.item_code for r in rows), party, company) if party and doctype != "Delivery Note" else {}
+	places = [(r.item_code, r.warehouse) for r in rows]
+	stock = on_shelf(places, always=True)
+	# What this warehouse lacks may be in another one.
+	short = unique(i for i, w in places if i and flt(stock.get((i, w))) <= 0)
+	elsewhere = {i: sum(max(p["qty"], 0) for p in found) for i, found in shelves(short, company or company_of_user()).items()}
+	# Where stock may go below zero, what is on the shelf does not decide what can leave.
+	free = cint(frappe.db.get_single_value("Stock Settings", "allow_negative_stock"))
+	prices = last_prices("sell", unique(r.item_code for r in rows), party, company) if party and doctype != "Delivery Note" else {}
 	ordered = {}
 	if doctype == "Delivery Note" and (wanted := unique(r.so_detail for r in rows)):
 		found = frappe.get_all("Sales Order Item", filters={"name": ["in", wanted]}, fields=["name", "parent", "qty", "delivered_qty"], limit=0)
 		readable = {o.name for o in read_list("Sales Order", {"name": ["in", unique(r.parent for r in found)]}, limit=0)}
 		ordered = {r.name: {"ordered": flt(r.qty), "moved": flt(r.delivered_qty)} for r in found if r.parent in readable}
-	return [{"stock": stock.get((r.item_code, r.warehouse)), **ordered.get(r.so_detail, {}), **prices.get(r.item_code, {})} for r in rows]
-
-
-def _last_prices(items, customer, company=None):
-	if not items:
-		return {}
-	company = company or company_of_user()
-	orders = read_list("Sales Order", {"docstatus": 1, "customer": customer, **({"company": company} if company else {})},
-	                   ["transaction_date"], order_by="transaction_date desc, creation desc", limit=200)
-	place = {o.name: i for i, o in enumerate(orders)}
-	out = {}
-	for r in sorted(read_rows("Sales Order Item", "Sales Order", list(place), ["item_code", "base_rate", "conversion_factor"], item_code=["in", items]),
-	                key=lambda r: place[r.parent]):
-		if r.item_code not in out and flt(r.base_rate):
-			out[r.item_code] = {"price": flt(r.base_rate) / (flt(r.conversion_factor) or 1), "date": orders[place[r.parent]].transaction_date}
-	return out
+	return [{"stock": stock.get((r.item_code, r.warehouse)), "free": free, "elsewhere": elsewhere.get(r.item_code), **ordered.get(r.so_detail, {}), **prices.get(r.item_code, {})} for r in rows]
 
 
 @frappe.whitelist()

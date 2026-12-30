@@ -15,6 +15,7 @@ from mhtheme.lines import (
 	MOST, act_make, act_open, by_key, can, check_user, company_of_user, docs_of, drafted_quantities, make_line, not_billed,
 	part_of, permitted_reports, read_list, read_rows, step_done, step_later, step_now, step_skip, unique,
 )
+from mhtheme.prices import last_prices
 
 STEPS = ["request", "quote", "order", "receipt", "bill", "pay"]
 # A question to suppliers that nobody answered in this time is not open work any more.
@@ -571,29 +572,7 @@ def facts(doctype: str, rows: str | list, company: str | None = None):
 		found = frappe.get_all("Purchase Order Item", filters={"name": ["in", wanted]}, fields=["name", "parent", "qty", "received_qty", "uom"], limit=0)
 		readable = {o.name for o in read_list("Purchase Order", {"name": ["in", unique(r.parent for r in found)]}, limit=0)}
 		return {r.name: {"ordered": flt(r.qty), "received": flt(r.received_qty), "uom": r.uom} for r in found if r.parent in readable}
-	return _last_prices(unique(r.get("item_code") for r in rows), company)
-
-
-def _last_prices(items, company=None):
-	if not items:
-		return {}
-	company = company or company_of_user()
-	orders = read_list("Purchase Order", {"docstatus": 1, **({"company": company} if company else {}), "name": ["in", unique(
-		frappe.get_all("Purchase Order Item", filters={"item_code": ["in", items], "docstatus": 1}, pluck="parent", order_by="creation desc", limit=500)
-	)]}, ["supplier_name", "supplier", "transaction_date"], order_by="transaction_date desc, creation desc", limit=500)
-	place = {o.name: i for i, o in enumerate(orders)}
-	rows = read_rows("Purchase Order Item", "Purchase Order", list(place), ["item_code", "base_rate", "conversion_factor"], item_code=["in", items])
-	out = {}
-	for r in sorted(rows, key=lambda r: place[r.parent]):
-		if r.item_code not in out and flt(r.base_rate):
-			order = orders[place[r.parent]]
-			out[r.item_code] = {
-				"price": flt(r.base_rate) / (flt(r.conversion_factor) or 1),
-				"supplier": order.supplier_name or order.supplier,
-				"date": order.transaction_date,
-				"order": order.name,
-			}
-	return out
+	return last_prices("buy", unique(r.get("item_code") for r in rows), company=company)
 
 
 # ---- asking for prices, and choosing between them

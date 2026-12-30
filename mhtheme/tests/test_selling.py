@@ -1,7 +1,9 @@
+from unittest.mock import patch
+
 import frappe
 from frappe.utils import add_days, nowdate
 
-from mhtheme import selling
+from mhtheme import prices, selling
 from mhtheme.tests.test_mhtheme import NEW_USER, TestCase
 
 
@@ -172,6 +174,44 @@ class TestSelling(TradeCase):
 		fact = selling.facts("Quotation", [{"item_code": self.item, "warehouse": self.warehouse}], self.customer)[0]
 		self.assertEqual((fact["stock"], fact["price"]), (7, 18))
 
+	def _fact(self, doctype="Sales Invoice", **more):
+		return selling.facts(doctype, [{"item_code": self.item, "warehouse": self.warehouse}], self.customer, more.get("company", self.company))[0]
+
+	def test_a_sale_without_an_order_tells_the_last_price_too(self):
+		self._stock(3)
+		invoice = self._invoice(update_stock=1)
+		rate = invoice.items[0].base_rate / invoice.items[0].conversion_factor
+		fact = self._fact()
+		self.assertEqual((fact["price"], fact["name"]), (rate, invoice.name))
+		found = prices.past("sell", self.item, self.customer, self.company)
+		self.assertEqual([r["name"] for r in found["rows"]], [invoice.name])
+		self.assertFalse(found["others"])
+		self.assertEqual(found["total"], sum(s["qty"] for s in found["shelves"]))
+
+	def test_an_order_and_its_invoice_are_one_price(self):
+		from erpnext.selling.doctype.sales_order.sales_order import make_sales_invoice
+
+		invoice = make_sales_invoice(self._order(rate=18).name)
+		invoice.insert()
+		invoice.submit()
+		self.assertEqual([r["name"] for r in prices.past("sell", self.item, self.customer, self.company)["rows"]], [invoice.name])
+
+	def test_a_new_customer_sees_what_others_paid_and_never_another_company(self):
+		self._order(rate=18)
+		new = self._make("Customer", {"customer_name": "Mhtheme New Customer"}, "customer_name")
+		found = prices.past("sell", self.item, new, self.company)
+		self.assertTrue(found["others"])
+		self.assertEqual(found["rows"][0]["price"], 18)
+		self.assertEqual(prices.past("sell", self.item, self.customer, "No Such Company")["rows"], [])
+
+	def test_a_rate_that_is_closed_for_the_user_is_not_told(self):
+		self._order(rate=18)
+		with patch("frappe.model.meta.Meta.get_permlevel_access", return_value=[]):
+			self.assertFalse(prices._sees_rates("Sales Order Item", "Sales Order"))
+		with patch("mhtheme.prices._sees_rates", return_value=False):
+			self.assertNotIn("price", self._fact("Sales Order"))
+			self.assertEqual(prices.past("sell", self.item, self.customer, self.company)["rows"], [])
+
 	def test_nobody_sees_without_permission(self):
 		order = self._order()
 		frappe.set_user(NEW_USER)
@@ -181,6 +221,8 @@ class TestSelling(TradeCase):
 		self.assertRaises(frappe.PermissionError, selling.sale, "User", "Administrator")
 		self.assertRaises(frappe.PermissionError, selling.facts, "Sales Order", [{"item_code": self.item}], self.customer)
 		self.assertRaises(frappe.PermissionError, selling.customer, self.customer)
+		for way in ("sell", "buy", "x"):
+			self.assertRaises(frappe.PermissionError, prices.past, way, self.item, self.customer, self.company)
 
 	def test_who_may_not_read_invoices_is_not_told_that_nobody_owes(self):
 		self._order()

@@ -314,6 +314,32 @@ html.mh .mh-form {
 .mh-hint { display: block; text-align: right; font-size: var(--mh-t-xs); font-weight: 400; line-height: 1.45; color: var(--mh-ink-dim); white-space: normal; }
 // The numbers above it stay on the right in Arabic too.
 html[dir="rtl"] .mh-hint { text-align: start; }
+button.mh-hint { width: 100%; padding: 0; border: 0; background: none; text-decoration: underline dotted var(--mh-line-strong); text-underline-offset: 4px; cursor: pointer; &:hover { color: var(--mh-brand-ink); text-decoration-color: currentColor; } }
+// The prices before, over the page beside the line.
+.mh-past {
+	position: fixed;
+	z-index: 1040;
+	width: 460px;
+	max-width: calc(100vw - 16px);
+	max-height: min(480px, 100vh - 16px);
+	overflow: auto;
+	padding: 14px 16px 16px;
+	border: 1px solid var(--mh-line);
+	border-radius: 12px;
+	background: var(--mh-sheet);
+	box-shadow: var(--mh-shadow-lift);
+	color: var(--mh-ink);
+	font-size: var(--mh-t-sm);
+	&:focus { outline: 0; }
+	header { font-size: var(--mh-t-md); font-weight: 600; }
+	h3 { display: flex; justify-content: space-between; gap: 12px; margin: 12px 0 5px; color: var(--mh-ink-mid); font-size: var(--mh-t-sm); font-weight: 500; small { color: var(--mh-ink-dim); font-size: var(--mh-t-xs); } b { color: var(--mh-ink); font-weight: 600; } }
+	table { width: 100%; }
+	td { padding: 7px 0; border-top: 1px solid var(--mh-line-soft); vertical-align: top; white-space: nowrap; &:not(:first-child) { padding-inline-start: 14px; } &:nth-child(3) { width: 100%; white-space: normal; overflow-wrap: anywhere; span { display: block; } a { color: var(--mh-ink-dim); font-size: var(--mh-t-xs); &:hover { color: var(--mh-brand-ink); text-decoration: underline; } } } &:last-child { color: var(--mh-ink-dim); text-align: end; } b { font-weight: 600; } }
+	ul { margin: 0; padding: 0; list-style: none; }
+	li { display: flex; justify-content: space-between; gap: 12px; margin: 0; padding: 6px 0; border: 0; border-top: 1px solid var(--mh-line-soft); b { font-weight: 500; } &.is-here span { font-weight: 600; } }
+	p { margin: 0; }
+	@media (max-width: 767px) { inset-inline: 0; bottom: 0; width: 100%; max-width: none; max-height: 70vh; border-radius: 14px 14px 0 0; padding-bottom: 28px; }
+}
 .mh-unfold {
 	display: block;
 	margin: 10px 30px 28px;
