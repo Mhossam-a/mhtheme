@@ -64,6 +64,17 @@ html.mh {
 	--mh-t-2xl: 28px;
 	--mh-t-3xl: 34px;
 
+	// Arabic letters are lower than Latin ones of the same size, so in Arabic the small sizes are half a step up.
+	// Frappe's own sizes follow, and its odd ones between ours are gone.
+	&[dir="rtl"] { --mh-t-xs: 12.5px; --mh-t-sm: 13.5px; --mh-t-base: 14.5px; --mh-t-md: 15.5px; }
+	--text-xs: var(--mh-t-xs);
+	--text-sm: var(--mh-t-sm);
+	--text-base: var(--mh-t-base);
+	--text-lg: var(--mh-t-md);
+	--text-xl: var(--mh-t-lg);
+	--text-2xl: var(--mh-t-lg);
+	--text-3xl: var(--mh-t-xl);
+
 	--mh-row: 50px;
 	--mh-gap: 18px;
 	--mh-field-gap: 14px;
@@ -134,7 +145,7 @@ html.mh {
 
 	.indicator-pill, .es-badge { border-radius: 999px; font-weight: 500; }
 	// Version 16 draws its badges from other variables. The height leaves room for Arabic letters.
-	.es-badge { height: 24px; padding-inline: 10px; line-height: 22px; }
+	.es-badge { font-size: var(--mh-t-xs); height: 24px; padding-inline: 10px; line-height: 22px; }
 	.es-badge__label { line-height: 22px; }
 	@each $theme, $color in ("red": "red", "green": "green", "blue": "blue", "light-blue": "blue", "cyan": "blue", "orange": "orange", "yellow": "yellow", "amber": "yellow") {
 		.es-badge[data-theme="#{$theme}"] { --c-fill: var(--bg-#{$color}); --c-fg: var(--text-on-#{$color}); }
@@ -142,7 +153,7 @@ html.mh {
 
 	.modal-content { border-radius: 14px; box-shadow: var(--mh-shadow-lift); }
 
-	::selection { background: var(--mh-hue); color: var(--mh-on-hue); }
+	::selection { background: var(--mh-brand-line); color: var(--mh-ink); }
 
 	a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--mh-brand); outline-offset: 2px; }
 }

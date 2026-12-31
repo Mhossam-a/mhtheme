@@ -153,20 +153,20 @@ ERPNext بيخفي قسم الدعم من الشريط الجانبي. الثي�
 
 ## ألوان الحالات
 
-كل حالة ليها لون واحد وعلامة واحدة في كل القوائم والمستندات والعرض السريع:
+اللون للي لسه محتاج شغل، واللي خلص هادي. كل حالة ليها علامة واحدة في كل القوائم والمستندات والعرض السريع:
 
 | الحالة | اللون | العلامة |
 |---|---|---|
 | مسودة | أبيض بإطار | دايرة منقطة |
-| معتمد، مكتمل، مدفوع | أزرق | صح |
-| تحت التنفيذ | سماوي | دايرة ونقطة |
+| معتمد، مكتمل، مدفوع | رمادي مزرق هادي | صح |
+| تحت التنفيذ، ومهمة أو مشروع مفتوح | أزرق | دايرة ونقطة |
 | بانتظار حاجة (دفع، تسليم، موافقة) | برتقالي | ساعة |
-| مكتمل جزئيًا | أصفر | نص دايرة |
+| مكتمل جزئيًا | أزرق | نص دايرة |
 | متأخر أو مرفوض | أحمر | علامة تعجب |
-| ملغي | وردي هادي، والمبلغ مشطوب | إكس |
+| ملغي | رمادي، والمبلغ مشطوب | إكس |
 | مغلق أو منتهي | رمادي | شرطة |
 
-مراحل الـ Workflow بتاخد نفس الألوان: أول مرحلة مسودة، والمرحلة اللي بتعتمد المستند أزرق، والرفض أحمر، واللي بينهم برتقالي. والمراحل اللي في النص بتمشي على الـ Style لو اخترته ليها في ERPNext.
+مراحل الـ Workflow بتاخد نفس الألوان: أول مرحلة مسودة، والمرحلة اللي بتعتمد المستند هادية بعلامة صح، والرفض أحمر، واللي بينهم برتقالي. والمراحل اللي في النص بتمشي على الـ Style لو اخترته ليها في ERPNext.
 
 في قائمة القيود، الحالة بتقول معتمد أو مسودة أو ملغي، ونوع القيد مكتوب تحت العنوان لو مش قيد عادي. والعرض السريع للقيد فيه المدين والدائن والإجمالي، ولو فيه فرق بيظهر.
 
@@ -190,7 +190,7 @@ ERPNext بيخفي قسم الدعم من الشريط الجانبي. الثي�
 
 ## صفحة تسجيل الدخول
 
-- جنب خانات الدخول لوحة من ألوان أقسام موقعك ورسوماتها. لو غيرت لون قسم من الإعدادات بيتغير فيها كمان.
+- جنب خانات الدخول لوحة من رسومات أقسام موقعك بدرجات لون الأزرار، أو بلون كل قسم لو اخترت كده من الإعدادات.
 - العنوان والسطر اللي تحته واللوجو من إعدادات الثيم.
 
 ## القائمة الجانبية
@@ -201,7 +201,7 @@ ERPNext بيخفي قسم الدعم من الشريط الجانبي. الثي�
 
 ## عناوين الحقول والجداول
 
-- اسم كل حقل بخط أوضح ولون أغمق، وقيمته تحته بخط أكبر، ومقاس واحد في كل المستندات والنوافذ والفلاتر.
+- اسم كل حقل بخط أخف، وقيمته تحته أتقل وأغمق، فالعين بتروح للبيانات الأول، ومقاس واحد في كل المستندات والنوافذ والفلاتر.
 - عناوين أعمدة الجدول تقيلة وواضحة، ولو العمود ضيق العنوان بينزل سطر تاني بدل ما يتقطع. الأرقام تحت عناوينها.
 - الجدول اللي اسمه زي اسم القسم مبيتكررش اسمه مرتين.
 - عنوان العمود الطويل بياخد سطرين بالكتير طول ما فيه مكان، والجدول الفاضي أعمدته متوازنة.
@@ -238,7 +238,7 @@ ERPNext بيخفي قسم الدعم من الشريط الجانبي. الثي�
 
 من **إعدادات mhtheme** (أو من نافذة تبديل المظهر، زر "إعدادات الثيم") لمدير النظام:
 
-- **لون كل قسم:** اضغط على القسم واختار لونه. اللون الفاتح قوي بيتغمّق لوحده عشان الكتابة عليه تفضل واضحة.
+- **ألوان الأيقونات:** عائلة لونية واحدة (الأصل)، أو لون مستقل لكل قسم: اضغط على القسم واختار لونه. اللون الفاتح قوي بيتغمّق لوحده عشان الكتابة عليه تفضل واضحة.
 - **حقول تظهر دائمًا:** الحقول اللي تفضل ظاهرة في كل مستند حتى لو فاضية. الملاحظات ظاهرة من الأول في القيد اليومي وفاتورة المبيعات وفاتورة المشتريات والحركة المخزنية وطلب المصروفات، حتى لو ERPNext حاططها في تاب تاني.
 - **فتح المستندات:** على الحقول الأساسية أو على كل الحقول، والمسافات، والنظرة السريعة.
 - **الصفحة الأولى بعد تسجيل الدخول**، وصفحة الدخول، ولون الأزرار في كل الصفحات (كوبالت أو حبر).
@@ -266,9 +266,11 @@ ERPNext بيخفي قسم الدعم من الشريط الجانبي. الثي�
 
 ## الألوان
 
-الإطار والأزرار لونهم ثابت في كل الأقسام: القايمة غامقة، والصفحات بيضا، والزرار الأساسي أزرق كوبالت (أو حبر غامق من الإعدادات). لون القسم في الأيقونات والعلامات بس.
-
-كل قسم له لون واحد ثابت، فتعرف إنت فين من أول نظرة: المشتريات توتي، المبيعات أزرق، المخازن برونزي، الحسابات بنفسجي، الموارد البشرية أحمر غامق، الأصول طوبي، الدعم والجودة درجتين من النيلي. واللون المميز للمتأخر بس.
+- **الأزرق القوي** للخطوة اللي بعدها بس: الزرار الأساسي، والشغل اللي ماشي.
+- **الأحمر** للمتأخر والمرفوض بس، و**البرتقالي** للي مستني حد.
+- **كل حاجة تانية** (الأيقونات، والخطوات اللي خلصت، وحروف الأسماء) درجات هادية من نفس العائلة، والصفحات بيضا.
+- لو عايز لون مستقل لكل قسم في الأيقونات: إعدادات الثيم، ثم أيقونات الأقسام. الموقع اللي كان مختار ألوان بنفسه بيفضل عليها.
+- أي جزء بيضيفه تطبيق تاني فوق الصفحة (زي اختيار الشركة) بياخد خلفية الصفحة، ولون الشركة بيفضل علامة عليه.
 
 الثيم مش بيعدّل ملفات ERPNext. الأزرار بتفتح مسودات ERPNext نفسها، فكل القواعد ودورات الاعتماد شغالة زي ما هي. وكل مستخدم بيشوف اللي صلاحياته تسمح بيه بس.
 
@@ -307,6 +309,7 @@ bench restart
 - `mhtheme/public/js/today/` is the first page. `waits.js` turns the board of each module into rows, and `mhtheme/today.py` reads assignments and approvals.
 - `mhtheme/public/js/today/pane.js` draws what stands beside that list, through `read_document()` and `draw_document()` of `quick_look.js` and the request functions of `people/request.js`. `_facts()` in `today.py` reads amounts with the permissions of the user.
 - `mhtheme/public/js/apps.js` is the apps button of the rail and what it opens. It asks the sidebar of ERPNext for the apps and sections, so permissions are ERPNext's.
+- `mhtheme/public/js/guests.js` finds what other apps put in the bar of a page or as a band over it, by its tinted ground, and `css/_guests.scss` calms it. It changes looks only, never what the part does.
 - `mhtheme/public/css/_buttons.scss` holds the three kinds of button (filled, white with an edge, red) for both of Frappe's button families, with their hover, pressed and disabled looks. Change a button there and nowhere else.
 - `mhtheme/public/js/desktop/` draws ERPNext's desktop: `index.js` the sheets, figures and search, `walk.js` the arrow keys, `grow.js` the opening movement, `drawings.js` the pictures (Phosphor Icons, MIT licence, in the file itself). ERPNext's own grid stays under it for "Edit Layout". What waits is read by `today/work.js`, which the page of the day shares.
 - `mhtheme/prices.py` and `mhtheme/public/js/flow/past.js` tell the last prices of an item and where it is. They only read, with the permissions of the user and for the company of the document.
@@ -340,4 +343,4 @@ Text sizes are the `--mh-t-*` variables in `css/_tokens.scss`. Buttons have two 
 
 Arabic: Frappe flips every physical `left` and `right` of the stylesheet for Arabic, also inside a rule for `[dir="rtl"]`. Write a rule once, for the left, or use logical properties.
 
-Font: Rubik, under the SIL Open Font License, included in `mhtheme/public/fonts`.
+Font: IBM Plex Sans Arabic, under the SIL Open Font License, included in `mhtheme/public/fonts`.

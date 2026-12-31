@@ -12,6 +12,7 @@
   "column_break_5",
   "use_motion",
   "modules_section",
+  "module_look",
   "module_colors_view",
   "module_colors",
   "documents_section",
@@ -79,11 +80,20 @@
   {
    "fieldname": "modules_section",
    "fieldtype": "Section Break",
-   "label": "Color of each module"
+   "label": "Color of the icons"
+  },
+  {
+   "fieldname": "module_look",
+   "fieldtype": "Select",
+   "label": "Icons of the modules",
+   "options": "One family\nA color for each module",
+   "default": "One family",
+   "description": "One family is easier on the eye: strong colors are left for the next step and for what is late."
   },
   {
    "fieldname": "module_colors_view",
-   "fieldtype": "HTML"
+   "fieldtype": "HTML",
+   "depends_on": "eval:doc.module_look==\"A color for each module\""
   },
   {
    "fieldname": "module_colors",
@@ -200,7 +210,7 @@
  ],
  "issingle": 1,
  "links": [],
- "modified": "2026-12-29 08:00:00.000000",
+ "modified": "2026-12-31 09:00:00.000000",
  "modified_by": "Administrator",
  "module": "Mhtheme",
  "name": "Mhtheme Settings",

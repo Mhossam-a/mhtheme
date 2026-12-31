@@ -121,6 +121,15 @@ const COLOURS = {
 	blue: slot(7), orange: slot(2), yellow: slot(2), "#ffa00a": slot(2),
 };
 
+// How old a debt is runs from not due to very old, so it is one colour that gets darker, and not five that say nothing.
+function ages({ type, data }) {
+	const labels = data?.labels || [];
+	if (type !== "percentage" || labels.length < 3 || !labels.every((label) => /^\s*(<\s*0|\d+\s*-\s*\S+)\s*$/.test(label))) return null;
+	const from = (label) => (/</.test(label) ? -1 : parseInt(label, 10));
+	const order = labels.map(from).sort((a, b) => a - b);
+	return labels.map((label) => `var(--chart-sequential-${Math.max(1, 9 - Math.round((order.indexOf(from(label)) * 8) / (order.length - 1)))})`);
+}
+
 function for_module(options) {
 	const named = (color) => COLOURS[String(color).toLowerCase()] || color;
 	const data = options.data || {};
@@ -130,7 +139,7 @@ function for_module(options) {
 		// A line through one point is no line. The balance sheet of a single year came out empty.
 		type: options.type === "line" && data.labels?.length === 1 ? "bar" : options.type,
 		data: { ...data, labels: data.labels?.map((label) => (typeof label === "string" ? better(label) : label)), datasets },
-		...(options.colors ? { colors: options.colors.map(named) } : {}),
+		...(ages(options) ? { colors: ages(options) } : options.colors ? { colors: options.colors.map(named) } : {}),
 		height: 230,
 	};
 }

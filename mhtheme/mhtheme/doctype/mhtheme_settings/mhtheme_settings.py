@@ -10,6 +10,7 @@ class MhthemeSettings(Document):
 	def before_validate(self):
 		# Not a default of the field: Frappe reads the default "Today" as today's date, and then refuses it.
 		self.start_page = self.start_page or "Today"
+		self.module_look = self.module_look or (modules.EACH if modules.each_its_own(self) else modules.FAMILY)
 
 	def validate(self):
 		if self.custom_brand_color and not palette.is_hex(self.custom_brand_color):

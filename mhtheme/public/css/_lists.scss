@@ -24,7 +24,7 @@ html.mh .frappe-list {
 	.list-row-container:first-child { position: sticky; }
 	.list-row-container:hover, .list-row-container:hover .level-right { background: var(--mh-brand-soft); }
 	.list-row-container.mh-looking, .list-row-container.mh-looking .level-right { background: var(--mh-brand-soft); }
-	.list-row-container.mh-looking { box-shadow: inset 3px 0 0 var(--mh-hue); }
+	.list-row-container.mh-looking { box-shadow: inset 3px 0 0 var(--mh-brand); }
 
 	@media (min-width: 768px) {
 		// How wide the columns are comes from what is in them (js/lists.js).
@@ -105,6 +105,8 @@ html.mh .es-avatar[data-theme="green"] .es-avatar__fallback { background: var(--
 		padding-block: 12px;
 		// Every filter has the same width, so a second row stands under the first one.
 		.standard-filter-section { flex: 1 1 0; min-width: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); gap: 8px; }
+		.standard-filter-section:has(> .form-group:nth-child(6):last-child) { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); }
+		.standard-filter-section .form-control { text-overflow: ellipsis; &::placeholder { text-overflow: ellipsis; } }
 		.standard-filter-section > .form-group { width: auto; min-width: 0; max-width: 230px; margin: 0; padding: 0; }
 	}
 }

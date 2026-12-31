@@ -1,23 +1,24 @@
-// What a status looks like. Each meaning has its own colour and its own mark, so nobody has to tell two
-// colours apart to know which one it is. js/status.js decides the meaning.
+// What a status looks like. Colour is for what still moves: blue is on its way, orange waits for somebody, red is late
+// or refused. What is finished, closed or cancelled is grey. Each meaning has its own mark, so nobody has to
+// tell two colours apart to know which one it is. js/status.js decides the meaning.
 html.mh {
 	--mh-st-on-grey: #4b5162;
-	--mh-st-green: #dfe9ff;  --mh-st-on-green: #173f9e;
-	--mh-st-blue: #e4f3fb;   --mh-st-on-blue: #0f5876;
-	--mh-st-yellow: #fff2cc; --mh-st-on-yellow: #6b4d00;
+	--mh-st-green: #edf0f6;  --mh-st-on-green: #38435f;
+	--mh-st-blue: #e1eaff;   --mh-st-on-blue: #173f9e;
+	--mh-st-yellow: #e1eaff; --mh-st-on-yellow: #173f9e;
 	--mh-st-orange: #ffe9cf; --mh-st-on-orange: #8a4300;
 	--mh-st-red: #ffdfd9;    --mh-st-on-red: #a32512;
-	--mh-st-pink: #f6eaee;   --mh-st-on-pink: #86465a;
+	--mh-st-pink: #f1f1f4;   --mh-st-on-pink: #66666f;
 	--mh-st-gray: #ececf0;   --mh-st-on-gray: #55555f;
 
 	&[data-theme="dark"] {
 		--mh-st-on-grey: #c5cad6;
-		--mh-st-green: #1f3770;  --mh-st-on-green: #cfdeff;
-		--mh-st-blue: #17404f;   --mh-st-on-blue: #bfe6f6;
-		--mh-st-yellow: #4a3a0b; --mh-st-on-yellow: #ffe08a;
+		--mh-st-green: #2b303c;  --mh-st-on-green: #cdd5e6;
+		--mh-st-blue: #1f3770;   --mh-st-on-blue: #cfdeff;
+		--mh-st-yellow: #1f3770; --mh-st-on-yellow: #cfdeff;
 		--mh-st-orange: #573511; --mh-st-on-orange: #ffd0a0;
 		--mh-st-red: #5e271c;    --mh-st-on-red: #ffc4b8;
-		--mh-st-pink: #46303a;   --mh-st-on-pink: #eec4d2;
+		--mh-st-pink: #2e2e34;   --mh-st-on-pink: #b9b9c2;
 		--mh-st-gray: #35353d;   --mh-st-on-gray: #cfcfd8;
 	}
 }
@@ -33,7 +34,9 @@ $marks: (
 	"gray": '<path d="M2.4 6h7.2" fill="none" stroke="%23000" stroke-width="2" stroke-linecap="round"/>',
 );
 
-// A list draws other choices as badges too, such as a priority. Only a status gets a mark.
+// A list draws other choices as badges too, such as a priority. Only a status gets a mark, and only a status gets
+// a colour: a column of yellow priorities beside a column of orange statuses says nothing.
+html.mh .list-row .es-badge:not([data-theme="red"]) { --c-fill: var(--mh-st-gray); --c-fg: var(--mh-st-on-gray); }
 html.mh {
 	.es-badge.page-indicator-pill, .es-badge.mh-status,
 	.list-row-col[data-fieldname="status_field"] .es-badge, .list-row-col[data-fieldname="workflow_state"] .es-badge, .list-row .level-item.visible-xs .es-badge {

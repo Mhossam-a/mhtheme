@@ -1,15 +1,15 @@
-// Charts anywhere in the desk: the module first, then colours that stay apart for colour-blind readers too.
+// Charts anywhere in the desk: shades of the theme's blue with amber and copper between them, so parts stay apart for colour-blind readers too.
 html.mh, html.mh[data-theme], html.mh .frappe-island, html.mh[data-theme] .frappe-island, html.mh[data-theme] .frappe-island [data-theme] {
 	--chart-categorical-1: var(--mh-brand);
 	--chart-categorical-2: #d9a02b;
-	--chart-categorical-3: #4a90c9;
-	--chart-categorical-4: #c2546b;
-	--chart-categorical-5: #8463c8;
-	--chart-categorical-6: #8b7355;
+	--chart-categorical-3: #4797d4;
+	--chart-categorical-4: #b5623a;
+	--chart-categorical-5: #5c74a8;
+	--chart-categorical-6: #93a8f0;
 	--chart-categorical-7: #6b7f99;
 	--chart-categorical-8: #e3bf74;
 	--chart-categorical-9: #b8382c;
-	--chart-categorical-10: #dd9aa8;
+	--chart-categorical-10: #b9cbe3;
 	// Parts of one thing, such as income, cost and what is left: one colour from dark to light.
 	@each $step, $share in (1: 100%, 2: 86%, 3: 74%, 4: 64%, 5: 55%, 6: 47%, 7: 40%, 8: 32%, 9: 24%) {
 		--chart-sequential-#{$step}: color-mix(in oklab, var(--mh-brand) #{$share}, var(--mh-canvas));
@@ -17,8 +17,8 @@ html.mh, html.mh[data-theme], html.mh .frappe-island, html.mh[data-theme] .frapp
 }
 html.mh[data-theme="dark"], html.mh[data-theme="dark"] .frappe-island, html.mh[data-theme="dark"] .frappe-island [data-theme] {
 	--chart-categorical-2: #c98a12;
-	--chart-categorical-4: #d0607a;
-	--chart-categorical-5: #8d70d6;
+	--chart-categorical-4: #cf7c52;
+	--chart-categorical-5: #7c93c6;
 }
 
 // ---- the page of a report

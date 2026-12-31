@@ -56,6 +56,7 @@ class TestMhtheme(TestCase):
 
 	def test_a_module_takes_the_color_of_the_site(self):
 		settings = frappe.get_doc("Mhtheme Settings")
+		settings.module_look = modules.EACH
 		settings.module_colors = json.dumps({"selling": "#0B6B8A", "people": "#FFE27A", "stock": modules.COLORS["stock"]})
 		settings.save()
 		css = theme.build_stylesheet()
@@ -65,6 +66,16 @@ class TestMhtheme(TestCase):
 		self.assertNotIn("#FFE27A", css)
 		self.assertGreaterEqual(palette.contrast(modules.colors(settings)["people"], "#FFFFFF"), 4.5)
 		self.assertNotIn("stock", modules.read(settings.module_colors))
+
+	def test_pictures_are_one_family_unless_the_site_asks_for_more(self):
+		settings = frappe._dict(module_look=modules.FAMILY, module_colors='{"selling": "#0B6B8A"}')
+		self.assertEqual(modules.stylesheet(settings), "")
+		brand = palette.build()["light"]["--mh-brand"]
+		for color in modules.login_colors(settings, brand).values():
+			self.assertGreaterEqual(palette.contrast(color, "#FFFFFF"), 3)
+		# A site from before the choice, with colours of its own, keeps them.
+		self.assertTrue(modules.each_its_own(frappe._dict(module_colors='{"selling": "#0B6B8A"}')))
+		self.assertFalse(modules.each_its_own(frappe._dict(module_colors="")))
 
 	def test_the_settings_can_be_made_from_nothing(self):
 		"""Frappe does this while it installs the app."""

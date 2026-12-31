@@ -18,6 +18,9 @@ const OF_WORD = {
 	"In Process": "blue", "In Progress": "blue", "Work In Progress": "blue", Working: "blue", Running: "blue",
 };
 
+// Open work is on its way. Open means that somebody has to answer only where there is a question.
+const WORK = new Set(["Task", "Project", "ToDo", "Event", "Job Card", "Job Opening"]);
+
 export function setup_status() {
 	const { get_indicator } = frappe;
 	frappe.get_indicator = function (doc, doctype, ...args) {
@@ -42,6 +45,7 @@ function meaning([label, color, filter = "", ...rest], doc, doctype) {
 	// Closed by hand, with something left open.
 	if (value === "Closed" && doc.docstatus === 1) return is("gray");
 	if (/^\d+%$/.test(label)) return is("blue");
+	if (value === "Open" && WORK.has(doctype)) return is("blue");
 	if (OF_WORD[value]) return is(OF_WORD[value]);
 	return is(SAME[color] || (color === "grey" ? "gray" : color || "gray"));
 }

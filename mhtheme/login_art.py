@@ -1,4 +1,4 @@
-"""The picture beside the sign-in form: the modules of the desk, each in its own colour and with its own drawing.
+"""The picture beside the sign-in form: the modules of the desk, each with its own drawing.
 
 It is built from the colours the site chose and from the drawings of the menu, so the page people see before
 they sign in is made of what they meet behind it.
@@ -40,7 +40,7 @@ def picture(colors):
 		size = 0.54 * UNIT * min(w, h)
 		left, top = (x + w / 2) * UNIT - size / 2, (y + h / 2) * UNIT - size / 2
 		parts.append(
-			f'<g style="animation-delay:{n * 45}ms"><path fill="{colors[module]}" d="M{x * UNIT} {y * UNIT}h{w * UNIT}v{h * UNIT}h-{w * UNIT}z"/>'
+			f'<g style="animation-delay:{n * 45}ms"><path fill="{colors[module]}" d="M{x * UNIT} {y * UNIT}h{w * UNIT + 1}v{h * UNIT + 1}h-{w * UNIT + 1}z"/>'
 			f'<g fill="#fff" transform="translate({left:g} {top:g}) scale({size / 24:g})">{shapes.get(name, "")}</g></g>'
 		)
 	style = (

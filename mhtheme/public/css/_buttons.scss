@@ -68,6 +68,14 @@ html.mh {
 		&:disabled { border-color: var(--mh-line); }
 	}
 
+	// In the bar of a page only a button with words has an edge. Eight edges in a row hide the one that matters.
+	.page-head :is(.btn, .es-button):is(.icon-btn, [data-icon-only]):not([data-variant="solid"], .btn-primary) {
+		background: transparent;
+		border-color: transparent;
+		@media (hover: hover) { &:hover { background: var(--mh-wash); } }
+		&:active, &[aria-expanded="true"] { background: var(--mh-line) !important; border-color: transparent !important; }
+	}
+
 	// The small pictures beside the number of a document (print, favourite) stand without an edge.
 	.form-sidebar .icon-btn.p-0, .form-sidebar .icon-btn.p-0:focus { background: transparent; border-color: transparent; }
 

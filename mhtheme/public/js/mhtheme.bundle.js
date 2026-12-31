@@ -34,6 +34,7 @@ import { setup_side_menu } from "./side_menu";
 import { setup_tabs } from "./tabs";
 import { setup_desktop } from "./desktop";
 import { setup_home_heads } from "./home_head";
+import { setup_guests } from "./guests";
 
 Object.assign(mhtheme, { Home, Today });
 
@@ -70,5 +71,6 @@ if (boot.enabled && !prefs.off) {
 		setup_motion();
 		setup_tabs();
 		setup_side_menu();
+		setup_guests();
 	});
 }

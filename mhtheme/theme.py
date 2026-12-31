@@ -57,7 +57,7 @@ def build_stylesheet():
 	login = {
 		"--mh-login-title": f'"{_css_text(settings.login_title or _("Welcome back", lang=get_system_language(), context="Mhtheme"))}"',
 		"--mh-login-text": f'"{_css_text(settings.login_text or _("Sales, purchases, stock and accounts in one place.", lang=get_system_language(), context="Mhtheme"))}"',
-		"--mh-login-art": login_art.picture(modules.colors(settings)),
+		"--mh-login-art": login_art.picture(modules.login_colors(settings, colors["light"]["--mh-brand"])),
 	}
 	# The `mh` class is only there while the theme is on for this user, so turning it off gives back
 	# the original look. The login page has no user yet.

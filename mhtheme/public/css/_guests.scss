@@ -1,0 +1,24 @@
+// Parts of other apps, found by js/guests.js.
+html.mh [data-mh-guest] { background: var(--mh-sheet) !important; color: var(--mh-ink) !important; box-shadow: none !important; }
+html.mh [data-mh-guest="pill"] { border-color: var(--mh-field-line) !important; }
+html.mh [data-mh-guest="band"] {
+	border: solid var(--mh-line-soft) !important;
+	border-width: 0 0 1px !important;
+	border-inline-start: 4px solid var(--mh-guest) !important;
+	border-radius: 0 !important;
+	color: var(--mh-ink-mid) !important;
+}
+// The company of a document, which such an app often tints and moves out of its row. The page bar says it in colour already.
+html.mh [data-mh-guest="field"] { background: transparent !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; }
+
+// People are not a status either: one colour for the letters of a name.
+html.mh .es-avatar .es-avatar__fallback, html.mh .avatar-frame.standard-image { background: var(--mh-tile) !important; color: var(--mh-navy) !important; }
+
+// The plan of tasks draws its bars white, in a font of its own.
+html.mh .gantt {
+	.bar { fill: var(--mh-brand-line); stroke: none; }
+	.bar-progress { fill: var(--mh-brand); }
+	.bar-label { fill: var(--mh-ink); font-family: var(--font-stack); &.big { fill: var(--mh-ink); } }
+}
+html.mh .es-stat-card__value, html.mh .number-widget-box .widget-body .number { font-size: var(--mh-t-lg); }
+html.mh .page-head .es-breadcrumbs__label { font-size: var(--mh-t-md); }

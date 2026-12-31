@@ -24,7 +24,7 @@ html.mh .std-form-layout {
 	// A line starts a section that has a name. Without a name the space is enough.
 	.form-dashboard-section, .form-section:not(.mh-folded, .empty-section, .hide-control) ~ .form-section:has(> .section-head) { border-top: 1px solid var(--mh-line-soft); }
 	.form-tabs-list + .form-tab-content .tab-pane { padding-top: 0; }
-	.section-head { font-family: var(--mh-title); font-weight: 600; font-size: 16px; letter-spacing: 0; color: var(--mh-ink); }
+	.section-head { font-family: var(--mh-title); font-weight: 600; font-size: var(--mh-t-md); letter-spacing: 0; color: var(--mh-ink); }
 }
 
 // The steps, the fields, the tables and the comments of a document share one start and one width.
@@ -122,9 +122,9 @@ html.mh .mh-moved {
 // close to what it names. Letters stand at their own distance, because Arabic ones are joined.
 html.mh .frappe-control:not([data-fieldtype="Table"]) {
 	margin-bottom: var(--mh-field-gap);
-	.control-label { padding: 0 !important; margin-bottom: 5px; color: var(--mh-ink-label); font-size: var(--mh-t-sm); font-weight: 500; line-height: 1.5; letter-spacing: 0; }
+	.control-label { padding: 0 !important; margin-bottom: 5px; color: var(--mh-ink-label); font-size: var(--mh-t-sm); font-weight: 400; line-height: 1.5; letter-spacing: 0; }
 }
-html.mh .control-label.reqd::after { color: #c23b52; font-weight: 600; }
+html.mh .control-label.reqd::after { color: var(--mh-late); font-weight: 600; }
 html.mh .std-form-layout, html.mh .modal .form-layout {
 	--input-height: 34px;
 	:is(.form-control, .like-disabled-input, .label-area, .control-label, .grid-static-col, .static-area) { letter-spacing: 0; }
@@ -132,12 +132,12 @@ html.mh .std-form-layout, html.mh .modal .form-layout {
 		:is(input.form-control, select.form-control, .like-disabled-input) { min-height: var(--input-height); font-size: var(--mh-t-base); font-weight: 500; }
 		input.form-control, select.form-control { height: var(--input-height); padding-block: 5px; }
 		.like-disabled-input { padding-block: 7px; line-height: 20px; }
-		textarea.form-control { font-weight: 420; line-height: 1.6; }
+		textarea.form-control { font-weight: 400; line-height: 1.6; }
 		// ERPNext makes the values of what is required heavier. The star says that already.
 		.bold, .bold .form-control, .form-control.bold { font-weight: 500 !important; }
 		.help-box { margin-top: 4px; color: var(--mh-ink-dim); font-size: var(--mh-t-xs); line-height: 1.5; }
 	}
-	.checkbox .label-area { color: var(--mh-ink); font-size: var(--mh-t-base); font-weight: 420; }
+	.checkbox .label-area { color: var(--mh-ink); font-size: var(--mh-t-base); font-weight: 400; }
 }
 html.mh[data-mh-density="compact"] :is(.std-form-layout, .modal .form-layout) { --input-height: 30px; .like-disabled-input.like-disabled-input { padding-block: 5px; } }
 // The name of a table is a title. Under a section with the same name it would only say it twice (js/flow/form.js).
@@ -156,7 +156,7 @@ html.mh .std-form-layout, html.mh .modal .form-layout {
 		&:focus { background: var(--mh-sheet); border-color: var(--mh-brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--mh-brand) 16%, transparent); }
 	}
 	.like-disabled-input { background: transparent; padding-inline: 0; border: 0; border-radius: 0; color: var(--mh-ink); }
-	.has-error .form-control { border-color: #c23b52; }
+	.has-error .form-control { border-color: var(--mh-late); }
 }
 // A button inside a field stands at its end, in the middle of its height, and the text stops before it.
 // ERPNext puts the copy button of a key at the right in every language, which in Arabic is on its first letters.
@@ -185,11 +185,13 @@ html.mh .form-grid {
 	.grid-heading-row .grid-static-col > .static-area { flex: 1; min-width: 0; white-space: normal; }
 	.grid-heading-row .row-check input { margin: 0; }
 	.grid-heading-row .static-area { font-size: var(--mh-t-sm); font-weight: 600; line-height: 1.35; }
+	// The lines between rows lead the eye along a row. The ones between columns stay hardly there.
+	.grid-body .grid-static-col, .grid-body :is(.row-check, .row-index), .grid-heading-row .grid-static-col, .grid-heading-row :is(.row-check, .row-index) { border-inline-color: var(--mh-line-soft) !important; }
 	.grid-body .data-row { min-height: 42px; }
 	// One size and one weight for all of a row, in every table. Only what the row is about, and its sum, are firmer.
-	.grid-body .static-area, .grid-body .data-row .form-control { font-size: var(--mh-t-base); @media (max-width: 1600px) { font-size: var(--mh-t-sm); } font-weight: 420; color: var(--mh-ink); }
+	.grid-body .static-area, .grid-body .data-row .form-control { font-size: var(--mh-t-base); @media (max-width: 1600px) { font-size: var(--mh-t-sm); } font-weight: 400; color: var(--mh-ink); }
 	// The row being typed in looks as it did before, so nothing grows or jumps under the cursor.
-	.grid-body .editable-row .grid-static-col .frappe-control.frappe-control .form-control.form-control { font-size: var(--mh-t-base); @media (max-width: 1600px) { font-size: var(--mh-t-sm); } font-weight: 420 !important; }
+	.grid-body .editable-row .grid-static-col .frappe-control.frappe-control .form-control.form-control { font-size: var(--mh-t-base); @media (max-width: 1600px) { font-size: var(--mh-t-sm); } font-weight: 400 !important; }
 	.grid-body .editable-row .grid-static-col:is([data-fieldname="item_code"], [data-fieldname="account"], [data-fieldname="amount"]) .frappe-control.frappe-control .form-control.form-control { font-weight: 500 !important; }
 	.grid-body .data-row > :is(.row-check, .row-index):not(.hidden) { display: flex; align-items: center; > * { margin-block: 0; } }
 	.grid-heading-row .static-area.reqd::after { content: "\00a0*"; }

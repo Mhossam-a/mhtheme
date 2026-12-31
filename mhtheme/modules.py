@@ -22,6 +22,9 @@ COLORS = {
 	"quality": "#6a5a99",
 	"people": "#cf3e4f",
 }
+# What Mhtheme Settings calls the two looks of the pictures.
+FAMILY, EACH = "One family", "A color for each module"
+
 # Frappe HR is nine modules, and people know it as one.
 PARTS = {"people": ["hr_setup", "recruitment", "tenure", "performance", "leaves", "shift_&_attendance", "expenses", "payroll", "tax_&_benefits"]}
 
@@ -52,6 +55,21 @@ def colors(settings):
 	return {**COLORS, **own}
 
 
+def each_its_own(settings):
+	"""Whether every module wears its own colour. Pictures are one family of blue unless the site asks for more, or
+	chose colours before there was anything to ask."""
+	return settings.module_look == EACH or (not settings.module_look and bool(read(settings.module_colors)))
+
+
+def login_colors(settings, brand):
+	"""The colours of the picture on the login page."""
+	if each_its_own(settings):
+		return colors(settings)
+	_, chroma, hue = palette.hex_to_oklch(brand)
+	shades = {"selling": 0.5, "stock": 0.36, "buying": 0.3, "people": 0.58, "manufacturing": 0.33, "quality": 0.62, "projects": 0.44, "accounts": 0.42, "assets": 0.52, "support": 0.3}
+	return {**COLORS, **{k: palette.oklch_to_hex(v, min(chroma, 0.05 + v * 0.22), hue) for k, v in shades.items()}}
+
+
 def kept_fields(settings):
 	return read(settings.kept_fields) if settings.kept_fields else KEPT
 
@@ -80,6 +98,9 @@ def check(settings):
 
 
 def stylesheet(settings):
+	if not each_its_own(settings):
+		return ""
+
 	def rule(selector, values):
 		return selector + "{" + "".join(f"{k}:{v};" for k, v in values.items()) + "}"
 

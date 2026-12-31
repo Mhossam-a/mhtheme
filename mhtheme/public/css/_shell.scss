@@ -31,7 +31,7 @@
 			.dock-item-icon { color: var(--mh-rail-hue); }
 			&:hover { background: var(--mh-rail-raised); }
 			&.active { background: var(--mh-rail-raised); box-shadow: none; .dock-item-icon { color: #fff; } }
-			&.active::before { content: ""; position: absolute; inset-block: 11px; inset-inline-start: -1px; width: 3px; border-radius: 3px; background: var(--mh-rail-hue); }
+			&.active::before { content: ""; position: absolute; inset-block: 11px; inset-inline-start: -1px; width: 3px; border-radius: 3px; background: #fff; }
 			position: relative;
 			&:focus-visible { outline-color: #fff; outline-offset: -3px; }
 			.mh-pic { width: 21px; height: 21px; }
@@ -266,7 +266,7 @@ html.mh body:is([data-route^="mh-home"], [data-route^="mh-today"], [data-route="
 
 @mixin card { --mh-canvas: var(--mh-sheet); padding: 16px 20px 18px; border-radius: 16px; background: var(--mh-sheet); box-shadow: var(--mh-card-shadow); }
 .mh-home {
-	:is(.mh-lanes > section, .mh-owed, .mh-drafts, .mh-ahead, .mh-shelf-part, .mh-hands > section, .mh-gates > section, .mh-rates, .mh-places > section, .mh-reports > section, .mh-day-list, .mh-cal, .mh-mine, .mh-empty, .mh-run, .mh-orders, .mh-kinds, .mh-count, .mh-two > section, .mh-scroll:has(> :is(.mh-week, .mh-compare)), .mh-block, :has(> .mh-line-head), :has(> .mh-time-head)) { @include card; li:last-child, li:last-child > button, &.mh-kinds > button:last-child, &.mh-orders > button:last-child, &.mh-count > label:last-child { border-bottom: 0; } }
+	:is(.mh-lanes > section, .mh-owed, .mh-drafts, .mh-ahead, .mh-shelf-part, .mh-hands > section, .mh-gates > section, .mh-rates, .mh-places > section, .mh-reports > section, .mh-day-list, .mh-cal, .mh-mine, .mh-empty, .mh-run, .mh-orders, .mh-kinds, .mh-count, .mh-two > section, .mh-scroll:has(> :is(.mh-week, .mh-compare)), .mh-block, :has(> .mh-line-head), :has(> .mh-time-head)) { @include card; li:last-child, li:last-child > button:not(.mh-tick, .mh-do, .btn), &.mh-kinds > button:last-child, &.mh-orders > button:last-child, &.mh-count > label:last-child { border-bottom: 0; } }
 }
 .mh-home .mh-empty { max-width: 720px; padding: 22px 24px 24px; }
 // On a phone each piece of work has its button, and a column of filled ones would all shout at once.

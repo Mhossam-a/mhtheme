@@ -5,4 +5,5 @@ mhtheme.patches.fill_new_settings
 mhtheme.patches.turn_on_tabs
 mhtheme.patches.show_dimensions
 mhtheme.patches.one_button_colour
+mhtheme.patches.one_family
 mhtheme.patches.finish_install

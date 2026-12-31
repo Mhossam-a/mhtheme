@@ -1,18 +1,17 @@
-// The colour of each module is a choice of the site, so it comes from mhtheme/modules.py with the palette.
+// Pictures are one family of blue. A site can ask for a colour for each module, and that comes from mhtheme/modules.py.
 // `hue` marks where something belongs: pictures, the open tab, the menu. Buttons, links and the frame never use it.
 html.mh {
-	--mh-hue: var(--mh-ink-mid);
-	--mh-on-hue: var(--mh-sheet);
-	--mh-hue-ink: var(--mh-ink-mid);
-	--mh-tint: var(--mh-line-soft);
-	--mh-rail-hue: #c9cede;
+	--mh-hue: var(--mh-tile);
+	--mh-on-hue: var(--mh-navy);
+	--mh-hue-ink: var(--mh-navy);
+	--mh-tint: var(--mh-tile);
 	// Only for what is late or refused.
 	--mh-late: #c4320f;
 	--mh-late-soft: #fdebe5;
 	--mh-wash: color-mix(in srgb, var(--mh-frame) 60%, var(--mh-sheet));
 	--mh-card-shadow: 0 1px 2px rgb(20 25 50 / 5%), 0 4px 14px -6px rgb(20 25 50 / 7%);
 	&[data-theme="dark"] {
-		--mh-late: #ffa066;
+		--mh-late: #ff9d8f;
 		--mh-late-soft: #4a2a17;
 		--mh-wash: color-mix(in srgb, #fff 5%, var(--mh-sheet));
 		--mh-card-shadow: 0 0 0 1px var(--mh-line-soft);

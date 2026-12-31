@@ -73,7 +73,7 @@ html.mh body.desktop-page {
 	// Past the space between the two columns.
 	dl:nth-last-of-type(3) { grid-column: 6; }
 	dt { color: var(--mh-ink-dim); font-size: var(--mh-t-sm); font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-	dd, dd.is-late { margin: 1px 0 0; font-size: 19px; font-weight: 600; line-height: 1.35; white-space: nowrap; small { color: var(--mh-ink-dim); font-size: var(--mh-t-sm); font-weight: 400; } }
+	dd, dd.is-late { margin: 1px 0 0; font-size: var(--mh-t-lg); font-weight: 600; line-height: 1.35; white-space: nowrap; small { color: var(--mh-ink-dim); font-size: var(--mh-t-sm); font-weight: 400; } }
 }
 .mh-desk-cols {
 	display: grid;
@@ -107,7 +107,7 @@ html.mh body.desktop-page {
 	height: 108px;
 	padding: 14px 16px 13px;
 	> svg:not(.mh-fine) { width: 25px; height: 25px; }
-	em { font-size: 19px; font-style: normal; font-weight: 500; line-height: 27px; }
+	em { font-size: var(--mh-t-lg); font-style: normal; font-weight: 500; line-height: 27px; }
 	> span { grid-column: 1 / -1; min-width: 0; }
 	strong, small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	strong { font-size: var(--mh-t-md); font-weight: 600; line-height: 1.4; }
@@ -145,7 +145,7 @@ html.mh body.desktop-page {
 }
 @media (max-width: 767px) {
 	html.mh body.desktop-page .desktop-navbar { grid-template-columns: auto minmax(0, 1fr) auto; height: auto; padding: 10px 14px; gap: 10px; > .flex { grid-column: 3; } .mh-find, .search-bar { grid-row: 2; grid-column: 1 / -1; } .mh-find label { height: 44px; } }
-	.mh-find { input { font-size: 16px; } kbd { display: none; } }
+	.mh-find { input { font-size: var(--mh-t-md); } kbd { display: none; } }
 	.mh-desk { --gap: 18px; padding: 4px 0 32px; }
 	.mh-desk-now { grid-template-columns: 1fr 1fr; dl:nth-of-type(odd) { padding: 0; border: 0; } }
 	.mh-desk-sheet, .is-people .mh-desk-sheet { grid-template-columns: 1fr 1fr; }

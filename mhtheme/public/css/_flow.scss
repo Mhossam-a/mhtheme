@@ -122,13 +122,13 @@
 	font-size: var(--mh-t-sm);
 	line-height: 1.45;
 
-	// The line through the steps: ink up to the last one done, and quiet after it. Drawn in two halves.
+	// The line through the steps: blue-grey up to the last one done, and quiet after it. Drawn in two halves.
 	&::before, &::after { content: ""; position: absolute; top: 21px; height: 2px; width: 50%; background: var(--mh-line); }
 	&::before { inset-inline-start: 0; }
 	&::after { inset-inline-end: 0; }
 	&:nth-child(1 of .mh-step)::before { display: none; }
 	&:nth-last-child(1 of .mh-step)::after { display: none; }
-	&.is-done::before, &.is-done::after, &.is-skip::before, &.is-skip::after, &.is-now::before { background: var(--mh-ink); }
+	&.is-done::before, &.is-done::after, &.is-skip::before, &.is-skip::after, &.is-now::before { background: var(--mh-done-line); }
 
 	// A step that is left out, but not reached yet, is not behind us.
 	&.is-now ~ .mh-step.is-skip { &::before, &::after { background: var(--mh-line); } i { background: var(--mh-line-strong); } }
@@ -145,9 +145,9 @@
 		background: var(--mh-under);
 		.mh-pic { width: 11px; height: 11px; }
 	}
-	&.is-done i { background: var(--mh-ink); border-color: var(--mh-ink); color: var(--mh-sheet); }
+	&.is-done i { background: var(--mh-done); border-color: var(--mh-done); color: var(--mh-sheet); }
 	&.is-now i { border-color: var(--mh-brand); background: var(--mh-brand); box-shadow: 0 0 0 3px var(--mh-under); }
-	&.is-skip i { width: 8px; height: 8px; border: 0; background: var(--mh-ink); }
+	&.is-skip i { width: 8px; height: 8px; border: 0; background: var(--mh-done-line); }
 	em { font-style: normal; font-size: var(--mh-t-base); color: var(--mh-ink); }
 }
 button.mh-step {
