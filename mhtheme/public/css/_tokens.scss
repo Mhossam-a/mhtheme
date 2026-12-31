@@ -69,6 +69,11 @@ html.mh {
 	// half ones are blurred on an ordinary screen.
 	// Frappe's own sizes follow, and its odd ones between ours are gone.
 	&[dir="rtl"] { --mh-t-xs: 13px; --mh-t-sm: 14px; --mh-t-base: 15px; --mh-t-md: 16px; }
+	// A wide screen is read from further away.
+	@media (min-width: 1700px) {
+		--mh-t-sm: 14px; --mh-t-base: 15px; --mh-t-md: 16px; --mh-t-lg: 19px; --mh-t-xl: 24px;
+		&[dir="rtl"] { --mh-t-xs: 14px; --mh-t-sm: 15px; --mh-t-base: 16px; --mh-t-md: 17px; --mh-t-lg: 20px; }
+	}
 	--text-xs: var(--mh-t-xs);
 	--text-sm: var(--mh-t-sm);
 	--text-base: var(--mh-t-base);

@@ -1,4 +1,6 @@
-// The pictures of the desktop: a thin line, and one light shape behind it.
+// The icons of the desktop are ERPNext's own, on tiles in the colours of the theme. What has none gets a drawing of the
+// same kind: a thin line, and one light shape behind it.
+import { esc } from "../core";
 import { doctype_picture } from "../icons";
 import { DRAWINGS } from "./drawings";
 
@@ -23,15 +25,30 @@ const OF_PICTURE = {
 
 const draw = (name) => `<svg class="mh-fine" viewBox="0 0 256 256" aria-hidden="true">${DRAWINGS[name]}</svg>`;
 
-export const today_drawing = () => draw("list-checks");
-export const section_drawing = (section) => OF_SECTION[section] && draw(OF_SECTION[section]);
 export const doctype_drawing = (doctype) => draw(OF_PICTURE[doctype_picture(doctype)] || "file-text");
+
+// Sections whose icon has another name than they have.
+const FILE = { accounts: "banking", setup: "erpnext_settings" };
+function own_icon(section) {
+	const name = frappe.scrub(section || "");
+	const files = Object.values(frappe.boot.desktop_icon_urls || {}).flatMap((of) => of.solid || []);
+	return files.find((url) => url.endsWith(`/${name}.svg`)) || files.find((url) => url.endsWith(`/${FILE[name]}.svg`));
+}
+
+// The picture is white on a colour of its app. Only the white is kept (css/_desktop.scss), so the tile can have ours.
+const tile = (tone, inside) => `<span class="mh-ico ${tone}">${inside}</span>`;
+export const today_icon = () => tile("is-today", draw("list-checks"));
+export function section_icon(section, tone) {
+	const url = own_icon(section);
+	if (url) return tile(tone, `<img src="/${esc(encodeURI(url))}" alt="" width="64" height="64">`);
+	return OF_SECTION[section] && tile(tone, draw(OF_SECTION[section]));
+}
 
 // The icons that people arrange themselves are images, so the drawing goes in as one, on a tile.
 export function section_image(label) {
 	const name = OF_SECTION[label];
 	if (!name) return null;
-	const color = (key) => getComputedStyle(document.documentElement).getPropertyValue(key).trim();
-	const shape = DRAWINGS[name].replaceAll('class="a"', `fill="${color("--mh-fine-fill")}"`);
-	return `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 54"><path fill="${color("--mh-sheet")}" d="M0 0h54v54H0z"/><g fill="${color("--mh-ink")}" transform="translate(12 12) scale(.1172)">${shape}</g></svg>`)}`;
+	const color = getComputedStyle(document.documentElement).getPropertyValue("--mh-ico-work").trim() || "#1f4bd8";
+	const shape = DRAWINGS[name].replaceAll('class="a"', 'opacity=".3"');
+	return `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 54"><rect width="54" height="54" rx="15.4" fill="${color}"/><g fill="#fff" transform="translate(12 12) scale(.1172)">${shape}</g></svg>`)}`;
 }

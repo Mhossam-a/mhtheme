@@ -24,8 +24,8 @@
 
 ### سطح المكتب
 
-- كل قسم من صلاحياتك في شبكة واحدة: العمل اليومي، والموظفون، وتطبيقاتك التانية، وإدارة النظام. ضغطة واحدة تفتح القسم.
-- على كل قسم عدد الشغل المستني منك فيه، والمتأخر منه بالأحمر.
+- أيقونة لكل قسم من صلاحياتك واسمه تحتها: العمل اليومي، والموظفون، وتطبيقاتك التانية، وإدارة النظام. ضغطة واحدة تفتح القسم. الرسومات هي رسومات ERPNext نفسها، على لون لكل تطبيق.
+- تحت اسم القسم عدد الشغل المستني منك فيه، أو المتأخر بالأحمر.
 - فوق: الرصيد في الخزينة والبنك، والمستحق لدى العملاء وللموردين، لشركتك الحالية ولمن له صلاحية على الحسابات. غيره بيشوف أرقام شغله هو.
 - اكتب أول حروف القسم من أي مكان في الصفحة واضغط Enter. لو مش قسم، نفس الخانة بتبحث في النظام كله. والأسهم بتتنقل بين الأقسام.
 - آخر المستندات اللي فتحتها على نفس المتصفح.
@@ -326,7 +326,7 @@ bench restart
 - `mhtheme/public/js/apps.js` is the apps button of the rail and what it opens. It asks the sidebar of ERPNext for the apps and sections, so permissions are ERPNext's.
 - `mhtheme/public/js/guests.js` finds what other apps put in the bar of a page or as a band over it, by its tinted ground, and `css/_guests.scss` calms it. It changes looks only, never what the part does.
 - `mhtheme/public/css/_buttons.scss` holds the three kinds of button (filled, white with an edge, red) for both of Frappe's button families, with their hover, pressed and disabled looks. Change a button there and nowhere else.
-- `mhtheme/public/js/desktop/` draws ERPNext's desktop: `index.js` the sheets, figures and search, `walk.js` the arrow keys, `grow.js` the opening movement, `drawings.js` the pictures (Phosphor Icons, MIT licence, in the file itself). ERPNext's own grid stays under it for "Edit Layout". What waits is read by `today/work.js`, which the page of the day shares.
+- `mhtheme/public/js/desktop/` draws ERPNext's desktop: `index.js` the icons, figures and search, `walk.js` the arrow keys, `grow.js` the opening movement, `pictures.js` puts the icons of ERPNext (`desktop_icons/solid`) on tiles in our colours, `drawings.js` holds the drawings for what has none (Phosphor Icons, MIT licence, in the file itself). ERPNext's own grid stays under it for "Edit Layout". What waits is read by `today/work.js`, which the page of the day shares.
 - `mhtheme/check.py` finds what is unusual in a draft, for the question before a submit. It only reads, with the permissions of the user and inside the company of the document, and a part that fails says nothing. `mhtheme/public/js/submit_look.js` puts the notes in ERPNext's own confirm dialog, and before a workflow action. It never submits, refuses or answers for the person.
 - `mhtheme/public/js/money.js` draws the currency symbol in fields being edited (as a picture beside the number, never in the value) and drops "(SAR)" from labels while the whole document is in the currency of the company.
 - `mhtheme/prices.py` and `mhtheme/public/js/flow/past.js` tell the last prices of an item and where it is. They only read, with the permissions of the user and for the company of the document.
@@ -360,4 +360,4 @@ Text sizes are the `--mh-t-*` variables in `css/_tokens.scss`. Buttons have two 
 
 Arabic: Frappe flips every physical `left` and `right` of the stylesheet for Arabic, also inside a rule for `[dir="rtl"]`. Write a rule once, for the left, or use logical properties.
 
-Fonts: IBM Plex Sans Arabic, Cairo, Tajawal and Readex Pro, under the SIL Open Font License, and the riyal sign from the npm package `riyal` (MIT). All are included in `mhtheme/public/fonts` with their licences, and only the chosen one is loaded. `FONTS` in `theme.py` lists them.
+Fonts: IBM Plex Sans Arabic (named Mhtheme Sans in our changed files), Cairo, Tajawal and Readex Pro, under the SIL Open Font License, and the riyal sign from the npm package `riyal` (MIT). All are included in `mhtheme/public/fonts` with their licences, and only the chosen one is loaded. `FONTS` in `theme.py` lists them. Every file must let Windows smooth letters at every size (the "gasp" table, `tests/test_fonts.py`), and a changed file needs a new folder (`fonts/v2`), because browsers keep fonts by address.

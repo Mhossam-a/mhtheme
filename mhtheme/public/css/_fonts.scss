@@ -1,8 +1,10 @@
+// A browser keeps a font for a year by its address: when a file in public/fonts changes, move the files to the next folder (v3).
 // IBM Plex Sans Arabic was drawn for the screens of business software: open letters that stay apart at 13px, and Latin
-// letters and figures of the same design. Three weights and no others. Licence: public/fonts/OFL.txt
+// letters and figures of the same design. Its files are changed in one place, the "gasp" table: as published it tells
+// Windows not to smooth letters from top to bottom up to 16 pixels, which leaves Arabic with steps in every curve. Three weights and no others. Licence: public/fonts/OFL.txt
 @mixin face($file, $range) {
 	@each $weight, $weights in (400: 300 450, 500: 451 550, 600: 551 900) {
-		@font-face { font-family: "Mhtheme"; font-weight: $weights; font-display: swap; src: url("/assets/mhtheme/fonts/plex-#{$file}-#{$weight}.woff2") format("woff2"); unicode-range: $range; }
+		@font-face { font-family: "Mhtheme"; font-weight: $weights; font-display: swap; src: url("/assets/mhtheme/fonts/v2/plex-#{$file}-#{$weight}.woff2") format("woff2"); unicode-range: $range; }
 	}
 }
 @include face("arabic", (U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC));
@@ -12,14 +14,14 @@
 // The new sign of the riyal, in the weight of the figures beside it and as high as they are. Drawn after the sign that the
 // Saudi Central Bank published, from the package "riyal" (MIT).
 @each $weight, $weights in (400: 300 450, 500: 451 550, 600: 551 900) {
-	@font-face { font-family: "Mhtheme"; font-weight: $weights; font-display: swap; src: url("/assets/mhtheme/fonts/riyal-#{$weight}.woff2") format("woff2"); unicode-range: U+20C1, U+E900; }
+	@font-face { font-family: "Mhtheme"; font-weight: $weights; font-display: swap; src: url("/assets/mhtheme/fonts/v2/riyal-#{$weight}.woff2") format("woff2"); unicode-range: U+20C1, U+E900; }
 }
 
 // The other fonts that a site can choose in Mhtheme Settings. A browser only fetches the one in use.
 @each $name, $file in ("Mh Cairo": "cairo", "Mh Tajawal": "tajawal", "Mh Readex": "readex") {
 	@each $weight, $weights in (400: 300 450, 500: 451 550, 600: 551 900) {
 		@each $script, $range in ("arabic": (U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC), "latin": (U+0000-00FF, U+2000-200B, U+2013-2026)) {
-			@font-face { font-family: $name; font-weight: $weights; font-display: swap; src: url("/assets/mhtheme/fonts/#{$file}-#{$script}-#{$weight}.woff2") format("woff2"); unicode-range: $range; }
+			@font-face { font-family: $name; font-weight: $weights; font-display: swap; src: url("/assets/mhtheme/fonts/v2/#{$file}-#{$script}-#{$weight}.woff2") format("woff2"); unicode-range: $range; }
 		}
 	}
 }
