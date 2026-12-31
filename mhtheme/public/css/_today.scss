@@ -1,7 +1,7 @@
 // The start page: the work of the day in the colours of its modules, then the way to everything else.
 .mh-day { max-width: 1780px; }
 // No module is open here, so none is marked on the rail.
-html.mh.mh-on-today .dock { --dock-ink-active: var(--dock-ink); .dock-items .dock-item.active { background: none; .dock-item-icon { color: var(--mh-rail-hue); } &::before { display: none; } &:hover { background: var(--mh-rail-raised); } .dock-item-label { font-weight: 400; } } }
+html.mh.mh-on-today .dock { --dock-ink-active: var(--dock-ink); .dock-items .dock-item.active { background: none; box-shadow: none; .dock-item-icon { color: var(--mh-ink-mid); } &:hover { background: color-mix(in srgb, var(--mh-ink) 6%, transparent); } .dock-item-label { font-weight: 400; } } }
 
 .mh-day-search {
 	display: flex;

@@ -2,6 +2,7 @@
 html.mh [data-mh-guest] { background: var(--mh-sheet) !important; color: var(--mh-ink) !important; box-shadow: none !important; }
 html.mh [data-mh-guest="pill"] { border-color: var(--mh-field-line) !important; }
 html.mh [data-mh-guest="band"] {
+	background: transparent !important;
 	border: solid var(--mh-line-soft) !important;
 	border-width: 0 0 1px !important;
 	border-inline-start: 4px solid var(--mh-guest) !important;

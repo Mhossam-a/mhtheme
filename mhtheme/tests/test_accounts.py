@@ -42,6 +42,19 @@ class TestAccounts(TradeCase):
 		# What a customer is late with is not counted as money.
 		self.assertEqual(flt(after["ahead"]["weeks"][-1]["left"] - before["ahead"]["weeks"][-1]["left"], 2), 50)
 
+	def test_the_two_weeks_name_who_pays_on_which_day(self):
+		mine = lambda: {r["day"]: r["amount"] for r in accounts.board()["soon"] if r["party"] == self.customer}
+		before = mine()
+		self._invoice(due=10)
+		self._invoice(due=-3)
+		self._invoice(due=60)
+		after = mine()
+		change = {day: flt(after[day] - before.get(day, 0), 2) for day in after if after[day] != before.get(day, 0)}
+		self.assertEqual(change, {-1: 50, 10: 50})
+		# The days and the weeks are two views of the same money.
+		board = accounts.board()
+		self.assertAlmostEqual(sum(r["amount"] for r in board["soon"] if r["way"] == "in" and r["day"] < 0), board["ahead"]["late"]["in"], 2)
+
 	def test_the_figures_agree_with_the_ledger(self):
 		self._invoice(due=10)
 		board = accounts.board()

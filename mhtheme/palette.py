@@ -102,8 +102,9 @@ def build(scheme=DEFAULT_SCHEME, custom_brand=None, major=16):
 	brand_dark, ld = _until_readable(start, min(chroma, 0.13), hue, "#1B1D22", 6.5, 0.01)
 	hover = 0.05 if lb > 0.3 else -0.1
 
-	def grey(value, strength=1.0):
-		return oklch_to_hex(value, 0.006 * strength, 270)
+	def grey(value, paper=False):
+		"""Nearly without colour: warm on the light theme, where the ground is, and cool on the dark one."""
+		return oklch_to_hex(value, 0.004, 100) if paper else oklch_to_hex(value, 0.006, 270)
 
 	signal = {"--mh-signal": SIGNAL, "--mh-on-signal": ON_SIGNAL}
 	light = {
@@ -121,31 +122,31 @@ def build(scheme=DEFAULT_SCHEME, custom_brand=None, major=16):
 		"--mh-brand-soft": oklch_to_hex(0.965, min(chroma, 0.014), hue),
 		"--mh-brand-line": oklch_to_hex(0.84, min(chroma, 0.055), hue),
 		# The frame holds the menu, the tabs and the ground under cards. What people read stands on white.
-		"--mh-rail": oklch_to_hex(0.235, min(chroma, 0.042), hue),
-		"--mh-rail-raised": oklch_to_hex(0.31, min(chroma, 0.045), hue),
-		"--mh-frame": oklch_to_hex(0.95, min(chroma, 0.009), hue),
-		# White is for writing in. A tinted field reads as one that is closed.
+		# It is a warm grey, close to paper, so white sheets stand out on it without lines around them.
+		"--mh-frame": "#F5F5F3",
+		"--mh-hero": brand,
+		"--mh-hero-deep": oklch_to_hex(lb - 0.06, chroma, hue),
+		# A box is for writing in. What is closed has none.
 		# Pictures and finished work are one quiet blue, so the only strong colours are the step to take and what is late.
 		"--mh-navy": oklch_to_hex(0.42, min(chroma, 0.085), hue),
 		"--mh-tile": oklch_to_hex(0.935, min(chroma, 0.026), hue),
 		"--mh-done": oklch_to_hex(0.55, min(chroma, 0.055), hue),
 		"--mh-done-line": oklch_to_hex(0.8, min(chroma, 0.04), hue),
-		"--mh-rail-hue": oklch_to_hex(0.8, min(chroma, 0.04), hue),
-		"--mh-field": "#ffffff",
-		"--mh-field-line": grey(0.84),
+		"--mh-field": "#F4F4F1",
+		"--mh-field-line": "#DDDDD8",
 		"--mh-canvas": WHITE,
 		"--mh-sheet": WHITE,
-		"--mh-panel": grey(0.98),
-		"--mh-ink": grey(0.21),
+		"--mh-panel": "#FAFAF8",
+		"--mh-ink": "#141518",
 		"--mh-ink-mid": grey(0.36),
 		"--mh-ink-dim": grey(0.44),
 		"--mh-ink-label": grey(0.32),
-		"--mh-line-strong": grey(0.72),
-		"--mh-line": grey(0.915),
-		"--mh-line-soft": grey(0.94),
+		"--mh-line-strong": "#A3A39D",
+		"--mh-line": "#E3E3DE",
+		"--mh-line-soft": "#ECECE8",
 		"--mh-shadow": "0 0 #0000",
 		"--mh-shadow-lift": f"0 2px 6px #14171F14, 0 18px 40px -12px #14171F38",
-		**{f"--gray-{k}": grey(v) for k, v in LIGHT_RAMP.items()},
+		**{f"--gray-{k}": grey(v, paper=True) for k, v in LIGHT_RAMP.items()},
 	}
 	ramp = DARK_RAMP_16 if major >= 16 else DARK_RAMP_15
 	page = ramp[950] if major >= 16 else ramp[900]
@@ -163,19 +164,18 @@ def build(scheme=DEFAULT_SCHEME, custom_brand=None, major=16):
 		"--mh-brand-ink": brand_dark,
 		"--mh-brand-soft": oklch_to_hex(0.32, min(chroma, 0.04), hue),
 		"--mh-brand-line": oklch_to_hex(0.45, min(chroma, 0.055), hue),
-		"--mh-rail": oklch_to_hex(0.145, min(chroma, 0.02), hue),
-		"--mh-rail-raised": oklch_to_hex(0.25, min(chroma, 0.025), hue),
-		"--mh-frame": grey(page - 0.045),
+		"--mh-frame": grey(page - 0.035),
+		"--mh-hero": oklch_to_hex(0.42, min(chroma, 0.17), hue),
+		"--mh-hero-deep": oklch_to_hex(0.36, min(chroma, 0.15), hue),
 		"--mh-navy": oklch_to_hex(0.84, min(chroma, 0.05), hue),
 		"--mh-tile": oklch_to_hex(0.33, min(chroma, 0.045), hue),
 		"--mh-done": oklch_to_hex(0.7, min(chroma, 0.05), hue),
 		"--mh-done-line": oklch_to_hex(0.48, min(chroma, 0.04), hue),
-		"--mh-rail-hue": oklch_to_hex(0.78, min(chroma, 0.035), hue),
-		"--mh-field": grey(page + 0.035),
-		"--mh-field-line": grey(0.38),
-		"--mh-canvas": grey(page),
-		"--mh-sheet": grey(page),
-		"--mh-panel": grey(page + 0.015),
+		"--mh-field": grey(page - 0.02),
+		"--mh-field-line": grey(0.36),
+		"--mh-canvas": grey(page + 0.02),
+		"--mh-sheet": grey(page + 0.02),
+		"--mh-panel": grey(page + 0.035),
 		"--mh-ink": grey(0.93),
 		"--mh-ink-mid": grey(0.84),
 		"--mh-ink-dim": grey(0.74),

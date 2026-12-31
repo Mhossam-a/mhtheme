@@ -1,5 +1,6 @@
 // The rows of a list. ERPNext draws them; this adds what it leaves out.
 import { esc } from "./core";
+import { setup_ways } from "./list_ways";
 
 // What kind of document it is, under its name, when it is not the usual kind.
 const KIND = {
@@ -55,7 +56,7 @@ function share(list) {
 		const { df = {}, type } = col;
 		const title = Math.min(seen.head, 130);
 		const full = Math.ceil(Math.max(seen.body, title, NARROW)) + 1;
-		if (type !== "Subject" && typeof df.width === "number" && df.width) columns.push({ name, least: df.width, want: df.width, fixed: true });
+		if (type !== "Subject" && typeof df.width === "number" && df.width) columns.push({ name, least: Math.min(full, df.width), want: df.width, fixed: true });
 		else if (type === "Subject") columns.push({ name, least: Math.min(full, NAME), want: full, subject: true });
 		else if (type === "Status" || EXACT.includes(df.fieldtype) || df.fieldname === "name") columns.push({ name, least: Math.min(full, LONG), want: Math.min(full, LONG) });
 		else columns.push({ name, least: Math.min(full, 96), want: Math.min(full, LONG) });
@@ -64,7 +65,8 @@ function share(list) {
 	if (!subject) return;
 	const pad = getComputedStyle(head);
 	const side = head.querySelector(":scope > .level-right")?.offsetWidth || 0;
-	const room = result.parentElement.clientWidth - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight) - side - columns.length * GAP;
+	const sheet = getComputedStyle(result.parentElement);
+	const room = result.parentElement.clientWidth - parseFloat(sheet.paddingLeft) - parseFloat(sheet.paddingRight) - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight) - side - columns.length * GAP;
 	const sum = (key) => columns.reduce((all, c) => all + c[key], 0);
 	for (const c of columns) c.width = c.least;
 	let spare = room - sum("width");
@@ -123,6 +125,7 @@ export function setup_lists() {
 	const List = frappe.views.ListView;
 	if (!List) return;
 	fit_columns(List);
+	setup_ways(List);
 	const { render_list } = List.prototype;
 	List.prototype.render_list = function (...args) {
 		const out = render_list.apply(this, args);

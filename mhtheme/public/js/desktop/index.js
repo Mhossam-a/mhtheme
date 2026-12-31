@@ -1,15 +1,16 @@
 // ERPNext's desktop shows one picture for each app, and its sections are two pages away. Here every section has its own
-// icon, with its name under it and what waits in it: the daily work, the employees, the other apps, the system, and
-// what this person opened last. Above them stand the figures that people ask for first, for who may read them.
+// icon, with its name under it and what waits in it. Under the icons stand the two weeks ahead and the work of the day
+// (plan.js), and what this person opened last.
 // Who arranged the icons of the desktop ("Desktop Icons" in Desktop Settings) keeps what they made of it.
 import { all_apps, open_app } from "../apps";
-import { esc, many_companies, money, number } from "../core";
+import { esc, many_companies } from "../core";
 import { flow_of_module } from "../flow/registry";
 import { __ } from "../text";
 import { recent } from "../today/recent";
 import { work } from "../today/work";
 import { greeting, late_tasks, plain, time_ago, waiting_work } from "../words";
 import { grow } from "./grow";
+import { Plan } from "./plan";
 import { doctype_drawing, section_icon, section_image, today_icon } from "./pictures";
 import { walk } from "./walk";
 
@@ -49,16 +50,22 @@ function draw_icons() {
 const ORDER = ["Accounts", "Selling", "Buying", "Stock", "Manufacturing", "Projects", "Assets", "Quality", "Support", "CRM", "Setup", "HR Setup", "Shift & Attendance", "Leaves", "Expenses", "Payroll", "Performance", "Tenure", "Recruitment", "Tax & Benefits"];
 const place = (part) => (ORDER.indexOf(part.module) + 1 || ORDER.length) - 1;
 const LAST = 8;
+// What runs the system is opened once in a while: it comes with a press on "All sections", but for the users.
+const MANY = 20;
+const OPEN = "mhtheme-all-sections";
 
 class Desk {
 	constructor($wrapper) {
 		this.work = work();
 		this.collect();
 		if (!this.items.length) return;
-		this.$el = $(`<div class="mh-desk"><div class="mh-desk-now"><header><h1></h1><p></p></header></div><div class="mh-desk-groups">${this.groups()}</div></div>`);
+		this.$el = $(`<div class="mh-desk"><h1 class="sr-only">${__("Sections")}</h1>${this.icons()}${this.last()}</div>`);
+		this.plan = new Plan();
+		this.plan.$el.insertAfter(this.$el.find(".mh-desk-icons"));
+		this.fold();
 		// ERPNext's grid stays under it, for who starts to arrange the icons.
 		$wrapper.children(".icons-container").addClass("mh-under").before(this.$el);
-		this.$el.on("click", "[data-item]", (e) => this.open(e.currentTarget)).on("keydown", "[data-item]", (e) => this.key(e));
+		this.$el.on("click", "[data-item]", (e) => this.open(e.currentTarget)).on("keydown", "[data-item]", (e) => this.key(e)).on("click", "[data-more]", () => this.fold(!this.all));
 		this.draw_find($wrapper.closest(".desktop-wrapper"));
 		this.read();
 	}
@@ -68,44 +75,54 @@ class Desk {
 	}
 
 	collect() {
-		this.items = [];
 		const apps = all_apps();
 		const parts = (name) => apps.filter((a) => a.app.app_name === name).flatMap((a) => a.parts);
 		const own = ["erpnext", "hrms", "frappe"];
 		const others = apps.filter((a) => !own.includes(a.app.app_name));
-		const sheet = (kind, title, rows) => ({ kind, title, rows: rows.map((r) => this.items.push(r) - 1) });
 		const icon = (tone) => (p) => ({ ...p, name: p.label, drawing: section_icon(p.module, tone) || `<span class="mh-ico is-own">${p.icon}</span>` });
 		const sorted = (list) => [...list].sort((a, b) => place(a) - place(b));
-		const today = { key: "today", name: __("Today's work"), drawing: today_icon(), open: () => frappe.set_route("mh-today") };
-		const people = sorted(parts("hrms"));
-		const opened = recent().slice(0, LAST);
-		this.sheets = {
-			day: sheet("is-icons", __("Daily work"), [today, ...sorted(parts("erpnext")).map(icon("is-work"))]),
-			people: sheet("is-icons", __("Employees"), people.map(icon("is-staff"))),
-			// An app with one page of its own is an icon among the others of its kind.
-			...Object.fromEntries(others.filter((a) => a.parts.length).map((a, n) => [`app${n}`, sheet("is-icons", a.title, a.parts.map(icon("is-other")))])),
-			apps: sheet("is-icons", __("Other apps"), others.filter((a) => !a.parts.length).map((a) => ({ name: a.title, drawing: `<span class="mh-ico is-own is-logo">${a.logo}</span>`, open: () => open_app(a.app) }))),
-			system: sheet("is-icons", __("System administration"), parts("frappe").map(icon("is-system"))),
-			last: sheet("is-last", __("Opened last"), opened.map((r) => ({
-				name: `${window.__(r.doctype)} ${r.title}`, type: window.__(r.doctype), title: r.title, at: r.at,
+		const system = parts("frappe").map(icon("is-system"));
+		this.items = [
+			{ key: "today", name: __("Today's work"), drawing: today_icon(), open: () => frappe.set_route("mh-today") },
+			...sorted(parts("erpnext")).map(icon("is-work")),
+			...sorted(parts("hrms")).map(icon("is-staff")),
+			// An app with one page of its own is an icon like the sections of the others.
+			...others.flatMap((a) => (a.parts.length ? a.parts.map(icon("is-other")) : [{ name: a.title, drawing: `<span class="mh-ico is-own is-logo">${a.logo}</span>`, open: () => open_app(a.app) }])),
+			...system.filter((p) => p.module === "Users"),
+			...system.filter((p) => p.module !== "Users").map((p) => ({ ...p, seldom: true })),
+		];
+		if (this.items.length <= MANY) this.items.forEach((it) => delete it.seldom);
+		this.items.push(
+			...recent().slice(0, LAST).map((r) => ({
+				last: true, name: `${window.__(r.doctype)} ${r.title}`, type: window.__(r.doctype), title: r.title, at: r.at,
 				drawing: doctype_drawing(r.doctype), open: () => frappe.set_route("Form", r.doctype, r.name),
-			}))),
-		};
+			}))
+		);
 	}
 
-	groups() {
-		return Object.values(this.sheets).filter((s) => s.rows.length).map((s) => this.sheet(s)).join("");
+	icons() {
+		const icons = this.items.map((it, n) => (it.last ? "" : this.item(n))).join("");
+		return `<nav class="mh-desk-icons" aria-label="${__("Sections")}">${icons}<button type="button" class="mh-desk-icon mh-desk-more" data-more><span class="mh-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></span><strong></strong></button></nav>`;
 	}
 
-	sheet({ kind, title, rows }) {
-		return `<section class="${kind}" style="--n: ${rows.length}"><h2>${esc(title)}</h2><div class="mh-desk-sheet">${rows.map((n) => this.item(n, kind)).join("")}</div></section>`;
+	last() {
+		const rows = this.items.map((it, n) => (it.last ? this.item(n) : "")).join("");
+		return rows && `<section class="mh-desk-last"><h2>${__("Opened last")}</h2><div>${rows}</div></section>`;
 	}
 
-	item(n, kind) {
+	// What was chosen stays for the next time, in this browser.
+	fold(all) {
+		if (all !== undefined) localStorage.setItem(OPEN, all ? "1" : "");
+		this.all = all ?? localStorage.getItem(OPEN) === "1";
+		this.$el.toggleClass("is-all", this.all).toggleClass("has-seldom", this.items.some((it) => it.seldom));
+		this.$el.find("[data-more]").attr("aria-expanded", this.all).find("strong").text(this.all ? __("Fewer sections") : __("All sections"));
+	}
+
+	item(n) {
 		const it = this.items[n];
 		const button = (type, inside, more = "") => `<button type="button" class="${type}" data-item="${n}" title="${esc(it.title || it.name)}" ${more}>${it.drawing}${inside}</button>`;
-		if (kind === "is-last") return button("mh-desk-row", `<b>${esc(it.type)}</b><span dir="auto">${esc(it.title)}</span>${it.at ? `<time>${this.since(it.at)}</time>` : ""}`);
-		return button("mh-desk-icon", `<strong dir="auto">${esc(it.name)}</strong><small></small>`, it.key ? `data-key="${it.key}"` : "");
+		if (it.last) return button("mh-desk-row", `<b>${esc(it.type)}</b><span dir="auto">${esc(it.title)}</span>${it.at ? `<time>${this.since(it.at)}</time>` : ""}`);
+		return button(`mh-desk-icon${it.seldom ? " is-seldom" : ""}`, `<strong dir="auto">${esc(it.name)}</strong><small></small>`, it.key ? `data-key="${it.key}"` : "");
 	}
 
 	since(at) {
@@ -120,15 +137,14 @@ class Desk {
 	}
 
 	draw() {
-		const { hello, date } = greeting();
 		const books = this.work.data.accounts;
 		// The figures are those of one company, so it is named where there are others.
 		const company = books?.company && many_companies() ? `<bdi>${esc(books.company)}</bdi>` : "";
-		this.$el.find("h1").html(hello);
-		this.$el.find("header p").html([date, company].filter(Boolean).map((t) => `<span>${t}</span>`).join(""));
+		const { hello, date } = greeting();
+		this.$who.html(`<b>${company || hello}</b><span>${date}</span>`);
 		const groups = this.work.groups();
 		const rows = groups.flatMap((g) => g.rows);
-		this.draw_figures(books, rows);
+		this.plan.show(books, this.work.data.stock, rows);
 		this.say("today", rows);
 		for (const it of this.items) {
 			if (!it.module || !flow_of_module(it.module)) continue;
@@ -143,20 +159,6 @@ class Desk {
 		this.$el.find(`.mh-desk-icon[data-item="${n}"] small`).text(late ? late_tasks(late) : rows.length ? waiting_work(rows.length) : "").toggleClass("is-late", !!late);
 	}
 
-	draw_figures(books, rows) {
-		const late = rows.filter((r) => r.late || r.urgent).length;
-		const figure = (label, value, more = "", is_late = false) => `<dl><dt>${label}</dt><dd class="${is_late ? "is-late" : ""}">${value}${more ? ` <small>${more}</small>` : ""}</dd></dl>`;
-		const cash = (value) => `<bdi>${money(Math.round(value), books.currency)}</bdi>`;
-		const tasks = figure(__("Late work"), number(late), rows.length ? __("of {0}", [number(rows.length)], "count") : "", late > 0);
-		const count = (fits) => number(rows.filter(fits).length);
-		const list = !this.work.at && !rows.length && !books ? []
-			: books?.company
-			? [figure(__("In cash and in the bank"), cash(books.have), "", books.have < 0), figure(__("Customers owe"), cash(books.owed.in.amount)), figure(__("Owed to suppliers"), cash(books.owed.out.amount)), tasks]
-			: [figure(__("Waiting for your decision"), count((r) => r.ask)), figure(__("Due this week"), count((r) => r.due && !r.late)), tasks];
-		this.$el.find(".mh-desk-now dl").remove();
-		this.$el.find(".mh-desk-now").attr("data-figures", list.length).append(list.join(""));
-	}
-
 	// ---- finding a section
 
 	draw_find($page) {
@@ -164,7 +166,8 @@ class Desk {
 		const label = $all.length ? __("Find a section, or search everything") : __("Find a section");
 		this.$find = $(`<div class="mh-find"><label>${FIND}<input type="search" autocomplete="off" spellcheck="false" placeholder="${label}" aria-label="${label}">${$all.length ? `<kbd>${frappe.utils.is_mac() ? "⌘K" : "Ctrl+K"}</kbd>` : ""}</label><p role="status" hidden></p></div>`);
 		const $bar = $page.find(".desktop-navbar").addClass("mh-has-find");
-		$bar.find(".desktop-navbar-title").after(this.$find);
+		this.$who = $('<div class="mh-desk-who"></div>');
+		$bar.find(".desktop-navbar-title").after(this.$who, this.$find);
 		this.$input = this.$find.find("input");
 		// Everything that is not a section is found by ERPNext's own search, with the same words.
 		this.$find.on("mousedown", "[data-everything]", (e) => e.preventDefault()).on("click", "[data-everything]", () => this.search_all($all));

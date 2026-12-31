@@ -1,39 +1,39 @@
-// ---- the rail: every module by name, each with the colour of its drawing
+// ---- the rail: every module by name, on the same ground as the page
 @media (min-width: 768px) {
 	html.mh .dock {
 		--dock-width: 88px;
-		--dock-bg: var(--mh-rail);
-		--dock-ink: color-mix(in srgb, #fff 84%, var(--mh-rail));
-		--dock-ink-hover: #fff;
-		--dock-ink-active: #fff;
+		--dock-bg: var(--mh-frame);
+		--dock-ink: var(--mh-ink-mid);
+		--dock-ink-hover: var(--mh-ink);
+		--dock-ink-active: var(--mh-brand-ink);
 		border-color: transparent !important;
 
-		.dock-logo, .dock-utilities { border-color: rgb(255 255 255 / 10%) !important; }
+		.dock-logo, .dock-utilities { border-color: transparent !important; }
 		.dock-utilities {
 			flex-direction: row;
 			justify-content: center;
 			gap: 0;
 			padding-bottom: 10px !important;
-			.dock-item { width: 26px; color: var(--dock-ink); &:hover { background: var(--mh-rail-raised); color: #fff; } }
+			.dock-item { width: 26px; color: var(--dock-ink); &:hover { background: var(--mh-sheet); color: var(--mh-ink); } }
 		}
-		.dock-item-dot { background: #ffd9a8; }
+		.dock-item-dot { background: var(--mh-late); }
 		// A shade at the edge says that there are more, on a screen that is too low for all of them.
-		.dock-items { gap: 2px; padding-block: 6px; overflow-y: auto; scrollbar-width: none; min-height: 0; background: linear-gradient(var(--mh-rail) 40%, transparent) top / 100% 36px, linear-gradient(transparent, var(--mh-rail) 60%) bottom / 100% 36px, linear-gradient(rgb(255 255 255 / 22%), transparent) top / 100% 12px, linear-gradient(transparent, rgb(255 255 255 / 22%)) bottom / 100% 12px; background-repeat: no-repeat; background-attachment: local, local, scroll, scroll; }
+		.dock-items { gap: 2px; padding-block: 6px; overflow-y: auto; scrollbar-width: none; min-height: 0; background: linear-gradient(var(--mh-frame) 40%, transparent) top / 100% 36px, linear-gradient(transparent, var(--mh-frame) 60%) bottom / 100% 36px, linear-gradient(color-mix(in srgb, var(--mh-ink) 9%, transparent), transparent) top / 100% 12px, linear-gradient(transparent, color-mix(in srgb, var(--mh-ink) 9%, transparent)) bottom / 100% 12px; background-repeat: no-repeat; background-attachment: local, local, scroll, scroll; }
 		.dock-items .dock-item {
-			width: 86px;
+			width: 76px;
+			margin-inline: auto;
 			height: auto;
-			min-height: 46px;
-			padding: 4px 0 2px;
+			min-height: 52px;
+			padding: 6px 2px 4px;
 			flex-direction: column;
 			justify-content: center;
-			gap: 1px;
-			border-radius: 10px;
-			.dock-item-icon { color: var(--mh-rail-hue); }
-			&:hover { background: var(--mh-rail-raised); }
-			&.active { background: var(--mh-rail-raised); box-shadow: none; .dock-item-icon { color: #fff; } }
-			&.active::before { content: ""; position: absolute; inset-block: 11px; inset-inline-start: -1px; width: 3px; border-radius: 3px; background: #fff; }
+			gap: 2px;
+			border-radius: 14px;
+			.dock-item-icon { color: var(--mh-ink-mid); }
+			&:hover { background: color-mix(in srgb, var(--mh-ink) 6%, transparent); }
+			&.active { background: var(--mh-sheet); box-shadow: var(--mh-card-shadow); .dock-item-icon { color: var(--mh-brand-ink); } }
 			position: relative;
-			&:focus-visible { outline-color: #fff; outline-offset: -3px; }
+			&:focus-visible { outline-color: var(--mh-brand); outline-offset: -3px; }
 			.mh-pic { width: 21px; height: 21px; }
 		}
 		.dock-item-label {
@@ -95,15 +95,18 @@
 
 // ---- the sidebar
 html.mh .body-sidebar {
-	--desk-sidebar-bg: var(--mh-frame);
-	background: var(--mh-frame);
-	border-color: transparent;
+	--desk-sidebar-bg: var(--mh-sheet);
+	// One white sheet beside the page, with the ground of the page around it.
+	background: var(--mh-sheet);
+	border: solid var(--mh-frame);
+	border-width: 10px 0 10px 0;
+	border-radius: 30px;
 
 	.standard-sidebar-item {
 		display: flex;
 		align-items: center;
 		&:hover { background: color-mix(in srgb, var(--mh-ink) 6%, transparent); }
-		.item-anchor { flex: 1; min-width: 0; height: 34px; background: transparent; }
+		.item-anchor { flex: 1; min-width: 0; height: 38px; background: transparent; }
 		// Arabic letters go lower than the line height Frappe gives these labels.
 		.sidebar-item-label { line-height: 2.1; font-size: var(--mh-t-base); padding-inline-end: 0; }
 		// A long name takes a second line. Cut, two of them can read the same.
@@ -112,9 +115,9 @@ html.mh .body-sidebar {
 		// One place for every picture, whoever drew it, so all the names start on one line.
 		.sidebar-item-icon { flex: none; width: 20px; height: 20px; color: var(--mh-hue-ink); svg { width: 17px; height: 17px; } .mh-pic { width: 19px; height: 19px; } }
 		&.active-sidebar {
-			background: var(--mh-sheet);
-			box-shadow: var(--mh-card-shadow);
-			.item-anchor { color: var(--mh-ink); }
+			background: var(--mh-brand-soft);
+			box-shadow: none;
+			.item-anchor { color: var(--mh-brand-ink); }
 			.sidebar-item-label { font-weight: 500; }
 		}
 	}
@@ -126,8 +129,8 @@ html.mh .body-sidebar {
 		scrollbar-width: thin;
 		scrollbar-color: transparent transparent;
 		background:
-			linear-gradient(var(--mh-frame) 40%, transparent) top / 100% 36px no-repeat local,
-			linear-gradient(transparent, var(--mh-frame) 60%) bottom / 100% 36px no-repeat local,
+			linear-gradient(var(--mh-sheet) 40%, transparent) top / 100% 36px no-repeat local,
+			linear-gradient(transparent, var(--mh-sheet) 60%) bottom / 100% 36px no-repeat local,
 			linear-gradient(color-mix(in srgb, var(--mh-ink) 9%, transparent), transparent) top / 100% 9px no-repeat scroll,
 			linear-gradient(transparent, color-mix(in srgb, var(--mh-ink) 9%, transparent)) bottom / 100% 9px no-repeat scroll;
 		&:hover, &:focus-within { scrollbar-color: var(--mh-line-strong) transparent; }
@@ -154,7 +157,7 @@ html.mh .body-sidebar {
 @media (min-width: 768px) { .body-sidebar-container:not(.expanded):not(.sidebar-hidden) .mh-new { display: none; } }
 
 // ---- page header
-html.mh .page-head { background: var(--mh-canvas); border-bottom-color: var(--mh-line-soft); }
+html.mh .page-head { background: var(--mh-frame); border-bottom-color: transparent; }
 html.mh .page-head .title-text { font-weight: 600; }
 // Buttons of the document and of other apps can fill the bar. The name of what is open stays readable: first the kind of
 // document goes, which the side menu and the tab show too, and then the arrows to the next one.
@@ -227,7 +230,7 @@ html.mh[dir="rtl"] .onboarding-step-content svg:has(use[href*="arrow-right"]) { 
 // While the menu is closed it is the first thing in that strip. It points the way the menu will go.
 @media (min-width: 768px) {
 	html.mh .sidebar-collapse-arrow.sidebar-collapse-arrow {
-		top: 7px;
+		top: 19px;
 		bottom: auto;
 		width: 30px;
 		height: 30px;
@@ -240,15 +243,15 @@ html.mh[dir="rtl"] .onboarding-step-content svg:has(use[href*="arrow-right"]) { 
 		transform: none;
 		border: 0;
 		border-radius: 8px;
-		background: var(--mh-tile);
-		color: var(--mh-brand-ink);
+		background: var(--mh-sheet);
+		color: var(--mh-ink-mid);
 		box-shadow: none;
 		svg { width: 16px; height: 16px; stroke-width: 2.4; }
 		&::after { content: ""; position: absolute; inset: -6px -4px; }
 		&:hover { background: var(--mh-brand); color: var(--mh-on-brand); }
 		&:focus-visible { outline: 2px solid var(--mh-brand); outline-offset: 2px; }
 	}
-	html.mh .body-sidebar-container:is(.sidebar-hidden, :not(.expanded)) .sidebar-collapse-arrow.sidebar-collapse-arrow { margin-inline-start: 14px; }
+	html.mh .body-sidebar-container:is(.sidebar-hidden, :not(.expanded)) .sidebar-collapse-arrow.sidebar-collapse-arrow { top: 7px; margin-inline-start: 14px; }
 	// ERPNext turns its arrow for a menu on the left only.
 	html.mh[dir="rtl"] .body-sidebar-container .sidebar-collapse-arrow svg { transform: rotate(180deg); }
 	html.mh[dir="rtl"] .body-sidebar-container:is(.sidebar-hidden, :not(.expanded)) .sidebar-collapse-arrow svg { transform: none; }
@@ -258,11 +261,9 @@ html.mh[dir="rtl"] .onboarding-step-content svg:has(use[href*="arrow-right"]) { 
 }
 
 // ---- the page on its frame
-// The menu, the tabs and the rail are one frame. The page lies on it as one sheet, and the home pages put
-// their parts on cards of their own straight on the frame.
+// The menu, the tabs, the rail and the bar of a page share one ground, and what is worked on lies on it on white sheets.
 @media (min-width: 768px) {
-	html.mh .mh-stage { background: var(--mh-frame); .main-section { background: var(--mh-canvas); border-start-start-radius: 16px; } }
-	html.mh:not([data-mh-tabs="on"]) .mh-stage .main-section, html.mh.mh-no-tabs .mh-stage .main-section { border-start-start-radius: 0; }
+	html.mh .mh-stage { background: var(--mh-frame); .main-section { background: var(--mh-frame); } }
 }
 html.mh :is(#page-mh-home, #page-mh-today, #page-desktop) { --mh-canvas: var(--mh-frame); background: var(--mh-frame); min-height: 100%; .page-head { border-bottom-color: transparent; } }
 html.mh body:is([data-route^="mh-home"], [data-route^="mh-today"], [data-route="desktop"]) .mh-stage .main-section { background: var(--mh-frame); }
@@ -290,5 +291,6 @@ html.mh body:is([data-route^="mh-home"], [data-route^="mh-today"], [data-route="
 // of ERPNext that opens a list of other documents is as quiet as its neighbours.
 html.mh .mh-form:has(.mh-card .btn-primary) .page-head .inner-group-button .es-button[data-variant="solid"] { --bt-solid-bg: var(--mh-sheet); --bt-solid-bg-hover: var(--mh-wash); --bt-solid-bg-active: var(--mh-line); --bt-solid-fg: var(--mh-ink); border-color: var(--mh-field-line); color: var(--mh-ink); --icon-stroke: currentColor; }
 
-// The dot on the bell of a dark bar: Frappe draws it in ink, which can't be seen there.
-html.mh :is(.desktop-notification-icon, .dock-item) .notification-count { background: #ff7a5c; color: transparent; border-color: var(--mh-rail); }
+// The dot on the bell of the rail: Frappe draws it in ink, which can't be seen there.
+html.mh :is(.desktop-notification-icon, .dock-item) .notification-count { background: #ff7a5c; color: transparent; border-color: var(--mh-frame); }
+html.mh .dock .dock-item-label { font-size: 11.5px; margin-inline: -2px; letter-spacing: -.02em; overflow-wrap: normal; word-break: normal; flex: none; width: calc(100% + 4px); }

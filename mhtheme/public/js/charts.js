@@ -2,7 +2,7 @@
 // the colours of the theme through. A chart reads its colours once, while it is drawn, so the rule has to
 // be in the box as soon as the box is there.
 const numbered = (name, count) => Array.from({ length: count }, (_, n) => `--chart-${name}-${n + 1}: inherit;`);
-const RULE = `.frappe-island-root[data-theme] { ${[...numbered("categorical", 10), ...numbered("sequential", 9)].join(" ")} }`;
+const RULE = `.frappe-island-root[data-theme] { ${[...numbered("categorical", 10), ...numbered("sequential", 9)].join(" ")} } text { font-family: var(--font-stack) !important; }`;
 
 function let_colours_in(el) {
 	el.querySelectorAll(".frappe-island").forEach(({ shadowRoot }) => {

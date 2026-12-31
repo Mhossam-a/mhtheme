@@ -1407,12 +1407,6 @@ Nothing has this name.,لا توجد نتائج بهذا الاسم.,Mhtheme
 Enlarge the table,تكبير الجدول,Mhtheme
 Back to the document,العودة إلى المستند,Mhtheme
 Today's work,مهام اليوم,Mhtheme
-Daily work,العمل اليومي,Mhtheme
-Other apps,تطبيقات أخرى,Mhtheme
-System administration,إدارة النظام,Mhtheme
-Customers owe,مستحقات لدى العملاء,Mhtheme
-Owed to suppliers,مستحقات للموردين,Mhtheme
-Late work,مهام متأخرة,Mhtheme
 of {0},من {0},Mhtheme count
 Late,متأخرة,Mhtheme one
 {0} ago,منذ {0},Mhtheme
@@ -1491,3 +1485,52 @@ Difference to settle,فرق يجب تسويته,Mhtheme
 Font,الخط,Mhtheme Settings
 Font of the system,خط النظام,Mhtheme Settings
 For the whole system and the login page. Every one of them is free and comes with the theme.,للنظام كله وصفحة تسجيل الدخول. جميع الخطوط مجانية ومرفقة مع الثيم.,Mhtheme Settings
+One document,مستند واحد,Mhtheme
+Two documents,مستندان,Mhtheme
+{0} documents,{0} مستندات,Mhtheme
+{0} documents,{0} مستندًا,Mhtheme many
+Put off one day,تأجيل يوم واحد,Mhtheme
+Put off two days,تأجيل يومين,Mhtheme
+Put off {0} days,تأجيل {0} أيام,Mhtheme
+Put off {0} days,تأجيل {0} يومًا,Mhtheme many
+One day earlier,تقديم يوم واحد,Mhtheme
+Two days earlier,تقديم يومين,Mhtheme
+{0} days earlier,تقديم {0} أيام,Mhtheme
+{0} days earlier,تقديم {0} يومًا,Mhtheme many
+One day later,تأخير يوم واحد,Mhtheme
+On its day,في موعدها,Mhtheme
+Late shipments: {0},الشحنات المتأخرة: {0},Mhtheme
+No shipment is late,لا توجد شحنات متأخرة,Mhtheme
+Arriving today: {0}. Leaving today: {1}.,شحنات واردة اليوم: {0}. شحنات صادرة اليوم: {1}.,Mhtheme
+Late invoices of customers are not counted.,فواتير العملاء المتأخرة غير محسوبة في هذا الرصيد.,Mhtheme
+The balance covers all payments of the next two weeks,الرصيد يغطي كل مدفوعات الأسبوعين القادمين,Mhtheme
+The lowest balance will be {0} on {1}.,أقل رصيد متوقع هو {0}، {1}.,Mhtheme
+The largest shortage is {0} on {1}.,أكبر نقص متوقع هو {0}، {1}.,Mhtheme
+The balance does not cover the payments of today,الرصيد لا يغطي مدفوعات اليوم,Mhtheme
+The balance does not cover the payments from {0},الرصيد لا يغطي المدفوعات ابتداءً من {0},Mhtheme
+If {0} pays the late amount before {1},إذا سدد {0} المبلغ المتأخر قبل {1},Mhtheme
+If {0} pays the late amount today,إذا سدد {0} المبلغ المتأخر اليوم,Mhtheme
+If the payment to {0} is put off one week,إذا تأجل السداد إلى {0} أسبوعًا,Mhtheme
+If the payment to {0} is put off two weeks,إذا تأجل السداد إلى {0} أسبوعين,Mhtheme
+Shown in the chart. Press again to undo.,معروض في الرسم. اضغط مرة أخرى للتراجع.,Mhtheme
+The shortage becomes {0},يصبح النقص {0},Mhtheme
+The balance then covers the two weeks,يغطي الرصيد الأسبوعين,Mhtheme
+"in {0}, out {1}",وارد {0}، صادر {1},Mhtheme
+"arriving {0}, leaving {1}",شحنات واردة {0}، شحنات صادرة {1},Mhtheme
+Customers will pay,المستحق من العملاء,Mhtheme
+Balance at the end of the day,الرصيد في نهاية اليوم,Mhtheme
+The balance is not enough,الرصيد غير كافٍ,Mhtheme
+Goods that arrive,شحنات واردة,Mhtheme
+Goods that leave,شحنات صادرة,Mhtheme
+How to cover it,كيف تغطي النقص؟,Mhtheme
+A trial on the screen only. No document changes.,تجربة على الشاشة فقط، ولا يتغير أي مستند.,Mhtheme
+Undo the trial,إلغاء التجربة,Mhtheme
+Nothing has to be done today.,لا توجد مهام مطلوبة اليوم.,Mhtheme
+Nothing is due on this day.,لا توجد مستحقات في هذا اليوم.,Mhtheme
+Show all work ({0}),عرض كل المهام ({0}),Mhtheme
+To do today,المطلوب اليوم,Mhtheme
+Due on {0},مستحقات {0},Mhtheme
+Try another day,تجربة موعد آخر,Mhtheme
+Sections,الأقسام,Mhtheme
+Fewer sections,أقسام أقل,Mhtheme
+The balance in cash and in the bank is below zero,الرصيد في الخزينة والبنك أقل من الصفر,Mhtheme

@@ -264,19 +264,19 @@ button.mh-step {
 
 // ---- the card beside a form or a comparison
 .mh-card {
-	padding: 18px;
-	border-radius: 14px;
-	background: var(--mh-wash);
+	padding: 20px 22px;
+	border-radius: 22px;
+	background: var(--mh-sheet);
 	color: var(--mh-ink);
 	font-size: var(--mh-t-base);
 	line-height: 1.55;
 	> span { font-size: var(--mh-t-sm); color: var(--mh-ink-dim); }
-	> strong { display: block; font: 600 var(--mh-t-2xl)/1.35 var(--mh-title); overflow-wrap: anywhere; }
-	dl { margin: 10px 0 0; font-size: var(--mh-t-sm); }
-	dl div { display: flex; justify-content: space-between; gap: 14px; padding: 3px 0; }
+	> strong { display: block; font: 600 var(--mh-t-3xl)/1.4 var(--mh-title); overflow-wrap: anywhere; }
+	dl { margin: 8px 0 0; font-size: var(--mh-t-base); }
+	dl div { display: flex; justify-content: space-between; gap: 14px; padding: 8px 0; border-top: 1px solid var(--mh-line-soft); }
 	dt { font-weight: 400; color: var(--mh-ink-dim); }
 	dt { min-width: 0; overflow-wrap: anywhere; }
-	dd { margin: 0; text-align: end; white-space: nowrap; }
+	dd { margin: 0; font-weight: 500; text-align: end; white-space: nowrap; }
 	.btn-primary { width: 100%; min-height: 38px; margin-top: 14px; font-size: var(--mh-t-base); font-weight: 500; border-radius: 8px; white-space: normal; }
 	.btn-default { width: 100%; min-height: 38px; margin-top: 8px; font-size: var(--mh-t-base); border-radius: 8px; white-space: normal; background: var(--mh-sheet); border: 1px solid var(--mh-field-line); }
 	> p { margin: 9px 0 0; font-size: var(--mh-t-sm); color: var(--mh-ink-dim); }
@@ -284,10 +284,10 @@ button.mh-step {
 }
 .mh-gaps {
 	margin-top: 14px;
-	padding: 10px 12px;
-	border-radius: 8px;
-	background: var(--mh-sheet);
-	box-shadow: inset 0 0 0 1px var(--mh-line-soft);
+	margin-inline: -8px;
+	padding: 12px 14px;
+	border-radius: 14px;
+	background: var(--mh-field);
 	> span { display: flex; justify-content: space-between; color: var(--mh-ink-dim); font-size: var(--mh-t-sm); b { color: var(--mh-ink); font-weight: 600; } }
 	progress { display: block; width: 100%; height: 4px; margin: 6px 0 6px; border: 0; border-radius: 4px; appearance: none; background: var(--mh-line-soft); overflow: hidden;
 		&::-webkit-progress-bar { background: var(--mh-line-soft); } &::-webkit-progress-value { background: var(--mh-brand); border-radius: 4px; transition: width .25s; } &::-moz-progress-bar { background: var(--mh-brand); } }
@@ -301,7 +301,7 @@ button.mh-step {
 
 // ---- a form of a module with pages of its own
 html.mh .mh-form {
-	.layout-side-section { display: block !important; > .mh-card { margin: 14px 14px 10px; } }
+	.layout-side-section { display: block !important; > .mh-card { margin: 0 0 16px; } }
 	&:has(.std-form-layout) .form-sidebar .sidebar-section:first-child { border-top: 0; }
 	// The header and the tab say the name already.
 	.form-sidebar .sidebar-meta-details .form-details { display: none; }
@@ -352,8 +352,8 @@ button.mh-hint { width: 100%; padding: 0; border: 0; background: none; text-deco
 	font-weight: 500;
 	&:hover { border-color: var(--mh-ink); }
 }
-// The steps of the work above a form: one thin line that starts where the fields start, and two rows of words.
-.mh-path { max-width: var(--mh-form-width); margin: 14px 30px 8px; &:empty { display: none; } .mh-dim { margin: 6px 0 0; font-size: var(--mh-t-sm); } }
+// The steps of the work above a form: a tile for each, filled where the work stands.
+.mh-path { max-width: var(--mh-form-width); margin: 0 0 16px; &:empty { display: none; } .mh-dim { margin: 6px 0 0; font-size: var(--mh-t-sm); } }
 .mh-steps {
 	display: grid;
 	grid-template-columns: repeat(calc(var(--mh-steps) - 1), minmax(0, 1fr)) minmax(0, max(12%, 92px));
@@ -377,6 +377,27 @@ button.mh-hint { width: 100%; padding: 0; border: 0; background: none; text-deco
 	}
 	.mh-called { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-height: 22px; }
 	&.is-small { margin-bottom: 18px; .mh-step { padding-inline-end: 6px; font-size: var(--mh-t-xs); } em { font-size: var(--mh-t-xs); } .mh-do { font-size: var(--mh-t-xs); } }
+}
+
+.mh-path .mh-steps {
+	grid-template-columns: repeat(var(--mh-steps), minmax(118px, 1fr));
+	gap: 6px;
+	overflow-x: auto;
+	scrollbar-width: none;
+	.mh-step {
+		min-height: 64px;
+		padding: 9px 16px;
+		border-radius: 14px;
+		background: var(--mh-sheet);
+		font-size: var(--mh-t-sm);
+		&::before, &::after, &:nth-child(1 of .mh-step)::before { display: none; }
+		> i { display: none; }
+		em { font-weight: 500; }
+		.mh-note { color: var(--mh-ink-dim); }
+		&:is(.is-later, .is-skip) { background: none; box-shadow: inset 0 0 0 1px var(--mh-line); em { color: var(--mh-ink-mid); font-weight: 400; } }
+		&.is-now { background: var(--mh-brand); em, .mh-note, .is-late { color: var(--mh-on-brand) !important; } em { font-weight: 600; } .mh-do { background: color-mix(in srgb, var(--mh-on-brand) 18%, transparent); color: var(--mh-on-brand) !important; border: 0; } }
+	}
+	button.mh-step { &:hover { box-shadow: inset 0 0 0 1.5px var(--mh-brand); .mh-do { background: var(--mh-on-brand); color: var(--mh-brand) !important; } } &:focus-visible { border-radius: 14px; } }
 }
 
 // ---- reports
@@ -488,7 +509,7 @@ html.mh :is(.mh-original, .mh-paper-ask) { &[aria-pressed="true"] { background: 
 @media (max-width: 991px) {
 	.mh-side-by-side, .mh-two { grid-template-columns: minmax(0, 1fr); }
 	html.mh .mh-form .layout-side-section:not(:has(.overlay-sidebar.opened)) { display: none !important; }
-	html.mh .mh-form .mh-card { margin: 0 30px 22px; }
+	html.mh .mh-form .mh-card { margin: 0 0 22px; }
 }
 @media (max-width: 860px) {
 	.mh-home { padding: 18px var(--mh-space-page) 90px; h1 { font-size: var(--mh-t-xl); } }

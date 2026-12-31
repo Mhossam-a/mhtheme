@@ -59,6 +59,8 @@ html.mh {
 		// ERPNext changes the name of this one on the way.
 		&[data-theme="amber"] { --c-fill: var(--mh-st-orange); --c-fg: var(--mh-st-on-orange); --mh-mark: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12">#{map-get($marks, "orange")}</svg>'); }
 	}
+	// Down a column the mark and the colour of the word are enough: a pill in every row shouts.
+	.list-row .es-badge.es-badge { padding-inline: 0; background: none; box-shadow: none !important; }
 	// On a phone ERPNext draws a dot beside the title. The mark says more in the same place.
 	.page-indicator-pill .indicator-doc-html { display: none; }
 

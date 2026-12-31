@@ -1,7 +1,26 @@
+// A list is one sheet: which documents, the filters, and the rows.
+@media (min-width: 768px) {
+	html.mh .layout-main-section.layout-main-list { padding: 8px 24px 16px; }
+	html.mh .layout-main-list > .page-form.list-page-form, html.mh .layout-main-list > .frappe-list, html.mh .layout-main-list > .mh-ways { margin-inline: 0 !important; padding-inline: 18px; background: var(--mh-sheet); }
+	html.mh .layout-main-list > .page-form.list-page-form { border-radius: 22px 22px 0 0; }
+	html.mh .layout-main-list > .mh-ways ~ .page-form.list-page-form { border-radius: 0; }
+	html.mh .layout-main-list > .mh-ways { padding: 14px 18px 0; border-radius: 22px 22px 0 0; }
+	html.mh .layout-main-list > .frappe-list { border-radius: 0 0 22px 22px; }
+	html.mh .layout-main-list:not(:has(> .page-form.list-page-form)) > .frappe-list { border-radius: 22px; }
+}
+.mh-ways {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	button { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 6px 16px; border: 0; border-radius: 12px; background: none; color: var(--mh-ink-mid); font-size: var(--mh-t-base); white-space: nowrap; b { font-size: var(--mh-t-sm); font-weight: 400; opacity: .8; } &:hover { background: var(--mh-field); color: var(--mh-ink); } }
+	button[aria-pressed="true"] { background: var(--mh-ink); color: var(--mh-sheet); font-weight: 500; }
+	@media (max-width: 767px) { flex-wrap: nowrap; overflow-x: auto; padding: 8px 12px 0; scrollbar-width: none; }
+}
 html.mh .frappe-list {
 	.result {
 		background: var(--mh-sheet);
 		border: 0;
+		border-radius: 0 0 22px 22px;
 	}
 
 	.list-row-head {
@@ -86,7 +105,7 @@ html.mh[dir="rtl"] .frappe-list .list-row-col.text-right { text-align: start !im
 
 html.mh .filter-section .btn, html.mh .page-form .form-control, html.mh .page-form .input-with-feedback {
 	background: var(--mh-field);
-	border-radius: 9px;
+	border-radius: 9px !important;
 }
 html.mh .page-form { background: transparent; border: 0; }
 html.mh .kanban .kanban-column { background: var(--mh-panel); border-radius: 12px; }

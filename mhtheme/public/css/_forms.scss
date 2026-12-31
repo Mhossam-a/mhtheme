@@ -1,31 +1,44 @@
 html.mh .std-form-layout {
 	> .form-layout > .form-page { background: transparent; }
 
+	// The parts of a document are chosen above the sheet that shows them.
 	.form-tabs-list {
-		background: var(--mh-canvas);
-		border-bottom: 1px solid var(--mh-line);
+		background: var(--mh-frame);
+		border: 0;
 		display: flex;
 		align-items: center;
-		padding-inline-start: 15px;
-		.nav-link { background: transparent; }
-		.nav-link.active { color: var(--mh-ink); font-weight: 500; border-bottom: 2px solid var(--mh-brand); }
+		padding: 0 0 12px;
+		.nav { gap: 4px; flex-wrap: nowrap; }
+		.nav-item { margin: 0; }
+		.nav-link { min-height: 40px; padding: 7px 16px !important; margin: 0 !important; border: 0; border-radius: 12px; background: transparent; color: var(--mh-ink-mid); &:hover { background: var(--mh-sheet); } }
+		.nav-link.active, .nav-link.active:hover { background: var(--mh-ink); color: var(--mh-sheet); font-weight: 500; }
 	}
-
-	// One quiet line between sections, and no boxes.
+	// A white sheet. A section with a name starts a new one: a strip of the ground with the corners of both sheets.
+	:is(.tab-pane, .form-page:not(:has(> .form-tabs-list))) { --mh-corner: 22px; border-radius: var(--mh-corner); padding-bottom: 20px; background: var(--mh-sheet); }
 	.form-section.card-section, .form-dashboard-section {
-		background: var(--mh-sheet);
+		position: relative;
+		background: none;
 		border: 0;
-		margin: 0 30px;
-		padding: 10px 0 var(--mh-field-gap);
+		margin: 0;
+		padding: 12px 30px var(--mh-field-gap);
 		// Frappe gives every column its own margin, which would put the fields further in than the line above them.
 		> .section-body { width: calc(100% + 30px); margin: 0 -15px !important; }
 		> .section-head { margin: 0 !important; padding-inline: 0; }
 	}
-	// A line starts a section that has a name. Without a name the space is enough.
-	.form-dashboard-section, .form-section:not(.mh-folded, .empty-section, .hide-control) ~ .form-section:has(> .section-head) { border-top: 1px solid var(--mh-line-soft); }
+	// Without a name the space is enough.
+	.form-section:not(.mh-folded, .empty-section, .hide-control) ~ .form-section:has(> .section-head), .form-section:not(.mh-folded, .empty-section, .hide-control) ~ .form-dashboard .form-dashboard-section {
+		// 20px of ground and the end of the sheet above it.
+		margin-top: 40px;
+		// Each half is a clear box with two round corners. Its shadow, moved past those corners, fills only what is outside.
+		&::before, &::after { content: ""; display: block; position: absolute; z-index: 1; inset-inline: 0; height: calc(2 * var(--mh-corner)); pointer-events: none; }
+		&::before { top: calc(-20px - 4 * var(--mh-corner)); height: calc(4 * var(--mh-corner)); border-radius: 0 0 var(--mh-corner) var(--mh-corner); box-shadow: 0 calc(2 * var(--mh-corner)) var(--mh-frame); clip-path: inset(0 0 -20px); }
+		&::after { top: 0; border-radius: var(--mh-corner) var(--mh-corner) 0 0; box-shadow: 0 calc(-1 * var(--mh-corner)) var(--mh-frame); clip-path: inset(0); }
+	}
+	// Closed ones, one after the other, are the rows of one sheet.
+	.form-section:has(> .section-head.collapsed) + .form-section:has(> .section-head.collapsed) { margin-top: 0; border-top: 1px solid var(--mh-line-soft); &::before, &::after { display: none; } }
 	.form-tabs-list + .form-tab-content .tab-pane { padding-top: 0; }
 	// A title is close to what it names and further from what came before it. One that is closed is only a row.
-	.section-head { padding-block: 22px 6px; font-family: var(--mh-title); font-weight: 600; font-size: var(--mh-t-lg); line-height: 1.5; letter-spacing: 0; color: var(--mh-ink); &.collapsed { font-size: var(--mh-t-md); } }
+	.section-head { padding-block: 10px 6px; font-family: var(--mh-title); font-weight: 600; font-size: var(--mh-t-lg); line-height: 1.5; letter-spacing: 0; color: var(--mh-ink); &.collapsed { font-size: var(--mh-t-md); } }
 }
 
 // The steps, the fields, the tables and the comments of a document share one start and one width.
@@ -35,7 +48,7 @@ html.mh:has(body.full-width) { --mh-form-width: none; }
 html.mh body:not(.full-width) .std-form-layout {
 	.form-section.card-section, .form-dashboard-section { max-width: var(--mh-form-width); > .section-body, > .section-head { max-width: none; } }
 }
-html.mh .std-form-layout .form-message-container { max-width: var(--mh-form-width); margin: 0 30px 6px; .form-message { border-radius: 8px; } }
+html.mh .std-form-layout .form-message-container { max-width: var(--mh-form-width); margin: 0 0 14px; .form-message { border-radius: 14px; } }
 // Some documents have no page of their own for what is linked to them, and ERPNext then puts the links above
 // the first field. The document comes first. What reports on it (progress, charts) stays on top.
 html.mh .mh-form :is(.tab-pane.active, .form-page:not(:has(> .form-tabs-list))):has(> .form-dashboard):has(> .form-section [data-fieldname]) {
@@ -44,7 +57,7 @@ html.mh .mh-form :is(.tab-pane.active, .form-page:not(:has(> .form-tabs-list))):
 	> .mh-unfold { align-self: flex-start; }
 	> .form-dashboard:not(:has(> .form-dashboard-section:not(.form-links, .hidden, .hide-control))) { order: 9; margin-top: 12px; }
 }
-html.mh .form-footer { max-width: 1100px; margin-inline: 15px; }
+html.mh .form-footer { max-width: var(--mh-form-width); margin: 20px 0 32px; padding: 18px 30px 24px; border-radius: 22px; background: var(--mh-sheet); > * { max-width: 1100px; } }
 // It floats over the last row of a table and its buttons. The tabs of the document stay in view and go up as well.
 html.mh .form-footer .scroll-to-top { display: none !important; }
 
@@ -141,12 +154,12 @@ html.mh .frappe-control:not([data-fieldtype="Table"]) {
 }
 html.mh .control-label.reqd::after { color: var(--mh-late); font-weight: 600; }
 html.mh .std-form-layout, html.mh .modal .form-layout {
-	--input-height: 34px;
+	--input-height: 40px;
 	:is(.form-control, .like-disabled-input, .label-area, .control-label, .grid-static-col, .static-area) { letter-spacing: 0; }
 	.frappe-control:not([data-fieldtype="Table"]) {
 		:is(input.form-control, select.form-control, .like-disabled-input) { min-height: var(--input-height); font-size: var(--mh-t-base); font-weight: 500; }
 		input.form-control, select.form-control { height: var(--input-height); padding-block: 5px; }
-		.like-disabled-input { padding-block: 7px; line-height: 20px; }
+		.like-disabled-input { padding-block: 10px; line-height: 20px; }
 		// What somebody writes is regular in its box. What is settled has no box, and is a little firmer.
 		:is(input, select).form-control { font-weight: 400; }
 		textarea.form-control { font-weight: 400; line-height: 1.6; }
@@ -164,12 +177,12 @@ html.mh .std-form-layout .frappe-control[data-fieldtype="Table"] {
 	&.mh-said { > .form-group > .clearfix, .grid-field > .control-label, > .control-label { display: none; } }
 }
 
-// Input fields look like fields. Read-only values lose the box, so the two are never confused.
+// What is written in has a box. What is closed has none, so the two are never confused.
 html.mh .std-form-layout, html.mh .modal .form-layout {
 	.form-control:not(:disabled):not([readonly]) {
 		background: var(--mh-field);
 		border: 1px solid var(--mh-field-line);
-		border-radius: 9px;
+		border-radius: 12px;
 		&:hover { border-color: var(--mh-line-strong); }
 		&:focus { background: var(--mh-sheet); border-color: var(--mh-brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--mh-brand) 16%, transparent); }
 	}
@@ -190,22 +203,22 @@ html.mh :is(.std-form-layout, .modal .form-layout) .control-input {
 	.selected-phone { top: 0; height: var(--input-height); padding-block: 0; align-items: center; }
 }
 html.mh .form-grid {
-	border-color: var(--mh-line);
-	border-radius: 10px;
+	border: 0;
+	border-radius: 14px;
 	overflow: hidden;
 	font-size: var(--mh-t-base);
 	font-variant-numeric: tabular-nums;
 	// The heading stands apart from the lines, and the lines have room to be read across.
-	.grid-heading-row { background: var(--mh-wash); border-bottom: 1px solid var(--mh-line); }
+	.grid-heading-row { background: var(--mh-field); border: 0; border-radius: 14px; }
 	.grid-heading-row, .grid-heading-row :is(.grid-row, .data-row, .grid-static-col) { height: auto !important; }
 	.grid-heading-row :is(.grid-row, .data-row) { min-height: 38px; }
 	.grid-heading-row .data-row > *:not(.hidden) { display: flex; align-items: center; height: auto; min-height: 38px; }
 	.grid-heading-row .grid-static-col > .static-area { flex: 1; min-width: 0; white-space: normal; }
 	.grid-heading-row .row-check input { margin: 0; }
 	.grid-heading-row .static-area { font-size: var(--mh-t-sm); font-weight: 600; line-height: 1.35; }
-	// The lines between rows lead the eye along a row. The ones between columns stay hardly there.
-	.grid-body .grid-static-col, .grid-body :is(.row-check, .row-index), .grid-heading-row .grid-static-col, .grid-heading-row :is(.row-check, .row-index) { border-inline-color: var(--mh-line-soft) !important; }
-	.grid-body .data-row { min-height: 42px; }
+	// The lines between rows lead the eye along a row. Columns need none.
+	.grid-body .grid-static-col, .grid-body :is(.row-check, .row-index), .grid-heading-row .grid-static-col, .grid-heading-row :is(.row-check, .row-index) { border-inline-color: transparent !important; }
+	.grid-body .data-row { min-height: 48px; }
 	// One size and one weight for all of a row, in every table. Only what the row is about, and its sum, are firmer.
 	.grid-body .static-area, .grid-body .data-row .form-control { font-size: var(--mh-t-base); @media (max-width: 1600px) { font-size: var(--mh-t-sm); } font-weight: 400; color: var(--mh-ink); }
 	// The row being typed in looks as it did before, so nothing grows or jumps under the cursor.
@@ -243,14 +256,20 @@ html.mh .form-grid {
 // In Arabic the figures stand at the right, and so does what names them.
 html.mh[dir="rtl"] .form-grid .grid-heading-row :is(.grid-static-col, .static-area) { text-align: start !important; }
 html.mh[dir="rtl"] .form-grid .editable-row .form-control.form-control { text-align: start !important; }
-html.mh .form-sidebar, html.mh .form-footer { background: transparent; }
+html.mh .form-sidebar { background: transparent; }
+// The sheets keep the same distance from the menu, from each other and from the edge.
+@media (min-width: 768px) {
+	html.mh .page-container[data-page-route^="Form"] .layout-main > .layout-main-section-wrapper, html.mh .page-container:has(.std-form-layout) .layout-main-section-wrapper { padding: 10px 24px 0 !important; }
+	html.mh .page-container:has(.std-form-layout) .layout-side-section { border: 0 !important; background: none; padding-inline: 0 !important; padding-top: 10px; margin-inline-end: 24px; }
+	html.mh .page-container:has(.std-form-layout) .form-sidebar { padding: 6px 4px; border-radius: 22px; background: var(--mh-sheet); }
+}
 // Whatever the language of a name, it starts where the rest of the page starts.
 // Written for the left: Frappe turns the whole sheet over for Arabic, so there it becomes the right.
 html.mh :is(.es-breadcrumbs, .form-title-text, .mh-home, .mh-panel, .mh-pane, .mh-tab, .mh-tabs-menu) [dir="auto"], html.mh .title-text[dir="auto"] { text-align: left; }
 // A wide table scrolls in its own place. It must not push the card out of the page.
-html.mh .mh-form .layout-main-section-wrapper { min-width: 0; }
+html.mh .page-container:has(.std-form-layout) .layout-main-section-wrapper { min-width: 0; }
 // The card and what ERPNext keeps under it have the same edges.
-html.mh .mh-form .layout-side-section { flex: 0 0 316px; width: 316px; max-width: 316px; @media (max-width: 1400px) { flex-basis: 276px; width: 276px; } @media (max-width: 1300px) { flex-basis: 254px; width: 254px; } .form-sidebar { width: 100%; max-width: none; } }
+@media (min-width: 768px) { html.mh .page-container:has(.std-form-layout) .layout-side-section { flex: 0 0 316px; width: 316px; max-width: 316px; @media (max-width: 1400px) { flex-basis: 276px; width: 276px; } @media (max-width: 1300px) { flex-basis: 254px; width: 254px; } .form-sidebar { width: 100%; max-width: none; } } }
 
 // Frappe puts the whole form on one white card. The lines replace it.
 html.mh [data-page-route^="Form"] .layout-main-section.frappe-card,
@@ -259,9 +278,9 @@ html.mh .layout-main-section:has(> div > .std-form-layout) { background: transpa
 html.mh .std-form-layout, html.mh .std-form-layout > .form-layout, html.mh .form-tabs-list { border-inline: 0; border-top: 0; }
 html.mh .form-grid .grid-heading-row, html.mh .form-grid .grid-heading-row .static-area { color: var(--mh-ink-label); }
 
-// While a document is written, what ERPNext filled in itself stands in a box of the same size as what is typed. A white
-// box with a line is for writing in, and a tinted one is closed. So the values of a row share one line.
-html.mh .mh-form.mh-writing .std-form-layout .frappe-control:not([data-fieldtype="Table"], [data-fieldtype="Text Editor"], [data-fieldtype="HTML"], [data-fieldtype="Check"], .grid-static-col *) > .form-group > .control-input-wrapper > .like-disabled-input:not(.for-description) { padding-inline: 10px; border: 1px solid transparent; border-radius: 9px; background: var(--mh-wash); }
+// While a document is written, what ERPNext filled in itself starts where the text in the boxes beside it starts, so the
+// values of a row share one line. It has no box, because nobody writes in it.
+html.mh .mh-form.mh-writing .std-form-layout .frappe-control:not([data-fieldtype="Table"], [data-fieldtype="Text Editor"], [data-fieldtype="HTML"], [data-fieldtype="Check"], .grid-static-col *) > .form-group > .control-input-wrapper > .like-disabled-input:not(.for-description) { padding-inline: 13px; border: 1px solid transparent; background: none; }
 
 // The first values of a section that is closed.
 html.mh .section-head .mh-sum { display: none; }
@@ -276,3 +295,5 @@ html.mh .mh-form.mh-big {
 	.frappe-control.mh-big-way > .form-group > .clearfix { display: block !important; }
 	.form-section.mh-big-way { max-width: none; border: 0 !important; padding-top: 14px; }
 }
+html.mh .form-footer :is(.timeline-item.activity-title, .timeline-actions) { background: none !important; }
+@media (max-width: 767px) { html.mh .std-form-layout .form-tabs-list, .mh-form .mh-path { padding-inline: 14px !important; } }

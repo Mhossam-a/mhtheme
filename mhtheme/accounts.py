@@ -16,6 +16,7 @@ from mhtheme.lines import by_key, can, check_user, company_of_user, permitted_re
 
 # The weeks that are looked ahead. Beyond them, what is due is a guess more than a plan.
 WEEKS = 4
+DAYS = 14
 PARTIES = 50
 DRAFTS = 30
 
@@ -190,6 +191,20 @@ def _ahead(have, parts):
 	return {"late": {**late, "left": have - late["out"]}, "weeks": weeks, "later": later}
 
 
+def _soon(parts, sides):
+	"""Day by day for two weeks: who pays and who has to be paid. What is late stands before the first day."""
+	labels = {(way, p["party_type"], p["party"]): p["label"] for way, side in sides.items() for p in side}
+	out = {}
+	for p in parts:
+		day = -1 if p.late else -date_diff(nowdate(), p.due) if p.due else 0
+		if day >= DAYS:
+			continue
+		row = out.setdefault((p.way, p.party_type, p.party, day), {"way": p.way, "party_type": p.party_type, "party": p.party, "day": day, "amount": 0, "count": 0, "late": 0,
+		                                                           "label": labels.get((p.way, p.party_type, p.party), p.party)})
+		row["amount"], row["count"], row["late"] = row["amount"] + p.amount, row["count"] + 1, max(row["late"], p.late)
+	return sorted(out.values(), key=lambda r: (r["day"], -r["amount"]))
+
+
 # ---- what is still open
 
 
@@ -231,6 +246,7 @@ def board():
 		"cash": cash,
 		"have": have,
 		"ahead": _ahead(have, parts),
+		"soon": _soon(parts, sides),
 		"owed": {way: {"parties": side[:PARTIES], "count": len(side), "amount": sum(p["amount"] for p in side), "late": sum(p["late_amount"] for p in side)}
 		         for way, side in sides.items()},
 		"unfinished": _unfinished(company),
