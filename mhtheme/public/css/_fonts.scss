@@ -8,3 +8,18 @@
 @include face("arabic", (U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC));
 @include face("latin", (U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-200B, U+2012-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD));
 @include face("latin-ext", (U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0));
+
+// The new sign of the riyal, in the weight of the figures beside it and as high as they are. Drawn after the sign that the
+// Saudi Central Bank published, from the package "riyal" (MIT).
+@each $weight, $weights in (400: 300 450, 500: 451 550, 600: 551 900) {
+	@font-face { font-family: "Mhtheme"; font-weight: $weights; font-display: swap; src: url("/assets/mhtheme/fonts/riyal-#{$weight}.woff2") format("woff2"); unicode-range: U+20C1, U+E900; }
+}
+
+// The other fonts that a site can choose in Mhtheme Settings. A browser only fetches the one in use.
+@each $name, $file in ("Mh Cairo": "cairo", "Mh Tajawal": "tajawal", "Mh Readex": "readex") {
+	@each $weight, $weights in (400: 300 450, 500: 451 550, 600: 551 900) {
+		@each $script, $range in ("arabic": (U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC), "latin": (U+0000-00FF, U+2000-200B, U+2013-2026)) {
+			@font-face { font-family: $name; font-weight: $weights; font-display: swap; src: url("/assets/mhtheme/fonts/#{$file}-#{$script}-#{$weight}.woff2") format("woff2"); unicode-range: $range; }
+		}
+	}
+}

@@ -52,6 +52,7 @@ const PICTURES = {
 	back: '<path d="M15.4 4.6 17 6.2 11.2 12l5.8 5.8-1.6 1.6L8 12z"/>',
 	forward: '<path d="M8.6 4.6 7 6.2 12.8 12 7 17.8l1.6 1.6L16 12z"/>',
 	list: '<path class="a" d="M3 4h18v16H3z"/><path d="M6 7.4h2.4v2.2H6zm4.4 0H18v2.2h-7.6zM6 11h2.4v2.2H6zm4.4 0H18v2.2h-7.6zM6 14.6h2.4v2.2H6zm4.4 0H18v2.2h-7.6z"/>',
+	notice: '<path class="a" d="M12 2.500 23 21H1z"/><path d="M10.800 9h2.400v6h-2.400zM10.800 16.600h2.400V19h-2.400z"/>',
 	page: '<path class="a" d="M5 2h9l5 5v15H5z"/><path d="M14 2v5h5zM8 11h8v2H8zm0 4h6v2H8z"/>',
 	settings: '<path class="a" d="M3 5h18v3H3zm0 6h18v3H3zm0 6h18v3H3z"/><path d="M7 3h3v7H7zm7 6h3v7h-3zm-6 6h3v7H8z"/>',
 	base: '<path class="a" d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5z"/><path d="M12 2c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3zM4 11c0 1.7 3.6 3 8 3s8-1.3 8-3v2.4c0 1.7-3.6 3-8 3s-8-1.3-8-3z"/>',

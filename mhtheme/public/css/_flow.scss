@@ -272,7 +272,7 @@ button.mh-step {
 	line-height: 1.55;
 	> span { font-size: var(--mh-t-sm); color: var(--mh-ink-dim); }
 	> strong { display: block; font: 600 var(--mh-t-2xl)/1.35 var(--mh-title); overflow-wrap: anywhere; }
-	dl { margin: 10px 0 0; }
+	dl { margin: 10px 0 0; font-size: var(--mh-t-sm); }
 	dl div { display: flex; justify-content: space-between; gap: 14px; padding: 3px 0; }
 	dt { font-weight: 400; color: var(--mh-ink-dim); }
 	dt { min-width: 0; overflow-wrap: anywhere; }

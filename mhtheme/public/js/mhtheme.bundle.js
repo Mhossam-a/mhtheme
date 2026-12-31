@@ -35,6 +35,8 @@ import { setup_tabs } from "./tabs";
 import { setup_desktop } from "./desktop";
 import { setup_home_heads } from "./home_head";
 import { setup_guests } from "./guests";
+import { setup_submit_look } from "./submit_look";
+import { setup_money } from "./money";
 
 Object.assign(mhtheme, { Home, Today });
 
@@ -60,6 +62,7 @@ if (boot.enabled && !prefs.off) {
 		setup_slides();
 		setup_home_heads();
 		setup_desktop();
+		setup_money();
 		if (any_flow()) {
 			setup_forms();
 			setup_original();
@@ -72,5 +75,6 @@ if (boot.enabled && !prefs.off) {
 		setup_tabs();
 		setup_side_menu();
 		setup_guests();
+		setup_submit_look();
 	});
 }

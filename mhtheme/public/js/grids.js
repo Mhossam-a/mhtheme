@@ -92,8 +92,8 @@ function need(box, head, df) {
 	const text = Math.max(0, ...[...new Set(texts)].map((t) => wide(t, font)));
 	const least = Math.max(LEAST, title, ...hints.map((h) => h + ROOM));
 	if (df.fieldtype === "Check") return { least, headed: Math.max(least, head_width), want: least, exact: true };
-	// A date with its time is a little wider while it is being typed.
-	const exact = Math.max(least, text + ROOM + (df.fieldtype === "Datetime" ? 5 : 0));
+	// A date with its time, and an amount with its symbol, are a little wider while they are being typed.
+	const exact = Math.max(least, text + ROOM + ({ Datetime: 5, Currency: 6 }[df.fieldtype] || 0));
 	if (EXACT.includes(df.fieldtype)) return { least: exact, headed: Math.max(exact, head_width), want: exact, exact: true };
 	const word = Math.max(0, ...[...new Set(texts)].map((t) => longest(t, font)));
 	const want = Math.min(Math.max(head_width, text + ROOM, NAMED), LONGEST);

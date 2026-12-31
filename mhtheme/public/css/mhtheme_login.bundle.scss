@@ -2,7 +2,7 @@
 
 // Website visitors get this file too, so every rule stays inside the login page.
 body[data-path="login"], body[data-path="update-password"] {
-	--font-stack: "Mhtheme", "Segoe UI", Tahoma, sans-serif;
+	--font-stack: var(--mh-font, "Mhtheme"), "Mhtheme", "Segoe UI", Tahoma, sans-serif;
 	--primary: var(--mh-brand);
 	--btn-primary: var(--mh-brand);
 	--bg-color: var(--mh-canvas);

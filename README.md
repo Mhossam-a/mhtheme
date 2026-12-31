@@ -71,6 +71,7 @@
 | **الصفحة الرئيسية** | بتجاوب على سؤال واحد: الفلوس تكفي الأربع أسابيع الجاية ولا لأ. وتحتها مين عليه لنا، وعلينا لمين، والمتأخر فوق، والمسودات اللي لسه ماخلصتش. |
 | **سجّل حركة مالية** | بتختار اللي حصل: عميل دفع، دفعنا لمورد، مصروف، أو تحويل بين حساباتنا. والقيد بطرفيه بيطلع جاهز للمراجعة. |
 | **الدفع والتحصيل** | كل فواتير العميل أو المورد قدامك، تختار منها وتتدفع في حركة واحدة. |
+| **رسوم التحويل** | لو على السند رسوم أو ضرايب أو خصومات، بتظهر في ملخصه على الجنب، ومعاها الفرق المطلوب تسويته بالأحمر. عرض بس: الحساب والحسابات زي ما ERPNext بيعملها. |
 | **القيد اليومي** | جنب كل حساب رصيده، وهل القيد هيزوّده ولا ينقّصه، والفرق بين المدين والدائن بيظهر في وقته. |
 | **التقارير** | كل تقرير باسم السؤال اللي بيجاوب عليه. |
 
@@ -151,6 +152,18 @@ ERPNext بيخفي قسم الدعم من الشريط الجانبي. الثي�
 - **فاتورة المبيعات مع تحديث المخزون** بتخصم الكمية وقت الاعتماد من غير سند تسليم، ولو الكمية مش كفاية ERPNext بيرفضها.
 - **الـ Workflow:** بطاقة المستند بتقول الحالة الحالية وفيها خطوة الاعتماد اللي من حقك، وهي نفس اللي في قائمة الإجراءات. الزراير السريعة في صفحات الثيم (تأكيد ساعات الأسبوع، أمر الشغل، صيانة الأصل، الطلبات) بتقف لو المستند له دورة اعتماد.
 
+## المراجعة قبل الاعتماد
+
+لما تضغط اعتماد، رسالة التأكيد بتعرض الطرف والإجمالي، ومعاهم أي حاجة غير معتادة تستاهل نظرة:
+
+- رقم فاتورة المورد مسجل قبل كده، أو مستند بنفس الطرف والمبلغ من كام يوم.
+- سعر صنف بعيد عن آخر سعر، أو سطر من غير سعر، أو صنف متكرر.
+- كمية أكبر من الموجود في المخزن.
+- مستند من غير ضريبة والمعتاد إن عليه ضريبة، أو تاريخ بعيد.
+- عميل عليه فواتير متأخرة، أو دفعة مش مربوطة بفاتورة، أو مصروف من غير إيصال.
+
+دي تنبيهات بس: تقدر تعتمد في كل الأحوال، وشروط ERPNext ومسار الموافقات زي ما هي. **عرض الموضع** بيوديك للسطر من غير ما يعتمد حاجة. الإيقاف ونسبة فرق السعر من إعدادات الثيم.
+
 ## ألوان الحالات
 
 اللون للي لسه محتاج شغل، واللي خلص هادي. كل حالة ليها علامة واحدة في كل القوائم والمستندات والعرض السريع:
@@ -195,7 +208,7 @@ ERPNext بيخفي قسم الدعم من الشريط الجانبي. الثي�
 
 ## القائمة الجانبية
 
-السهم الملوّن اللي على حافة القائمة بيقفلها، ولما تتقفل بيفضل مكانه على الحافة ويفتحها تاني. ينفع كمان `Ctrl+/`. الثيم بيفتكر اختيارك.
+السهم جنب اسم القسم فوق القائمة بيقفلها، ولما تتقفل بتلاقيه أول حاجة في شريط التابات ويفتحها تاني. ينفع كمان `Ctrl+/`. الثيم بيفتكر اختيارك.
 
 مجموعة واحدة بس مفتوحة في الوقت الواحد: بتاعة الصفحة اللي إنت فيها، أو آخر واحدة فتحتها.
 
@@ -238,6 +251,8 @@ ERPNext بيخفي قسم الدعم من الشريط الجانبي. الثي�
 
 من **إعدادات mhtheme** (أو من نافذة تبديل المظهر، زر "إعدادات الثيم") لمدير النظام:
 
+- **الخط:** IBM Plex Sans Arabic (الأصل)، أو Cairo، أو Tajawal، أو Readex Pro، للنظام كله وصفحة الدخول.
+- **المراجعة قبل الاعتماد:** تشغيل أو إيقاف، ونسبة فرق السعر اللي بعدها يظهر التنبيه (الأصل 20%).
 - **ألوان الأيقونات:** عائلة لونية واحدة (الأصل)، أو لون مستقل لكل قسم: اضغط على القسم واختار لونه. اللون الفاتح قوي بيتغمّق لوحده عشان الكتابة عليه تفضل واضحة.
 - **حقول تظهر دائمًا:** الحقول اللي تفضل ظاهرة في كل مستند حتى لو فاضية. الملاحظات ظاهرة من الأول في القيد اليومي وفاتورة المبيعات وفاتورة المشتريات والحركة المخزنية وطلب المصروفات، حتى لو ERPNext حاططها في تاب تاني.
 - **فتح المستندات:** على الحقول الأساسية أو على كل الحقول، والمسافات، والنظرة السريعة.
@@ -312,6 +327,8 @@ bench restart
 - `mhtheme/public/js/guests.js` finds what other apps put in the bar of a page or as a band over it, by its tinted ground, and `css/_guests.scss` calms it. It changes looks only, never what the part does.
 - `mhtheme/public/css/_buttons.scss` holds the three kinds of button (filled, white with an edge, red) for both of Frappe's button families, with their hover, pressed and disabled looks. Change a button there and nowhere else.
 - `mhtheme/public/js/desktop/` draws ERPNext's desktop: `index.js` the sheets, figures and search, `walk.js` the arrow keys, `grow.js` the opening movement, `drawings.js` the pictures (Phosphor Icons, MIT licence, in the file itself). ERPNext's own grid stays under it for "Edit Layout". What waits is read by `today/work.js`, which the page of the day shares.
+- `mhtheme/check.py` finds what is unusual in a draft, for the question before a submit. It only reads, with the permissions of the user and inside the company of the document, and a part that fails says nothing. `mhtheme/public/js/submit_look.js` puts the notes in ERPNext's own confirm dialog, and before a workflow action. It never submits, refuses or answers for the person.
+- `mhtheme/public/js/money.js` draws the currency symbol in fields being edited (as a picture beside the number, never in the value) and drops "(SAR)" from labels while the whole document is in the currency of the company.
 - `mhtheme/prices.py` and `mhtheme/public/js/flow/past.js` tell the last prices of an item and where it is. They only read, with the permissions of the user and for the company of the document.
 - `mhtheme/public/js/home_head.js` puts the page bar in line with the first line of Today and the homes, only when both fit. Other apps add buttons to that bar, so test with some there.
 - `mhtheme/public/js/flow/entry.js` is the keyboard (Enter, F8), the enlarged table and the summary of a closed section. It never saves or submits.
@@ -343,4 +360,4 @@ Text sizes are the `--mh-t-*` variables in `css/_tokens.scss`. Buttons have two 
 
 Arabic: Frappe flips every physical `left` and `right` of the stylesheet for Arabic, also inside a rule for `[dir="rtl"]`. Write a rule once, for the left, or use logical properties.
 
-Font: IBM Plex Sans Arabic, under the SIL Open Font License, included in `mhtheme/public/fonts`.
+Fonts: IBM Plex Sans Arabic, Cairo, Tajawal and Readex Pro, under the SIL Open Font License, and the riyal sign from the npm package `riyal` (MIT). All are included in `mhtheme/public/fonts` with their licences, and only the chosen one is loaded. `FONTS` in `theme.py` lists them.

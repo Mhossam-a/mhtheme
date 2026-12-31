@@ -2,6 +2,20 @@
 import { esc, money, number } from "../core";
 import { __ } from "../text";
 
+// What the bank or the tax takes from a payment. ERPNext keeps it in two tables far down the form, and a payment that
+// has them looks like one that has none. It is only told here: the amounts are the ones ERPNext worked out.
+function costs(doc) {
+	const own = frappe.get_doc(":Company", doc.company)?.default_currency;
+	const taxes = (doc.taxes || []).reduce((all, r) => all + (r.add_deduct_tax === "Deduct" ? -1 : 1) * flt(r.base_tax_amount || r.tax_amount), 0);
+	const deducted = (doc.deductions || []).reduce((all, r) => all + flt(r.amount), 0);
+	const rows = [];
+	if (taxes) rows.push([__("Fees and taxes"), money(taxes, own)]);
+	if (deducted) rows.push([__("Deductions"), money(deducted, own)]);
+	// ERPNext refuses to submit until this is zero.
+	if (flt(doc.difference_amount) && doc.docstatus === 0) rows.push([__("Difference to settle"), money(doc.difference_amount, own), true]);
+	return rows;
+}
+
 const base = {
 	step: "pay",
 	money: true,
@@ -14,6 +28,7 @@ const base = {
 		const rows = documents.slice(0, 4).map((r) => [esc(r.reference_name), money(r.allocated_amount, doc.party_account_currency)]);
 		if (documents.length > 4) rows.push([__("Other invoices"), number(documents.length - 4)]);
 		const party_currency = doc.payment_type === "Receive" ? doc.paid_from_account_currency : doc.paid_to_account_currency;
+		rows.push(...costs(doc));
 		if (flt(doc.unallocated_amount)) rows.push([__("Not matched to an invoice"), money(doc.unallocated_amount, party_currency), true]);
 		return rows;
 	},
@@ -21,6 +36,7 @@ const base = {
 	shows({ doc }) {
 		const out = [];
 		if (doc.paid_from_account_currency !== doc.paid_to_account_currency) out.push("paid_amount", "received_amount", "source_exchange_rate", "target_exchange_rate");
+		if (doc.taxes?.length) out.push("taxes", "total_taxes_and_charges");
 		if (flt(doc.difference_amount)) out.push("difference_amount", "write_off_difference_amount", "deductions");
 		if (flt(doc.unallocated_amount)) out.push("unallocated_amount");
 		if (!doc.references?.length) out.push("get_outstanding_invoices", "payment_type", "party_type");

@@ -3,7 +3,7 @@
 import { number } from "./core";
 import { __ } from "./text";
 
-const pick = (n, one, two, few, many) => (n === 1 ? one() : n === 2 ? two() : n <= 10 ? few() : many());
+export const pick = (n, one, two, few, many) => (n === 1 ? one() : n === 2 ? two() : n <= 10 ? few() : many());
 
 export const late_by = (n) =>
 	pick(

@@ -8,7 +8,7 @@ from frappe.translate import get_all_translations
 from frappe.utils import cint
 from werkzeug.wrappers import Response
 
-from mhtheme import __version__, accounts, assets, buying, company, login_art, making, modules, palette, pay, people, projects, quality, selling, stock, support
+from mhtheme import __version__, accounts, assets, buying, check, company, login_art, making, modules, palette, pay, people, projects, quality, selling, stock, support
 
 DEFAULT_PREFS = {"density": "", "all_fields": [], "off": 0, "tabs": "", "motion": ""}
 # With the version, so an update never shows the colours that an older one left in the cache.
@@ -18,6 +18,8 @@ STATUSES = {
 	"To Bill", "To Deliver", "To Deliver and Bill", "To Receive", "To Receive and Bill", "To Pay", "Ordered", "Partially Ordered",
 	"Partially Received", "Received", "Expired", "Lost", "Open", "Pending", "Stopped", "In Progress",
 }  # fmt: skip
+# The names on the settings page, and the families in css/_fonts.scss. The first choice needs nothing.
+FONTS = {"Cairo": "Mh Cairo", "Tajawal": "Mh Tajawal", "Readex Pro": "Mh Readex"}
 # The pages follow the sidebar and the dock that came with version 16.
 SUPPORTED = 16
 
@@ -59,6 +61,7 @@ def build_stylesheet():
 		"--mh-login-text": f'"{_css_text(settings.login_text or _("Sales, purchases, stock and accounts in one place.", lang=get_system_language(), context="Mhtheme"))}"',
 		"--mh-login-art": login_art.picture(modules.login_colors(settings, colors["light"]["--mh-brand"])),
 	}
+	font = FONTS.get(settings.font)
 	# The `mh` class is only there while the theme is on for this user, so turning it off gives back
 	# the original look. The login page has no user yet.
 	login_page = 'body[data-path="login"],body[data-path="update-password"]'
@@ -66,6 +69,7 @@ def build_stylesheet():
 		[
 			block(f'html.mh,html.mh [data-theme="light"],{login_page}', colors["light"]),
 			block(login_page, login),
+			block(f"html.mh,{login_page}", {"--mh-font": f'"{font}"'}) if font else "",
 			block('html.mh[data-theme="dark"],html.mh [data-theme="dark"]', colors["dark"]),
 			modules.stylesheet(settings),
 		]
@@ -93,6 +97,7 @@ def extend_bootinfo(bootinfo):
 		"tabs": cint(settings.show_tabs),
 		"motion": cint(settings.use_motion),
 		"show_peek": cint(settings.show_quick_look),
+		"check": check.available(settings),
 		"start": (settings.start_page or "Today").lower(),
 		"all_fields": settings.default_view == "All fields",
 		"kept": modules.kept_fields(settings),

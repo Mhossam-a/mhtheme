@@ -1,0 +1,56 @@
+// The question before a document is submitted (js/submit_look.js): who and how much, then what looks unusual.
+html.mh .mh-asks {
+	.modal-dialog { max-width: 540px; }
+	.modal-header { padding: 18px 24px 0; border: 0; }
+	.modal-title { font-size: var(--mh-t-lg); font-weight: 600; }
+	.modal-body { padding: 14px 24px 8px; }
+	.modal-footer.modal-footer { padding: 14px 24px 20px; border: 0; :is(.btn, .es-button) { min-width: 104px; height: auto; min-height: 38px; } }
+	.frappe-confirm-message { margin: 10px 0 0; color: var(--mh-ink-dim); font-size: var(--mh-t-sm); }
+}
+.mh-asks-about {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 6px 20px;
+	padding: 14px 16px;
+	border-radius: 12px;
+	background: var(--mh-frame);
+	color: var(--mh-ink);
+	div { min-width: 0; }
+	strong { display: block; font-size: var(--mh-t-md); font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
+	html[dir="rtl"] & strong { text-align: left; }
+	span { color: var(--mh-ink-mid); font-size: var(--mh-t-sm); }
+	b { flex: none; font: 600 var(--mh-t-xl)/1.4 var(--mh-title); }
+}
+.mh-notes {
+	margin-top: 16px;
+	color: var(--mh-ink);
+	p { margin: 0; }
+	small { color: var(--mh-ink-dim); font-size: var(--mh-t-xs); }
+	h3 { margin: 0 0 4px; font-size: var(--mh-t-md); font-weight: 600; line-height: 1.5; }
+	ul { max-height: min(46vh, 420px); margin: 0; padding: 0; overflow-y: auto; list-style: none; }
+	li { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--mh-line-soft); &:last-child { border-bottom: 0; } }
+	li > .mh-pic { width: 20px; height: 20px; margin-top: 1px; color: var(--mh-st-on-orange); }
+	li > div { flex: 1; min-width: 0; b { font-weight: 600; } > b { display: block; font-size: var(--mh-t-base); line-height: 1.55; } }
+	li p { margin-top: 2px; color: var(--mh-ink-mid); font-size: var(--mh-t-sm); line-height: 1.7; overflow-wrap: anywhere; }
+	li p b { color: var(--mh-ink); }
+	li a { color: var(--mh-brand-ink); font-weight: 500; unicode-bidi: isolate; &:hover { text-decoration: underline; } }
+	.mh-notes-go { flex: none; align-self: center; height: 32px; min-height: 0; padding: 0 10px; border: 0; border-radius: 8px; background: none; color: var(--mh-brand-ink); font: inherit; font-size: var(--mh-t-sm); font-weight: 500; transition: background-color 130ms ease-out; &:hover { background: var(--mh-brand-soft); } }
+}
+.mh-notes-row { display: block; }
+.mh-notes-wait, .mh-notes-end { color: var(--mh-ink-dim); font-size: var(--mh-t-sm); }
+.mh-notes .mh-notes-end { padding-top: 10px; }
+.mh-notes-none {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	.mh-pic { margin-top: 2px; color: var(--mh-done); }
+	b { display: block; font-size: var(--mh-t-base); font-weight: 600; }
+	span { color: var(--mh-ink-mid); font-size: var(--mh-t-sm); b { color: var(--mh-ink); } }
+}
+@media (max-width: 575px) {
+	html.mh .mh-asks { .modal-header { padding: 16px 16px 0; } .modal-body { padding: 12px 16px 8px; } .modal-footer.modal-footer { padding: 12px 16px 16px; :is(.btn, .es-button) { min-height: 44px; } } }
+	.mh-asks-about { flex-wrap: wrap; }
+	.mh-notes ul { max-height: none; }
+	.mh-notes li { flex-wrap: wrap; > .mh-notes-go { height: 40px; margin-inline-start: 22px; margin-block: -6px -8px; } > div { flex-basis: calc(100% - 32px); } }
+}

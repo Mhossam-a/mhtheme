@@ -8,7 +8,7 @@ html.mh .std-form-layout {
 		align-items: center;
 		padding-inline-start: 15px;
 		.nav-link { background: transparent; }
-		.nav-link.active { color: var(--mh-ink); font-weight: 600; border-bottom: 2px solid var(--mh-brand); }
+		.nav-link.active { color: var(--mh-ink); font-weight: 500; border-bottom: 2px solid var(--mh-brand); }
 	}
 
 	// One quiet line between sections, and no boxes.
@@ -24,7 +24,8 @@ html.mh .std-form-layout {
 	// A line starts a section that has a name. Without a name the space is enough.
 	.form-dashboard-section, .form-section:not(.mh-folded, .empty-section, .hide-control) ~ .form-section:has(> .section-head) { border-top: 1px solid var(--mh-line-soft); }
 	.form-tabs-list + .form-tab-content .tab-pane { padding-top: 0; }
-	.section-head { font-family: var(--mh-title); font-weight: 600; font-size: var(--mh-t-md); letter-spacing: 0; color: var(--mh-ink); }
+	// A title is close to what it names and further from what came before it. One that is closed is only a row.
+	.section-head { padding-block: 22px 6px; font-family: var(--mh-title); font-weight: 600; font-size: var(--mh-t-lg); line-height: 1.5; letter-spacing: 0; color: var(--mh-ink); &.collapsed { font-size: var(--mh-t-md); } }
 }
 
 // The steps, the fields, the tables and the comments of a document share one start and one width.
@@ -117,12 +118,26 @@ html.mh .mh-moved {
 	strong { font-weight: 600; &.is-empty { font-weight: 500; } }
 }
 
+// ---- the symbol in a box where an amount is written (js/money.js)
+// The box of an amount may run the other way than the page, so these are plain sides, and rtlcss turns them.
+html.mh [data-mh-money] {
+	position: relative;
+	&::before { content: attr(data-mh-money); position: absolute; inset-block: 0; left: 11px; z-index: 3; display: flex; align-items: center; color: var(--mh-ink-mid); font-size: var(--mh-t-base); pointer-events: none; }
+	input.input-with-feedback.input-with-feedback { padding-left: 33px !important; }
+	&.mh-money-after { &::before { left: auto; right: 11px; } input.input-with-feedback.input-with-feedback { padding-left: 11px !important; padding-right: 33px !important; } }
+	.grid-row & {
+		&::before { left: 4px; font-size: var(--mh-t-sm); }
+		input.input-with-feedback.input-with-feedback { padding-left: 20px !important; }
+		&.mh-money-after { &::before { left: auto; right: 4px; } input.input-with-feedback.input-with-feedback { padding-left: 7px !important; padding-right: 20px !important; } }
+	}
+}
+
 // ---- names and values
 // A name is read first and its value is what people look for: the name is smaller and softer, but as firm, and
 // close to what it names. Letters stand at their own distance, because Arabic ones are joined.
 html.mh .frappe-control:not([data-fieldtype="Table"]) {
 	margin-bottom: var(--mh-field-gap);
-	.control-label { padding: 0 !important; margin-bottom: 5px; color: var(--mh-ink-label); font-size: var(--mh-t-sm); font-weight: 400; line-height: 1.5; letter-spacing: 0; }
+	.control-label { padding: 0 !important; margin-bottom: 5px; color: var(--mh-ink-label); font-size: var(--mh-t-sm); font-weight: 500; line-height: 1.5; letter-spacing: 0; }
 }
 html.mh .control-label.reqd::after { color: var(--mh-late); font-weight: 600; }
 html.mh .std-form-layout, html.mh .modal .form-layout {
@@ -132,9 +147,12 @@ html.mh .std-form-layout, html.mh .modal .form-layout {
 		:is(input.form-control, select.form-control, .like-disabled-input) { min-height: var(--input-height); font-size: var(--mh-t-base); font-weight: 500; }
 		input.form-control, select.form-control { height: var(--input-height); padding-block: 5px; }
 		.like-disabled-input { padding-block: 7px; line-height: 20px; }
+		// What somebody writes is regular in its box. What is settled has no box, and is a little firmer.
+		:is(input, select).form-control { font-weight: 400; }
 		textarea.form-control { font-weight: 400; line-height: 1.6; }
 		// ERPNext makes the values of what is required heavier. The star says that already.
-		.bold, .bold .form-control, .form-control.bold { font-weight: 500 !important; }
+		.bold { font-weight: 500 !important; }
+		.bold .form-control, .form-control.bold { font-weight: 400 !important; }
 		.help-box { margin-top: 4px; color: var(--mh-ink-dim); font-size: var(--mh-t-xs); line-height: 1.5; }
 	}
 	.checkbox .label-area { color: var(--mh-ink); font-size: var(--mh-t-base); font-weight: 400; }
@@ -142,7 +160,7 @@ html.mh .std-form-layout, html.mh .modal .form-layout {
 html.mh[data-mh-density="compact"] :is(.std-form-layout, .modal .form-layout) { --input-height: 30px; .like-disabled-input.like-disabled-input { padding-block: 5px; } }
 // The name of a table is a title. Under a section with the same name it would only say it twice (js/flow/form.js).
 html.mh .std-form-layout .frappe-control[data-fieldtype="Table"] {
-	> .form-group > .clearfix .control-label, .grid-field > .control-label, > .control-label { margin-bottom: 8px; color: var(--mh-ink); font-size: var(--mh-t-base); font-weight: 600; letter-spacing: 0; }
+	> .form-group > .clearfix .control-label, .grid-field > .control-label, > .control-label { margin-bottom: 8px; color: var(--mh-ink); font-size: var(--mh-t-md); font-weight: 600; letter-spacing: 0; }
 	&.mh-said { > .form-group > .clearfix, .grid-field > .control-label, > .control-label { display: none; } }
 }
 

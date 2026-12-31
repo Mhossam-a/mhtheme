@@ -163,6 +163,14 @@ html.mh .page-head .title-text { font-weight: 600; }
 	html.mh .es-breadcrumbs ol { flex-wrap: nowrap; li { min-width: 0; } li:last-child { flex: 0 1 auto; } }
 	@container mh-bar (max-width: 1080px) { html.mh body[data-route^="Form"] .es-breadcrumbs li:not(:last-child) { display: none; } html.mh body[data-route^="Form"] .es-breadcrumbs li + li::before { content: none; } html.mh .page-icon-group { display: none !important; } }
 }
+// Four steps, each clearly under the one before: what is open, a part of it, a table or a list in that part, and
+// the name of a field. The name of what is open is the largest thing in the bar, and gives way where the bar is full.
+html.mh .page-head .es-breadcrumbs li {
+	.es-breadcrumbs__label { font-size: var(--mh-t-base); }
+	&:last-child .es-breadcrumbs__label { font-size: var(--mh-t-lg); font-weight: 600; line-height: 1.5; }
+}
+@media (min-width: 1500px) { html.mh .page-head .es-breadcrumbs li:last-child .es-breadcrumbs__label { font-size: var(--mh-t-xl); line-height: 1.4; } }
+@media (max-width: 767px) { html.mh .page-head .es-breadcrumbs li:last-child .es-breadcrumbs__label { font-size: var(--mh-t-md); } }
 // The title stands over the page it names, on the same edge.
 html.mh #page-mh-home .page-head {
 	> .container { padding-inline: 0; }
@@ -215,33 +223,37 @@ html.mh #page-mh-home {
 html.mh[dir="rtl"] .onboarding-step-content svg:has(use[href*="arrow-right"]) { transform: scaleX(-1); }
 
 // ---- the arrow that closes the side menu and brings it back
-// On the edge of the menu, in line with its name, and it points the way the menu will go. ERPNext draws it at
-// the foot, and only under the pointer.
+// In the head of the menu, beside its name, and flat like the rest of it: on the edge it covered the strip of tabs.
+// While the menu is closed it is the first thing in that strip. It points the way the menu will go.
 @media (min-width: 768px) {
 	html.mh .sidebar-collapse-arrow.sidebar-collapse-arrow {
 		top: 7px;
 		bottom: auto;
-		width: 28px;
-		height: 28px;
-		margin-inline-start: -2px;
+		width: 30px;
+		height: 30px;
+		margin-inline-start: -38px;
 		// Over the rail as well, where it stands while the menu is closed.
 		z-index: 1031;
 		opacity: 1;
 		visibility: visible;
 		pointer-events: auto;
+		transform: none;
 		border: 0;
-		background: var(--mh-sheet);
+		border-radius: 8px;
+		background: var(--mh-tile);
 		color: var(--mh-brand-ink);
-		box-shadow: 0 0 0 1px var(--mh-line), 0 2px 8px rgb(20 25 50 / 16%);
-		svg { width: 16px; height: 16px; stroke-width: 2.6; }
-		&::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; }
+		box-shadow: none;
+		svg { width: 16px; height: 16px; stroke-width: 2.4; }
+		&::after { content: ""; position: absolute; inset: -6px -4px; }
 		&:hover { background: var(--mh-brand); color: var(--mh-on-brand); }
-		&:focus-visible { outline: 3px solid var(--mh-brand-soft); outline-offset: 1px; }
+		&:focus-visible { outline: 2px solid var(--mh-brand); outline-offset: 2px; }
 	}
+	html.mh .body-sidebar-container:is(.sidebar-hidden, :not(.expanded)) .sidebar-collapse-arrow.sidebar-collapse-arrow { margin-inline-start: 14px; }
 	// ERPNext turns its arrow for a menu on the left only.
 	html.mh[dir="rtl"] .body-sidebar-container .sidebar-collapse-arrow svg { transform: rotate(180deg); }
 	html.mh[dir="rtl"] .body-sidebar-container:is(.sidebar-hidden, :not(.expanded)) .sidebar-collapse-arrow svg { transform: none; }
-	html.mh .mh-tabs { padding-inline-start: 24px; }
+	html.mh .mh-tabs { padding-inline-start: 10px; }
+	html.mh:has(.body-sidebar-container:is(.sidebar-hidden, :not(.expanded))) .mh-tabs { padding-inline-start: 46px; }
 	html.mh:is(.mh-no-tabs, :not([data-mh-tabs="on"])) .page-head .page-head-content { padding-inline-start: 24px; }
 }
 

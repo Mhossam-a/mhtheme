@@ -11,6 +11,8 @@
   "show_tabs",
   "column_break_5",
   "use_motion",
+  "font_section",
+  "font",
   "modules_section",
   "module_look",
   "module_colors_view",
@@ -21,6 +23,10 @@
   "default_density",
   "column_break_3",
   "show_quick_look",
+  "check_section",
+  "check_before_submit",
+  "column_break_6",
+  "price_gap",
   "kept_section",
   "show_dimensions",
   "kept_fields_view",
@@ -76,6 +82,19 @@
    "label": "Light motion",
    "default": "1",
    "description": "Lists and documents move a little when they open. Each user can turn this off in Switch Theme."
+  },
+  {
+   "fieldname": "font_section",
+   "fieldtype": "Section Break",
+   "label": "Font"
+  },
+  {
+   "default": "IBM Plex Sans Arabic",
+   "description": "For the whole system and the login page. Every one of them is free and comes with the theme.",
+   "fieldname": "font",
+   "fieldtype": "Select",
+   "label": "Font of the system",
+   "options": "IBM Plex Sans Arabic\nCairo\nTajawal\nReadex Pro"
   },
   {
    "fieldname": "modules_section",
@@ -136,6 +155,30 @@
    "fieldtype": "Check",
    "label": "Show quick look in lists",
    "default": "1"
+  },
+  {
+   "fieldname": "check_section",
+   "fieldtype": "Section Break",
+   "label": "Before submitting"
+  },
+  {
+   "default": "1",
+   "description": "It shows what looks unusual, such as a bill that is recorded already or a price far from the last one. It never stops the document, and the rules of ERPNext stay as they are.",
+   "fieldname": "check_before_submit",
+   "fieldtype": "Check",
+   "label": "A look at the document before it is submitted"
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "20",
+   "depends_on": "check_before_submit",
+   "description": "A price this far from the last one is told. With 0, prices are only told when they are below the last purchase price.",
+   "fieldname": "price_gap",
+   "fieldtype": "Percent",
+   "label": "Difference in price that is told"
   },
   {
    "fieldname": "kept_section",

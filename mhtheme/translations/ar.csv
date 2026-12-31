@@ -1455,3 +1455,60 @@ No earlier purchase of this item.,لا توجد مشتريات سابقة لهذ
 No earlier sale of this item.,لا توجد مبيعات سابقة لهذا الصنف.,Mhtheme
 In the warehouses,الرصيد في المخازن,Mhtheme
 Elsewhere: {0},في مخازن أخرى: {0},Mhtheme
+Submit {0},اعتماد {0},Mhtheme
+Back to editing,العودة إلى التعديل,Mhtheme
+Looking for anything unusual,جارٍ مراجعة المستند,Mhtheme
+One thing to look at,ملاحظة واحدة للمراجعة,Mhtheme
+Two things to look at,ملاحظتان للمراجعة,Mhtheme
+{0} things to look at,{0} ملاحظات للمراجعة,Mhtheme
+Nothing unusual,لا توجد ملاحظات,Mhtheme
+These are only hints. You can still submit.,هذه تنبيهات فقط، ويمكنك الاعتماد في جميع الأحوال.,Mhtheme
+"Repeats, prices, tax and date were looked at.",تمت مراجعة التكرار والأسعار والضريبة والتاريخ.,Mhtheme
+"Repeats, prices and date were looked at.",تمت مراجعة التكرار والأسعار والتاريخ.,Mhtheme
+The stock and the date were looked at.,تمت مراجعة الرصيد والتاريخ.,Mhtheme
+Repeats and the date were looked at.,تمت مراجعة التكرار والتاريخ.,Mhtheme
+and {0} more,و{0} غيرها,Mhtheme
+Supplier bill {0} is already recorded,فاتورة المورد رقم {0} مسجلة من قبل,Mhtheme
+The same document was recorded a few days apart,يوجد مستند مطابق بتاريخ قريب,Mhtheme
+"Same party, same items and same total.",الطرف نفسه والأصناف والإجمالي.,Mhtheme
+Same accounts and same amounts.,الحسابات والمبالغ نفسها.,Mhtheme
+"Same party, same account and same amount.",الطرف والحساب والمبلغ متطابقة.,Mhtheme
+An expense here is on another claim,أحد المصروفات مسجل في مطالبة أخرى,Mhtheme
+There is no tax on this invoice,لا توجد ضريبة على هذه الفاتورة,Mhtheme
+The last invoice of the same party had tax.,آخر فاتورة للطرف نفسه عليها ضريبة.,Mhtheme
+The last invoices of the company had tax.,آخر فواتير الشركة عليها ضريبة.,Mhtheme
+Selling below the last purchase price,البيع بأقل من آخر سعر شراء,Mhtheme
+A price far from the last one,سعر بعيد عن آخر سعر,Mhtheme
+An item has no price,يوجد صنف بدون سعر,Mhtheme
+The same line is there twice,يوجد سطر مكرر,Mhtheme
+in lines {0} and {1},في السطرين {0} و{1},Mhtheme
+"{0} needed, {1} in {2}",المطلوب {0}، والمتوفر {1} في {2},Mhtheme
+The balance will go below zero.,سيصبح الرصيد بالسالب.,Mhtheme
+ERPNext may refuse to submit it.,قد يرفض ERPNext الاعتماد.,Mhtheme
+The date has not come yet,تاريخ المستند لم يحن بعد,Mhtheme
+The date is old,تاريخ المستند قديم,Mhtheme
+This customer has late invoices,على العميل فواتير متأخرة,Mhtheme
+{0} is not matched to an invoice,مبلغ {0} غير مربوط بفاتورة,Mhtheme
+Open invoices of the same party: {0},عدد الفواتير المفتوحة للطرف نفسه: {0},Mhtheme
+The supplier's bill number is missing,رقم فاتورة المورد غير مسجل,Mhtheme
+The last one was {0},رقم آخر فاتورة {0},Mhtheme
+The entry has no remark,القيد بدون ملاحظة,Mhtheme
+No receipt is attached,لا يوجد إيصال مرفق,Mhtheme
+Go to it,عرض الموضع,Mhtheme
+{0} things to look at,{0} ملاحظة للمراجعة,Mhtheme many
+Before submitting,قبل الاعتماد,Mhtheme Settings
+A look at the document before it is submitted,مراجعة المستند قبل اعتماده,Mhtheme Settings
+"It shows what looks unusual, such as a bill that is recorded already or a price far from the last one. It never stops the document, and the rules of ERPNext stay as they are.",تعرض ما يستحق الانتباه، مثل فاتورة مسجلة من قبل أو سعر بعيد عن آخر سعر. لا تمنع الاعتماد، وتبقى قواعد ERPNext كما هي.,Mhtheme Settings
+Difference in price that is told,نسبة فرق السعر التي يظهر عندها التنبيه,Mhtheme Settings
+"A price this far from the last one is told. With 0, prices are only told when they are below the last purchase price.",يظهر التنبيه إذا ابتعد السعر عن آخر سعر بهذه النسبة. عند كتابة 0 يظهر فقط ما يقل عن آخر سعر شراء.,Mhtheme Settings
+"last {0} on {2}, {1}% higher",وآخر سعر {0} في {2}، بزيادة {1}%,Mhtheme
+"last {0} on {2}, {1}% lower",وآخر سعر {0} في {2}، بانخفاض {1}%,Mhtheme
+bought for {0} on {1},وآخر سعر شراء {0} في {1},Mhtheme
+"{0} on {1}, the oldest {2} late",{0} على {1}، أقدمها متأخرة {2},Mhtheme
+The stock does not cover the quantity,الرصيد لا يغطي الكمية,Mhtheme
+Fees and taxes,الرسوم والضرائب,Mhtheme
+Deductions,الخصومات,Mhtheme
+Difference to settle,فرق مطلوب تسويته,Mhtheme
+Font,الخط,Mhtheme Settings
+Font of the system,خط النظام,Mhtheme Settings
+For the whole system and the login page. Every one of them is free and comes with the theme.,للنظام كله وصفحة تسجيل الدخول. جميع الخطوط مجانية ومرفقة مع الثيم.,Mhtheme Settings
