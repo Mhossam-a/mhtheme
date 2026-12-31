@@ -13,7 +13,7 @@ Mhtheme Settings,إعدادات mhtheme,
 Mhtheme Settings,إعدادات mhtheme,Mhtheme
 Use the theme,تفعيل الثيم,
 Colors and logo,الألوان والشعار,
-Color scheme,مجموعة الألوان,
+Color scheme,لون الأزرار,
 Your brand color,لون شركتك,
 Login page logo,شعار صفحة الدخول,
 Working screens,شاشات العمل,
@@ -21,20 +21,20 @@ Show quick look in lists,إظهار النظرة السريعة في القوا�
 Default spacing,المسافات الافتراضية,
 Login page,صفحة الدخول,
 Heading,العنوان,Mhtheme
-Supporting line,السطر المساعد,
+Supporting line,الجملة تحت العنوان,
 Mhtheme,mhtheme,
 Mhtheme,mhtheme,Mhtheme
-Replaces the scheme. The theme adjusts it where text would be hard to read.,يحل محل مجموعة الألوان. الثيم يعدّل درجته إذا صعبت قراءة النص عليه.,
+Replaces the scheme. The theme adjusts it where text would be hard to read.,يُستخدم بدلًا من لون الأزرار. وإذا صعبت قراءة النص عليه يختار الثيم درجة أوضح منه.,
 Each user can change this for themselves in Switch Theme.,يستطيع كل مستخدم تغييرها لنفسه من نافذة تبديل المظهر.,
 Home,الرئيسية,Mhtheme
 Pay the supplier,سداد المورد,Mhtheme
 Use the original ERPNext look,الرجوع إلى مظهر ERPNext الأصلي,Mhtheme
 The look of the theme is off. Turn it on from Switch Theme.,مظهر الثيم متوقف. فعّله من نافذة تبديل المظهر.,Mhtheme
-Ink,حبر,
-Ink,حبر,Mhtheme
-Cobalt,كوبالت,
-Cobalt,كوبالت,Mhtheme
-"Cobalt has blue buttons, Ink has black ones. The rail and the frame follow.",كوبالت أزراره زرقاء وحبر أزراره سوداء، ويتبعهما لون القائمة والإطار.,
+Ink,أسود,
+Ink,أسود,Mhtheme
+Cobalt,أزرق,
+Cobalt,أزرق,Mhtheme
+"Cobalt has blue buttons, Ink has black ones. The rail and the frame follow.",يتغير معه لون القائمة الجانبية وإطار الصفحة.,
 Lead,عميل محتمل,Mhtheme
 Quotation,عرض سعر,Mhtheme
 Sales Order,أمر بيع,Mhtheme
@@ -104,7 +104,7 @@ Also part of:,مرتبط أيضًا بـ:,Mhtheme
 Amount,المبلغ,Mhtheme
 Ask price,طلب عرض سعر,Mhtheme
 Ask suppliers for a price,طلب عروض أسعار من الموردين,Mhtheme
-Back to open work,العودة إلى العمليات المفتوحة,Mhtheme
+Back to open work,العودة إلى العمليات الجارية,Mhtheme
 Before tax,قبل الضريبة,Mhtheme
 Bill,الفاتورة,Mhtheme
 Bills and payments,الفواتير والمدفوعات,Mhtheme
@@ -162,7 +162,7 @@ On hold,موقوف,Mhtheme
 One more field,حقل واحد إضافي,Mhtheme
 One purchase is late,عملية شراء واحدة متأخرة,Mhtheme
 Open the document,فتح المستند,Mhtheme
-Open work,العمليات المفتوحة,Mhtheme
+Open work,العمليات الجارية,Mhtheme
 Order,أمر الشراء,Mhtheme
 Pay,سداد,Mhtheme
 Payment,السداد,Mhtheme
@@ -487,7 +487,7 @@ Confirm the entry,اعتماد القيد,Mhtheme
 Confirm the transfer,اعتماد التحويل,Mhtheme
 Continue,متابعة,Mhtheme
 "Counted from the invoices that are recorded, on the days they are due.",محسوب من الفواتير المسجلة حسب تواريخ استحقاقها.,Mhtheme
-"Counted without what customers are late with, because nobody knows when it comes.",لا يشمل متأخرات العملاء، لأن موعد تحصيلها غير مؤكد.,Mhtheme
+"Counted without what customers are late with, because nobody knows when it comes.",لا يشمل الفواتير المتأخرة على العملاء.,Mhtheme
 Credit is short of debit by,الدائن أقل من المدين بمقدار,Mhtheme
 Customers and suppliers,العملاء والموردون,Mhtheme
 Date,التاريخ,Mhtheme
@@ -505,7 +505,7 @@ In cash and in the bank,الرصيد في الخزينة والبنك,Mhtheme
 Invoices and tax,الفواتير والضرائب,Mhtheme
 Journal entry,قيد يومية,Mhtheme
 Later,بعد ذلك,Mhtheme
-Money runs short in the week of {0},عجز متوقع في السيولة خلال أسبوع {0},Mhtheme
+Money runs short in the week of {0},الرصيد لا يكفي مدفوعات أسبوع {0},Mhtheme
 More went out of cash and bank than came in. A receipt or a transfer is probably not recorded.,المصروف من الخزينة والبنك أكبر من المقبوض. غالبًا هناك سند قبض أو تحويل لم يُسجَّل.,Mhtheme
 No company yet,لا توجد شركة بعد,Mhtheme
 Not counted until it is collected,لا يُحتسب قبل تحصيله,Mhtheme
@@ -524,9 +524,9 @@ The balance of the account changes right away.,يتحدث رصيد الحساب 
 The balances of these accounts change right away.,تتحدث أرصدة هذه الحسابات فورًا.,Mhtheme
 The books,الدفاتر المحاسبية,Mhtheme
 The books show less than no money,رصيد الخزينة والبنك بالسالب,Mhtheme
-The money covers the next four weeks,السيولة تغطي التزامات الأسابيع الأربعة القادمة,Mhtheme
+The money covers the next four weeks,الرصيد يكفي مدفوعات الأسابيع الأربعة القادمة,Mhtheme
 The money then shows in the other account.,بعدها يظهر المبلغ في الحساب الآخر.,Mhtheme
-The weeks ahead,التدفق النقدي المتوقع,Mhtheme
+The weeks ahead,المقبوضات والمدفوعات القادمة,Mhtheme
 They owe us,مستحقات لدى العملاء,Mhtheme
 This week,هذا الأسبوع,Mhtheme
 Two invoices,فاتورتان,Mhtheme
@@ -540,7 +540,7 @@ What did we receive without an invoice?,ما البضاعة المستلمة ب�
 "What do we own, and what do we owe?",ما أصول الشركة والتزاماتها؟,Mhtheme
 "What happened on an account, entry by entry?",ما حركة الحساب بالتفصيل؟,Mhtheme
 What happened?,ما نوع العملية؟,Mhtheme
-What is late to suppliers is more than the money there is,متأخرات الموردين تتجاوز السيولة المتاحة,Mhtheme
+What is late to suppliers is more than the money there is,الرصيد لا يكفي لسداد متأخرات الموردين,Mhtheme
 What is left,الرصيد المتوقع,Mhtheme
 What is left after costs?,ما مجمل الربح بعد التكاليف؟,Mhtheme
 What is the balance of every account?,ما أرصدة الحسابات؟,Mhtheme
@@ -573,8 +573,8 @@ Choose an account of {0}.,اختر حسابًا من حسابات {0}.,Mhtheme
 Record this one as a journal entry.,سجّل هذه الحركة بقيد يومية.,Mhtheme
 Choose two different accounts and an amount.,اختر حسابين مختلفين ومبلغًا.,Mhtheme
 {0} invoices,{0} فاتورة,Mhtheme many
-The money does not cover this week,السيولة لا تغطي التزامات هذا الأسبوع,Mhtheme
-{0} more is needed for the four weeks.,العجز المتوقع خلال الأسابيع الأربعة: {0}.,Mhtheme
+The money does not cover this week,الرصيد لا يكفي مدفوعات هذا الأسبوع,Mhtheme
+{0} more is needed for the four weeks.,المبلغ الناقص خلال الأسابيع الأربعة القادمة: {0}.,Mhtheme
 There is only one cash or bank account.,يوجد حساب خزينة أو بنك واحد فقط.,Mhtheme
 No cash or bank account yet,لا يوجد حساب خزينة أو بنك بعد,Mhtheme
 "Add one in the chart of accounts, with the type Cash or Bank.",أضف حسابًا في شجرة الحسابات من نوع نقد أو بنك.,Mhtheme
@@ -1238,7 +1238,7 @@ You are up to date,كل أعمالك منجزة,Mhtheme
 {0} of them late,منها {0} متأخرة,Mhtheme
 {0} things wait for you,{0} مهام بانتظارك,Mhtheme
 {0} things wait for you,{0} مهمة بانتظارك,Mhtheme many
-"For {0}",منذ {0},Mhtheme time
+For {0},منذ {0},Mhtheme time
 From {0},اعتبارًا من {0},Mhtheme date
 Assigned by {0},أسنده إليك {0},Mhtheme
 Credit to the customer,رصيد لصالح العميل,Mhtheme
@@ -1295,9 +1295,9 @@ Today is the page with each person's work of the day.,صفحة اليوم تعر
 Today,اليوم,Mhtheme Settings
 Color of the icons,ألوان الأيقونات,Mhtheme Settings
 Icons of the modules,أيقونات الأقسام,Mhtheme Settings
-One family,عائلة لونية واحدة,Mhtheme Settings
+One family,لون هادئ واحد,Mhtheme Settings
 A color for each module,لون مستقل لكل قسم,Mhtheme Settings
-"One family is easier on the eye: strong colors are left for the next step and for what is late.","العائلة الواحدة أريح للعين: الألوان القوية تبقى للخطوة التالية وللمتأخر فقط.",Mhtheme Settings
+One family is easier on the eye: strong colors are left for the next step and for what is late.,اللون الواحد أريح للعين، وتبقى الألوان القوية للخطوة التالية وللمتأخر فقط.,Mhtheme Settings
 Documents,المستندات,Mhtheme Settings
 Documents open with,تُفتح المستندات على,Mhtheme Settings
 Essential fields,الحقول الأساسية,Mhtheme Settings
@@ -1343,7 +1343,7 @@ Tabs for the open pages,تابات للصفحات المفتوحة,Mhtheme Setti
 Light motion,حركة خفيفة,Mhtheme Settings
 Every page that is opened stays in a tab at the top. Each user can turn the tabs off in Switch Theme.,كل صفحة تُفتح تبقى في تاب أعلى الشاشة. يستطيع كل مستخدم إيقاف التابات من نافذة تبديل المظهر.,Mhtheme Settings
 Lists and documents move a little when they open. Each user can turn this off in Switch Theme.,تتحرك القوائم والمستندات حركة بسيطة عند فتحها. يستطيع كل مستخدم إيقافها من نافذة تبديل المظهر.,Mhtheme Settings
-"Without it, everyone sees the original look of ERPNext. No data changes either way.","عند إيقافه يرى الجميع شكل ERPNext الأصلي، ولا تتغير أي بيانات في الحالتين.",Mhtheme Settings
+"Without it, everyone sees the original look of ERPNext. No data changes either way.",عند إيقافه يرى الجميع شكل ERPNext الأصلي، ولا تتغير أي بيانات في الحالتين.,Mhtheme Settings
 Nothing written,لا يوجد نص,Mhtheme
 "The quantities leave the stock, and the customer then owes this amount.",بعدها تُخصم الكميات من المخزون ويُسجَّل المبلغ مستحقًا على العميل.,Mhtheme
 "The quantities go into stock, and the amount is then owed to the supplier.",بعدها تُضاف الكميات إلى المخزون ويُسجَّل المبلغ مستحقًا للمورد.,Mhtheme
@@ -1416,7 +1416,7 @@ Late work,مهام متأخرة,Mhtheme
 of {0},من {0},Mhtheme count
 Late,متأخرة,Mhtheme one
 All of it is late,كلها متأخرة,Mhtheme
-To complete,للاستكمال,Mhtheme
+To complete,لم تكتمل بعد,Mhtheme
 {0} ago,منذ {0},Mhtheme
 "Find a section, or search everything",ابحث عن قسم أو في النظام كله,Mhtheme
 Find a section,ابحث عن قسم,Mhtheme
@@ -1458,57 +1458,57 @@ Elsewhere: {0},في مخازن أخرى: {0},Mhtheme
 Submit {0},اعتماد {0},Mhtheme
 Back to editing,العودة إلى التعديل,Mhtheme
 Looking for anything unusual,جارٍ مراجعة المستند,Mhtheme
-One thing to look at,ملاحظة واحدة للمراجعة,Mhtheme
-Two things to look at,ملاحظتان للمراجعة,Mhtheme
-{0} things to look at,{0} ملاحظات للمراجعة,Mhtheme
-Nothing unusual,لا توجد ملاحظات,Mhtheme
-These are only hints. You can still submit.,هذه تنبيهات فقط، ويمكنك الاعتماد في جميع الأحوال.,Mhtheme
-"Repeats, prices, tax and date were looked at.",تمت مراجعة التكرار والأسعار والضريبة والتاريخ.,Mhtheme
-"Repeats, prices and date were looked at.",تمت مراجعة التكرار والأسعار والتاريخ.,Mhtheme
-The stock and the date were looked at.,تمت مراجعة الرصيد والتاريخ.,Mhtheme
-Repeats and the date were looked at.,تمت مراجعة التكرار والتاريخ.,Mhtheme
+One thing to look at,تنبيه واحد قبل الاعتماد,Mhtheme
+Two things to look at,تنبيهان قبل الاعتماد,Mhtheme
+{0} things to look at,{0} تنبيهات قبل الاعتماد,Mhtheme
+Nothing unusual,لا توجد تنبيهات,Mhtheme
+These are only hints. You can still submit.,هذه التنبيهات لا تمنع الاعتماد.,Mhtheme
+"Repeats, prices, tax and date were looked at.",راجعنا الأسعار والضريبة والتاريخ واحتمال التكرار.,Mhtheme
+"Repeats, prices and date were looked at.",راجعنا الأسعار والتاريخ واحتمال التكرار.,Mhtheme
+The stock and the date were looked at.,راجعنا الكمية في المخزن والتاريخ.,Mhtheme
+Repeats and the date were looked at.,راجعنا التاريخ واحتمال التكرار.,Mhtheme
 and {0} more,و{0} غيرها,Mhtheme
 Supplier bill {0} is already recorded,فاتورة المورد رقم {0} مسجلة من قبل,Mhtheme
-The same document was recorded a few days apart,يوجد مستند مطابق بتاريخ قريب,Mhtheme
-"Same party, same items and same total.",الطرف نفسه والأصناف والإجمالي.,Mhtheme
-Same accounts and same amounts.,الحسابات والمبالغ نفسها.,Mhtheme
-"Same party, same account and same amount.",الطرف والحساب والمبلغ متطابقة.,Mhtheme
-An expense here is on another claim,أحد المصروفات مسجل في مطالبة أخرى,Mhtheme
+The same document was recorded a few days apart,قد يكون هذا المستند مكررًا,Mhtheme
+"Same party, same items and same total.",يوجد مستند آخر قريب التاريخ بنفس الاسم والأصناف والإجمالي.,Mhtheme
+Same accounts and same amounts.,يوجد قيد آخر قريب التاريخ بنفس الحسابات والمبالغ.,Mhtheme
+"Same party, same account and same amount.",يوجد سند آخر قريب التاريخ بنفس الاسم والحساب والمبلغ.,Mhtheme
+An expense here is on another claim,أحد المصروفات مسجل في طلب مصروفات آخر,Mhtheme
 There is no tax on this invoice,لا توجد ضريبة على هذه الفاتورة,Mhtheme
-The last invoice of the same party had tax.,آخر فاتورة للطرف نفسه عليها ضريبة.,Mhtheme
+The last invoice of the same party had tax.,آخر فاتورة لنفس الاسم عليها ضريبة.,Mhtheme
 The last invoices of the company had tax.,آخر فواتير الشركة عليها ضريبة.,Mhtheme
-Selling below the last purchase price,البيع بأقل من آخر سعر شراء,Mhtheme
-A price far from the last one,سعر بعيد عن آخر سعر,Mhtheme
+Selling below the last purchase price,سعر البيع أقل من آخر سعر شراء,Mhtheme
+A price far from the last one,السعر مختلف كثيرًا عن آخر مرة,Mhtheme
 An item has no price,يوجد صنف بدون سعر,Mhtheme
 The same line is there twice,يوجد سطر مكرر,Mhtheme
 in lines {0} and {1},في السطرين {0} و{1},Mhtheme
-"{0} needed, {1} in {2}",المطلوب {0}، والمتوفر {1} في {2},Mhtheme
+"{0} needed, {1} in {2}",المطلوب {0}، والموجود {1} في {2},Mhtheme
 The balance will go below zero.,سيصبح الرصيد بالسالب.,Mhtheme
 ERPNext may refuse to submit it.,قد يرفض ERPNext الاعتماد.,Mhtheme
-The date has not come yet,تاريخ المستند لم يحن بعد,Mhtheme
+The date has not come yet,تاريخ المستند في المستقبل,Mhtheme
 The date is old,تاريخ المستند قديم,Mhtheme
 This customer has late invoices,على العميل فواتير متأخرة,Mhtheme
 {0} is not matched to an invoice,مبلغ {0} غير مربوط بفاتورة,Mhtheme
-Open invoices of the same party: {0},عدد الفواتير المفتوحة للطرف نفسه: {0},Mhtheme
+Open invoices of the same party: {0},عدد الفواتير غير المسددة لنفس الاسم: {0},Mhtheme
 The supplier's bill number is missing,رقم فاتورة المورد غير مسجل,Mhtheme
 The last one was {0},رقم آخر فاتورة {0},Mhtheme
 The entry has no remark,القيد بدون ملاحظة,Mhtheme
 No receipt is attached,لا يوجد إيصال مرفق,Mhtheme
-Go to it,عرض الموضع,Mhtheme
-{0} things to look at,{0} ملاحظة للمراجعة,Mhtheme many
+Go to it,عرض في المستند,Mhtheme
+{0} things to look at,{0} تنبيهًا قبل الاعتماد,Mhtheme many
 Before submitting,قبل الاعتماد,Mhtheme Settings
 A look at the document before it is submitted,مراجعة المستند قبل اعتماده,Mhtheme Settings
-"It shows what looks unusual, such as a bill that is recorded already or a price far from the last one. It never stops the document, and the rules of ERPNext stay as they are.",تعرض ما يستحق الانتباه، مثل فاتورة مسجلة من قبل أو سعر بعيد عن آخر سعر. لا تمنع الاعتماد، وتبقى قواعد ERPNext كما هي.,Mhtheme Settings
-Difference in price that is told,نسبة فرق السعر التي يظهر عندها التنبيه,Mhtheme Settings
-"A price this far from the last one is told. With 0, prices are only told when they are below the last purchase price.",يظهر التنبيه إذا ابتعد السعر عن آخر سعر بهذه النسبة. عند كتابة 0 يظهر فقط ما يقل عن آخر سعر شراء.,Mhtheme Settings
-"last {0} on {2}, {1}% higher",وآخر سعر {0} في {2}، بزيادة {1}%,Mhtheme
-"last {0} on {2}, {1}% lower",وآخر سعر {0} في {2}، بانخفاض {1}%,Mhtheme
-bought for {0} on {1},وآخر سعر شراء {0} في {1},Mhtheme
+"It shows what looks unusual, such as a bill that is recorded already or a price far from the last one. It never stops the document, and the rules of ERPNext stay as they are.",تنبّهك إذا كانت الفاتورة مسجلة من قبل، أو كان السعر مختلفًا كثيرًا عن آخر مرة. لا تمنع الاعتماد، وتبقى قواعد ERPNext كما هي.,Mhtheme Settings
+Difference in price that is told,نبّهني إذا اختلف السعر بنسبة (%),Mhtheme Settings
+"A price this far from the last one is told. With 0, prices are only told when they are below the last purchase price.",مثال: 20 تعني التنبيه إذا زاد السعر أو قل 20% عن آخر مرة. واكتب 0 ليصلك تنبيه البيع بأقل من سعر الشراء فقط.,Mhtheme Settings
+"last {0} on {2}, {1}% higher",بعد أن كان {0} في {2}، أي أعلى بنسبة {1}%,Mhtheme
+"last {0} on {2}, {1}% lower",بعد أن كان {0} في {2}، أي أقل بنسبة {1}%,Mhtheme
+bought for {0} on {1},بينما آخر سعر شراء {0} في {1},Mhtheme
 "{0} on {1}, the oldest {2} late",{0} على {1}، أقدمها متأخرة {2},Mhtheme
-The stock does not cover the quantity,الرصيد لا يغطي الكمية,Mhtheme
+The stock does not cover the quantity,الكمية في المخزن لا تكفي,Mhtheme
 Fees and taxes,الرسوم والضرائب,Mhtheme
 Deductions,الخصومات,Mhtheme
-Difference to settle,فرق مطلوب تسويته,Mhtheme
+Difference to settle,فرق يجب تسويته,Mhtheme
 Font,الخط,Mhtheme Settings
 Font of the system,خط النظام,Mhtheme Settings
 For the whole system and the login page. Every one of them is free and comes with the theme.,للنظام كله وصفحة تسجيل الدخول. جميع الخطوط مجانية ومرفقة مع الثيم.,Mhtheme Settings

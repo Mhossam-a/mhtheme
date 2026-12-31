@@ -153,14 +153,14 @@ const SAYS = {
 	tax: (n) => [__("There is no tax on this invoice"), esc(n.party ? __("The last invoice of the same party had tax.") : __("The last invoices of the company had tax.")), "taxes"],
 	prices: (n) => [
 		n.rows.every((r) => r.below) ? __("Selling below the last purchase price") : __("A price far from the last one"),
-		n.rows.map((r) => `<span class="mh-notes-row">${name_of(r)} <b>${esc(money(r.now, r.currency))}</b> ${esc(r.below ? __("bought for {0} on {1}", [money(r.was, r.currency), short_date(r.date)]) : r.change > 0 ? __("last {0} on {2}, {1}% higher", [money(r.was, r.currency), number(r.change), short_date(r.date)]) : __("last {0} on {2}, {1}% lower", [money(r.was, r.currency), number(-r.change), short_date(r.date)]))}</span>`).join("") + rest(n, n.rows),
+		n.rows.map((r) => `<span class="mh-notes-row">${name_of(r)}: <b>${esc(money(r.now, r.currency))}</b> ${esc(r.below ? __("bought for {0} on {1}", [money(r.was, r.currency), short_date(r.date)]) : r.change > 0 ? __("last {0} on {2}, {1}% higher", [money(r.was, r.currency), number(r.change), short_date(r.date)]) : __("last {0} on {2}, {1}% lower", [money(r.was, r.currency), number(-r.change), short_date(r.date)]))}</span>`).join("") + rest(n, n.rows),
 		"items", n.rows[0].row,
 	],
 	no_price: (n) => [__("An item has no price"), list(n.rows.map(name_of)) + rest(n, n.rows), "items", n.rows[0].row],
-	twice_inside: (n) => [__("The same line is there twice"), n.rows.map((r) => `<span class="mh-notes-row">${name_of(r)} ${esc(__("in lines {0} and {1}", r.lines))}</span>`).join("") + rest(n, n.rows), "items", n.rows[0].row],
+	twice_inside: (n) => [__("The same line is there twice"), n.rows.map((r) => `<span class="mh-notes-row">${name_of(r)}: ${esc(__("in lines {0} and {1}", r.lines))}</span>`).join("") + rest(n, n.rows), "items", n.rows[0].row],
 	shelf: (n) => [
 		__("The stock does not cover the quantity"),
-		n.rows.map((r) => `<span class="mh-notes-row">${name_of(r)} ${esc(__("{0} needed, {1} in {2}", [number(r.wanted), number(r.there), r.warehouse]))}</span>`).join("") + rest(n, n.rows) + `<span class="mh-notes-row">${esc(n.allowed ? __("The balance will go below zero.") : __("ERPNext may refuse to submit it."))}</span>`,
+		n.rows.map((r) => `<span class="mh-notes-row">${name_of(r)}: ${esc(__("{0} needed, {1} in {2}", [number(r.wanted), number(r.there), r.warehouse]))}</span>`).join("") + rest(n, n.rows) + `<span class="mh-notes-row">${esc(n.allowed ? __("The balance will go below zero.") : __("ERPNext may refuse to submit it."))}</span>`,
 		"items", n.rows[0].row,
 	],
 	date: (n, frm) => [n.days < 0 ? __("The date has not come yet") : __("The date is old"), esc(list([frappe.datetime.str_to_user(n.date), n.days < 0 ? in_days(-n.days) : __("{0} ago", [days(n.days)])])), frm.fields_dict.posting_date ? "posting_date" : "transaction_date"],
