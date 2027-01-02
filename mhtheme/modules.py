@@ -66,7 +66,7 @@ def login_colors(settings, brand):
 	if each_its_own(settings):
 		return colors(settings)
 	_, chroma, hue = palette.hex_to_oklch(brand)
-	shades = {"selling": 0.5, "stock": 0.36, "buying": 0.3, "people": 0.58, "manufacturing": 0.33, "quality": 0.62, "projects": 0.44, "accounts": 0.42, "assets": 0.52, "support": 0.3}
+	shades = {"selling": 0.64, "stock": 0.6, "buying": 0.58, "people": 0.66, "manufacturing": 0.62, "quality": 0.66, "projects": 0.61, "accounts": 0.57, "assets": 0.65, "support": 0.63}
 	return {**COLORS, **{k: palette.oklch_to_hex(v, min(chroma, 0.05 + v * 0.22), hue) for k, v in shades.items()}}
 
 

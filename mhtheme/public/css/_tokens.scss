@@ -82,6 +82,9 @@ html.mh {
 	--text-2xl: var(--mh-t-lg);
 	--text-3xl: var(--mh-t-xl);
 
+	// Every button has this height and these corners, on a bar, on a card and beside a line. A phone has its own, larger ones.
+	--mh-button: 36px;
+	--mh-button-round: 10px;
 	--mh-row: 50px;
 	--mh-gap: 18px;
 	--mh-field-gap: 14px;
@@ -114,6 +117,8 @@ html.mh, html.mh[data-theme] {
 	--dark-green-avatar-color: #2c2c35;
 }
 
+@media (max-width: 767px) { html.mh { --mh-button: 42px; } }
+
 html.mh body {
 	font-family: var(--font-stack);
 	background: var(--mh-frame);
@@ -139,12 +144,11 @@ html.mh {
 		color: var(--mh-on-brand);
 		--icon-stroke: var(--mh-on-brand);
 	}
-	.btn:not(.btn-reset):not(.icon-btn), .es-button { border-radius: 8px; }
-	// Two heights: 32 for what stands in a bar, 38 for the step of the page (.mh-do and the like).
+	.btn:not(.btn-reset):not(.icon-btn), .es-button { border-radius: var(--mh-button-round); }
 	@media (min-width: 768px) {
-		.page-head :is(.btn, .es-button):not(.btn-reset), .page-form :is(.btn, .es-button):not(.btn-reset), .page-form .form-control, :is(.grid-footer, .list-paging-area) :is(.btn, .es-button) { min-height: 32px; }
-		.page-form select.form-control { padding-block: 0; line-height: 30px; ~ .placeholder, ~ .select-icon { top: 0; line-height: 28px; height: 32px; } }
-		.page-head :is(.btn, .es-button).icon-btn, .page-head .es-button[data-icon-only] { min-width: 32px; }
+		.page-head :is(.btn, .es-button):not(.btn-reset), .page-form :is(.btn, .es-button):not(.btn-reset), .page-form .form-control, :is(.grid-footer, .list-paging-area) :is(.btn, .es-button) { min-height: var(--mh-button); }
+		.page-form select.form-control { padding-block: 0; line-height: calc(var(--mh-button) - 2px); ~ .placeholder, ~ .select-icon { top: 0; line-height: calc(var(--mh-button) - 4px); height: var(--mh-button); } }
+		.page-head :is(.btn, .es-button).icon-btn, .page-head .es-button[data-icon-only] { min-width: var(--mh-button); }
 		.page-head :is(.btn, .es-button):not(.btn-reset), .page-form :is(.btn, .es-button), :is(.grid-footer, .list-paging-area) :is(.btn, .es-button):not(.btn-paging) { font-weight: 500; }
 	}
 

@@ -34,6 +34,27 @@ class TestMhtheme(TestCase):
 					self.assertGreaterEqual(palette.contrast(colors["--mh-signal"], colors["--mh-shell"]), 3)
 					self.assertGreaterEqual(palette.contrast(colors["--mh-shell-ink-dim"], colors["--mh-shell"]), 4.5)
 
+	def test_every_color_to_choose_is_light_and_readable(self):
+		settings = frappe.get_doc("Mhtheme Settings")
+		settings.update({"enabled": 1, "scheme": palette.DEFAULT_SCHEME, "custom_brand_color": ""}).save()
+		css = theme.build_stylesheet()
+		for scheme in palette.SCHEMES:
+			light, dark = palette.build(scheme).values()
+			with self.subTest(scheme=scheme):
+				self.assertGreaterEqual(palette.contrast(light["--mh-brand"], light["--mh-on-brand"]), 4.5)
+				self.assertLess(palette.contrast(light["--mh-brand"], "#FFFFFF"), 6)
+				for colors in (light, dark):
+					self.assertGreaterEqual(palette.contrast(colors["--mh-brand-ink"], colors["--mh-select"]), 4.5)
+					self.assertGreaterEqual(palette.contrast(colors["--mh-ink-dim"], colors["--mh-frame"]), 4.5)
+				# The one that the site has needs no rule of its own.
+				self.assertEqual(f'html.mh[data-mh-scheme="{scheme}"]' in css, scheme != palette.DEFAULT_SCHEME)
+
+	def test_a_person_chooses_only_what_there_is(self):
+		self.assertEqual(prefs.save(scheme="Sand", font="Cairo")["scheme"], "Sand")
+		self.assertEqual(theme.get_prefs()["font"], "Cairo")
+		self.assertEqual(prefs.save(scheme='"]{}', font="Comic")["scheme"], "")
+		self.assertEqual(theme.get_prefs()["font"], "")
+
 	def test_login_text_cannot_leave_its_quotes(self):
 		settings = frappe.get_doc("Mhtheme Settings")
 		settings.enabled = 1

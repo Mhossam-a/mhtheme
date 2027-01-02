@@ -62,3 +62,38 @@
 }
 .mh-set-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 14px; button { padding: 4px 0; border: 0; background: none; font-size: var(--mh-t-base); text-decoration: underline; text-underline-offset: 4px; } }
 .mh-look-switch { display: flex; flex-wrap: wrap; gap: 8px; }
+
+// ---- how the desk looks, from the button at the top (js/appearance.js) and for the whole site (js/looks.js)
+.mh-pick {
+	margin: 0 0 16px;
+	padding: 0;
+	border: 0;
+	legend { margin: 0 0 8px; border: 0; color: var(--mh-ink); font-size: var(--mh-t-base); font-weight: 600; }
+	> div { display: grid; gap: 8px; }
+	button { min-width: 0; padding: 10px; border: 0; border-radius: 12px; background: var(--mh-frame); box-shadow: inset 0 0 0 1px var(--mh-line); color: var(--mh-ink); font-size: var(--mh-t-sm); line-height: 1.5; text-align: center; &:hover { box-shadow: inset 0 0 0 1px var(--mh-line-strong); } &[aria-pressed="true"] { background: var(--mh-select); box-shadow: inset 0 0 0 2px var(--mh-brand); font-weight: 500; } &:focus-visible { outline: 2px solid var(--mh-brand); outline-offset: 2px; } }
+	&.is-scheme > div { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+	&.is-font > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	i { display: grid; place-items: center; height: 32px; margin-bottom: 7px; border-radius: 8px; background: var(--ground); box-shadow: inset 0 0 0 1px #0000000f; &::after { content: ""; width: 46%; max-width: 64px; height: 13px; border-radius: 5px; background: var(--one); } }
+	&.is-font button { text-align: start; }
+	&.is-font b { display: block; overflow: hidden; font-family: var(--face); font-size: var(--mh-t-md); font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+	&.is-font span { color: var(--mh-ink-mid); font-weight: 400; unicode-bidi: isolate; }
+}
+.form-layout .mh-pick { max-width: 720px; &.is-font > div { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); } }
+.mh-look-button { flex: none; display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 11px; border: 0; border-radius: var(--mh-button-round); background: none; color: var(--mh-ink-mid); font-size: var(--mh-t-sm); white-space: nowrap; svg { width: 18px; height: 18px; flex: none; } &:hover, &[aria-expanded="true"] { background: var(--mh-select); color: var(--mh-brand-ink); } &:focus-visible { outline: 2px solid var(--mh-brand); } }
+.page-actions > .mh-look-button { height: var(--mh-button); padding-inline: 9px; span { display: none; } }
+.mh-look-panel {
+	position: fixed;
+	z-index: 1040;
+	padding: 16px 16px 12px;
+	border-radius: 18px;
+	background: var(--mh-sheet);
+	box-shadow: var(--mh-shadow-lift), 0 0 0 1px var(--mh-line);
+	color: var(--mh-ink);
+	overflow-y: auto;
+	.mh-link { margin: -6px 0 14px; }
+	.mh-density { margin: 0 0 14px; padding: 0; border: 0; }
+	.mh-look-switch { padding-top: 12px; margin: 0 !important; border-top: 1px solid var(--mh-line-soft); .btn { flex: 1 1 auto; min-height: var(--mh-button); } small { flex: 1 1 100%; color: var(--mh-ink-dim); font-size: var(--mh-t-xs); } }
+}
+.mh-look-modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; margin-bottom: 16px; padding: 3px; border-radius: 12px; background: var(--mh-frame); button { min-height: 34px; border: 0; border-radius: 9px; background: none; color: var(--mh-ink-mid); font-size: var(--mh-t-base); &[aria-pressed="true"] { background: var(--mh-sheet); box-shadow: 0 0 0 1px var(--mh-line); color: var(--mh-ink); font-weight: 500; } &:focus-visible { outline: 2px solid var(--mh-brand); } } }
+@media (max-width: 767px) { html.mh body.desktop-page .desktop-navbar > .mh-look-button { display: inline-flex !important; grid-column: 3; height: 40px; } }
+html.mh .frappe-control[data-fieldtype="Color"] .selected-color { top: 50%; transform: translateY(-50%); }

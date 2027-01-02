@@ -23,3 +23,8 @@ html.mh .gantt {
 }
 html.mh .es-stat-card__value, html.mh .number-widget-box .widget-body .number { font-size: var(--mh-t-lg); }
 
+
+// A phone keeps room for the button of the document itself.
+@media (max-width: 767px) {
+	html.mh .page-head [data-mh-guest="pill"] { max-width: 132px; min-width: 0; overflow: hidden; span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } }
+}

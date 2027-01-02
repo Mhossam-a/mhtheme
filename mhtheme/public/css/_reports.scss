@@ -117,7 +117,7 @@ html.mh .mh-report {
 		padding: 3px;
 		border-radius: 8px;
 		background: var(--mh-panel);
-		button { min-height: 38px; padding: 0 16px; border: 0; border-radius: 7px; background: none; color: var(--mh-ink-dim); &[aria-pressed="true"] { background: var(--mh-sheet); color: var(--mh-ink); font-weight: 500; } }
+		button { min-height: var(--mh-button); padding: 0 16px; border: 0; border-radius: 7px; background: none; color: var(--mh-ink-dim); &[aria-pressed="true"] { background: var(--mh-sheet); color: var(--mh-ink); font-weight: 500; } }
 	}
 
 	.report-wrapper { padding: 0; overflow: visible; }

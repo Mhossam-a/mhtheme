@@ -7,8 +7,10 @@ gets the same readable contrast as the ones that ship with the theme.
 import math
 import re
 
-# The colour of buttons and links. The signal marks where you are and what needs you, nothing else.
-SCHEMES = {"Cobalt": "#1F4BD8", "Ink": "#14171F"}
+# The colour of buttons and links, and the ground that goes with it. All of them are light: a dark fill is heavy on a page
+# that is open all day. The signal marks where you are and what needs you, nothing else.
+SCHEMES = {"Cobalt": "#2F6BEB", "Sky": "#0E7DAB", "Slate": "#5F7190", "Sand": "#96692F"}
+GROUNDS = {"Cobalt": "#F5F5F3", "Sky": "#F2F6F8", "Slate": "#F4F5F7", "Sand": "#F8F5EF"}
 DEFAULT_SCHEME = "Cobalt"
 SIGNAL, ON_SIGNAL = "#FF4B33", "#14171F"
 WHITE = "#FFFFFF"
@@ -96,7 +98,9 @@ def build(scheme=DEFAULT_SCHEME, custom_brand=None, major=16):
 	base = custom_brand if is_hex(custom_brand) else SCHEMES.get(scheme) or SCHEMES[DEFAULT_SCHEME]
 	lightness, chroma, hue = hex_to_oklch(base)
 	tint = min(chroma, 0.07) / 0.07
-	brand, lb = _until_readable(min(lightness, 0.56), chroma, hue, WHITE, 5.2, -0.01)
+	brand, lb = _until_readable(min(lightness, 0.6), chroma, hue, WHITE, 4.6, -0.01)
+	select = oklch_to_hex(0.94, min(chroma, 0.032), hue)
+	brand_ink = _until_readable(lb, chroma, hue, select, 4.8, -0.01)[0]
 	# A black button turns into a light one in dark mode. A coloured one keeps its colour.
 	start = 0.72 if chroma > 0.04 else 0.92
 	brand_dark, ld = _until_readable(start, min(chroma, 0.13), hue, "#1B1D22", 6.5, 0.01)
@@ -118,17 +122,17 @@ def build(scheme=DEFAULT_SCHEME, custom_brand=None, major=16):
 		"--mh-brand-hover": oklch_to_hex(lb - hover, chroma, hue),
 		"--mh-brand-press": oklch_to_hex(lb - 1.6 * hover, chroma, hue),
 		"--mh-on-brand": WHITE,
-		"--mh-brand-ink": brand,
+		"--mh-brand-ink": brand_ink,
 		"--mh-brand-soft": oklch_to_hex(0.965, min(chroma, 0.014), hue),
 		"--mh-brand-line": oklch_to_hex(0.84, min(chroma, 0.055), hue),
 		# The frame holds the menu, the tabs and the ground under cards. What people read stands on white.
 		# It is a warm grey, close to paper, so white sheets stand out on it without lines around them.
-		"--mh-frame": "#F5F5F3",
-		"--mh-hero": brand,
-		"--mh-hero-deep": oklch_to_hex(lb - 0.06, chroma, hue),
+		"--mh-frame": GROUNDS[DEFAULT_SCHEME] if is_hex(custom_brand) else GROUNDS.get(scheme) or GROUNDS[DEFAULT_SCHEME],
+		# What is chosen: a tab, a state of a list, the step that is next.
+		"--mh-select": select,
 		# A box is for writing in. What is closed has none.
 		# Pictures and finished work are one quiet blue, so the only strong colours are the step to take and what is late.
-		"--mh-navy": oklch_to_hex(0.42, min(chroma, 0.085), hue),
+		"--mh-navy": oklch_to_hex(0.53, min(chroma, 0.11), hue),
 		"--mh-tile": oklch_to_hex(0.935, min(chroma, 0.026), hue),
 		"--mh-done": oklch_to_hex(0.55, min(chroma, 0.055), hue),
 		"--mh-done-line": oklch_to_hex(0.8, min(chroma, 0.04), hue),
@@ -165,8 +169,7 @@ def build(scheme=DEFAULT_SCHEME, custom_brand=None, major=16):
 		"--mh-brand-soft": oklch_to_hex(0.32, min(chroma, 0.04), hue),
 		"--mh-brand-line": oklch_to_hex(0.45, min(chroma, 0.055), hue),
 		"--mh-frame": grey(page - 0.035),
-		"--mh-hero": oklch_to_hex(0.42, min(chroma, 0.17), hue),
-		"--mh-hero-deep": oklch_to_hex(0.36, min(chroma, 0.15), hue),
+		"--mh-select": oklch_to_hex(0.34, min(chroma, 0.055), hue),
 		"--mh-navy": oklch_to_hex(0.84, min(chroma, 0.05), hue),
 		"--mh-tile": oklch_to_hex(0.33, min(chroma, 0.045), hue),
 		"--mh-done": oklch_to_hex(0.7, min(chroma, 0.05), hue),

@@ -125,7 +125,7 @@ html.mh .mh-form:is([data-page-route="Stock Entry"], [data-page-route="Stock Rec
 
 @media (max-width: 991px) { .mh-lanes { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 860px) {
-	.mh-lanes .mh-do { min-height: 40px; padding-inline: 16px; }
+	.mh-lanes .mh-do { min-height: var(--mh-button); padding-inline: 16px; }
 	.mh-shelf-head .mh-filter { flex: 1 1 100%; max-width: none; }
 	// The table becomes a list: the item, its total, and only the warehouses that have it.
 	.mh-shelf {
@@ -133,7 +133,7 @@ html.mh .mh-form:is([data-page-route="Stock Entry"], [data-page-route="Stock Rec
 		thead, .is-none { display: none; }
 		tr { display: flex; flex-wrap: wrap; gap: 6px 8px; padding: 12px 0; border-bottom: 1px solid var(--mh-line); }
 		th, td { display: block; padding: 0; border: 0; min-width: 0; }
-		tbody th:first-child { flex: 1 1 58%; min-width: 0; width: auto; padding: 0; > .mh-do { position: static; transform: none; margin-top: 8px; min-height: 38px; padding-inline: 14px; } }
+		tbody th:first-child { flex: 1 1 58%; min-width: 0; width: auto; padding: 0; > .mh-do { position: static; transform: none; margin-top: 8px; min-height: var(--mh-button); padding-inline: 14px; } }
 		.mh-total { order: 0; flex: 0 1 34%; }
 		td[data-label] { order: 1; button { min-height: 38px; } }
 		td[data-label] { display: inline-flex; align-items: center; gap: 6px; &::before { content: attr(data-label); color: var(--mh-ink-dim); font-size: var(--mh-t-sm); } }

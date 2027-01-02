@@ -4,7 +4,7 @@ html.mh .mh-asks {
 	.modal-header { padding: 18px 24px 0; border: 0; }
 	.modal-title { font-size: var(--mh-t-lg); font-weight: 600; }
 	.modal-body { padding: 14px 24px 8px; }
-	.modal-footer.modal-footer { padding: 14px 24px 20px; border: 0; :is(.btn, .es-button) { min-width: 104px; height: auto; min-height: 38px; } }
+	.modal-footer.modal-footer { padding: 14px 24px 20px; border: 0; :is(.btn, .es-button) { min-width: 104px; height: auto; min-height: var(--mh-button); } }
 	.frappe-confirm-message { margin: 10px 0 0; color: var(--mh-ink-dim); font-size: var(--mh-t-sm); }
 }
 .mh-asks-about {

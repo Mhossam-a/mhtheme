@@ -10,6 +10,15 @@ export const number = (value) => format_number(flt(value), null, Math.abs(value 
 
 export function setup_prefs() {
 	apply_density();
+	apply_look();
+}
+
+// The colours and the font of this person. Without a choice they are those of the site (theme.py).
+export function apply_look() {
+	for (const name of ["scheme", "font"]) {
+		if (prefs[name]) document.documentElement.setAttribute(`data-mh-${name}`, prefs[name]);
+		else document.documentElement.removeAttribute(`data-mh-${name}`);
+	}
 }
 
 export const density = () => prefs.density || boot.density;

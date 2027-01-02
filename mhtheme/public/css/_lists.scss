@@ -12,8 +12,8 @@
 	display: flex;
 	flex-wrap: wrap;
 	gap: 4px;
-	button { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 6px 16px; border: 0; border-radius: 12px; background: none; color: var(--mh-ink-mid); font-size: var(--mh-t-base); white-space: nowrap; b { font-size: var(--mh-t-sm); font-weight: 400; opacity: .8; } &:hover { background: var(--mh-field); color: var(--mh-ink); } }
-	button[aria-pressed="true"] { background: var(--mh-ink); color: var(--mh-sheet); font-weight: 500; }
+	button { display: inline-flex; align-items: center; gap: 7px; min-height: var(--mh-button); padding: 6px 16px; border: 0; border-radius: var(--mh-button-round); background: none; color: var(--mh-ink-mid); font-size: var(--mh-t-base); white-space: nowrap; b { font-size: var(--mh-t-sm); font-weight: 400; opacity: .8; } &:hover { background: var(--mh-field); color: var(--mh-ink); } }
+	button[aria-pressed="true"] { background: var(--mh-select); color: var(--mh-brand-ink); font-weight: 500; }
 	@media (max-width: 767px) { flex-wrap: nowrap; overflow-x: auto; padding: 8px 12px 0; scrollbar-width: none; }
 }
 html.mh .frappe-list {
@@ -129,3 +129,6 @@ html.mh .es-avatar[data-theme="green"] .es-avatar__fallback { background: var(--
 		.standard-filter-section > .form-group { width: auto; min-width: 0; max-width: 230px; margin: 0; padding: 0; }
 	}
 }
+// The filter and the order stand on the line of the fields beside them.
+html.mh .page-form.list-page-form .filter-section :is(.filter-selector, .sort-selector) { margin-block: 0; > * { margin-block: 0; } }
+html.mh .page-form.list-page-form .sort-selector { height: var(--mh-button); }

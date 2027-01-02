@@ -190,7 +190,8 @@ class TestPeople(TestCase):
 		self.assertEqual(current()["current"], "slips")
 		run.submit()
 		self.assertEqual((current()["current"], current()["people"], flt(current()["amount"])), ("confirm", 1, 1000))
-		self.assertTrue(pay.payroll()["month"]["started"])
+		# In the first days of a month the page still asks for the month before, so the run is looked for by its own month.
+		self.assertIn(str(month), [str(get_first_day(r["from"])) for r in pay.payroll()["runs"]])
 		run.reload()
 		run.submit_salary_slips()
 		self.assertEqual(current()["current"], "pay")

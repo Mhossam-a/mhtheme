@@ -11,7 +11,7 @@ html.mh .std-form-layout {
 		.nav { gap: 4px; flex-wrap: nowrap; }
 		.nav-item { margin: 0; }
 		.nav-link { min-height: 40px; padding: 7px 16px !important; margin: 0 !important; border: 0; border-radius: 12px; background: transparent; color: var(--mh-ink-mid); &:hover { background: var(--mh-sheet); } }
-		.nav-link.active, .nav-link.active:hover { background: var(--mh-ink); color: var(--mh-sheet); font-weight: 500; }
+		.nav-link.active, .nav-link.active:hover { background: var(--mh-select); color: var(--mh-brand-ink); font-weight: 500; border: 0 !important; }
 	}
 	// A white sheet. A section with a name starts a new one: a strip of the ground with the corners of both sheets.
 	:is(.tab-pane, .form-page:not(:has(> .form-tabs-list))) { --mh-corner: 22px; border-radius: var(--mh-corner); padding-bottom: 20px; background: var(--mh-sheet); }

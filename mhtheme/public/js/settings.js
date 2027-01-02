@@ -2,6 +2,7 @@
 import { esc } from "./core";
 import { module_picture, picture } from "./icons";
 import { all_doctypes } from "./flow/registry";
+import { font_cards, scheme_cards, site_look } from "./looks";
 import { __ } from "./text";
 
 const NAMES = { buying: "Buying", selling: "Selling", stock: "Stock", accounts: "Accounts", manufacturing: "Manufacturing", projects: "Projects", assets: "Assets", crm: "CRM", support: "Support", quality: "Quality" };
@@ -17,12 +18,29 @@ const read = (value, other) => {
 export function setup_settings() {
 	frappe.ui.form.on("Mhtheme Settings", {
 		refresh(frm) {
+			looks(frm);
 			colors(frm);
 			kept(frm);
 		},
+		custom_brand_color: (frm) => looks(frm),
 		// The colours and the start page are read when the desk loads.
 		after_save: () => setTimeout(() => window.location.reload(), 500),
 	});
+}
+
+// ---- the colour and the font of the whole site, each shown as it is
+
+function looks(frm) {
+	const pick = (field) => (value) => {
+		if (field === "scheme") frm.set_value("custom_brand_color", "");
+		frm.set_value(field, value);
+		looks(frm);
+	};
+	frm.fields_dict.look_view.$wrapper.empty().append(
+		$(`<div class="mh-set"><p>${__("For everyone on the site. Each person can choose another color or font for themselves from the appearance button at the top of every page.")}</p></div>`),
+		scheme_cards(frm.doc.custom_brand_color ? "" : frm.doc.scheme || "Cobalt", pick("scheme")),
+		font_cards(frm.doc.font || site_look().font, pick("font"))
+	);
 }
 
 // ---- a tile for every module, which is its own preview

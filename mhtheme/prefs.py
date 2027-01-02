@@ -4,11 +4,12 @@ import frappe
 from frappe import _
 from frappe.utils import cint
 
-from mhtheme.theme import get_prefs
+from mhtheme import palette
+from mhtheme.theme import FONTS, PLEX, get_prefs
 
 
 @frappe.whitelist(methods=["POST"])
-def save(density=None, all_fields=None, off=None, tabs=None, motion=None):
+def save(density=None, all_fields=None, off=None, tabs=None, motion=None, scheme=None, font=None):
 	"""Saves only what is passed, for the user who is signed in."""
 	prefs = get_prefs()
 	if density is not None:
@@ -19,6 +20,10 @@ def save(density=None, all_fields=None, off=None, tabs=None, motion=None):
 	for name, value in (("tabs", tabs), ("motion", motion)):
 		if value is not None:
 			prefs[name] = value if value in ("on", "off") else ""
+	# The same, for what has names of its own.
+	for name, value, known in (("scheme", scheme, palette.SCHEMES), ("font", font, (PLEX, *FONTS))):
+		if value is not None:
+			prefs[name] = value if value in known else ""
 	if off is not None:
 		prefs["off"] = cint(off)
 	if all_fields is not None:

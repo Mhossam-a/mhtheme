@@ -75,11 +75,25 @@ html.mh body.desktop-page {
 	text-align: center;
 	strong { margin-top: 11px; font-size: var(--mh-t-md); font-weight: 500; line-height: 1.45; overflow-wrap: anywhere; }
 	small { font-size: var(--mh-t-sm); line-height: 1.5; color: var(--mh-ink-mid); &.is-late { color: var(--mh-late); } }
-	&:hover .mh-ico { transform: translateY(-3px); box-shadow: 0 10px 20px -8px #14171f66; }
+	&:hover .mh-ico { transform: translateY(-3px); box-shadow: 0 10px 20px -10px #14171f40; }
 	&:active .mh-ico { transform: scale(.95); }
 	&:focus-visible { outline: 2px solid var(--mh-brand); outline-offset: -2px; }
 }
-html.mh { --mh-ico-work: #1f5fe0; --mh-ico-staff: #22356b; --mh-ico-system: #6a7387; --mh-ico-other: #2b7a9b; }
+// A light tile, and on it the picture in the colour of its app.
+html.mh {
+	--mh-ico-work: #2f6beb; --mh-ico-work-tile: #e0eafe;
+	--mh-ico-staff: #0e7490; --mh-ico-staff-tile: #d8eff6;
+	--mh-ico-system: #5d6779; --mh-ico-system-tile: #e6e8ec;
+	--mh-ico-other: #96692f; --mh-ico-other-tile: #f4ead9;
+	--mh-ico-today: #8a5f00; --mh-ico-today-tile: #ffecb3;
+	&[data-theme="dark"] {
+		--mh-ico-work: #a9c3ff; --mh-ico-work-tile: #26375f;
+		--mh-ico-staff: #93d6ea; --mh-ico-staff-tile: #1a414e;
+		--mh-ico-system: #c5cbd6; --mh-ico-system-tile: #3a3f49;
+		--mh-ico-other: #e6c697; --mh-ico-other-tile: #493a23;
+		--mh-ico-today: #ffdf8a; --mh-ico-today-tile: #4d3d12;
+	}
+}
 .mh-ico {
 	position: relative;
 	isolation: isolate;
@@ -90,15 +104,14 @@ html.mh { --mh-ico-work: #1f5fe0; --mh-ico-staff: #22356b; --mh-ico-system: #6a7
 	height: 64px;
 	overflow: hidden;
 	border-radius: 18px;
-	color: #fff;
 	transition: transform .16s ease-out, box-shadow .16s ease-out;
-	&.is-today { background: var(--mh-ink); color: var(--mh-sheet); }
-	&.is-work { background: var(--mh-ico-work); }
-	&.is-staff { background: var(--mh-ico-staff); }
-	&.is-system { background: var(--mh-ico-system); }
-	&.is-other { background: var(--mh-ico-other); }
-	// The colour that the picture came with turns black, and black adds nothing to the tile.
-	img { width: 100%; height: 100%; filter: grayscale(1) brightness(.62) contrast(12); mix-blend-mode: screen; }
+	@each $of in work, staff, system, other, today { &.is-#{$of} { background: var(--mh-ico-#{$of}-tile); color: var(--mh-ico-#{$of}); } }
+	// The picture of ERPNext is white on a colour of its own. Two steps leave its lines in ours: first they turn black on
+	// white, which a tile lets through, then the colour lies over the tile and only shows where that is darker.
+	img { width: 100%; height: 100%; filter: grayscale(1) brightness(.62) contrast(12) invert(1); mix-blend-mode: multiply; transform: scale(1.08); }
+	&:has(> img):not(.is-own)::after { content: ""; position: absolute; inset: 0; background: currentColor; mix-blend-mode: lighten; }
+	// On a dark tile it is the other way round: white lines, and the colour where the tile is lighter.
+	[data-theme="dark"] & { img { filter: grayscale(1) brightness(.62) contrast(12); mix-blend-mode: screen; } &:has(> img):not(.is-own)::after { mix-blend-mode: darken; } }
 	.mh-fine { width: 40px; height: 40px; stroke: currentColor; stroke-width: 7; .a { fill: currentColor; opacity: .3; } }
 	&.is-own { background: var(--mh-sheet); color: var(--mh-ink); svg, img { width: 32px; height: 32px; filter: none; mix-blend-mode: normal; } }
 	&.is-logo { background: none; svg, img, .app-logo { width: 64px; height: 64px; border-radius: 18px; } }
@@ -122,9 +135,9 @@ html.mh { --mh-ico-work: #1f5fe0; --mh-ico-staff: #22356b; --mh-ico-system: #6a7
 }
 .mh-desk.is-finding { [data-item]:not(.is-hit) { opacity: .25; } .is-first { outline: 2px solid var(--mh-brand); outline-offset: -2px; } }
 
-// ---- the two weeks ahead (js/desktop/plan.js). The panel keeps its colour in the dark, so what stands on it is fixed.
+// ---- the two weeks ahead (js/desktop/plan.js).
 .mh-plan {
-	--on: #fff; --on-mid: #dce4ff; --on-dim: #b9c9ff; --bar: #7f9cf5; --sun: #ffc93d;
+	--bar: color-mix(in srgb, var(--mh-brand) 34%, var(--mh-sheet));
 	display: grid;
 	grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr);
 	align-items: stretch;
@@ -138,11 +151,11 @@ html.mh { --mh-ico-work: #1f5fe0; --mh-ico-staff: #22356b; --mh-ico-system: #6a7
 	flex-direction: column;
 	overflow: hidden;
 	border-radius: 28px;
-	background: var(--mh-hero);
-	color: var(--on);
+	background: var(--mh-sheet);
+	color: var(--mh-ink);
 	h2 { max-width: 23em; margin: 0; color: inherit; font-size: clamp(22px, 1.75vw, 32px); line-height: 1.45; text-wrap: balance; }
 	h3 { margin: 0; color: inherit; font-size: var(--mh-t-lg); font-weight: 600; }
-	:focus-visible { outline: 3px solid var(--on); outline-offset: -3px; }
+	:focus-visible { outline: 2px solid var(--mh-brand); outline-offset: -3px; }
 }
 .mh-hero-say {
 	display: flex;
@@ -152,9 +165,9 @@ html.mh { --mh-ico-work: #1f5fe0; --mh-ico-staff: #22356b; --mh-ico-system: #6a7
 	gap: 12px 30px;
 	padding: 28px 32px 18px;
 	> div { flex: 1 1 340px; }
-	p { margin: 6px 0 0; color: var(--on-mid); font-size: var(--mh-t-md); }
+	p { margin: 6px 0 0; color: var(--mh-ink-mid); font-size: var(--mh-t-md); }
 	dl { margin: 0; &:empty { display: none; } }
-	dt { color: var(--on-mid); font-size: var(--mh-t-base); font-weight: 400; }
+	dt { color: var(--mh-ink-mid); font-size: var(--mh-t-base); font-weight: 400; }
 	dd { margin: 0; font-size: var(--mh-t-2xl); font-weight: 600; line-height: 1.4; white-space: nowrap; }
 }
 .mh-hero-scroll { display: flex; flex: 1; overflow-x: auto; overscroll-behavior-x: contain; }
@@ -175,43 +188,43 @@ html.mh { --mh-ico-work: #1f5fe0; --mh-ico-staff: #22356b; --mh-ico-system: #6a7
 		padding: 12px 0 0;
 		border-radius: 18px;
 		transition: background .15s;
-		&:hover { background: #ffffff14; }
-		&[aria-pressed="true"] { background: var(--mh-hero-deep); }
+		&:hover { background: var(--mh-brand-soft); }
+		&[aria-pressed="true"] { background: var(--mh-select); }
 	}
-	em { color: var(--on-mid); font-size: var(--mh-t-base); font-style: normal; line-height: 1.4; }
+	em { color: var(--mh-ink-mid); font-size: var(--mh-t-base); font-style: normal; line-height: 1.4; }
 	strong { font-size: var(--mh-t-lg); font-weight: 600; line-height: 1.5; }
-	i { position: absolute; bottom: 6px; color: var(--on-mid); font-size: var(--mh-t-sm); font-style: normal; line-height: 1.35; text-align: center; white-space: pre; }
-	.is-off:not([aria-pressed="true"]) :is(em, strong) { color: var(--on-dim); }
-	.is-today strong { padding-inline: 10px; border-radius: 10px; background: var(--on); color: #1f3fa8; }
+	i { position: absolute; bottom: 6px; color: var(--mh-ink-mid); font-size: var(--mh-t-sm); font-style: normal; line-height: 1.35; text-align: center; white-space: pre; }
+	.is-off:not([aria-pressed="true"]) :is(em, strong) { color: var(--mh-ink-dim); }
+	.is-today strong { padding-inline: 10px; border-radius: 10px; background: var(--mh-brand); color: var(--mh-on-brand); }
 	.is-in, .is-out { position: absolute; bottom: 52px; width: 16px; border-radius: 6px; transition: height .4s cubic-bezier(.2, .8, .2, 1); &[hidden] { display: none; } }
-	.is-in { inset-inline-start: calc(50% - 17px); background: var(--on); }
+	.is-in { inset-inline-start: calc(50% - 17px); background: var(--mh-brand); }
 	.is-out { inset-inline-start: calc(50% + 1px); background: var(--bar); }
-	.is-behind :is(.is-in, .is-out) { border: 2px dashed var(--sun); background: none; }
+	.is-behind :is(.is-in, .is-out) { border: 2px dashed var(--mh-brand); background: none; }
 	.is-behind .is-out { border-color: var(--bar); }
-	.has-late :is(strong, i) { color: var(--sun); }
+	.has-late :is(strong, i) { color: var(--mh-late); }
 	svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-	path { fill: none; stroke: var(--on); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; &.is-short { stroke: var(--sun); stroke-width: 4; } &.is-zero { stroke: #ffffff80; stroke-width: 1; stroke-dasharray: 3 5; } }
-	text { fill: var(--on); font-size: var(--mh-t-base); font-weight: 600; paint-order: stroke; stroke: var(--mh-hero); stroke-width: 5px; &.is-short { fill: var(--sun); } }
-	circle { fill: var(--on); stroke: var(--mh-hero); stroke-width: 3; &.is-short { fill: var(--sun); } }
+	path { fill: none; stroke: var(--mh-ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; &.is-short { stroke: var(--mh-late); stroke-width: 4; } &.is-zero { stroke: var(--mh-line-strong); stroke-width: 1; stroke-dasharray: 3 5; } }
+	text { fill: var(--mh-ink); font-size: var(--mh-t-base); font-weight: 600; paint-order: stroke; stroke: var(--mh-sheet); stroke-width: 5px; &.is-short { fill: var(--mh-late); } }
+	circle { fill: var(--mh-ink); stroke: var(--mh-sheet); stroke-width: 3; &.is-short { fill: var(--mh-late); } }
 }
 .mh-hero-key {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 4px 24px;
 	padding: 12px 32px 18px;
-	color: var(--on-mid);
+	color: var(--mh-ink-mid);
 	font-size: var(--mh-t-base);
 	span { display: flex; align-items: center; gap: 8px; }
-	u { width: 12px; height: 12px; border-radius: 4px; background: var(--on); &.is-out { background: var(--bar); } &.is-line { width: 20px; height: 3px; } &.is-short { background: var(--sun); } }
+	u { width: 12px; height: 12px; border-radius: 4px; background: var(--mh-brand); &.is-out { background: var(--bar); } &.is-line { width: 20px; height: 3px; } &.is-short { background: var(--mh-late); } }
 }
 .mh-hero-ideas {
 	padding: 18px 32px 24px;
-	background: var(--mh-hero-deep);
+	border-top: 1px solid var(--mh-line-soft);
 	&[hidden] { display: none; }
-	header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 18px; min-height: 32px; span { color: var(--on-mid); font-size: var(--mh-t-base); } button { color: var(--sun); font-size: var(--mh-t-base); font-weight: 500; } }
+	header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 18px; min-height: var(--mh-button); span { color: var(--mh-ink-mid); font-size: var(--mh-t-base); } button { color: var(--mh-brand-ink); font-size: var(--mh-t-base); font-weight: 500; } }
 	> div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
-	[data-idea] { padding: 13px 18px; border-radius: 16px; background: #ffffff17; font-size: var(--mh-t-md); font-weight: 500; line-height: 1.55; text-align: start; transition: background .15s, color .15s; &:hover { background: #ffffff2b; } &[aria-pressed="true"] { background: var(--on); color: #141518; small { color: #1f3fa8; } } }
-	small { display: block; color: var(--on-mid); font-size: var(--mh-t-base); font-weight: 400; }
+	[data-idea] { padding: 13px 18px; border-radius: 16px; background: var(--mh-frame); font-size: var(--mh-t-md); font-weight: 500; line-height: 1.55; text-align: start; transition: background .15s, color .15s; &:hover { background: var(--mh-brand-soft); } &[aria-pressed="true"] { background: var(--mh-select); box-shadow: inset 0 0 0 1.5px var(--mh-brand); } }
+	small { display: block; color: var(--mh-ink-mid); font-size: var(--mh-t-base); font-weight: 400; }
 }
 .mh-due {
 	padding: 24px 12px 14px;
@@ -225,11 +238,11 @@ html.mh { --mh-ico-work: #1f5fe0; --mh-ico-staff: #22356b; --mh-ico-system: #6a7
 	li:not(:has(> b)) { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
 	li > b ~ div { grid-column: 1 / -1; margin-top: 7px; }
 	.mh-due-who { min-width: 0; padding: 0; text-align: start; strong { display: block; font-size: var(--mh-t-md); font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; text-align: start; } small { color: var(--mh-ink-mid); font-size: var(--mh-t-base); line-height: 1.5; overflow-wrap: anywhere; } &:hover strong { color: var(--mh-brand-ink); } }
-	.mh-due-do { height: 40px; padding-inline: 20px; border-radius: 12px; background: var(--mh-brand-soft); color: var(--mh-brand-ink); font-size: var(--mh-t-base); font-weight: 500; transition: background .15s, color .15s; &:hover { background: var(--mh-brand); color: var(--mh-on-brand); } }
+	.mh-due-do { height: var(--mh-button); padding-inline: 20px; border-radius: var(--mh-button-round); background: var(--mh-brand-soft); color: var(--mh-brand-ink); font-size: var(--mh-t-base); font-weight: 500; transition: background .15s, color .15s; &:hover { background: var(--mh-brand); color: var(--mh-on-brand); } }
 	.mh-due-all { display: block; margin: 8px 16px 6px; padding: 6px 0; color: var(--mh-brand-ink); font-size: var(--mh-t-base); font-weight: 500; &:hover { text-decoration: underline; } }
 	:focus-visible { outline: 2px solid var(--mh-brand); outline-offset: 1px; border-radius: 8px; }
 }
-.mh-due-move { display: flex; align-items: center; height: 40px; border-radius: 12px; background: var(--mh-frame); > span { min-width: 104px; font-size: var(--mh-t-base); text-align: center; } button { width: 40px; height: 40px; padding: 0; color: var(--mh-brand-ink); font-size: 21px; line-height: 1; &:disabled { opacity: .35; } } }
+.mh-due-move { display: flex; align-items: center; height: var(--mh-button); border-radius: var(--mh-button-round); background: var(--mh-frame); > span { min-width: 104px; font-size: var(--mh-t-base); text-align: center; } button { width: 40px; height: var(--mh-button); padding: 0; color: var(--mh-brand-ink); font-size: 21px; line-height: 1; &:disabled { opacity: .35; } } }
 
 @media (max-width: 1500px) {
 	.mh-desk-icons { grid-template-columns: repeat(auto-fill, minmax(106px, 1fr)); }

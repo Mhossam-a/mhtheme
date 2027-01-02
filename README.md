@@ -24,7 +24,7 @@
 
 ### سطح المكتب
 
-- أيقونة لكل قسم من صلاحياتك واسمه تحتها. ضغطة واحدة تفتح القسم. الرسومات هي رسومات ERPNext نفسها، على لون لكل تطبيق. الأقسام اللي بتدير النظام ورا أيقونة "كل الأقسام"، واختيارك بيفضل محفوظ على نفس المتصفح.
+- أيقونة لكل قسم من صلاحياتك واسمه تحتها. ضغطة واحدة تفتح القسم. الرسومات هي رسومات ERPNext نفسها، ملونة على مربع فاتح، بلون لكل تطبيق. الأقسام اللي بتدير النظام ورا أيقونة "كل الأقسام"، واختيارك بيفضل محفوظ على نفس المتصفح.
 - تحت اسم القسم عدد الشغل المستني منك فيه، أو المتأخر بالأحمر.
 - تحت الأيقونات **الأسبوعين الجايين**: الرصيد في الخزينة والبنك، واللي هيدخل واللي هيتصرف كل يوم، ورصيد نهاية اليوم. لشركتك الحالية بس، ولمن له صلاحية على الحسابات. اضغط على أي يوم تشوف مستحقاته.
 - لو الرصيد مش هيغطي المدفوعات، بيقترح إزاي تغطي النقص: عميل يسدد المتأخر، أو سداد يتأجل. ده تجربة على الشاشة بس، ومفيش مستند بيتغير.
@@ -254,16 +254,27 @@ ERPNext بيخفي قسم الدعم من الشريط الجانبي. الثي�
 - فوق المستند بيظهر بيان بكل قيمة اتغيرت وكانت إيه، ولو العملة اتغيرت بينبهك إن الأسعار متحولتش.
 - الحفظ بيستنى لحد ما ده يخلص. المستند المعتمد مبيتلمسش، وشروط ERPNext زي ما هي.
 
+## المظهر: من فوق في أي صفحة
+
+زرار **المظهر** في الشريط اللي فوق. كل مستخدم بيختار منه لنفسه، والتغيير بيظهر على طول من غير حفظ:
+
+- فاتح، أو داكن، أو حسب الجهاز.
+- اللون: أزرق، أو سماوي، أو رمادي، أو رملي.
+- الخط: IBM Plex Sans Arabic، أو Cairo، أو Tajawal، أو Readex Pro، وكل واحد مكتوب بشكله.
+- المسافات، والرجوع لشكل ERPNext الأصلي.
+
+على الموبايل الزرار في سطح المكتب. ونفس الاختيارات موجودة في نافذة تبديل المظهر (Switch Theme).
+
 ## إعدادات الثيم
 
-من **إعدادات mhtheme** (أو من نافذة تبديل المظهر، زر "إعدادات الثيم") لمدير النظام:
+من **إعدادات mhtheme** (أو من زرار المظهر، ثم "إعدادات الموقع كله") لمدير النظام:
 
-- **الخط:** IBM Plex Sans Arabic (الأصل)، أو Cairo، أو Tajawal، أو Readex Pro، للنظام كله وصفحة الدخول.
+- **اللون والخط** للموقع كله وصفحة الدخول، بعينة من كل واحد. اللي اختار لنفسه من زرار المظهر بيفضل على اختياره. ولو عندك لون لشركتك، اكتبه في "لون شركتك" والثيم بيظبطه عشان الكتابة عليه تفضل واضحة.
 - **المراجعة قبل الاعتماد:** تشغيل أو إيقاف، ونسبة فرق السعر اللي بعدها يظهر التنبيه (الأصل 20%).
 - **ألوان الأيقونات:** لون هادئ واحد (الأصل)، أو لون مستقل لكل قسم: اضغط على القسم واختار لونه. اللون الفاتح قوي بيتغمّق لوحده عشان الكتابة عليه تفضل واضحة.
 - **حقول تظهر دائمًا:** الحقول اللي تفضل ظاهرة في كل مستند حتى لو فاضية. الملاحظات ظاهرة من الأول في القيد اليومي وفاتورة المبيعات وفاتورة المشتريات والحركة المخزنية وطلب المصروفات، حتى لو ERPNext حاططها في تاب تاني.
 - **فتح المستندات:** على الحقول الأساسية أو على كل الحقول، والمسافات، والنظرة السريعة.
-- **الصفحة الأولى بعد تسجيل الدخول**، وصفحة الدخول، ولون الأزرار في كل الصفحات (أزرق أو أسود).
+- **الصفحة الأولى بعد تسجيل الدخول**، وصفحة الدخول.
 
 في القيد اليومي، ERPNext بيكتب الملاحظة لوحده إلا لو "Custom Remark" متعلّم عليها. لما تكتب ملاحظة، الثيم بيعلّم عليها عشان كلامك ميتغيرش.
 
@@ -287,6 +298,8 @@ ERPNext بيخفي قسم الدعم من الشريط الجانبي. الثي�
 من فاتورة أو سند تسليم أو سند استلام معتمد: زرار "تسجيل مرتجع" أو "إنشاء إشعار دائن/مدين". الفورم بيقول هيحصل إيه للمخزون وللمستحق، والمسودات بتظهر في صفحة المخازن أو الحسابات.
 
 ## الألوان
+
+كل المساحات فاتحة وهادية، ومفيش خلفيات غامقة إلا لو اخترت الوضع الداكن. اللي واقف عليه (التاب، أو القسم، أو الخطوة) خلفيته فاتحة بلون الثيم. والكلام ده بالأزرق، اللون الأصلي، ولو اخترت لون تاني بياخد مكانه:
 
 - **الأزرق القوي** للخطوة اللي بعدها بس: الزرار الأساسي، والشغل اللي ماشي.
 - **الأحمر** للمتأخر والمرفوض بس، و**البرتقالي** للي مستني حد.
@@ -320,7 +333,7 @@ bench restart
 
 ## الرجوع لشكل ERPNext الأصلي
 
-- **لمستخدم واحد:** من نافذة تبديل المظهر (Switch Theme): "ارجع لشكل ERPNext الأصلي".
+- **لمستخدم واحد:** من زرار المظهر أو نافذة تبديل المظهر (Switch Theme): "الرجوع إلى مظهر ERPNext الأصلي". وترجع للثيم من نافذة تبديل المظهر.
 - **للموقع كله:** شيل علامة "تفعيل الثيم" من إعدادات mhtheme.
 - **للحذف:** `bench --site SITE uninstall-app mhtheme`، أو من صفحة الموقع على Frappe Cloud.
 
@@ -354,6 +367,7 @@ bench restart
 - `mhtheme/login_art.py` builds the picture beside the sign-in form from the module colours and the drawings in `icons.js`.
 - `mhtheme/order_page.py` and `mhtheme/www/order-status.html` are the customer's page and its link.
 - `mhtheme/palette.py` and `mhtheme/theme.py` build the colours of buttons and backgrounds from Mhtheme Settings. `--mh-brand*` is the one colour of actions, on every page. `--mh-hue`, `--mh-on-hue`, `--mh-hue-ink` and `--mh-tint` are the colour of a module, only for its pictures and marks. `--mh-rail*`, `--mh-frame` and `--mh-field*` are the frame and the fields.
+- The colours to choose are `SCHEMES` in `mhtheme/palette.py`. The stylesheet holds the one of the site, then a block for each other colour and font under `html.mh[data-mh-scheme="…"]` and `html.mh[data-mh-font="…"]`, so a person's own choice (`prefs.py`) needs no new request. `public/js/appearance.js` is the button at the top and the Switch Theme dialog, and `public/js/looks.js` is the cards that it shares with Mhtheme Settings. A chosen thing takes `--mh-select` with `--mh-brand-ink` on it, never a dark fill. Every button takes `--mh-button` and `--mh-button-round`.
 - `patches/one_button_colour.py` moves a site that never chose a colour from Ink to Cobalt.
 - The theme's own phrases have the translation context `Mhtheme`, in `mhtheme/translations/`.
 - `mhtheme/terms/ar.csv` holds better Arabic names for ERPNext's own words. They are sent only to the screen of people who use the theme. A row in the Translation list of the site always wins, and print formats, exported files and data never change. `mhtheme/public/js/terms.js` does the same for words that reach the page already translated, such as the heads of a report.

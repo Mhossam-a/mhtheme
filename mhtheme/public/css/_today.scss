@@ -29,7 +29,7 @@ html.mh.mh-on-today .dock { --dock-ink-active: var(--dock-ink); .dock-items .doc
 	align-items: center;
 	gap: 8px;
 	h2 { margin: 0; margin-inline-end: 8px; font-size: var(--mh-t-base); font-weight: 500; color: var(--mh-ink-dim); }
-	button { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 5px 13px; border: 0; border-radius: 10px; background: var(--mh-sheet); box-shadow: var(--mh-card-shadow); color: var(--mh-ink); font-size: var(--mh-t-base); font-weight: 500; &:hover { color: var(--mh-brand-ink); } .mh-pic { width: 17px; height: 17px; } }
+	button { display: inline-flex; align-items: center; gap: 8px; min-height: var(--mh-button); padding: 5px 13px; border: 0; border-radius: var(--mh-button-round); background: var(--mh-sheet); box-shadow: var(--mh-card-shadow); color: var(--mh-ink); font-size: var(--mh-t-base); font-weight: 500; &:hover { color: var(--mh-brand-ink); } .mh-pic { width: 17px; height: 17px; } }
 }
 @media (min-width: 861px) and (max-width: 1450px) { .mh-day-bar > .mh-day-new:first-child button:nth-of-type(5) { display: none; } }
 .mh-day-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; margin-bottom: 20px; }
@@ -38,7 +38,7 @@ html.mh.mh-on-today .dock { --dock-ink-active: var(--dock-ink); .dock-items .doc
 	margin-top: 28px;
 	h2 { margin-bottom: 12px; }
 	> div { display: grid; grid-template-columns: repeat(auto-fill, minmax(208px, 1fr)); gap: 10px 14px; }
-	button { min-width: 0; padding: 10px 14px 11px; border: 0; border-radius: 12px; background: var(--mh-sheet); box-shadow: var(--mh-card-shadow); color: var(--mh-ink); line-height: 1.5; text-align: start; &:hover b { color: var(--mh-brand-ink); } }
+	button { min-width: 0; padding: 10px 14px 11px; border: 0; border-radius: var(--mh-button-round); background: var(--mh-sheet); box-shadow: var(--mh-card-shadow); color: var(--mh-ink); line-height: 1.5; text-align: start; &:hover b { color: var(--mh-brand-ink); } }
 	b, span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	b { font-weight: 500; font-size: var(--mh-t-base); }
 	span { font-size: var(--mh-t-sm); color: var(--mh-ink-dim); }
@@ -50,7 +50,7 @@ html.mh.mh-on-today .dock { --dock-ink-active: var(--dock-ink); .dock-items .doc
 	flex-wrap: wrap;
 	gap: 2px;
 	margin-bottom: 12px;
-	button { display: inline-flex; align-items: center; gap: 5px; min-height: 34px; padding: 4px 6px; border: 0; border-radius: 8px; background: none; color: var(--mh-ink-mid); font-size: var(--mh-t-sm); font-weight: 500; &:hover { background: var(--mh-sheet); color: var(--mh-ink); } }
+	button { display: inline-flex; align-items: center; gap: 5px; min-height: var(--mh-button); padding: 4px 6px; border: 0; border-radius: var(--mh-button-round); background: none; color: var(--mh-ink-mid); font-size: var(--mh-t-sm); font-weight: 500; &:hover { background: var(--mh-sheet); color: var(--mh-ink); } }
 	button[aria-pressed="true"] { padding-inline: 11px; background: var(--mh-sheet); box-shadow: var(--mh-card-shadow); color: var(--mh-ink); }
 	b { font-weight: 400; color: var(--mh-ink-dim); font-variant-numeric: tabular-nums; }
 	i.mh-part { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: var(--mh-hue); color: var(--mh-on-hue); .mh-pic { width: 13px; height: 13px; .a { opacity: 0.5; } } }
@@ -75,7 +75,7 @@ html.mh.mh-on-today .dock { --dock-ink-active: var(--dock-ink); .dock-items .doc
 		&:hover b { text-decoration: none; }
 	}
 	small { font-size: var(--mh-t-sm); color: var(--mh-ink-dim); white-space: nowrap; b { font-weight: 500; } }
-	.mh-do { justify-self: stretch; min-width: 88px; min-height: 32px; padding-inline: 12px; box-shadow: none; text-align: center; }
+	.mh-do { justify-self: stretch; min-width: 88px; min-height: var(--mh-button); padding-inline: 12px; box-shadow: none; text-align: center; }
 	.mh-rest { padding-inline: 12px; }
 }
 @media (min-width: 1200px) {
@@ -92,7 +92,7 @@ html.mh.mh-on-today .dock { --dock-ink-active: var(--dock-ink); .dock-items .doc
 	> header { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--mh-line-soft);
 		b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
 		.mh-pane-place { font-size: var(--mh-t-sm); color: var(--mh-ink-dim); }
-		button { display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 8px; background: none; color: var(--mh-ink-mid); .mh-pic { width: 16px; height: 16px; } &:hover { background: var(--mh-brand-soft); color: var(--mh-brand-ink); } }
+		button { display: grid; place-items: center; width: var(--mh-button); height: var(--mh-button); border: 0; border-radius: var(--mh-button-round); background: none; color: var(--mh-ink-mid); .mh-pic { width: 16px; height: 16px; } &:hover { background: var(--mh-brand-soft); color: var(--mh-brand-ink); } }
 	}
 	.mh-panel-body { padding: 18px 22px; min-height: 220px; }
 	// Its button is the one at the foot.
@@ -116,7 +116,7 @@ html.mh.mh-on-today .dock { --dock-ink-active: var(--dock-ink); .dock-items .doc
 	gap: 14px;
 	section { padding: 14px 16px 12px; border-radius: 16px; background: var(--mh-sheet); box-shadow: var(--mh-card-shadow); }
 	h3 { margin: 0 0 6px; font: 600 var(--mh-t-md)/1.4 var(--mh-title); }
-	h3 button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 34px; }
+	h3 button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: var(--mh-button); }
 	li { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 34px; }
 	a { flex: 1; min-width: 0; padding: 5px 0; color: var(--mh-ink); overflow-wrap: anywhere; &:hover { color: var(--mh-brand-ink); text-decoration: underline; text-underline-offset: 4px; } }
 	.mh-new { position: static; display: grid; place-items: center; flex: none; width: 28px; height: 28px; opacity: 1; border: 0; border-radius: 8px; background: none; color: var(--mh-ink-dim); .mh-pic { width: 14px; height: 14px; } &:hover { background: var(--mh-brand); color: var(--mh-on-brand); } }
@@ -125,7 +125,7 @@ html.mh.mh-on-today .dock { --dock-ink-active: var(--dock-ink); .dock-items .doc
 .mh-day-others {
 	margin-top: 32px;
 	> div { display: flex; flex-wrap: wrap; gap: 8px; }
-	button { min-height: 38px; padding: 5px 14px; border: 1px solid var(--mh-line); border-radius: 8px; background: none; color: var(--mh-ink); &:hover { border-color: var(--mh-ink); } }
+	button { min-height: var(--mh-button); padding: 5px 14px; border: 1px solid var(--mh-line); border-radius: var(--mh-button-round); background: none; color: var(--mh-ink); &:hover { border-color: var(--mh-ink); } }
 }
 
 @media (max-width: 860px) {
@@ -136,6 +136,6 @@ html.mh.mh-on-today .dock { --dock-ink-active: var(--dock-ink); .dock-items .doc
 	.mh-day-new, .mh-day-chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--mh-space-page) * -1); padding: 2px var(--mh-space-page); scrollbar-width: none; > * { flex: none; } button { min-height: 42px; } }
 	.mh-day-list { margin-inline: -8px; h2, li, .mh-rest { padding-inline: 8px; } ul { display: block; } li { grid-template-columns: minmax(0, 1fr) auto; .mh-who { grid-row: 1 / 3; min-height: 68px; } small { align-self: end; justify-self: end; font-size: var(--mh-t-xs); padding-top: 6px; } .mh-do { grid-column: 2; align-self: start; min-width: 76px; margin: 3px 0 7px; } } }
 	.mh-day-last > div { grid-template-columns: 1fr 1fr; }
-	.mh-day-modules { grid-template-columns: 1fr 1fr; gap: 10px; section { padding: 12px; } li, h3 button { min-height: 40px; } .mh-new { width: 36px; height: 36px; } }
+	.mh-day-modules { grid-template-columns: 1fr 1fr; gap: 10px; section { padding: 12px; } li, h3 button { min-height: var(--mh-button); } .mh-new { width: 36px; height: 36px; } }
 }
 @media (max-width: 420px) { .mh-day-modules { grid-template-columns: minmax(0, 1fr); } }

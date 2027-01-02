@@ -19,7 +19,7 @@ import { open_remark } from "./flow/kept";
 import { setup_settings } from "./settings";
 import { setup_customer_link } from "./customer_link";
 import { setup_quick_look } from "./quick_look";
-import { setup_appearance } from "./appearance";
+import { setup_appearance, setup_look_button } from "./appearance";
 import { Home } from "./flow/home";
 import { any_flow } from "./flow/registry";
 import { setup_charts } from "./charts";
@@ -73,6 +73,7 @@ if (boot.enabled && !prefs.off) {
 		// After the forms, so a document moves in as it was arranged.
 		setup_motion();
 		setup_tabs();
+		setup_look_button();
 		setup_side_menu();
 		setup_guests();
 		setup_submit_look();

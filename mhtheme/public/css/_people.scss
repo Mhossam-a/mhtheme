@@ -118,7 +118,7 @@
 	dd { margin: 0; font-weight: 500; .mh-dim { font-weight: 400; } }
 	ul:not(.mh-left) { margin: 14px 0 0; padding: 0; list-style: none; li { display: flex; justify-content: space-between; gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--mh-line); } small { display: block; color: var(--mh-ink-dim); font-size: var(--mh-t-sm); } b { font-weight: 500; } }
 }
-.mh-ask-foot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; .btn.btn { min-height: 38px; padding: 6px 18px; font-size: var(--mh-t-base); border-radius: 8px; } .mh-quiet { margin-inline-end: auto; padding-inline: 0; background: none; border: 0; color: var(--mh-ink-dim); box-shadow: none; } }
+.mh-ask-foot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; .btn.btn { min-height: var(--mh-button); padding: 6px 18px; font-size: var(--mh-t-base); border-radius: var(--mh-button-round); } .mh-quiet { margin-inline-end: auto; padding-inline: 0; background: none; border: 0; color: var(--mh-ink-dim); box-shadow: none; } }
 
 // ---- payroll
 .mh-run { margin-bottom: 0; .mh-step { font-size: var(--mh-t-base); } }

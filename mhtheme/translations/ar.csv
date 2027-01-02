@@ -1305,7 +1305,6 @@ All fields,كل الحقول,Mhtheme Settings
 Each user can still show or hide the rest with the button under the fields.,يستطيع كل مستخدم إظهار بقية الحقول أو إخفاءها بالزر أسفل الحقول.,Mhtheme Settings
 Spacing,المسافات,Mhtheme Settings
 Fields that always show,حقول تظهر دائمًا,Mhtheme Settings
-Outside the modules,خارج الأقسام,Mhtheme Settings
 Buttons,الأزرار,Mhtheme Settings
 Human resources,الموارد البشرية,Mhtheme
 Color of {0},لون {0},Mhtheme
@@ -1317,7 +1316,6 @@ Add a field to {0},إضافة حقل إلى {0},Mhtheme
 Add a document,إضافة مستند,Mhtheme
 Remove {0},إزالة {0},Mhtheme
 Back to the original list,استعادة القائمة الأصلية,Mhtheme
-Theme settings,إعدادات الثيم,Mhtheme
 "Write the color of a module as six digits, for example #1746A2.",اكتب لون القسم من ستة أرقام أو حروف، مثل ‎#1746A2.,Mhtheme
 Open pages,الصفحات المفتوحة,Mhtheme
 All open pages,كل الصفحات المفتوحة,Mhtheme
@@ -1484,7 +1482,6 @@ Deductions,الخصومات,Mhtheme
 Difference to settle,فرق يجب تسويته,Mhtheme
 Font,الخط,Mhtheme Settings
 Font of the system,خط النظام,Mhtheme Settings
-For the whole system and the login page. Every one of them is free and comes with the theme.,للنظام كله وصفحة تسجيل الدخول. جميع الخطوط مجانية ومرفقة مع الثيم.,Mhtheme Settings
 One document,مستند واحد,Mhtheme
 Two documents,مستندان,Mhtheme
 {0} documents,{0} مستندات,Mhtheme
@@ -1534,3 +1531,22 @@ Try another day,تجربة موعد آخر,Mhtheme
 Sections,الأقسام,Mhtheme
 Fewer sections,أقسام أقل,Mhtheme
 The balance in cash and in the bank is below zero,الرصيد في الخزينة والبنك أقل من الصفر,Mhtheme
+Appearance,المظهر,Mhtheme
+Light or dark,فاتح أو داكن,Mhtheme
+Light,فاتح,Mhtheme
+Dark,داكن,Mhtheme
+As the device,حسب الجهاز,Mhtheme
+Color,اللون,Mhtheme
+Font,الخط,Mhtheme
+Blue,أزرق,Mhtheme
+Sky blue,سماوي,Mhtheme
+Grey,رمادي,Mhtheme
+Sand,رملي,Mhtheme
+"Sales invoice 1,250","فاتورة مبيعات 1,250",Mhtheme
+Back to the color and font of the site,العودة إلى لون الموقع وخطه,Mhtheme
+Settings for the whole site,إعدادات الموقع كله,Mhtheme
+"To come back to the theme: your picture, then Switch Theme.",للعودة إلى الثيم: صورتك الشخصية، ثم تبديل المظهر.,Mhtheme
+For everyone on the site. Each person can choose another color or font for themselves from the appearance button at the top of every page.,لكل مستخدمي الموقع. ويمكن لكل مستخدم اختيار لون أو خط آخر لنفسه من زر المظهر أعلى كل صفحة.,Mhtheme
+Color and font,اللون والخط,Mhtheme Settings
+Color of the theme,لون الثيم,Mhtheme Settings
+Takes the place of the color above. The theme adjusts it where text would be hard to read.,يحل محل اللون أعلاه. ويعدّله الثيم إذا صعبت قراءة النص عليه.,Mhtheme Settings

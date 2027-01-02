@@ -5,14 +5,17 @@
  "engine": "InnoDB",
  "field_order": [
   "enabled",
+  "font_section",
+  "look_view",
+  "scheme",
+  "font",
+  "custom_brand_color",
   "tabs_section",
   "start_page",
   "column_break_0",
   "show_tabs",
   "column_break_5",
   "use_motion",
-  "font_section",
-  "font",
   "modules_section",
   "module_look",
   "module_colors_view",
@@ -31,10 +34,6 @@
   "show_dimensions",
   "kept_fields_view",
   "kept_fields",
-  "colors_section",
-  "scheme",
-  "column_break_1",
-  "custom_brand_color",
   "login_section",
   "login_title",
   "login_text",
@@ -86,15 +85,15 @@
   {
    "fieldname": "font_section",
    "fieldtype": "Section Break",
-   "label": "Font"
+   "label": "Color and font"
   },
   {
    "default": "IBM Plex Sans Arabic",
-   "description": "For the whole system and the login page. Every one of them is free and comes with the theme.",
    "fieldname": "font",
    "fieldtype": "Select",
    "label": "Font of the system",
-   "options": "IBM Plex Sans Arabic\nCairo\nTajawal\nReadex Pro"
+   "options": "IBM Plex Sans Arabic\nCairo\nTajawal\nReadex Pro",
+   "hidden": 1
   },
   {
    "fieldname": "modules_section",
@@ -204,27 +203,18 @@
    "options": "JSON"
   },
   {
-   "fieldname": "colors_section",
-   "fieldtype": "Section Break",
-   "label": "Outside the modules"
-  },
-  {
    "fieldname": "scheme",
    "fieldtype": "Select",
-   "label": "Buttons",
-   "options": "Cobalt\nInk",
+   "label": "Color of the theme",
+   "options": "Cobalt\nSky\nSlate\nSand",
    "default": "Cobalt",
-   "description": "Cobalt has blue buttons, Ink has black ones. The rail and the frame follow."
-  },
-  {
-   "fieldname": "column_break_1",
-   "fieldtype": "Column Break"
+   "hidden": 1
   },
   {
    "fieldname": "custom_brand_color",
    "fieldtype": "Color",
    "label": "Your brand color",
-   "description": "Replaces the scheme. The theme adjusts it where text would be hard to read."
+   "description": "Takes the place of the color above. The theme adjusts it where text would be hard to read."
   },
   {
    "fieldname": "login_section",
@@ -249,11 +239,15 @@
    "fieldname": "logo",
    "fieldtype": "Attach Image",
    "label": "Login page logo"
+  },
+  {
+   "fieldname": "look_view",
+   "fieldtype": "HTML"
   }
  ],
  "issingle": 1,
  "links": [],
- "modified": "2026-12-31 09:00:00.000000",
+ "modified": "2027-01-02 09:00:00.000000",
  "modified_by": "Administrator",
  "module": "Mhtheme",
  "name": "Mhtheme Settings",

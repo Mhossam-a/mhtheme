@@ -10,7 +10,7 @@ from werkzeug.wrappers import Response
 
 from mhtheme import __version__, accounts, assets, buying, check, company, login_art, making, modules, palette, pay, people, projects, quality, selling, stock, support
 
-DEFAULT_PREFS = {"density": "", "all_fields": [], "off": 0, "tabs": "", "motion": ""}
+DEFAULT_PREFS = {"density": "", "all_fields": [], "off": 0, "tabs": "", "motion": "", "scheme": "", "font": ""}
 # With the version, so an update never shows the colours that an older one left in the cache.
 CACHE_KEY = f"mhtheme_stylesheet:{__version__}"
 STATUSES = {
@@ -19,6 +19,7 @@ STATUSES = {
 	"Partially Received", "Received", "Expired", "Lost", "Open", "Pending", "Stopped", "In Progress",
 }  # fmt: skip
 # The names on the settings page, and the families in css/_fonts.scss. The first choice needs nothing.
+PLEX = "IBM Plex Sans Arabic"
 FONTS = {"Cairo": "Mh Cairo", "Tajawal": "Mh Tajawal", "Readex Pro": "Mh Readex"}
 # The pages follow the sidebar and the dock that came with version 16.
 SUPPORTED = 16
@@ -46,6 +47,32 @@ def get_system_language():
 	return frappe.db.get_single_value("System Settings", "language") or "en"
 
 
+def choices(settings):
+	"""What a person can pick for their own screen, with the colours to show it in."""
+	return {
+		"schemes": [{"name": name, "brand": brand, "ground": palette.GROUNDS[name]} for name, brand in palette.SCHEMES.items()],
+		"fonts": [{"name": PLEX, "family": "Mhtheme"}, *({"name": name, "family": family} for name, family in FONTS.items())],
+		"scheme": "" if palette.is_hex(settings.custom_brand_color) else settings.scheme if settings.scheme in palette.SCHEMES else palette.DEFAULT_SCHEME,
+		"brand": settings.custom_brand_color or "",
+		"font": settings.font if settings.font in FONTS else PLEX,
+	}
+
+
+def _own_choices(colors, block):
+	"""The other colours and fonts, for who picks one that is not the site's."""
+	out = []
+	for name in palette.SCHEMES:
+		own = palette.build(name, None, major_version())
+		page = f'html.mh[data-mh-scheme="{name}"]'
+		changed = {k for mode in own for k, v in own[mode].items() if colors[mode].get(k) != v}
+		if changed:
+			out.append(block(f'{page},{page} [data-theme="light"]', {k: v for k, v in own["light"].items() if k in changed}))
+			out.append(block(f'{page}[data-theme="dark"],{page} [data-theme="dark"]', {k: v for k, v in own["dark"].items() if k in changed}))
+	for name, family in {PLEX: "Mhtheme", **FONTS}.items():
+		out.append(block(f'html.mh[data-mh-font="{name}"]', {"--mh-font": f'"{family}"'}))
+	return out
+
+
 def build_stylesheet():
 	settings = get_settings()
 	if not cint(settings.enabled):
@@ -71,6 +98,7 @@ def build_stylesheet():
 			block(login_page, login),
 			block(f"html.mh,{login_page}", {"--mh-font": f'"{font}"'}) if font else "",
 			block('html.mh[data-theme="dark"],html.mh [data-theme="dark"]', colors["dark"]),
+			*_own_choices(colors, block),
 			modules.stylesheet(settings),
 		]
 	)
@@ -104,6 +132,7 @@ def extend_bootinfo(bootinfo):
 		"dimensions": modules.dimensions() if cint(settings.show_dimensions) else [],
 		"owned": company.owned(),
 		"prefs": get_prefs(),
+		"looks": choices(settings),
 		"buying": bool(cint(settings.enabled) and buying.available()),
 		"selling": bool(cint(settings.enabled) and selling.available()),
 		"accounts": bool(cint(settings.enabled) and accounts.available()),
